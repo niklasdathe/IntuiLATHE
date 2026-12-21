@@ -1,0 +1,43 @@
+# The common jobs. Every concept is judged on the same finished parts and stock.
+version: "0.1.0"
+jobs:
+  - id: J1
+    name: Aluminium knob bush
+    material: {name: "EN AW-6082-T6", kc11: 700, mc: 0.25, tag: "assumed, typical VDI 3323 N group; verify against tool maker"}
+    stock: {d: 40, l: 45}
+    workholding: ER40 collet or chuck
+    operations: [face, centre drill, drill D10, bore D16, rough, finish, internal thread M18x1, groove, part]
+    tolerance: "bore D16 H7, Ra 1.6"
+    repeat: 50
+  - id: J2
+    name: Steel shaft with centre
+    material: {name: "C45, normalised", kc11: 1500, mc: 0.22, tag: "ISCAR catalogue p. 1112 group 2, as in IntuiCAM material.rs"}
+    stock: {d: 40, l: 185}
+    workholding: 100 mm chuck and live centre
+    operations: [face, centre drill, rough to D25, finish D25 h6, groove, external thread M24x1.5]
+    tolerance: "D25 h6 (13 um) over 100 mm, Ra 1.6"
+    repeat: 10
+  - id: J3
+    name: Hardened bearing seat (hard finishing only)
+    material: {name: "100Cr6 (1.3505), through hardened, 58-62 HRC", kc11: null, tag: "measured forces used instead of kc, see forces.py"}
+    stock: {d: 40.3, l: 50}
+    workholding: 100 mm chuck, bored soft jaws
+    operations: ["3 x finish pass, ap 0.10 / 0.05 / 0.03, f 0.08, vc 120, CBN r 0.4 to 0.8, dry"]
+    tolerance: "D40 h6 (16 um), roundness 5 um, Ra 0.4"
+    repeat: 20
+    note: "Hard ROUGHING is out of scope."
+  - id: J4
+    name: Large cast-iron disc
+    material: {name: "EN-GJL-250", kc11: 1100, mc: 0.28, tag: "assumed typical K group; verify"}
+    stock: {d: 100, l: 30}
+    workholding: 100 mm chuck, outside jaws
+    operations: [face, rough, bore D30]
+    tolerance: IT8
+    repeat: 10
+# Load cases at the tool tip (N on the tool: Fc tangential, Ff feed, Fp radial, away from the work)
+load_cases:
+  hard_finish:   {Fc: 62, Ff: 30, Fp: 152, tag: "measured, X165CrV12 62 HRC, vc 120 f 0.105 ap 0.10 CBN r0.8 (CTU Prague 2013)"}
+  hard_finish_hi: {Fc: 121, Ff: 60, Fp: 300, tag: "upper bound: Fc from 918(ap f)^0.44, 100Cr6 62-64 HRC (Appl. Sci. 12:11526); Fp scaled by the same factor (assumed)"}
+  steel_rough:   {Fc: 350, Ff: 175, Fp: 200, tag: "Kienzle C45 ap 0.75 f 0.2 r0.8; Ff/Fp ratios from Gorog"}
+  steel_peak:    {Fc: 820, Ff: 421, Fp: 518, tag: "measured, C45 ap 1.5 f 0.2 SNMG120404 (Gorog); strength case, not a target cut"}
+  drill_d10:     {Fc: 0, Ff: 882, Fp: 0, tag: "calculated, Sandvik feed-force formula, C45 D10 f 0.15, sharp drill"}

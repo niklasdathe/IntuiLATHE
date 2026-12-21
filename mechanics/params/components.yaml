@@ -1,0 +1,49 @@
+# Shared bought parts: every concept uses these numbers, so rankings differ only by structure.
+# tag: read = on the seller's or maker's page (docs/research), assumed = our placeholder.
+version: "0.1.0"
+stiffness:   # N/um and N*m/rad
+  rail_block_20: {k: 232, tag: "read, Hiwin HGH20CA, light preload Z0; also used sideways (assumed)"}
+  rail_block_15: {k: 196, tag: "read, Hiwin HGH15CA Z0"}
+  spindle_bearing_radial: {k: 350, tag: "assumed, 32010 X pair lightly preloaded"}
+  spindle_bearing_axial: {k: 200, tag: "assumed"}
+  chuck_joint_radial: {k: 150, tag: "assumed, D100 chuck register + jaws + part"}
+  chuck_joint_tilt: {k: 1.0e5, tag: "assumed, N*m/rad"}
+  screw_axial_x: {k: 60, tag: "calculated: SFU1605 nut 157, 120 mm shaft 243, end bearing ~120 (assumed) in series"}
+  screw_axial_z: {k: 50, tag: "calculated as X with 250 mm shaft"}
+  turret_lock_radial: {k: 200, tag: "assumed, face coupling D90"}
+  turret_lock_tilt: {k: 6.0e4, tag: "assumed, N*m/rad"}
+spindle: {shaft_d: 50, bore_d: 26, front_z: -35, rear_z: -135, housing_d: 110, mass: 9.0,
+          tag: "assumed cartridge, 32010 X, 100 mm span. z relative to the nose flange face"}
+chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
+        tag: "D, register, PCD, rpm, mass read (Paulimot 4031, Warco); l and jaws assumed"}
+turret: {stations: 8, disc_d: 190, disc_t: 32, body: [110, 110, 120], tip_r: 115, mass: 14.0, holder: [12, 12, 22],
+         tag: "assumed 8-station disc, axis parallel to Z, 12 x 12 OD tools and D16 bars"}
+scanner:     # envelope of IntuiSCAN v2.6 (5aca2b6), measured on cad/step/tls2v2_head.step
+  # p = optical axis from the spindle axis, r = scanned radius direction, z = along the spindle from the beam plane
+  rx: {p: [60, 168], r: [-21, 66], z: [-31, 208]}
+  tx: {p: [-140, -60], r: [-21, 66], z: [-36, 134]}
+  beam: {p: [-60, 60], r: [-8, 55], z: [-2, 2]}
+  mass: 2.6
+  master_beam_z: -8    # beam plane relative to the nose flange face when reading the D96 x 8 master land in front of it (to be placed by the concept)
+bought_eur:  # excl. VAT, common to all concepts
+  chuck_100: {eur: 48, tag: read}
+  collet_er40_flange: {eur: 58, tag: read}
+  spindle_bearings: {eur: 68, tag: read}
+  spindle_shaft_housing: {eur: 140, tag: assumed}
+  spindle_servo_1k5: {eur: 390, tag: "assumed; 750 W kit read at USD 132, 1.5 kW eBay kit USD 650 delivered"}
+  spindle_belt_drive: {eur: 35, tag: assumed}
+  axis_servos_2x400: {eur: 200, tag: read}
+  rails_z_20_600_4blocks: {eur: 75, tag: assumed}
+  rails_x_15_300_4blocks: {eur: 50, tag: assumed}
+  screws_supports: {eur: 75, tag: assumed}
+  turret_8: {eur: 420, tag: "assumed, no price found"}
+  tool_holders_and_inserts: {eur: 260, tag: assumed}
+  tailstock_quill_centre: {eur: 95, tag: "assumed; live centre EUR 15.50 read"}
+  z_scale_1um: {eur: 70, tag: assumed}
+  spindle_encoder: {eur: 35, tag: assumed}
+  scanner: {eur: 530, tag: "IntuiSCAN TLS-2 lathe BOM (predicted)"}
+  controller_drives_psu: {eur: 220, tag: assumed}
+  cabinet_wiring_safety: {eur: 180, tag: assumed}
+  enclosure_window_door: {eur: 190, tag: assumed}
+  coolant_pump_tank_filter: {eur: 85, tag: assumed}
+  mist_filter_fan: {eur: 60, tag: assumed}
