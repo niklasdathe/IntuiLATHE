@@ -56,3 +56,13 @@ def under_load(m: Model, tool, work, point, case: dict):
     F = np.array([case["Fp"], -case["Fc"], case["Ff"]], float)
     C, _ = flexibility(m, tool, work, point)
     return C @ F
+
+
+def cutting_modes(m: Model, tool, work, point, share=0.05, n=30):
+    """(frequency, largest share of the static flexibility over X, Y, Z) of each mode; the static
+    flexibility of a direction is the sum of phi_rel^2/w^2 over all modes."""
+    fn, V = m.modes(n)
+    P = np.column_stack([_pair(m, tool, work, point, e) for e in np.eye(3)])
+    C = np.diag(P.T @ m.solve(P))
+    s = ((P.T @ V) ** 2 / (2 * np.pi * fn) ** 2 / C[:, None]).max(axis=0)
+    return [(float(f), float(x)) for f, x in zip(fn, s) if x >= share]

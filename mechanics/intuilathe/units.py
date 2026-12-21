@@ -51,7 +51,7 @@ def add_spindle_and_work(m: Model, housing_front: str, housing_rear: str, work_d
     return "wk_tip", np.array([work_d / 2, 0, zj + z_from_jaws])
 
 
-def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=70.0):
+def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=100.0):
     """Turret on the cross-slide node `slide`. contact: tool tip point (x, y, z).
     The disc axis is parallel to Z, tip_r further out in X, at y = axis_offset[1].
     body_z: distance from the tip plane to the turret body centre, on the tailstock (+Z) side
@@ -66,9 +66,9 @@ def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=70
     m.rigid(slide, "tu_body", group="rigid")
     m.mass("tu_body", t["mass"] * 0.65, size=t["body"])
     m.mass("tu_disc", t["mass"] * 0.35, size=(t["disc_d"], t["disc_d"], t["disc_t"]))
-    kr, kt = k("turret_lock_radial"), k("turret_lock_tilt")
+    kr, kt, ks = k("turret_lock_radial"), k("turret_lock_tilt"), k("turret_lock_spin")
     zc = z0 + 8 + math.copysign(t["disc_t"] / 2, body_z)
-    m.spring("tu_disc", "tu_body", [kr, kr, 2 * kr, kt, kt, kt], at=(ax, axis_offset[1], zc), group="turret")
+    m.spring("tu_disc", "tu_body", [kr, kr, 2 * kr, kt, kt, ks], at=(ax, axis_offset[1], zc), group="turret")
     m.rigid("tu_disc", "tool", group="rigid")
     m.node("tip", contact)
     m.beam("tool", "tip", rect(t["holder"][0], t["holder"][1]), group="tool holder", ref=(0, 1, 0))

@@ -1,0 +1,283 @@
+{
+ "id": "monoplate",
+ "name": "Monoplate",
+ "summary": "15 mm S355 plate, strip-milled on one face, welded sheet box behind, replicated head and tailstock",
+ "metrics": {
+  "k_xx": 5.2022,
+  "k_yy": 3.2396,
+  "k_zz": 5.9741,
+  "c_xx_structure": 0.0596,
+  "b_lim": 1.0095,
+  "f1": 45.1881,
+  "f1_cut": 57.3863,
+  "mass_structure": 37.414,
+  "cost_1": 1013.4932,
+  "cost_10": 312.6942,
+  "cost_100": 226.6243,
+  "cost_1000": 213.2327,
+  "sides": 1.0,
+  "setups": 3.0,
+  "delta_eur": 118.0
+ },
+ "flexibility_um_per_N": [
+  [
+   0.19223,
+   0.04329,
+   -0.04298
+  ],
+  [
+   0.04329,
+   0.30868,
+   0.07679
+  ],
+  [
+   -0.04298,
+   0.07679,
+   0.16739
+  ]
+ ],
+ "modes_hz": [
+  45.2,
+  57.4,
+  81.6,
+  117.2,
+  122.9,
+  131.7,
+  173.8,
+  210.3,
+  226.9,
+  258.3,
+  265.4,
+  416.5
+ ],
+ "c_xx_owners": {
+  "chuck": 0.03169,
+  "spindle": 0.03078,
+  "x screw": 0.01667,
+  "cross slide": 0.01524,
+  "saddle": 0.01482,
+  "headstock foot": 0.01447,
+  "spindle bearings": 0.01155,
+  "z blocks": 0.01073,
+  "bed": 0.01066,
+  "x blocks": 0.00919,
+  "headstock": 0.00806,
+  "headstock epoxy": 0.00732,
+  "rail seats": 0.00428,
+  "turret": 0.0034,
+  "work": 0.00218,
+  "tool holder": 0.00075,
+  "feet": 0.00036,
+  "rigid": 0.0001,
+  "z screw": 0.0
+ },
+ "b_lim": {
+  "facing": 1.009,
+  "turning": 1.299
+ },
+ "displacement_um": {
+  "hard_finish": [
+   25.24,
+   -10.25,
+   -6.27
+  ],
+  "hard_finish_hi": [
+   49.85,
+   -19.75,
+   -12.14
+  ],
+  "steel_rough": [
+   15.77,
+   -85.94,
+   -6.18
+  ],
+  "steel_peak": [
+   45.98,
+   -198.36,
+   -14.76
+  ],
+  "drill_d10": [
+   -37.91,
+   67.73,
+   147.64
+  ]
+ },
+ "cost_100": {
+  "material": 66.72,
+  "coating": 8.25,
+  "bought": 7.0,
+  "one-time": 4.7,
+  "cutting": 12.84,
+  "forming": 4.46,
+  "welding": 22.57,
+  "machining": 27.3,
+  "assembly": 32.13,
+  "inspection": 6.07,
+  "overhead": 34.57
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.2022,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 3.2396,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.9741,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0596,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "pass",
+   "mandatory": true,
+   "value": 1.0095,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "fail",
+   "mandatory": true,
+   "value": 57.3863,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 37.414,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 226.6243,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 1013.4932,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "pass",
+   "mandatory": true,
+   "value": "D100x100 chuck; D40x160 to the centre; Z tool plane 84..434; X tip -5..150",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "open",
+   "mandatory": true,
+   "value": "shared 8-station disc, not swept",
+   "evidence": "open"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "pass",
+   "mandatory": true,
+   "value": "azimuth 60, beam 190 mm ahead of the tool; master land at z -8; bridge over the work; CAD poses cut/scan/master",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "pass",
+   "mandatory": true,
+   "value": "plate at 45 deg, nothing upward-facing below the axis but tailstock strips; chips to tray under lower edge",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "pass",
+   "mandatory": true,
+   "value": "Z rails and screw uphill of the axis behind one sheet cover; tailstock strips are wet (no rail there)",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "closed box behind the plate, about 14 L = 22 kg sand",
+   "evidence": "calculated"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "pass",
+   "mandatory": true,
+   "value": "cross slide top/back reserved",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "pass",
+   "mandatory": true,
+   "value": "rails from one clamping; spindle and quill cast to a test bar, can be chipped out and recast",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "manual quill on 2 strips against a milled shoulder; reclamp 10 um untested",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 1.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R06"
+ ],
+ "mandatory_open": [
+  "R11",
+  "R18"
+ ]
+}

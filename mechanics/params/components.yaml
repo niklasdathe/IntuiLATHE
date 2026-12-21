@@ -1,17 +1,18 @@
 # Shared bought parts: every concept uses these numbers, so rankings differ only by structure.
 # tag: read = on the seller's or maker's page (docs/research), assumed = our placeholder.
-version: "0.1.0"
+version: "0.2.0"   # 0.2.0: bearing and turret lock stiffness calculated instead of guessed (issue 3); tilt values as floats
 stiffness:   # N/um and N*m/rad
   rail_block_20: {k: 232, tag: "read, Hiwin HGH20CA, light preload Z0; also used sideways (assumed)"}
   rail_block_15: {k: 196, tag: "read, Hiwin HGH15CA Z0"}
-  spindle_bearing_radial: {k: 350, tag: "assumed, 32010 X pair lightly preloaded"}
-  spindle_bearing_axial: {k: 200, tag: "assumed"}
+  spindle_bearing_radial: {k: 800, range: [350, 1500], tag: "calculated: 32010 X, 24 rollers x 14 mm (assumed), 500 N preload, Palmgren line contact gives 4100 for the rollers; in series with 1000 for seats and rings (assumed)"}
+  spindle_bearing_axial: {k: 300, range: [150, 600], tag: "assumed; rollers alone about 640 per bearing (as above, tan^2 of 15.6 deg)"}
   chuck_joint_radial: {k: 150, tag: "assumed, D100 chuck register + jaws + part"}
-  chuck_joint_tilt: {k: 1.0e5, tag: "assumed, N*m/rad"}
+  chuck_joint_tilt: {k: 1.0e+5, range: [5.0e+4, 4.0e+5], tag: "assumed, N*m/rad, no source found: measure"}
   screw_axial_x: {k: 60, tag: "calculated: SFU1605 nut 157, 120 mm shaft 243, end bearing ~120 (assumed) in series"}
   screw_axial_z: {k: 50, tag: "calculated as X with 250 mm shaft"}
-  turret_lock_radial: {k: 200, tag: "assumed, face coupling D90"}
-  turret_lock_tilt: {k: 6.0e4, tag: "assumed, N*m/rad"}
+  turret_lock_radial: {k: 400, range: [200, 800], tag: "assumed, clamped face coupling on a D80 pitch circle, 800 axial"}
+  turret_lock_tilt: {k: 6.4e+5, range: [1.0e+5, 1.3e+6], tag: "calculated from the axial value: k r^2/2 = 800e6 N/m x 0.04^2 / 2; round 1 used 6e4, ten times softer than its own coupling"}
+  turret_lock_spin: {k: 6.4e+5, range: [1.0e+5, 1.3e+6], tag: "calculated: 400e6 x 0.04^2, about the index axis"}
 spindle: {shaft_d: 50, bore_d: 26, front_z: -35, rear_z: -135, housing_d: 110, mass: 9.0,
           tag: "assumed cartridge, 32010 X, 100 mm span. z relative to the nose flange face"}
 chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,

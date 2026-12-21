@@ -70,3 +70,29 @@ def test_energy_shares_add_up_to_the_compliance():
     e = m.energy_by_group(u)
     assert sum(e.values()) == pytest.approx(0.5 * v @ u, rel=1e-9)
     assert 2 * e["joint"] == pytest.approx(1 / 2e4, rel=1e-6)
+
+
+def test_modes_with_massless_nodes_do_not_depend_on_the_mode_count():
+    # Reference: spring-mass chain with a massless middle node: series stiffness k/2,
+    # f = sqrt(k/(2 m))/(2 pi). Round 1 of the concepts found the old solver drifting here.
+    k, kg = 1e4, 5.0
+    want = math.sqrt(k / 2 / (kg * 1e-3)) / (2 * math.pi)
+    for n in (1, 3, 8, 40):
+        m = Model()
+        m.node("a", (0, 0, 0))
+        m.node("b", (0, 0, 0))
+        m.spring("a", None, [k, 1e9, 1e9, 1e12, 1e12, 1e12])
+        m.spring("b", "a", [k, 1e9, 1e9, 1e12, 1e12, 1e12])
+        m.mass("b", kg)
+        assert m.modes(n)[0][0] == pytest.approx(want, rel=1e-4)
+
+
+def test_mode_shares_sum_to_the_static_flexibility():
+    # Reference: modal expansion of the static flexibility, C = sum phi^2/w^2 (Ewins, Modal Testing)
+    from intuilathe.loop import cutting_modes
+    m = cantilever(3, rect(20, 40))
+    m.node("w", (0, 0, 500))
+    m.spring("w", None, [1e4] * 3 + [1e8] * 3)
+    m.mass("w", 3, size=(50, 50, 50))
+    sh = cutting_modes(m, "n3", "w", (0, 0, 500), share=0.0, n=100)
+    assert sum(s for _, s in sh) >= 1.0 - 1e-6

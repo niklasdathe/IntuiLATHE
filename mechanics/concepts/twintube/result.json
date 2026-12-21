@@ -1,0 +1,284 @@
+{
+ "id": "twintube",
+ "name": "Twin welded tubes, replicated rails, no machining",
+ "summary": "2 x SHS 100x100x6 along Z in laser-cut plates (self-jigged, welded); rails replicated on a granite plate; spindle potted.",
+ "metrics": {
+  "k_xx": 5.6921,
+  "k_yy": 5.7416,
+  "k_zz": 7.2074,
+  "c_xx_structure": 0.0951,
+  "b_lim": 0.7977,
+  "f1": 30.1645,
+  "f1_cut": 181.6685,
+  "mass_structure": 44.952,
+  "cost_1": 1248.5049,
+  "cost_10": 509.365,
+  "cost_100": 407.2128,
+  "cost_1000": 388.6865,
+  "sides": 0.0,
+  "setups": 0.0,
+  "delta_eur": 175.0
+ },
+ "flexibility_um_per_N": [
+  [
+   0.17568,
+   0.01671,
+   -0.05367
+  ],
+  [
+   0.01671,
+   0.17417,
+   0.00366
+  ],
+  [
+   -0.05367,
+   0.00366,
+   0.13875
+  ]
+ ],
+ "modes_hz": [
+  30.2,
+  54.1,
+  78.9,
+  103.7,
+  130.5,
+  166.3,
+  181.7,
+  198.9,
+  243.6,
+  262.8,
+  279.2,
+  342.2
+ ],
+ "c_xx_owners": {
+  "chuck": 0.03169,
+  "spindle": 0.03078,
+  "rail seat wall": 0.02254,
+  "headstock seat": 0.01539,
+  "headstock plates": 0.01384,
+  "cross slide": 0.01309,
+  "tubes": 0.01204,
+  "spindle bearings": 0.01155,
+  "saddle": 0.0104,
+  "headstock webs": 0.00586,
+  "turret": 0.0034,
+  "work": 0.00218,
+  "bulkheads": 0.00187,
+  "tool holder": 0.00075,
+  "feet": 0.00021,
+  "rigid": 4e-05,
+  "screw bearing gussets": 3e-05,
+  "X screw": 2e-05,
+  "X blocks": 1e-05,
+  "Z blocks": 1e-05,
+  "Z screw": -0.0
+ },
+ "b_lim": {
+  "facing": 0.798,
+  "turning": 1.601
+ },
+ "displacement_um": {
+  "hard_finish": [
+   24.06,
+   -8.15,
+   -4.22
+  ],
+  "hard_finish_hi": [
+   47.46,
+   -15.84,
+   -8.22
+  ],
+  "steel_rough": [
+   19.9,
+   -56.98,
+   12.27
+  ],
+  "steel_peak": [
+   54.71,
+   -132.62,
+   27.61
+  ],
+  "drill_d10": [
+   -47.34,
+   3.22,
+   122.37
+  ]
+ },
+ "cost_100": {
+  "material": 94.06,
+  "coating": 10.41,
+  "bought": 34.0,
+  "one-time": 4.5,
+  "machining": 37.53,
+  "cutting": 15.15,
+  "welding": 36.54,
+  "assembly": 90.33,
+  "inspection": 22.58,
+  "overhead": 62.12
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.6921,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.7416,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 7.2074,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0951,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "pass",
+   "mandatory": true,
+   "value": 0.7977,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "pass",
+   "mandatory": true,
+   "value": 181.6685,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 44.952,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 407.2128,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 1248.5049,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "pass",
+   "mandatory": true,
+   "value": "D100x100 chuck, D40x160 centre at z 244; X tip -10..100; Z tip 84..429 (345) on 580 rails",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "open",
+   "mandatory": true,
+   "value": "common 8-station disc; swept volume of the other stations not checked",
+   "evidence": "open"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "pass",
+   "mandatory": true,
+   "value": "azimuth 90: rx on -X, tx on +X, beam 185 mm behind the tool; master D96 flange at z -12..-4; exact overlap check in cut, scan, master, end poses",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "pass",
+   "mandatory": true,
+   "value": "chips fall towards -X/-Y past the lower tube into a level tray; 45 deg faces; plate windows welded shut",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "pass",
+   "mandatory": true,
+   "value": "rails and Z screw at x>=45 behind one telescopic cover (not modelled)",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "2 closed tubes, 12.4 L, about 20 kg dry sand, plug top and bottom",
+   "evidence": "calculated"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "open",
+   "mandatory": true,
+   "value": "cross slide pads free on +X of the turret; not checked",
+   "evidence": "open"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "pass",
+   "mandatory": true,
+   "value": "rails copy a grade 0 plate; spindle jacked and potted to the test bar; re-do by heat release of epoxy",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "own replicated HGR15 way at x=5, column |x|<=40; reclamp 10 um untested",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 0.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R03",
+  "R04"
+ ],
+ "mandatory_open": [
+  "R11",
+  "R16",
+  "R18"
+ ]
+}

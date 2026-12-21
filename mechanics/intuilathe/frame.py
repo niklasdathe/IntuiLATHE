@@ -175,13 +175,20 @@ class Model:
         """(frequencies Hz, mass-normalised shapes)."""
         K, M, ix = self.assemble()
         fr = self._free(ix)
-        Mr = M[np.ix_(fr, fr)]
-        Mr = Mr + np.eye(len(fr)) * 1e-12 * np.trace(Mr) / len(fr) + np.diag(
-            np.where(np.diag(Mr) <= 0, 1e-9, 0.0))
-        w2, V = eigh(K[np.ix_(fr, fr)], Mr, subset_by_index=[0, min(n, len(fr)) - 1])
+        Mr, Kr = M[np.ix_(fr, fr)], K[np.ix_(fr, fr)]
+        # K is positive definite, M may be singular (massless nodes): solve M v = mu K v with
+        # mu = 1/w^2, after scaling the dofs by diag(K) so rotations and shifts compare.
+        d = 1 / np.sqrt(np.diag(Kr))
+        N = len(fr)
+        mu, V = eigh(Mr * np.outer(d, d), Kr * np.outer(d, d), subset_by_index=[max(0, N - n), N - 1])
+        keep = mu > mu[-1] * 1e-10
+        mu, V = mu[keep][::-1], V[:, keep][:, ::-1]
+        V = V * d[:, None]
+        V = V / np.sqrt(np.einsum("ij,ij->j", V, Mr @ V))
+        w2 = 1 / mu
         full = np.zeros((K.shape[0], V.shape[1]))
         full[fr] = V
-        return np.sqrt(np.maximum(w2, 0)) / (2 * math.pi), full
+        return np.sqrt(w2) / (2 * math.pi), full
 
     def energy_by_group(self, u):
         ix = self._index()
