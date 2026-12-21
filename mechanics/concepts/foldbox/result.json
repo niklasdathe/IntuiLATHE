@@ -1,0 +1,287 @@
+{
+ "id": "foldbox",
+ "name": "foldbox",
+ "summary": "Closed bent-sheet box, stitch welded, seats replicated in filled epoxy against one master; sand filled.",
+ "metrics": {
+  "k_xx": 4.8578,
+  "k_yy": 3.5631,
+  "k_zz": 5.0976,
+  "c_xx_structure": 0.0816,
+  "b_lim": 0.5413,
+  "f1": 41.7975,
+  "f1_cut": 151.3277,
+  "mass_structure": 27.23,
+  "cost_1": 1838.7697,
+  "cost_10": 481.1037,
+  "cost_100": 325.3726,
+  "cost_1000": 303.8072,
+  "sides": 0.0,
+  "setups": 0.0,
+  "delta_eur": 157.0
+ },
+ "flexibility_um_per_N": [
+  [
+   0.20586,
+   0.03704,
+   -0.04931
+  ],
+  [
+   0.03704,
+   0.28066,
+   0.01165
+  ],
+  [
+   -0.04931,
+   0.01165,
+   0.19617
+  ]
+ ],
+ "modes_hz": [
+  41.8,
+  44.0,
+  91.8,
+  105.8,
+  151.3,
+  174.1,
+  182.6,
+  249.0,
+  277.0,
+  314.8,
+  368.2,
+  422.8
+ ],
+ "c_xx_owners": {
+  "chuck": 0.03169,
+  "spindle": 0.03078,
+  "cradle joint": 0.02244,
+  "screw x": 0.01667,
+  "Z blocks + seat": 0.01549,
+  "headstock foot": 0.01481,
+  "pedestal": 0.01415,
+  "spindle bearings": 0.01155,
+  "saddle": 0.01088,
+  "X blocks": 0.01087,
+  "box": 0.00987,
+  "cross slide plate": 0.0094,
+  "turret": 0.0034,
+  "work": 0.00218,
+  "tool holder": 0.00075,
+  "feet": 0.00066,
+  "rigid": 0.00022,
+  "cartridge": 5e-05,
+  "screw z": 0.0
+ },
+ "b_lim": {
+  "facing": 1.445,
+  "turning": 0.541
+ },
+ "displacement_um": {
+  "hard_finish": [
+   27.51,
+   -11.42,
+   -2.33
+  ],
+  "hard_finish_hi": [
+   54.32,
+   -22.15,
+   -4.43
+  ],
+  "steel_rough": [
+   19.58,
+   -88.78,
+   20.39
+  ],
+  "steel_peak": [
+   55.5,
+   -206.05,
+   47.49
+  ],
+  "drill_d10": [
+   -43.49,
+   10.28,
+   173.02
+  ]
+ },
+ "cost_100": {
+  "material": 50.58,
+  "coating": 10.86,
+  "bought": 41.75,
+  "one-time": 10.3,
+  "cutting": 22.8,
+  "forming": 9.05,
+  "machining": 6.73,
+  "welding": 39.83,
+  "assembly": 68.77,
+  "inspection": 15.08,
+  "overhead": 49.63
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 4.8578,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 3.5631,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.0976,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0816,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.5413,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "pass",
+   "mandatory": true,
+   "value": 151.3277,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 27.23,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 325.3726,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 1838.7697,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "pass",
+   "mandatory": true,
+   "value": "D100x100 chuck, D40x160 centre, X tip -10..120, Z tool 0..230",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "open",
+   "mandatory": true,
+   "value": "kit 8-station turret; swept volume not checked",
+   "evidence": "open"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "pass",
+   "mandatory": true,
+   "value": "scan/master/cut poses overlap-free; beam at z=-8 reads D96 land; continuous travel not swept",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "open",
+   "mandatory": true,
+   "value": "45 deg skin, chips leave over lower edge into tray; tail rail and seat edge are ledges",
+   "evidence": "open"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "open",
+   "mandatory": true,
+   "value": "Z rails can be roofed; tailstock rail sits in the chip fall",
+   "evidence": "open"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "~29 L cells between webs/bulkheads, fill ports upper end, drain lower",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "open",
+   "mandatory": true,
+   "value": "cross slide pad reserved, not modelled",
+   "evidence": "open"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "open",
+   "mandatory": true,
+   "value": "set by master; correct by re-replicating a seat (4 h work + 24 h cure) or shimming rail",
+   "evidence": "open"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "tailstock on own replicated rail at x=35; reclamp repeat not tested",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 0.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05"
+ ],
+ "mandatory_open": [
+  "R11",
+  "R13",
+  "R14",
+  "R16",
+  "R17",
+  "R18"
+ ]
+}

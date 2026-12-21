@@ -1,0 +1,282 @@
+{
+ "id": "spindletable",
+ "name": "Spindle-and-tailstock Z table, fixed X column, stationary scanner",
+ "summary": "Grinder-style: 15 mm steel table carries headstock, motor and tailstock over four frame-fixed HGH20 blocks; turret on X only on a short welded column; scanner bolted to the frame 190 mm behind the cut; one machined face (table underside), everything else replicated in epoxy.",
+ "metrics": {
+  "k_xx": 5.2742,
+  "k_yy": 4.3589,
+  "k_zz": 6.0366,
+  "c_xx_structure": 0.0626,
+  "b_lim": 0.5388,
+  "f1": 72.2359,
+  "f1_cut": 146.7418,
+  "mass_structure": 44.106,
+  "cost_1": 1267.3303,
+  "cost_10": 534.7397,
+  "cost_100": 442.7982,
+  "cost_1000": 427.8587,
+  "sides": 1.0,
+  "setups": 1.0,
+  "delta_eur": 195.0
+ },
+ "flexibility_um_per_N": [
+  [
+   0.1896,
+   0.02025,
+   -0.04753
+  ],
+  [
+   0.02025,
+   0.22941,
+   0.00284
+  ],
+  [
+   -0.04753,
+   0.00284,
+   0.16566
+  ]
+ ],
+ "modes_hz": [
+  72.2,
+  76.4,
+  111.3,
+  146.7,
+  155.3,
+  183.8,
+  207.6,
+  242.3,
+  287.5,
+  320.8,
+  369.5,
+  400.2
+ ],
+ "c_xx_owners": {
+  "chuck": 0.03169,
+  "spindle": 0.03078,
+  "headstock joint": 0.02055,
+  "turret joint": 0.01753,
+  "z blocks": 0.01708,
+  "x screw": 0.01667,
+  "x blocks": 0.01214,
+  "spindle bearings": 0.01155,
+  "table": 0.01032,
+  "column joint": 0.00574,
+  "bed": 0.00523,
+  "turret": 0.0034,
+  "work": 0.00218,
+  "headstock mount": 0.0019,
+  "column": 0.00129,
+  "tool holder": 0.00075,
+  "feet": 0.0007,
+  "rigid": 0.00011,
+  "z screw": 0.0
+ },
+ "b_lim": {
+  "facing": 1.263,
+  "turning": 0.539
+ },
+ "displacement_um": {
+  "hard_finish": [
+   26.14,
+   -11.06,
+   -2.43
+  ],
+  "hard_finish_hi": [
+   51.58,
+   -21.52,
+   -4.66
+  ],
+  "steel_rough": [
+   22.52,
+   -75.75,
+   18.49
+  ],
+  "steel_peak": [
+   61.6,
+   -176.44,
+   42.79
+  ],
+  "drill_d10": [
+   -41.92,
+   2.5,
+   146.11
+  ]
+ },
+ "cost_100": {
+  "material": 76.53,
+  "coating": 14.3,
+  "bought": 12.0,
+  "one-time": 3.9,
+  "cutting": 24.59,
+  "machining": 62.71,
+  "assembly": 117.07,
+  "welding": 45.34,
+  "inspection": 18.82,
+  "overhead": 67.55
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 5.2742,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 4.3589,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 6.0366,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0626,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.5388,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "pass",
+   "mandatory": true,
+   "value": 146.7418,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 44.106,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 442.7982,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 1267.3303,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "pass",
+   "mandatory": true,
+   "value": "D100x100 and D40x160+centre inside 350 mm table travel; D100 swing over table (axis 110 mm above it); X travel 110",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "pass",
+   "mandatory": true,
+   "value": "8-station disc on X slide behind the disc; slide starts 8 mm past the disc; cut/scan/master poses overlap-free, index swept volume not checked",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "pass",
+   "mandatory": true,
+   "value": "PURPOSE met, WORDING not: scanner is on the frame, not 'on the Z saddle'; table travel takes the beam from the D96 land (z=-8) to z=244; modules clear turret, HS, TS in scan/master poses. rx sits beside the cut and needs a hood",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "pass",
+   "mandatory": true,
+   "value": "45 deg faces; chips fall past the table lower edge (only 10 mm margin) into the tray; tailstock/headstock bases are obstacles on the table",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "pass",
+   "mandatory": true,
+   "value": "Z rails, blocks, screw face down under the table, which is the roof, plus end/side skirts; X guides need their own bellows. Not one single continuous barrier",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "closed bed box about 9 L, plugs at both ends",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "open",
+   "mandatory": true,
+   "value": "milling pad on the slide +Z end behind turret body",
+   "evidence": "open"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "pass",
+   "mandatory": true,
+   "value": "table is the master for the block pads; headstock jacked to its own travel then grouted; repeatable by breaking out grout",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "quill tailstock on a rail strip on the table, parks at z 390-545; reclamp 10 um not shown",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 1.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05"
+ ],
+ "mandatory_open": [
+  "R16",
+  "R18"
+ ]
+}

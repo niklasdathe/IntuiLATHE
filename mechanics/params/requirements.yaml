@@ -2,22 +2,22 @@
 # check: a key computed by intuilathe/scorecard.py, or "claim" = the concept must supply
 # a statement, a number and an evidence level (calculated | catalogue | sketch | open).
 # All numeric thresholds are PROVISIONAL (set by us; the owner has not fixed them).
-version: "0.1.0"
+version: "0.2.0"   # 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
 date: "2026-12-21"
 requirements:
-  - {id: R01, name: Radial stiffness at the tool, check: k_xx, min: 25.0, unit: N/um, mandatory: true,
-     why: "Hard finish, D40 h6 (16 um band). Fp 150 N varies +-30 % with wear and stock (assumed): dD = 0.6*Fp/k <= 3.6 um. 5 um deflection at Fp 150 N needs 30.",
+  - {id: R01, name: Radial stiffness at the tool, check: k_xx, min: 11.5, unit: N/um, mandatory: true, was: 25.0,
+     why: "J3, D40 h6 (16 um on D). Budget: force variation 8, positioning 4, thermal 3, setting by scanner 3, runout 2 -> root sum square 10.1 um. Fp 150 N varying +-30 % (assumed) gives dD = 0.6*150/k <= 8 um. 0.1.0 asked 25 without a budget. At the upper force bound (Fp 300 N) the last pass must be lighter or repeated.",
      verify: "Static pull test, tool against a D40 bar 40 mm from the jaws"}
-  - {id: R02, name: Tangential stiffness at the tool, check: k_yy, min: 15.0, unit: N/um, mandatory: true,
-     why: "Second-order on diameter (dD = dy^2/R) but sets chatter", verify: "as R01"}
-  - {id: R03, name: Axial stiffness at the tool, check: k_zz, min: 15.0, unit: N/um, mandatory: true,
-     why: "Drilling thrust 0.9 kN (D10 in C45) gives <= 60 um; shoulder error <= 10 um in finishing", verify: "as R01"}
-  - {id: R04, name: Radial compliance owned by the structure, check: c_xx_structure, max: 0.012, unit: um/N, mandatory: true,
-     why: "The bed may use at most 30 % of the 0.040 um/N total (R01)", verify: "Pull test on the bare structure"}
+  - {id: R02, name: Tangential stiffness at the tool, check: k_yy, min: 8.0, unit: N/um, mandatory: true, was: 15.0,
+     why: "Fc 820 N (steel peak) drops the tip 100 um, dD = dy^2/R < 1 um on D25; chatter is judged by R05", verify: "as R01"}
+  - {id: R03, name: Axial stiffness at the tool, check: k_zz, min: 8.0, unit: N/um, mandatory: true, was: 15.0,
+     why: "Finishing Ff 30 N moves a shoulder < 4 um; D10 drilling thrust 882 N gives 110 um, harmless on hole depth", verify: "as R01"}
+  - {id: R04, name: Radial compliance owned by the structure, check: c_xx_structure, max: 0.030, unit: um/N, mandatory: true, was: 0.012,
+     why: "Structure and saddle own at most a third of the 0.087 um/N total (R01)", verify: "Pull test on the bare structure"}
   - {id: R05, name: Chatter-free roughing depth, check: b_lim, min: 0.6, unit: mm, mandatory: true,
      why: "Mild-steel roughing in passes of ap 0.5 at f 0.15; Tlusty limit with assumed damping", verify: "Tap test, then cutting trial"}
-  - {id: R06, name: First mode, check: f1, min: 70.0, unit: Hz, mandatory: true,
-     why: "Above spindle rotation at 4000 rpm (66.7 Hz)", verify: "Tap test"}
+  - {id: R06, name: First mode that moves tool against work, check: f1_cut, min: 70.0, unit: Hz, mandatory: true,
+     why: "Above spindle rotation at 4000 rpm (66.7 Hz). Counted when a mode carries at least 5 % of the static flexibility in any axis; rocking on the feet does not cut into the part", verify: "Tap test"}
   - {id: R07, name: Empty shipped mass of the structure, check: mass_structure, max: 45.0, unit: kg, mandatory: true,
      why: "Whole machine must ship on a pallet, structure lifted by two people (25 kg each, less with tooling)", verify: "Scale"}
   - {id: R08, name: Structure cost at batch 100, check: cost_100, max: 150.0, unit: EUR, mandatory: false,

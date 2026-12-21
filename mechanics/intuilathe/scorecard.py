@@ -16,7 +16,7 @@ import importlib.util
 import json
 import sys
 
-from .loop import flexibility, stable_depth, under_load
+from .loop import cutting_modes, flexibility, stable_depth, under_load
 from .params import ROOT, load
 
 
@@ -43,6 +43,7 @@ def evaluate(cid: str) -> dict:
         "k_xx": 1 / C[0, 0], "k_yy": 1 / C[1, 1], "k_zz": 1 / C[2, 2],
         "c_xx_structure": sum(v for g, v in owners[0].items() if g in c.STRUCTURE_GROUPS),
         "b_lim": min(b.values()), "f1": float(fn[0]),
+        "f1_cut": cutting_modes(m, tool, work, pt)[0][0],
         "mass_structure": c.mass_structure_kg(),
         "cost_1": cost.total(1), "cost_10": cost.total(10), "cost_100": cost.total(100), "cost_1000": cost.total(1000),
         "sides": cost.sides(), "setups": cost.setups(),
