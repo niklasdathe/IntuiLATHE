@@ -12,11 +12,14 @@ shop rates. Values are **calculated**; joint stiffness, most prices and all rate
 | Structure at 1 / 100 units, EUR | 1013 / 227 | 1839 / 325 | 1249 / 407 | 1267 / 443 |
 | Extra cost elsewhere, EUR | 118 | 157 | 175 | 195 |
 | Empty mass, kg | 37.4 | 27.2 | 45.0 | 44.1 |
-| Stiffness X / Y / Z, N/µm | 5.2 / 3.2 / 6.0 | 4.9 / 3.6 / 5.1 | 5.7 / 5.7 / 7.2 | 5.3 / 4.4 / 6.0 |
+| Stiffness X / Y / Z, N/µm | 5.2 / 3.2 / 6.0 | 4.9 / 3.6 / 5.1 | 4.6 / 5.0 / 5.4 | 5.3 / 4.4 / 6.0 |
 | Structure's share, µm/N | 0.060 | 0.082 | 0.095 | 0.063 |
-| Chatter-free depth (screen), mm | 1.0 | 0.54 | 0.80 | 0.54 |
+| Chatter-free depth (screen), mm | 1.0 | 0.54 | 0.68 | 0.54 |
 | Machined directions | 1 | 0 | 0 | 1 |
 | Mandatory gates failed | R01 R02 R03 R04 R06 | R01-R05 | R01-R04 | R01-R05 |
+
+![Bending under a 100 N radial load](figures/concepts_deflection.png)
+![Owners of the radial compliance](figures/concepts_owners.png)
 
 ## Decision: monoplate
 

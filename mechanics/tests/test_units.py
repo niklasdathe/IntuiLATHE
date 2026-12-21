@@ -29,3 +29,18 @@ def test_coupling_tilt_matches_its_axial_stiffness():
     kr = s["turret_lock_radial"]["k"] * 1e6
     assert 2 * kr * 0.04**2 / 2 == pytest.approx(s["turret_lock_tilt"]["k"])
     assert kr * 0.04**2 == pytest.approx(s["turret_lock_spin"]["k"])
+
+
+def test_every_concept_uses_the_shared_spindle_and_x_screw():
+    # Reference: closed form. A radial load passes through the X screw in series, so the screw owns
+    # at least 1/k of the radial flexibility (more with levers), and the shared spindle, chuck and
+    # screw own the same amount in every concept.
+    from intuilathe.loop import flexibility
+    from intuilathe.scorecard import load_concept
+    want = 1e3 / k("screw_axial_x")
+    for cid in ("monoplate", "foldbox", "twintube", "spindletable"):
+        m, tool, work, pt = load_concept(cid).build_model()
+        _, own = flexibility(m, tool, work, pt)
+        screw = sum(v for g, v in own[0].items() if "screw" in g.lower())
+        assert screw >= 0.99 * want, cid
+        assert own[0]["chuck"] == pytest.approx(0.0317, abs=2e-4), cid

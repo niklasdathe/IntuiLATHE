@@ -174,7 +174,7 @@ def build_model(z_from_jaws=40.0):
         for j, z in enumerate(rows):
             m.node(f"rs{t}{j}", (x, RAIL_BASE, z))
             m.spring(f"rs{t}{j}", at(t, z), [kx, ky, 2000e3, 2e8, 2e8, 2e8], at=(x, RAIL_BASE, z), group="rail seat wall")
-            units.add_block(m, f"s{i}{j}", f"rs{t}{j}", (x, RAIL_BASE + 15, z), k("rail_block_20") * 1e3, (0, 0, 1),
+            units.add_block(m, f"s{i}{j}", f"rs{t}{j}", (x, RAIL_BASE + 15, z), k("rail_block_20"), (0, 0, 1),
                             "Z blocks")
     # Z screw: nut hangs from the saddle into the tube gap, fixed bearing on the end plate
     m.node("zfix", (Z_SCREW[0], Z_SCREW[1], END_Z))
@@ -186,7 +186,7 @@ def build_model(z_from_jaws=40.0):
     else:
         for t in TUBES:
             m.spring("zfix", at(t, END_Z), [20e3, 20e3, 75e3, 1e8, 1e8, 1e8], group="screw bearing gussets")
-    m.spring("s10", "zfix", [0, 0, k("screw_axial_z") * 1e3], at=(Z_SCREW[0], Z_SCREW[1], z0 + 115), group="Z screw")
+    m.spring("s10", "zfix", [0, 0, k("screw_axial_z")], at=(Z_SCREW[0], Z_SCREW[1], z0 + 115), group="Z screw")
     # -- cross slide -------------------------------------------------------------------------
     yc = sum(CRS_Y) / 2
     m.node("cs", (X_SL, yc, z0 + 115))
@@ -194,11 +194,11 @@ def build_model(z_from_jaws=40.0):
         for j, z in enumerate(rows):
             m.node(f"c{i}{j}", (x, yc, z))
             m.beam("cs", f"c{i}{j}", rect(60, 20), group="cross slide", ref=(0, 1, 0))
-            units.add_block(m, f"c{i}{j}", f"s{i + 1}{j}", (x, SAD_Y[1] + 14, z), k("rail_block_15") * 1e3, (1, 0, 0),
+            units.add_block(m, f"c{i}{j}", f"s{i + 1}{j}", (x, SAD_Y[1] + 14, z), k("rail_block_15"), (1, 0, 0),
                             "X blocks")
     for i in (0, 1):
         m.beam(f"c{i}0", f"c{i}1", rect(60, 20), group="cross slide", ref=(1, 0, 0))
-    m.spring("cs", "s10", [k("screw_axial_x") * 1e3], at=(X_SL, SAD_Y[1] + 14, z0 + 115), group="X screw")
+    m.spring("cs", "s10", [k("screw_axial_x")], at=(X_SL, SAD_Y[1] + 14, z0 + 115), group="X screw")
     tip = units.add_turret(m, "cs", pt)
     # -- lumped masses -------------------------------------------------------------------------
     m.node("m_x", (SAD_X[1] + 30, ys + 20, z0 + 115))

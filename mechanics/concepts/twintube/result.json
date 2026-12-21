@@ -3,13 +3,13 @@
  "name": "Twin welded tubes, replicated rails, no machining",
  "summary": "2 x SHS 100x100x6 along Z in laser-cut plates (self-jigged, welded); rails replicated on a granite plate; spindle potted.",
  "metrics": {
-  "k_xx": 5.6921,
-  "k_yy": 5.7416,
-  "k_zz": 7.2074,
+  "k_xx": 4.6385,
+  "k_yy": 5.0324,
+  "k_zz": 5.3948,
   "c_xx_structure": 0.0951,
-  "b_lim": 0.7977,
-  "f1": 30.1645,
-  "f1_cut": 181.6685,
+  "b_lim": 0.6797,
+  "f1": 30.0682,
+  "f1_cut": 154.2535,
   "mass_structure": 44.952,
   "cost_1": 1248.5049,
   "cost_10": 509.365,
@@ -21,87 +21,87 @@
  },
  "flexibility_um_per_N": [
   [
-   0.17568,
-   0.01671,
-   -0.05367
+   0.21558,
+   0.02685,
+   -0.06686
   ],
   [
-   0.01671,
-   0.17417,
-   0.00366
+   0.02685,
+   0.19871,
+   0.01413
   ],
   [
-   -0.05367,
-   0.00366,
-   0.13875
+   -0.06686,
+   0.01413,
+   0.18536
   ]
  ],
  "modes_hz": [
-  30.2,
-  54.1,
-  78.9,
-  103.7,
-  130.5,
-  166.3,
-  181.7,
-  198.9,
-  243.6,
-  262.8,
-  279.2,
-  342.2
+  30.1,
+  53.0,
+  78.6,
+  102.3,
+  127.8,
+  154.3,
+  161.8,
+  166.7,
+  222.3,
+  227.8,
+  257.0,
+  279.7
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
   "spindle": 0.03078,
-  "rail seat wall": 0.02254,
+  "rail seat wall": 0.02244,
+  "X screw": 0.01667,
   "headstock seat": 0.01539,
-  "headstock plates": 0.01384,
-  "cross slide": 0.01309,
-  "tubes": 0.01204,
+  "headstock plates": 0.01382,
+  "X blocks": 0.01356,
+  "cross slide": 0.01297,
+  "tubes": 0.01207,
   "spindle bearings": 0.01155,
-  "saddle": 0.0104,
-  "headstock webs": 0.00586,
+  "saddle": 0.01064,
+  "Z blocks": 0.00966,
+  "headstock webs": 0.00587,
   "turret": 0.0034,
   "work": 0.00218,
-  "bulkheads": 0.00187,
+  "bulkheads": 0.00188,
   "tool holder": 0.00075,
   "feet": 0.00021,
   "rigid": 4e-05,
   "screw bearing gussets": 3e-05,
-  "X screw": 2e-05,
-  "X blocks": 1e-05,
-  "Z blocks": 1e-05,
-  "Z screw": -0.0
+  "Z screw": 0.0
  },
  "b_lim": {
-  "facing": 0.798,
-  "turning": 1.601
+  "facing": 0.68,
+  "turning": 1.183
  },
  "displacement_um": {
   "hard_finish": [
-   24.06,
-   -8.15,
-   -4.22
+   29.1,
+   -7.81,
+   -5.48
   ],
   "hard_finish_hi": [
-   47.46,
-   -15.84,
-   -8.22
+   57.42,
+   -15.14,
+   -10.65
   ],
   "steel_rough": [
-   19.9,
-   -56.98,
-   12.27
+   22.02,
+   -61.71,
+   14.12
   ],
   "steel_peak": [
-   54.71,
-   -132.62,
-   27.61
+   61.51,
+   -143.09,
+   31.82
   ],
   "drill_d10": [
-   -47.34,
-   3.22,
-   122.37
+   -58.97,
+   12.47,
+   163.49
   ]
  },
  "cost_100": {
@@ -122,7 +122,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.6921,
+   "value": 4.6385,
    "evidence": "calculated"
   },
   {
@@ -130,7 +130,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.7416,
+   "value": 5.0324,
    "evidence": "calculated"
   },
   {
@@ -138,7 +138,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 7.2074,
+   "value": 5.3948,
    "evidence": "calculated"
   },
   {
@@ -154,7 +154,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 0.7977,
+   "value": 0.6797,
    "evidence": "calculated"
   },
   {
@@ -162,7 +162,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 181.6685,
+   "value": 154.2535,
    "evidence": "calculated"
   },
   {
