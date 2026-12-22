@@ -71,3 +71,33 @@ def test_rigid_body_motion_costs_no_energy_and_mass_is_right():
     R = np.vstack([_skew_offset(x) for x in m.x])
     assert np.abs(K @ R).max() < 1e-6 * K.diagonal().max() * 300
     assert nm.sum() == pytest.approx(320 * 200 * 5 * STEEL["rho"] + 6000 * 3 * ALU["rho"], rel=1e-6)
+
+
+def test_fastener_stiffness_matches_a_hand_calculation():
+    # Reference: Huth formula (ASTM STP 927, 1986, p. 221-250; read in secondary sources), worked by hand for one M6 bolt
+    # in two 3 mm steel plates: ((3+3)/12)^(2/3) x 3 x 3/(3 x 205000) = 9.219e-6 mm/N
+    from intuilathe.shell import huth
+    assert huth(3, 3, 6, 2 / 3, 3.0) == pytest.approx(1 / 9.219e-6, rel=1e-3)
+    assert huth(3, 5, 6, 2 / 3, 3.0) == pytest.approx(huth(5, 3, 6, 2 / 3, 3.0))
+
+
+def test_glue_line_adds_its_shear_flexibility_to_a_lap():
+    # Reference: springs in series. Two plates end to end, pulled in line: u = F L / (E A) + F / (k' b).
+    from intuilathe.shell import fasteners, loosen
+    b, L, t, F, line = 60.0, 200.0, 3.0, 1000.0, 200.0
+    m = mesh([rect_panel((0, 0, z), (b, 0, 0), (0, 0, L / 2), t) for z in (0, L / 2)], 10)
+    m2, pairs = loosen(m, [0, 1])
+    assert len(m2.x) == len(m.x) + len(pairs) and (pairs[:, 2] == 0).all()
+    assert (abs(m2.x[pairs[:, 0], 2] - L / 2) < 1e-6).all()
+    K = assemble(m2)[0] + fasteners(m2, pairs, 0.0, line=line)[0]
+    z = m2.x[:, 2]
+    root, tip = np.flatnonzero(z < 1e-6), np.flatnonzero(z > L - 1e-6)
+    fixed = np.union1d((root[:, None] * 6 + np.arange(6)).ravel(), (np.arange(len(z))[:, None] * 6 + [1, 3, 5]).ravel())
+    free = np.setdiff1d(np.arange(K.shape[0]), fixed)
+    f = np.zeros(K.shape[0])
+    x = m2.x[tip, 0]
+    share = np.where((x < 1e-6) | (x > b - 1e-6), 0.5, 1.0)
+    f[tip * 6 + 2] = F * share / share.sum()
+    u = np.zeros(len(f))
+    u[free] = splu(K[free][:, free].tocsc()).solve(f[free])
+    assert u[tip * 6 + 2].mean() == pytest.approx(F * L / (E * b * t) + F / (line * b), rel=0.03)

@@ -208,18 +208,82 @@ class Bed:
     cg: np.ndarray
 
 
-def condense(m: Mesh, patches: dict, feet, k_foot=8000.0, kh=4000.0) -> Bed:
+def huth(t1, t2, d, a, b, E1=205e3, E2=205e3, E3=205e3):
+    """Shear stiffness of one fastener in a single-shear lap of plates t1 and t2, N/mm (Huth 1986).
+    a, b = 2/3, 3.0 for bolts in metal and 2/5, 2.2 for rivets in metal."""
+    f = ((t1 + t2) / (2 * d)) ** a * b * (1 / (t1 * E1) + 1 / (t2 * E2) + 1 / (2 * t1 * E3) + 1 / (2 * t2 * E3))
+    return 1 / f
+
+
+def loosen(m: Mesh, group):
+    """Takes welded seams apart. group: made part of every panel; where parts meet, each gets its own nodes and the
+    lowest group keeps the old ones. Returns the mesh and pairs (kept node, new node, low group, high group)."""
+    g = np.asarray(group)[m.panel]
+    key = np.unique(np.stack([np.repeat(m.q.ravel(), 1), np.repeat(g, 4)], axis=1), axis=0)
+    first = {}
+    x, q, pairs, new = list(m.x), m.q.copy(), [], {}
+    for n, k in key:                                      # sorted by node, then group
+        if n not in first:
+            first[n] = k
+        else:
+            new[n, k] = len(x)
+            pairs.append((n, len(x), first[n], k))
+            x.append(m.x[n])
+    for e in range(len(q)):
+        for c in range(4):
+            q[e, c] = new.get((q[e, c], g[e]), q[e, c])
+    return Mesh(np.array(x), q, m.t, m.E, m.nu, m.rho, m.panel), np.array(pairs)
+
+
+def fasteners(m: Mesh, pairs, k, pitch=60.0, reach=12.0, line=0.0):
+    """Springs across the loosened seams. k: N/mm per fastener in each direction, set about every `pitch` mm on every
+    seam and spread over `reach`; line: glue, N/mm per mm of seam. Returns (stiffness matrix, fasteners per seam)."""
+    N, rows, count = 6 * len(m.x), {}, {}
+    for a, b in {(p[2], p[3]) for p in pairs}:
+        i = np.flatnonzero((pairs[:, 2] == a) & (pairs[:, 3] == b))
+        X = m.x[pairs[i, 0]]
+        i, X = (v[np.lexsort(X.round(3).T)] for v in (i, X))
+        left, n = np.ones(len(i), bool), 0
+        while left.any():
+            c = X[np.flatnonzero(left)[0]]
+            d = np.linalg.norm(X - c, axis=1)
+            near = np.flatnonzero(d <= reach)
+            for j in near:
+                rows[i[j]] = rows.get(i[j], 0.0) + k / len(near)
+            left &= d > pitch
+            n += 1
+        count[a, b] = n
+        if line:                                          # half of every element edge on the seam to each of its ends
+            at = dict(zip(pairs[i, 1], i))
+            e = np.sort(np.concatenate([m.q[:, [c, (c + 1) % 4]] for c in range(4)]), axis=1)
+            for u, v in np.unique(e[np.isin(e, list(at)).all(axis=1)], axis=0):
+                for n in (u, v):
+                    rows[at[n]] = rows.get(at[n], 0.0) + line * np.linalg.norm(m.x[u] - m.x[v]) / 2
+    I, J, V = [], [], []
+    for j, s in rows.items():
+        u, v = pairs[j, 0] * 6, pairs[j, 1] * 6
+        for c in range(3):
+            I += [u + c, v + c, u + c, v + c]
+            J += [u + c, v + c, v + c, u + c]
+            V += [s, s, -s, -s]
+    return coo_matrix((V, (I, J)), shape=(N, N)).tocsc(), count
+
+
+def condense(m: Mesh, patches: dict, feet, k_foot=8000.0, kh=4000.0, joints=None, own=None) -> Bed:
     """patches: name -> (point, node selector(x) -> bool array). feet: selectors with their points, on
-    springs to ground as units.feet. Adds the patch "cg" (whole body, mass weighted)."""
+    springs to ground as units.feet. Adds the patch "cg" (whole body, mass weighted). joints: extra stiffness;
+    own: patches and feet hold only the first `own` nodes (the nodes a loosened seam adds lie on top of others)."""
     K, nm = assemble(m)
+    if joints is not None:
+        K = K + joints
     for at, sel in feet:
-        i = np.flatnonzero(sel(m.x))
+        i = np.flatnonzero(sel(m.x[:own]))
         P = average(m.x, i, np.asarray(at, float))
         K = K + P.T @ diags([kh, k_foot, kh, 0.0, 0.0, 0.0]) @ P
     cg = nm @ m.x / nm.sum()
     B, names, pos = [], [], {}
     for n, (at, sel) in patches.items():
-        i = np.flatnonzero(sel(m.x))
+        i = np.flatnonzero(sel(m.x[:own]))
         if len(i) < 3:
             raise ValueError(f"patch {n} catches {len(i)} nodes")
         B.append(average(m.x, i, np.asarray(at, float)))

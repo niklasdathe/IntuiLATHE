@@ -1,0 +1,157 @@
+"""Photo-like pictures of the lathe: export with this repo's Python, render with Blender's (pip install bpy, own environment).
+
+python3 -m design.photo export closed        writes out/photo_closed.obj and .json (body colours)
+<blender python> design/photo.py closed      writes design/photo_closed.png
+Paint, steel and light are only for looks; the shapes are the CAD bodies.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VIEWS = {"closed": {}, "open": {"open_deg": 78.0}, "drive": {"hide": ("drive_cover", "name_plate", "steel_line", "plinth0")}}
+# camera position and target in m, focal length in mm
+CAMS = {"closed": ((-1.05, -2.55, 1.05), (0.09, 0.02, 0.215), 62), "open": ((0.45, -2.75, 1.45), (0.09, 0.02, 0.37), 50), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
+
+
+def export(view):
+    from design import enclosure as E
+    from intuilathe.scene import OUT, scene_cmds
+    from intuilathe.sclib import run_script
+    OUT.mkdir(exist_ok=True)
+    parts = E.scene("cut", **VIEWS[view])
+    run_script(scene_cmds(parts, 45.0), str(OUT / f"photo_{view}_cad.json"), outs=[str(OUT / f"photo_{view}.obj")], extra=("--chord", "0.05"))
+    (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18}))
+
+
+PAINT = ("lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
+BRIGHT = ("lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
+# finishes in the picture instead of the group colours of the CAD
+FINISH = [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
+          ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("ts_", "#64745a"),
+          ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("turret_drive", "#c9cbc6"), ("power_supply", "#b4babf"), ("controller", "#4a5a48"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
+GLOSS = ("lid_balls", "tub_balls", "wheel_knob", "stop_button")
+
+
+def picture(view, samples=96, scale=100):
+    import bpy
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    info = json.loads((ROOT / "out" / f"photo_{view}.json").read_text())
+    bpy.ops.wm.obj_import(filepath=str(ROOT / "out" / f"photo_{view}.obj"), forward_axis="Y", up_axis="Z", global_scale=0.001)
+    lin = lambda h: [(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for c in (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))] + [1.0]
+
+    def material(name, color, **k):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = color
+        for key, v in k.items():
+            b.inputs[key.replace("_", " ")].default_value = v
+        return m, b
+
+    for o in list(bpy.context.scene.objects):
+        n = o.name.split(".")[0]
+        c = max((k for k in info["colors"] if n == k or n.startswith(k + "_")), key=len, default=None)
+        color = lin(next((v for k, v in FINISH if (n == k if k in PAINT else n.startswith(k))), info["colors"].get(c, "#888888")))
+        if n == "scan_beam":
+            o.hide_render = True
+        if n == "window":
+            m, _ = material(n, (0.93, 0.97, 0.97, 1), Roughness=0.02, IOR=1.2, Transmission_Weight=1.0)
+        elif n in PAINT:                             # hammer finish
+            m, b = material(n, color, Roughness=0.38, Coat_Weight=0.35, Coat_Roughness=0.15)
+            t = m.node_tree
+            v, u = t.nodes.new("ShaderNodeTexVoronoi"), t.nodes.new("ShaderNodeBump")
+            g = t.nodes.new("ShaderNodeNewGeometry")
+            v.inputs["Scale"].default_value, u.inputs["Strength"].default_value, u.inputs["Distance"].default_value = 260, 0.12, 0.0004
+            t.links.new(g.outputs["Position"], v.inputs["Vector"]), t.links.new(v.outputs["Distance"], u.inputs["Height"]), t.links.new(u.outputs["Normal"], b.inputs["Normal"])
+        elif n.startswith(BRIGHT):
+            m, _ = material(n, color, Metallic=1.0, Roughness=0.22)
+        elif n.startswith(GLOSS):
+            m, _ = material(n, color, Roughness=0.12, Coat_Weight=1.0)
+        else:
+            m, _ = material(n, color, Roughness=0.5)
+        o.data.materials.clear()
+        o.data.materials.append(m)
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28))
+        o.select_set(False)
+
+    def words(text, at, size, color):
+        c = bpy.data.curves.new(text, "FONT")
+        c.body, c.size, c.align_x, c.align_y, c.extrude = text, size, "CENTER", "CENTER", 0.0003
+        c.space_character = 1.15
+        o = bpy.data.objects.new(text, c)
+        o.location, o.rotation_euler = at, (math.radians(45), 0, 0)
+        m, _ = material(text, color, Roughness=0.4)
+        c.materials.append(m)
+        bpy.context.collection.objects.link(o)
+    z0 = info["bench"] / 1000
+    if view != "drive":
+        # plate centre: machine x 129 and 1.8 mm above the slope
+        X, Y = 0.129, 0.1043
+        k = math.sqrt(0.5)
+        for text, dx, size in (("INTUI", 0.008, 0.026), ("DREHMASCHINE", -0.0135, 0.0085)):
+            words(text, (-0.3675, (X + dx) * k - Y * k, (X + dx) * k + Y * k), size, (0.01, 0.01, 0.01, 1))
+
+    # scale and needle of the load dial, mm in the plane of the slope: a along z, b up the slope
+    bpy.context.view_layer.update()
+    k, X, Y, Z = math.sqrt(0.5), 0.048, 0.1077, 0.5955
+    for i in range(11):
+        a = math.radians(225 - 27 * i)
+        for r0, r1, wd in ((0.021, 0.027, 0.0012),) + (((0.0, 0.022, 0.0016),) if i == 2 else ()):
+            bpy.ops.mesh.primitive_cube_add(size=1)
+            o, m = bpy.context.object, (r0 + r1) / 2
+            b = X + m * math.sin(a)
+            o.location = (Z + m * math.cos(a), b * k - Y * k, b * k + Y * k)
+            o.scale = (r1 - r0, wd, 0.0006)
+            o.rotation_mode = "QUATERNION"
+            from mathutils import Quaternion
+            o.rotation_quaternion = Quaternion((1, 0, 0), math.radians(45)) @ Quaternion((0, 0, 1), a)
+            o.data.materials.append(material("tick", (0.6, 0.03, 0.03, 1) if r0 == 0 else (0.01, 0.01, 0.01, 1), Roughness=0.4)[0])
+    s = bpy.context.scene
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, z0))
+    fl = bpy.context.object
+    fl.data.materials.append(material("floor", (0.62, 0.61, 0.58, 1), Roughness=0.55)[0])
+    w = bpy.data.worlds.new("w")
+    s.world = w
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.72, 0.76, 0.8, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.45
+
+    def area(at, to, size, power):
+        d = bpy.data.lights.new("a", "AREA")
+        d.size, d.energy = size, power
+        o = bpy.data.objects.new("a", d)
+        o.location = at
+        o.rotation_euler = (__import__("mathutils").Vector(to) - o.location).to_track_quat("-Z", "Y").to_euler()
+        s.collection.objects.link(o)
+    area((-1.8, -1.6, 2.6), (0, 0, 0.2), 1.4, 75)
+    area((2.4, -1.2, 1.7), (0, 0, 0.2), 0.8, 30)
+    area((0.3, 2.0, 2.3), (0, 0, 0.3), 1.8, 45)
+    area((0.14, 0.2, z0 + 0.49), (0.14, -0.1, z0 + 0.1), 0.05, 5)
+    pos, to, f = CAMS[view]
+    c = bpy.data.cameras.new("c")
+    c.lens = f
+    o = bpy.data.objects.new("c", c)
+    from mathutils import Vector
+    o.location = Vector(pos) + Vector((0, 0, z0))
+    o.rotation_euler = (Vector(to) + Vector((0, 0, z0)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    s.collection.objects.link(o)
+    s.camera = o
+    s.render.engine = "CYCLES"
+    s.cycles.samples, s.cycles.use_denoising, s.cycles.use_adaptive_sampling = samples, True, True
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 1600, 1000, scale
+    s.view_settings.view_transform = "AgX"
+    s.view_settings.look = "AgX - Medium High Contrast"
+    s.view_settings.exposure = 0.35
+    s.render.filepath = str(ROOT / "design" / f"photo_{view}.png")
+    bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "export":
+        export(sys.argv[2])
+    else:
+        picture(sys.argv[1], *map(int, sys.argv[2:]))

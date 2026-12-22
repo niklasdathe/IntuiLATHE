@@ -1,116 +1,115 @@
 {
  "id": "design",
- "name": "Bent sheet, version 2",
- "summary": "one 5 mm sheet with two folds is face, front and rear leg; thin web, base and six cross plates slot in from below",
+ "name": "Bent sheet, version 3",
+ "summary": "one 6 mm sheet with two folds is face, front and back of the machine; six equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 8.0415,
-  "k_yy": 7.4781,
-  "k_zz": 9.2572,
-  "c_xx_structure": 0.0408,
-  "b_lim": 1.3028,
-  "f1": 36.3858,
-  "f1_cut": 100.8083,
-  "mass_structure": 38.9951,
-  "cost_1": 1066.2759,
-  "cost_10": 323.6749,
-  "cost_100": 233.1196,
-  "cost_1000": 219.0287,
+  "k_xx": 7.5806,
+  "k_yy": 6.7465,
+  "k_zz": 8.5304,
+  "c_xx_structure": 0.0476,
+  "b_lim": 1.0185,
+  "f1": 35.1897,
+  "f1_cut": 161.5182,
+  "mass_structure": 63.0557,
+  "cost_1": 1399.8475,
+  "cost_10": 480.5696,
+  "cost_100": 357.2509,
+  "cost_1000": 335.1134,
   "sides": 1.0,
   "setups": 3.0,
   "delta_eur": 251.9813
  },
  "flexibility_um_per_N": [
   [
-   0.12435,
-   0.01289,
-   -0.02508
+   0.13192,
+   0.01198,
+   -0.02418
   ],
   [
-   0.01289,
-   0.13372,
-   8e-05
+   0.01198,
+   0.14823,
+   -0.00458
   ],
   [
-   -0.02508,
-   8e-05,
-   0.10802
+   -0.02418,
+   -0.00458,
+   0.11723
   ]
  ],
  "modes_hz": [
-  36.4,
-  57.9,
-  82.1,
-  100.8,
-  125.9,
-  146.6,
-  175.4,
-  215.0,
-  240.3,
-  246.5,
-  281.6,
-  345.2
+  35.2,
+  52.8,
+  71.9,
+  83.6,
+  129.0,
+  144.8,
+  161.5,
+  202.3,
+  214.7,
+  239.3,
+  272.1,
+  327.1
  ],
  "c_xx_owners": {
+  "bed": 0.03293,
   "chuck": 0.03169,
-  "bed": 0.02706,
   "spindle": 0.01328,
   "x screw": 0.01235,
   "spindle bearings": 0.00948,
-  "saddle": 0.00796,
+  "saddle": 0.00799,
   "x blocks": 0.00557,
-  "headstock epoxy": 0.00426,
+  "headstock epoxy": 0.00513,
   "turret": 0.00333,
-  "z blocks": 0.00303,
+  "z blocks": 0.00302,
+  "headstock": 0.00264,
   "work": 0.00218,
-  "headstock": 0.00184,
   "rail seats": 0.00154,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.763,
-  "turning": 1.303
+  "facing": 1.737,
+  "turning": 1.018
  },
  "displacement_um": {
   "hard_finish": [
-   17.35,
-   -6.33,
-   -0.58
+   18.58,
+   -7.51,
+   0.13
   ],
   "hard_finish_hi": [
-   34.24,
-   -12.31,
-   -1.05
+   36.67,
+   -14.62,
+   0.33
   ],
   "steel_rough": [
-   15.97,
-   -44.21,
-   13.86
+   17.96,
+   -50.28,
+   17.28
   ],
   "steel_peak": [
-   43.29,
-   -102.94,
-   32.42
+   48.33,
+   -117.27,
+   40.58
   ],
   "drill_d10": [
-   -22.12,
-   0.07,
-   95.28
+   -21.33,
+   -4.04,
+   103.39
   ]
  },
  "cost_100": {
-  "material": 65.59,
-  "coating": 13.2,
-  "bought": 12.0,
-  "one-time": 4.5,
-  "cutting": 14.67,
-  "forming": 4.68,
-  "welding": 31.03,
-  "assembly": 26.77,
+  "material": 133.09,
+  "coating": 28.6,
+  "bought": 18.0,
+  "one-time": 5.5,
+  "cutting": 15.78,
+  "forming": 19.02,
+  "assembly": 57.63,
   "inspection": 6.07,
   "machining": 19.05,
-  "overhead": 35.56
+  "overhead": 54.5
  },
  "rows": [
   {
@@ -118,7 +117,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 8.0415,
+   "value": 7.5806,
    "evidence": "calculated"
   },
   {
@@ -126,7 +125,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 7.4781,
+   "value": 6.7465,
    "evidence": "calculated"
   },
   {
@@ -134,7 +133,7 @@
    "name": "Axial stiffness at the tool",
    "status": "pass",
    "mandatory": true,
-   "value": 9.2572,
+   "value": 8.5304,
    "evidence": "calculated"
   },
   {
@@ -142,7 +141,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0408,
+   "value": 0.0476,
    "evidence": "calculated"
   },
   {
@@ -150,7 +149,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.3028,
+   "value": 1.0185,
    "evidence": "calculated"
   },
   {
@@ -158,23 +157,23 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 100.8083,
+   "value": 161.5182,
    "evidence": "calculated"
   },
   {
    "id": "R07",
    "name": "Empty shipped mass of the structure",
-   "status": "pass",
+   "status": "fail",
    "mandatory": true,
-   "value": 38.9951,
+   "value": 63.0557,
    "evidence": "calculated"
   },
   {
    "id": "R08",
    "name": "Structure cost at batch 100",
-   "status": "pass",
+   "status": "fail",
    "mandatory": false,
-   "value": 233.1196,
+   "value": 357.2509,
    "evidence": "calculated"
   },
   {
@@ -182,7 +181,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 1066.2759,
+   "value": 1399.8475,
    "evidence": "calculated"
   },
   {
@@ -214,7 +213,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; run-off from under the work lands in the chip drawer; splash not checked",
+   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 20 to 100 ml stay behind the covers; splash not checked",
    "evidence": "open"
   },
   {
@@ -269,7 +268,8 @@
  "mandatory_fail": [
   "R01",
   "R02",
-  "R04"
+  "R04",
+  "R07"
  ],
  "mandatory_open": [
   "R13",

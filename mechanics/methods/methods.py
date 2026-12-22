@@ -28,7 +28,7 @@ from . import machine
 M = globals().get("MACHINE", machine)             # a design passes its own variant of the machine
 
 Y0, (X0, X1), (ZA, ZB) = M.Y_FACE, M.FACE_X, M.BED_Z
-BENCH = -332.0                                  # x + y of the bench plane at 45 deg
+BENCH = globals().get("BENCH_SUM", -332.0)                                  # x + y of the bench plane at 45 deg
 A, B = (X0, Y0), (X1, Y0)                       # lower and upper edge of the mounting face
 DROP = lambda p: (p[0] + (BENCH - sum(p)) / 2, p[1] + (BENCH - sum(p)) / 2)   # straight down to the bench
 C, D = DROP(B), DROP(A)                         # rear and front bench corners
@@ -392,16 +392,19 @@ METHODS = {c.id: c for c in (Sheet, SheetSimple, Extrusion, Pipes, Tube, Plate, 
 @lru_cache(maxsize=None)
 def bed(mid: str, h=14.0):
     m = shell.mesh(METHODS[mid]().panels() + M.headstock(), h)
-    feet = [(at, (lambda c, z: lambda x: (np.hypot(x[:, 0] - c[0], x[:, 1] - c[1]) < 45) & (abs(x[:, 2] - z) < 45))(c, z)) for at, c, z in FEET]
-    return shell.condense(m, M.patches(), feet)
+    return shell.condense(m, M.patches(), feet())
+
+
+def feet():
+    return [(at, (lambda c, z: lambda x: (np.hypot(x[:, 0] - c[0], x[:, 1] - c[1]) < 45) & (abs(x[:, 2] - z) < 45))(c, z)) for at, c, z in FEET]
 
 
 class Machine:
     """Scorecard interface of one method."""
     SLANT_DEG, STRUCTURE_GROUPS, FIT_IGNORE = M.SLANT_DEG, M.STRUCTURE_GROUPS, M.FIT_IGNORE
 
-    def __init__(self, mid):
-        self.m, self.bed = METHODS[mid](), bed(mid)
+    def __init__(self, mid, shell_model=None):
+        self.m, self.bed = METHODS[mid](), shell_model or bed(mid)
         self.head_kg = shell.mass_kg(M.headstock())
         self.bed_kg = self.bed.mass_kg - self.head_kg
         self.NAME, self.SUMMARY = self.m.name, self.m.summary

@@ -7,7 +7,7 @@
   "k_yy": 7.9627,
   "k_zz": 9.3408,
   "c_xx_structure": 0.0377,
-  "b_lim": 1.7242,
+  "b_lim": 1.7233,
   "f1": 35.5183,
   "f1_cut": 98.2392,
   "mass_structure": 37.5329,
@@ -66,10 +66,10 @@
   "rail seats": 0.00133,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.724,
+  "facing": 1.723,
   "turning": 2.511
  },
  "displacement_um": {
@@ -150,7 +150,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.7242,
+   "value": 1.7233,
    "evidence": "calculated"
   },
   {
