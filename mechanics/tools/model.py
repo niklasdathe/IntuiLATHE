@@ -24,7 +24,14 @@ def spec():
 
 
 def tool(t):
+    """Tool in place t (its number), or any tool or swap part by its id."""
+    if isinstance(t, str):
+        return next(q for q in every_tool() if q["id"] == t)
     return next(q for q in spec()["tools"] if q["t"] == t)
+
+
+def every_tool():
+    return spec()["tools"] + spec()["swaps"]
 
 
 def _ext(p, pts, z_top, depth, op="join", taper=0.0, round_=(), tilt=0.0):
@@ -169,9 +176,9 @@ def threading(q):
     return [("Holder", p), ("Insert", i), ("Screw", _screw(c, 4.0, s, 5.4))]
 
 
-def sleeve(axis_x, front):
-    """Split sleeve 20/8 round the axis x = axis_x, its collar face `front` behind the tip."""
-    q = spec()["holding"]["sleeve"]
+def sleeve(axis_x, front, kind="sleeve"):
+    """Split sleeve round the axis x = axis_x, its collar face `front` behind the tip."""
+    q = spec()["holding"][kind]
     p = Part("Sleeve", kind="bought", color="#6f7780")
     dn = [0, -1, 0]
     p.cyl([axis_x, -front, 0], dn, q["collar_d"], q["collar_l"])
@@ -179,6 +186,18 @@ def sleeve(axis_x, front):
     p.cyl([axis_x, -front + 1, 0], dn, q["bore"], q["in_disc"] + q["collar_l"] + 2, "cut")
     p.box([axis_x, -front - q["collar_l"] - q["in_disc"] - 1, -q["slit"] / 2], [axis_x + 20, -front + 1, q["slit"] / 2], "cut")
     return ("Sleeve", p)
+
+
+def bush(axis_x, front, d):
+    """Slit bush that brings a bar of diameter d up to the 8 mm of the sleeve; its collar rests on the sleeve."""
+    q = spec()["holding"]["bush"]
+    p = Part("Bush", kind="machined", color="#a88b5a")
+    dn = [0, -1, 0]
+    p.cyl([axis_x, -front + q["collar_l"], 0], dn, q["collar_d"], q["collar_l"])
+    p.cyl([axis_x, -front + 0.5, 0], dn, q["od"], q["len"] + 0.5)
+    p.cyl([axis_x, -front + q["collar_l"] + 1, 0], dn, d, q["len"] + 4, "cut")
+    p.box([axis_x, -front - q["len"] - 1, -q["slit"] / 2], [axis_x + 10, -front + q["collar_l"] + 1, q["slit"] / 2], "cut")
+    return ("Bush", p)
 
 
 def boring(q):
@@ -201,27 +220,48 @@ def boring(q):
     return [("Holder", p), ("Insert", ins), ("Screw", _screw(c, hole, s - 1.6, hole * 1.3, t)), sleeve(f, q["out"])]
 
 
-def neck_d(q):
-    return q["d"] - (q["d"] / 2 - q["f"]) - q["tooth"] - 0.35
-
-
 def threading_in(q):
-    d, f, l1, tooth = q["d"], q["f"], q["total_l"], q["tooth"]
+    """Solid carbide thread bar: blank, neck, half cut away in front, one 60 deg tooth."""
+    d, f, l1, (n0, n1), gl = q["d"], q["f"], q["total_l"], q["neck"], q["gullet"]
     p = Part("Holder", kind="bought", color=CARBIDE)
-    p.cyl([f, -q["reach"] - 2, 0], [0, -1, 0], d, l1 - q["reach"] - 2)
-    # neck: what is left of the 8 mm blank when the tooth stands `tooth` clear of it
-    n = neck_d(q)
-    p.cyl([d - (d / 2 - f) - n / 2, 0, 0], [0, -1, 0], n, q["reach"] + 3)
-    p.box([-1, -5.5, 0], [d + 2, 1, d], "cut")
-    p.prism([-1, 0, 0], Y, Z, [(-5.5, 0), (-5.5, d), (-9, d)], d + 3, op="cut")
+    p.cyl([f, -q["reach"] - d / 4, 0], [0, -1, 0], d, l1 - q["reach"] - d / 4)
+    p.cyl([(n0 + n1) / 2, 0, 0], [0, -1, 0], n1 - n0, q["reach"] + d / 4 + 1)
+    p.box([-1, -gl, 0], [d + 2, 1, d], "cut")
+    p.prism([-1, 0, 0], Y, Z, [(-gl, 0), (-gl, d), (-gl - 0.45 * d, d)], d + 3, op="cut")
     k = math.tan(math.radians(30))
     i = Part("Insert", kind="bought", color=GOLD)
-    y0, w = -q["edge_y"], tooth + 0.6
-    _ext(i, [(0, y0), (w, y0 + w * k), (w + 1.2, y0 + w * k), (w + 1.2, y0 - w * k), (w, y0 - w * k)], 0, 1.8, taper=0, round_=[(0, 0.08)])
+    w, z, y0 = q["tooth"] + 0.075 * d, q["edge_z"], -q["edge_y"]
+    back = w + 0.15 * d
+    _ext(i, [(0, y0), (w, y0 + w * k), (back, y0 + w * k), (back, y0 - w * k), (w, y0 - w * k)], 0, z, round_=[(0, min(0.08, 0.1 * q["pitch"][0]))])
     # the flank under the edge must clear the wall of the smallest bore
     rl = math.tan(math.radians(q["relief"]))
-    i.prism([-2, 1, 0], X, Z, [(2, 0), (2 + 3 * rl, -3), (0, -3), (0, 0)], 8, op="cut")
-    return [("Holder", p), ("Insert", i), sleeve(f, q["out"])]
+    i.prism([-2, 1, 0], X, Z, [(2, 0), (2 + 2 * z * rl, -2 * z), (0, -2 * z), (0, 0)], 8, op="cut")
+    out = [("Holder", p), ("Insert", i), sleeve(f, q["out"])]
+    return out + ([bush(f, q["out"], d)] if d < 8 else [])
+
+
+def threading_bar(q):
+    """Bar for laydown inserts (16IR): the outside insert mirrored, tooth to the wall, its short side to the front."""
+    d, dn, f, ex, s = q["d"], q["d_neck"], q["f"], q["edge_x"], q["insert_s"]
+    l1, t = q["out"] + sum(spec()["holding"]["sleeve16"][k] for k in ("collar_l", "in_disc")), q["tilt"]
+    pts, c = thread_outline(q)
+    pts, c = [(-y, -x - ex) for x, y in pts], (-c[1], -c[0] - ex)            # front side of the insert at y = 0
+    u, n = _tilted(t)
+    p = Part("Holder", kind="bought", color=STEEL)
+    p.cyl([f, -0.7, 0], [0, -1, 0], dn, q["reach"] + 1)
+    p.cyl([f, -q["reach"], 0], [0, -1, 0], d, l1 - q["reach"])
+    _ext(p, [(-3, 1), (d + 6, 1), (d + 6, -14), (-3, -14)], 9, 9, "cut", tilt=t)      # chip gullet over the insert
+    p.prism(list(u * -3 - [0, 13.95, 0]), Y, list(n), [(0, 0), (0, 9), (-9, 9), (-5, 1.5)], d + 9, op="cut")
+    _ext(p, pts, 0.5, s + 0.5, "cut", tilt=t)
+    p.cyl(list(u * c[0] + [0, c[1], 0]), -n, 3.2, 6, "cut")
+    i = Part("Insert", kind="bought", color=GOLD)
+    far = max(range(len(pts)), key=lambda k: pts[k][0])
+    _ext(i, pts, 0, s, round_=[(0, 0.08), (far, 1.2)], tilt=t)
+    rl, x1 = math.tan(math.radians(q["relief"])), pts[far][0] - 0.73 * 1.2     # both ends lean in to clear the bore
+    for a, side in ((0.0, 1), (x1, -1)):
+        i.prism([0, 3, 0], list(u), list(n), [(a - side * 3, 0), (a, 0), (a + side * 2 * s * rl, -2 * s), (a - side * 3, -2 * s)], 25, op="cut")
+    i.cyl(list(u * c[0] + n + [0, c[1], 0]), -n, 4.0, s + 2, "cut")
+    return [("Holder", p), ("Insert", i), ("Screw", _screw(c, 4.0, s - 1.5, 5.4, t)), sleeve(f, q["out"], "sleeve16")]
 
 
 def centre(q):
@@ -281,9 +321,9 @@ def drill(q):
 
 
 KINDS = {"turning": turning, "parting": parting, "threading": threading, "boring": boring,
-         "threading_in": threading_in, "centre": centre, "drill": drill}
+         "threading_in": threading_in, "threading_bar": threading_bar, "centre": centre, "drill": drill}
 
 
 def tool_parts(t):
-    q = tool(t) if isinstance(t, int) else t
+    q = t if isinstance(t, dict) else tool(t)
     return KINDS[q["kind"]](q)

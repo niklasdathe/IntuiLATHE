@@ -14,7 +14,7 @@ import sys
 from intuilathe.sclib import emit, run_script, snapshot
 
 from .library import library
-from .model import spec, tool_parts
+from .model import every_tool, spec, tool_parts
 
 
 def build(q, out, save=None):
@@ -33,7 +33,8 @@ def price_table():
         eur = q["price"] * p["eur"][q["cur"]] / (1.19 if q["vat"] else 1.0) * q.get("n", 1)
         total += eur
         n = f"{q['n']} x " if q.get("n", 1) > 1 else ""
-        rows.append(f"| [{q['item']}]({q['src']}) | {q['t']} | {n}{q['cur']} {q['price']:.2f} | {eur:.0f} |")
+        item = f"{q['item']} (assumed)" if q.get("assumed") else f"[{q['item']}]({q['src']})"
+        rows.append(f"| {item} | {q['t']} | {n}{q['cur']} {q['price']:.2f} | {eur:.0f} |")
     return "\n".join(rows + [f"| **One set** | | | **{total:.0f}** |", ""])
 
 
@@ -49,16 +50,16 @@ def main(argv):
             f.write(price_table())
         return
     only = os.environ.get("TOOLS", "")
-    for q in spec()["tools"]:
-        if only and str(q["t"]) not in only.split(","):
+    for q in every_tool():
+        if only and q["id"] not in only.split(","):
             continue
         if what == "step":
             print(build(q, out))
         elif what == "renders":
             sc = f"/tmp/tools-build/{q['id']}.sc"
             build(q, "/tmp/tools-build", save=sc)
-            ax = q["kind"] in ("centre", "drill", "boring", "threading_in")
-            iso = {"drill": ([5, -40, -5], 125), "boring": ([5, -28, -5], 88), "threading_in": ([5, -28, -5], 88), "centre": ([0, -24, -3], 72)}.get(q["kind"], ([5, -30, -5], 90))
+            ax = q["kind"] in ("centre", "drill", "boring", "threading_in", "threading_bar")
+            iso = {"drill": ([5, -40, -5], 125), "boring": ([5, -28, -5], 88), "threading_in": ([5, -28, -5], 88), "centre": ([0, -24, -3], 72), "threading_bar": ([5, -30, -5], 100)}.get(q["kind"], ([5, -30, -5], 90))
             yaw = 2.45 if ax else 2.6
             for view, cam in (("iso", {"target": iso[0], "yaw": yaw, "pitch": 0.6, "distance": iso[1]}),
                               ("tip", {"target": [4, -8, -2], "yaw": yaw, "pitch": 0.75, "distance": 42})):

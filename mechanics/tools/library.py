@@ -8,7 +8,7 @@ from __future__ import annotations
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
-from .model import INSERTS, neck_d, spec, thread_outline, threading_head, turning_head
+from .model import INSERTS, every_tool, spec, thread_outline, threading_head, turning_head
 
 
 def rows(shape, y_to, y_from=0.0, re=0.0):
@@ -71,14 +71,17 @@ def kind(q):
              [q["out"], *collar(f)], [q["out"] + sl["collar_l"], *collar(f)]]
         return {"type": "turning", "insert": q["insert"], "holder": q["holder"], "internal": True, "min_bore_diameter": float(q["min_bore"]),
                 "body": body(q, q["out"] + sl["collar_l"], q["head_l"], [[round(v - re, 3) for v in r] for r in p], h=d, b=d, round_=True)}
-    if k == "threading_in":
-        d, f, e, n = q["d"], q["f"], q["edge_y"], neck_d(q)
+    if k in ("threading_in", "threading_bar"):
+        d, f = q["d"], q["f"]
         bar = [f - d / 2, f + d / 2]
-        neck = [bar[1] - n, bar[1]]
-        p = [[-e, *neck], [q["reach"] - e, *neck], [q["reach"] - e + 2, *bar], [q["out"] - e, *bar], [q["out"] - e, *collar(f)], [q["out"] - e + sl["collar_l"], *collar(f)]]
+        if k == "threading_in":
+            e, neck, back = q["edge_y"], q["neck"], q["reach"] - q["edge_y"]
+        else:
+            e, neck, back = q["edge_x"], [f - q["d_neck"] / 2, f + q["d_neck"] / 2], q["reach"] - q["edge_x"]
+        p = [[-e, *neck], [back, *neck], [back + min(d / 4, (q["out"] - e - back) / 2), *bar], [q["out"] - e, *bar], [q["out"] - e, *collar(f)], [q["out"] - e + sl["collar_l"], *collar(f)]]
         return {"type": "threading", "profile_angle_deg": 60.0, "min_pitch": q["pitch"][0], "max_pitch": q["pitch"][1], "internal": True,
                 "min_bore_diameter": float(q["min_bore"]),
-                "body": body(q, q["out"] - e + sl["collar_l"], q["reach"] - e, [[round(v - 0.05, 3) for v in r] for r in p], h=d, b=d, round_=True)}
+                "body": body(q, q["out"] - e + sl["collar_l"], back, [[round(v - 0.05, 3) for v in r] for r in p], h=d, b=d, round_=True)}
     if k == "drill":
         return {"type": "drill", "diameter": q["d"], "point_angle_deg": float(q["point"]), "flute_length": float(q["flute_l"]), "material": "hss",
                 "holder": {"kind": {"type": "er_collet_chuck", "collet": "Er20", "nut": "SlimA", "body_diameter": float(ch["body_d"]),
@@ -94,5 +97,5 @@ def kind(q):
 
 
 def library():
-    return {"id": "intui-standard", "name": "Intui standard set (8 tools)",
-            "tools": [{"id": q["id"], "name": q["name"], "number": q["t"], "kind": kind(q)} for q in spec()["tools"]]}
+    return {"id": "intui-standard", "name": "Intui standard set",
+            "tools": [{"id": q["id"], "name": q["name"], "number": q.get("num", q["t"]), "kind": kind(q)} for q in every_tool()]}

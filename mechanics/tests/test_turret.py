@@ -87,6 +87,8 @@ def test_solid_elements_on_a_cantilever(tmp_path):
 def test_tools_stand_on_centre_and_in_reach():
     # Reference: tool data in params/tools.yaml (makers' pages): the edge of every tool lies in the plane of the spindle axis
     for k, t in enumerate(M.STATIONS):
+        if t is None:
+            continue
         a = np.asarray(M.compose(M.mat(M.rotz(-45.0 * k)), M.tool_place(t, k)))
         r, z = M.tip(t)
         assert a[:, 3] == pytest.approx([-r, 0, z], abs=1e-9)
