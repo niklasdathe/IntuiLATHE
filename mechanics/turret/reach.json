@@ -1,0 +1,244 @@
+{
+ "cuts": [
+  {
+   "job": "J1",
+   "cut": "face to the centre",
+   "tool": "T1",
+   "x_axis": 89.6,
+   "x_tip_slide": -0.4,
+   "z_plane": 119.0,
+   "gap_mm": 12.9,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "centre drill",
+   "tool": "T5",
+   "x_axis": 58.0,
+   "x_tip_slide": -32.0,
+   "z_plane": 130.0,
+   "gap_mm": 17.3,
+   "between": [
+    "wedge_screw_3",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "drill 10.2, 33 deep",
+   "tool": "T6",
+   "x_axis": 58.0,
+   "x_tip_slide": -32.0,
+   "z_plane": 161.4,
+   "gap_mm": 15.4,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "bore 16, 30 deep",
+   "tool": "T7",
+   "x_axis": 61.0,
+   "x_tip_slide": -29.0,
+   "z_plane": 118.0,
+   "gap_mm": 7.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "finish outside, 5 mm from the jaws",
+   "tool": "T2",
+   "x_axis": 108.0,
+   "x_tip_slide": 18.0,
+   "z_plane": 89.0,
+   "gap_mm": 5.1,
+   "between": [
+    "tool_5_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "thread M18x1, 12 deep",
+   "tool": "T8",
+   "x_axis": 63.3,
+   "x_tip_slide": -26.7,
+   "z_plane": 133.0,
+   "gap_mm": 18.9,
+   "between": [
+    "tool_1",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J1",
+   "cut": "part off through the bore",
+   "tool": "T3",
+   "x_axis": 97.9,
+   "x_tip_slide": 7.9,
+   "z_plane": 89.2,
+   "gap_mm": 7.2,
+   "between": [
+    "tool_1_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J2",
+   "cut": "rough to 25, 5 mm from the jaws",
+   "tool": "T1",
+   "x_axis": 102.5,
+   "x_tip_slide": 12.5,
+   "z_plane": 89.0,
+   "gap_mm": 5.6,
+   "between": [
+    "tool_3",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J2",
+   "cut": "rough at the tailstock end",
+   "tool": "T1",
+   "x_axis": 102.5,
+   "x_tip_slide": 12.5,
+   "z_plane": 254.0,
+   "gap_mm": 4.0,
+   "between": [
+    "tool_3",
+    "tailstock"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J2",
+   "cut": "finish at the tailstock end",
+   "tool": "T2",
+   "x_axis": 102.5,
+   "x_tip_slide": 12.5,
+   "z_plane": 254.0,
+   "gap_mm": 6.5,
+   "between": [
+    "tool_5",
+    "tailstock"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J2",
+   "cut": "groove 2 mm deep near the jaws",
+   "tool": "T3",
+   "x_axis": 100.5,
+   "x_tip_slide": 10.5,
+   "z_plane": 97.2,
+   "gap_mm": 15.1,
+   "between": [
+    "tool_1_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J2",
+   "cut": "thread M24x1.5 at the tailstock end",
+   "tool": "T4",
+   "x_axis": 101.1,
+   "x_tip_slide": 11.1,
+   "z_plane": 229.0,
+   "gap_mm": 17.1,
+   "between": [
+    "turret_body",
+    "tailstock"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J3",
+   "cut": "hard finish, 5 mm from the jaws",
+   "tool": "T2",
+   "x_axis": 110.0,
+   "x_tip_slide": 20.0,
+   "z_plane": 89.0,
+   "gap_mm": 5.0,
+   "between": [
+    "tool_5_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J4",
+   "cut": "drill 10.2 through",
+   "tool": "T6",
+   "x_axis": 58.0,
+   "x_tip_slide": -32.0,
+   "z_plane": 148.4,
+   "gap_mm": 14.6,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J4",
+   "cut": "face after drilling, to D10",
+   "tool": "T1",
+   "x_axis": 95.0,
+   "x_tip_slide": 5.0,
+   "z_plane": 106.0,
+   "gap_mm": 2.5,
+   "between": [
+    "wedge_screw_3",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J4",
+   "cut": "rough outside",
+   "tool": "T1",
+   "x_axis": 139.5,
+   "x_tip_slide": 49.5,
+   "z_plane": 87.0,
+   "gap_mm": 3.0,
+   "between": [
+    "tool_3_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "J4",
+   "cut": "bore 30 through",
+   "tool": "T7",
+   "x_axis": 68.0,
+   "x_tip_slide": -22.0,
+   "z_plane": 108.0,
+   "gap_mm": 3.0,
+   "between": [
+    "tool_3",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  }
+ ],
+ "swing_radius": 90.49,
+ "longest": 83.4
+}

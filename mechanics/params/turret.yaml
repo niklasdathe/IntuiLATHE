@@ -1,0 +1,41 @@
+# The lathe's turret. One source for calculation, CAD, tool-change simulation and tests.
+# Frame: origin at the index axis (x, y) and the tool plane (z). -x points at the work, +y out of the bed, +z to the tailstock.
+# Every bought part and value is tagged read | calculated | assumed. Nothing is built or measured.
+version: "0.1.0"
+stations: 8                       # odd: outside tools (radial), even: bars and drills (parallel to Z)
+tip_r: 90.0
+disc: {d: 146.0, z: [8.0, 38.0], flat_r: 60.0, neck_r: [44.2, 47.5], neck_z: 45.0, pocket_z: 24.0, bore_r: 58.0, bore_d: 20.0,
+       material: "C45, nitrocarburised"}      # steel: aluminium was 3 times softer at the tool, and threads and slots wear
+slot: {floor_z: 16.0, h: 12.0, r_in: 26.0, wedge_w: 13.0, wedge_r: [33.0, 53.0], wedge_deg: 10.0, screw: M6, screw_r: 48.5, head_r: 53.0, head_v: [-16.6, 5.6]}   # head: room for deep blade heads
+holder_max: {len: 64.0, head: 36.0, bar_out: 90.0}
+coupling:                         # three rollers in a ring of 24 V grooves: 24 is divisible by 3 rollers and by 8 stations
+  rollers: 3
+  grooves: 24
+  roller_d: 8.0                   # DIN 6325 pin 8 m6 x 10, 60 HRC
+  roller_r: [33.0, 43.0]          # the pin lies along the radius
+  groove_w: 8.0                   # width of the 90 deg V at the face
+  flank_deg: 45.0
+  face_z: 32.6                    # front face of the grooved ring
+  ring: {od: 88.0, id: 34.0, z1: 53.0}
+  moving_z: [24.0, 32.0]
+shaft: {d: 30.0, thread: {d: 24.0, p: 5.0, d2: 21.5, flank_half_deg: 15.0}, head_d: 50.0, head_z: 15.0, end_z: 111.0}
+lift: 2.8
+spring: {de: 63.0, di: 31.0, t: 3.5, l0: 4.9, n: 1, tag: "DIN 2093 size 63 x 31 x 3.5; force from the Almen-Laszlo formula"}
+clamp_n: 8000.0
+friction: {thread: 0.12, range: [0.08, 0.16], thrust: 0.005, tag: "greased steel on bronze, assumed"}
+worm: {m: 1.5, z1: 1, z2: 40, d1: 25.0, a: 42.5, z: 82.0, eta: 0.42, wheel_nm: 35.6,
+       tag: "read: KHK AG1.5-40R1 with SW1.5-R1 (centre distance 42.5, lead angle 3 deg 26', 35.6 Nm at 30 rpm of the worm); efficiency calculated for friction 0.07, less 9 % for bearings (assumed)"}
+belt: {pitch: 3.0, z1: 15, z2: 45, b: 9.0, teeth: 63, eta: 0.95, dy: 28.5, dz: 37.5, tag: "HTD 3M timing belt 189 mm; efficiency assumed"}
+motor: {name: "NEMA 17, 42 x 42 x 48 mm, 0.59 Nm, 2 A", hold_nm: 0.59, usable: 0.75, clamp_rpm: 300, fast_rpm: 2000, mass: 0.39,
+        tag: "read: StepperOnline 17HS19-2004S1, 3.0 mH, 390 g, USD 9.62; usable share of the holding torque at 300 rpm assumed (48 V drive)"}
+detent: {n: 2, f: 60.0, ramp_deg: 45.0, tag: "M8 ball plungers, 60 N each, assumed"}
+sensor:                           # one board behind the shaft: 8 linear Hall sensors, a magnet on the driver
+  magnet: {d: 8.0, l: 3.0, br: 1.28, gap: 3.0, tag: "NdFeB N42, remanence from grade tables"}
+cables:                           # moving, hand over to the lathe at a clamp on the saddle
+  od: 6.0
+  bend: 30.0
+  len: 190.0                      # free length between gland and clamp
+  tag: "read: igus chainflex CF9.05.04, 4 x 0.5 mm2, at most 6.0 mm, 5 x d moving; the same type for motor and sensor board"
+  start: [[59.0, 40.0, 128.0], [59.0, 40.0, 143.0]]       # motor, sensor; turret frame
+  end: [[235.0, -90.0, 165.0], [235.0, -90.0, 181.0]]     # x from the spindle axis, y, z from the tool plane
+  tip_x: [-27.0, 65.0]            # X travel of the tool tip
