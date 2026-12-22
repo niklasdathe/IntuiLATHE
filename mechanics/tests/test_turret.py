@@ -1,0 +1,101 @@
+"""Turret: lock, drive, stiffness and the way the standard tools stand in it."""
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from turret import calc as T
+from turret import model as M
+
+HERE = Path(__file__).parent.parent / "turret"
+
+
+def test_seat_forces_of_three_v_grooves():
+    # Reference: statics of a three-groove kinematic coupling: six equal lines carry the clamp force, q = F / (6 cos 45)
+    q = T.contact_forces((0, 0, 0), (0, 0, 0), 8000.0)
+    assert q == pytest.approx(np.full(6, 8000 / 6 / math.cos(math.pi / 4)), rel=1e-9)
+
+
+def test_forces_balance_the_tool_load():
+    # Reference: equilibrium of forces and moments (Newton)
+    f, at = np.array([200.0, 350.0, -175.0]), np.array([-90.0, 0.0, 0.0])
+    q = T.contact_forces(f, at, 8000.0)
+    total = sum(T.wrench(n * a, p) for (p, n), a in zip(T.contacts(), q)) + T.wrench(f, at) + T.wrench(np.array([0, 0, 8000.0]), np.zeros(3))
+    assert np.abs(total).max() < 1e-6
+
+
+def test_every_station_finds_the_same_seat():
+    # Reference: geometry: the grooves must repeat after a third of a turn and after an eighth
+    g = T.C["grooves"]
+    assert g % T.C["rollers"] == 0 and g % T.P["stations"] == 0
+
+
+def test_line_contact_pressure():
+    # Reference: Hertz, steel cylinder on a steel plane, p = 0.418 sqrt(q E / (l r)) (nu = 0.3)
+    assert T.line_pressure(1886, 10, 4) == pytest.approx(0.418 * math.sqrt(1886 / 10 * 206e3 / 4), rel=0.002)
+
+
+def test_line_contact_stiffness():
+    # Reference: Palmgren, d = 3.84e-5 Q^0.9 / l^0.8, by hand for 1000 N on 10 mm: d = 3.050e-3 mm, dQ/dd = 1000 / (0.9 d) = 3.643e5 N/mm
+    assert T.line_stiffness(1000, 10) == pytest.approx(3.643e5, rel=0.001)
+
+
+def test_disc_spring_against_the_table():
+    # Reference: DIN 2093 size 50 x 25.4 x 3, l0 4.1: 12000 N at 0.75 h0 = 0.83 mm (dealer's table)
+    assert T.spring_force(0.83, 50, 25.4, 3, 1.1) == pytest.approx(12000, rel=0.03)
+
+
+def test_screw_work_and_self_locking():
+    # Reference: without friction the work of one turn is force x lead, T = F p / (2 pi); a thread holds by itself if tan(rho') > tan(lead)
+    assert T.screw_torque(8000, 0.0) == pytest.approx(8000 * 5 / 2 / math.pi * 1e-3, rel=1e-9)
+    assert T.screw_torque(8000, T.P["friction"]["range"][0], False) > 0
+
+
+def test_worm_gear_is_inside_its_rating():
+    # Reference: KHK stock gear page, AG1.5-40R1 with SW1.5-R1: centre distance 42.5 mm, 35.6 Nm at 30 rpm; a = (d1 + m z2) / 2
+    w = T.P["worm"]
+    assert (w["d1"] + w["m"] * w["z2"]) / 2 == w["a"]
+    assert T.drive()["wheel_nm"] < w["wheel_nm"]
+
+
+def test_clamp_holds_every_load_case():
+    # Reference: load cases with their sources in params/jobs.yaml; the seat stays closed while no line force is negative
+    for name, (f, at) in T.cases().items():
+        assert T.needed_clamp(f, at) < T.P["clamp_n"], name
+    assert T.drive()["motor_need_nm"] < T.P["motor"]["hold_nm"] * T.P["motor"]["usable"]
+
+
+def test_solid_elements_on_a_cantilever(tmp_path):
+    # Reference: beam theory, 100 x 10 x 10 mm cantilever: bending F L^3 / 3 E I + shear 1.2 F L / G A, tension F L / E A
+    import gmsh
+    from turret.solidfe import flexibility, tet_mesh
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.occ.addBox(0, 0, 0, 100, 10, 10)
+    gmsh.model.occ.synchronize()
+    gmsh.write(str(tmp_path / "bar.step"))
+    gmsh.finalize()
+    x, el = tet_mesh(tmp_path / "bar.step", 5.0)
+    c = flexibility(x, el, x[:, 0] < 1e-6, x[:, 0] > 100 - 1e-6, np.array([100.0, 5, 5]), 200e3, 0.3)
+    e, g, i = 200e3, 200e3 / 2.6, 10 ** 4 / 12
+    assert c[1, 1] == pytest.approx(100 ** 3 / 3 / e / i + 1.2 * 100 / g / 100, rel=0.02)
+    assert c[0, 0] == pytest.approx(100 / e / 100, rel=0.02)
+
+
+def test_tools_stand_on_centre_and_in_reach():
+    # Reference: tool data in params/tools.yaml (makers' pages): the edge of every tool lies in the plane of the spindle axis
+    for k, t in enumerate(M.STATIONS):
+        a = np.asarray(M.compose(M.mat(M.rotz(-45.0 * k)), M.tool_place(t, k)))
+        r, z = M.tip(t)
+        assert a[:, 3] == pytest.approx([-r, 0, z], abs=1e-9)
+        assert r <= M.P["tip_r"] and M.D["z"][0] - z <= M.HM["bar_out"]
+
+
+def test_committed_reach_check_is_clear():
+    # No outside reference: regression on the committed result of `python -m turret.reach`
+    r = json.loads((HERE / "reach.json").read_text())
+    assert [c["cut"] for c in r["cuts"] if c["gap_mm"] < 2.0 or c["in_work_mm3"] > 1.0] == []
+    from turret.reach import cuts
+    assert [c["cut"] for c in r["cuts"]] == [c[1] for c in cuts()]
