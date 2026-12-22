@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scipy pyyaml matplotlib pillow pytest
+      - run: pip install numpy scipy pyyaml matplotlib pillow pytest shapely gmsh==5.0.0
+      - run: sudo apt-get update -q && sudo apt-get install -yq libglu1-mesa libxft2 libxinerama1 libxcursor1
       - name: reference tests
         working-directory: mechanics
         run: python -m pytest -q
@@ -22,4 +23,5 @@ jobs:
         working-directory: mechanics
         run: |
           python -m intuilathe.scorecard > /dev/null
+          python -m methods.methods > /dev/null
           python tests/compare_results.py

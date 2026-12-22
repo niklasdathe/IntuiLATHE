@@ -1,0 +1,292 @@
+{
+ "id": "tube",
+ "name": "One square tube",
+ "summary": "one sawn 300 x 100 x 6.3 tube between two end plates, one bonded rib strip under the inner rail",
+ "metrics": {
+  "k_xx": 6.2278,
+  "k_yy": 6.7683,
+  "k_zz": 9.5106,
+  "c_xx_structure": 0.0732,
+  "b_lim": 2.3627,
+  "f1": 34.4686,
+  "f1_cut": 171.7091,
+  "mass_structure": 41.6442,
+  "cost_1": 980.6158,
+  "cost_10": 357.5784,
+  "cost_100": 270.3379,
+  "cost_1000": 254.2509,
+  "sides": 1.0,
+  "setups": 3.0,
+  "delta_eur": 125.0
+ },
+ "flexibility_um_per_N": [
+  [
+   0.16057,
+   0.0186,
+   -0.02819
+  ],
+  [
+   0.0186,
+   0.14775,
+   -0.006
+  ],
+  [
+   -0.02819,
+   -0.006,
+   0.10515
+  ]
+ ],
+ "modes_hz": [
+  34.5,
+  37.3,
+  80.5,
+  115.5,
+  138.9,
+  142.9,
+  171.7,
+  222.7,
+  241.6,
+  254.6,
+  308.8,
+  338.2
+ ],
+ "c_xx_owners": {
+  "bed": 0.03389,
+  "chuck": 0.03169,
+  "spindle": 0.01328,
+  "headstock epoxy": 0.01235,
+  "x screw": 0.01235,
+  "x blocks": 0.01165,
+  "spindle bearings": 0.00948,
+  "headstock": 0.00922,
+  "headstock foot": 0.00863,
+  "saddle": 0.00772,
+  "turret": 0.00333,
+  "z blocks": 0.00263,
+  "work": 0.00218,
+  "rail seats": 0.00135,
+  "tool holder": 0.00075,
+  "rigid": 8e-05,
+  "z screw": 0.0
+ },
+ "b_lim": {
+  "facing": 2.455,
+  "turning": 2.363
+ },
+ "displacement_um": {
+  "hard_finish": [
+   22.41,
+   -6.51,
+   -0.76
+  ],
+  "hard_finish_hi": [
+   44.23,
+   -12.66,
+   -1.42
+  ],
+  "steel_rough": [
+   20.67,
+   -49.04,
+   14.86
+  ],
+  "steel_peak": [
+   56.05,
+   -114.04,
+   34.59
+  ],
+  "drill_d10": [
+   -24.86,
+   -5.29,
+   92.74
+  ]
+ },
+ "cost_100": {
+  "material": 101.45,
+  "coating": 9.9,
+  "bought": 12.0,
+  "one-time": 3.5,
+  "cutting": 17.0,
+  "machining": 27.12,
+  "assembly": 40.17,
+  "inspection": 6.07,
+  "welding": 11.89,
+  "overhead": 41.24
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 6.2278,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 6.7683,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "pass",
+   "mandatory": true,
+   "value": 9.5106,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0732,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "pass",
+   "mandatory": true,
+   "value": 2.3627,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "pass",
+   "mandatory": true,
+   "value": 171.7091,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 41.6442,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 270.3379,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 980.6158,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "closed cavity",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 1.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R04"
+ ],
+ "mandatory_open": [
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R16",
+  "R17",
+  "R18"
+ ],
+ "bed_kg": 33.78,
+ "pieces": 4,
+ "bed_cost": {
+  "1": 535.4,
+  "10": 179.8,
+  "100": 131.8,
+  "1000": 123.2
+ }
+}

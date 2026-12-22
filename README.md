@@ -9,3 +9,6 @@ machine with a 100 mm chuck, an 8-station turret, a tailstock, flood coolant and
 
 - [`mechanics/`](mechanics/README.md): requirements, jobs, scoring, concepts and the chosen design
 - [`mechanics/docs/concepts.md`](mechanics/docs/concepts.md): four concepts compared, and why the single plate won
+- [`mechanics/docs/construction-methods.md`](mechanics/docs/construction-methods.md): nine ways to build the bed compared; one bent sheet chosen
+
+![The lathe on a bed bent from one sheet](mechanics/methods/sheet/machine.png)

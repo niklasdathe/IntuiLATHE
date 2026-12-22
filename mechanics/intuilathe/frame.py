@@ -120,6 +120,15 @@ class Model:
         """Very stiff tie (1e8 N/mm); use for offsets inside one solid part."""
         self.spring(n1, n2, [1e8] * 3 + [1e12] * 3, group=group)
 
+    def superelement(self, names, K, group="bed"):
+        """Dense stiffness between several nodes (6 dof each), e.g. a condensed shell bed."""
+        self.elems.append(("super", group, tuple(names), None, np.asarray(K, float), None))
+
+    @staticmethod
+    def _dofs(ix, a, b):
+        n = list(a) if isinstance(a, tuple) else [a] + ([] if b is None else [b])
+        return [ix[q] + i for q in n for i in range(6)]
+
     def mass(self, n: str, kg: float, at=None, size=None):
         """Lumped mass in kg at point `at`; size (mm, 3) adds the inertia of a solid box."""
         m = kg * 1e-3
@@ -139,7 +148,7 @@ class Model:
         N = 6 * len(ix)
         K, M = np.zeros((N, N)), np.zeros((N, N))
         for _, _, a, b, k, m in self.elems:
-            d = list(range(ix[a], ix[a] + 6)) + ([] if b is None else list(range(ix[b], ix[b] + 6)))
+            d = self._dofs(ix, a, b)
             K[np.ix_(d, d)] += k
             if m is not None:
                 M[np.ix_(d, d)] += m
@@ -194,7 +203,7 @@ class Model:
         ix = self._index()
         out = {}
         for _, g, a, b, k, _ in self.elems:
-            d = list(range(ix[a], ix[a] + 6)) + ([] if b is None else list(range(ix[b], ix[b] + 6)))
+            d = self._dofs(ix, a, b)
             out[g] = out.get(g, 0.0) + 0.5 * float(u[d] @ k @ u[d])
         return out
 
