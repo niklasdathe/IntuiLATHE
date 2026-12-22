@@ -9,6 +9,7 @@ material_eur_per_kg:
   cast_iron: 3.2
   mineral_cast: 1.2
   epoxy_grout: 9.0
+  epoxy_structural: 28.0   # two-part, drum price, assumed; cartridges cost several times more
   uhpc: 0.9            # dry mix with steel fibres
 rate_eur_per_h:
   laser: 95          # fibre laser incl. operator

@@ -265,7 +265,7 @@ def cli():
     return exe
 
 
-def run_script(cmds, script_path, outs=(), save=None, results=False, allow_errors=False):
+def run_script(cmds, script_path, outs=(), save=None, results=False, allow_errors=False, extra=()):
     os.makedirs(os.path.dirname(script_path), exist_ok=True)
     with open(script_path, "w") as f:
         json.dump({"commands": cmds}, f, indent=1)
@@ -276,6 +276,7 @@ def run_script(cmds, script_path, outs=(), save=None, results=False, allow_error
         args += ["--save", save]
     if results:
         args += ["--results"]
+    args += list(extra)
     if allow_errors:
         args += ["--allow-errors"]
     r = subprocess.run(args, capture_output=True, text=True)

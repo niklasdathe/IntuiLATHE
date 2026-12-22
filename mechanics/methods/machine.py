@@ -46,6 +46,7 @@ SAD_X, SAD_DZ, XR_X = (-24.0, 242.0), (-55.0, 190.0), (-24.0, 238.0)
 FT_X, FT_DZ = (-48.0, 48.0), (38.0, 160.0)
 XS_DZ, ZS_X = 98.0, 137.0
 BEAM_D, SCAN_AZ = 90.0, 90.0          # scanner beam ahead of the tool plane, arms back beside the headstock
+BRIDGE_Y = 66.0                       # under side of the scanner bridge, on top of the receiver
 HS_X, HS_Z, HS_TOP = 71.0, (-138.0, -28.0), -25.0      # headstock box mid-lines, plates under the bearings
 HS_T, HS_TS, HS_R = 10.0, 5.0, 56.5   # end plates, side plates, notch radius around the D110 cartridge
 TS_Z, TS_HW = (400.0, 500.0), 36.0    # tailstock parked
@@ -283,8 +284,8 @@ def moving_parts(pose):
     out += S.scanner_parts(z0 - BEAM_D, SCAN_AZ, arms=-1)
     zp = z0 - BEAM_D - 100
     br = Part("scan_bridge", kind="machined", color="#8a5fb0")
-    br.box([188, Y_SAD, zp], [194, 72, zp + 30])
-    br.box([-170, 66, zp], [194, 72, zp + 30])
+    br.box([188, Y_SAD, zp], [194, BRIDGE_Y + 6, zp + 30])
+    br.box([-170, BRIDGE_Y, zp], [194, BRIDGE_Y + 6, zp + 30])
     out.append(("scan_bridge", br, None, "scanner"))
     return out
 

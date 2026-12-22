@@ -137,7 +137,8 @@ CAMERAS = {   # same for every concept
     "bed": {"target": [195, -30, -140], "yaw": 0.65, "pitch": 0.3, "distance": 900, "fov": 0},
     "apart": {"target": [195, -30, -330], "yaw": 0.65, "pitch": 0.3, "distance": 1500, "fov": 0},
     "inside": {"target": [250, -30, -140], "yaw": -0.95, "pitch": 0.25, "distance": 800, "fov": 0},
-    "enclosure": {"target": [193, 60, 0], "yaw": 0.6, "pitch": 0.38, "distance": 1500, "fov": 0},
+    "enclosure": {"target": [100, 60, 0], "yaw": 0.55, "pitch": 0.33, "distance": 1650, "fov": 0},
+    "left": {"target": [100, 60, 0], "yaw": 0.95, "pitch": 0.3, "distance": 1500, "fov": 0},
     # seen from the tailstock, operator on the left
     "end": {"target": [100, 40, -20], "yaw": -1.5708, "pitch": 0.0, "distance": 850, "fov": 0},
     "front": {"target": [150, 0, -20], "yaw": 0.0, "pitch": 0.0, "distance": 850, "fov": 0},
