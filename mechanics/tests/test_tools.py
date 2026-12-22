@@ -6,9 +6,12 @@ from shapely.geometry import Point, Polygon
 
 from intuilathe.params import load
 from tools.library import library
-from tools.model import INSERTS, neck_d, rhombic, tool
+from tools.model import INSERTS, every_tool, rhombic, thread_outline, tool
 
 T = {q["t"]: q for q in load("tools")["tools"]}
+BARS = [q for q in every_tool() if q["kind"] == "threading_in"]
+# ISO 724 / ISO 965-1: coarse thread, pitch, drill (ISO 2306), upper limit of the 6H minor diameter
+COARSE = {3: (0.5, 2.5, 2.599), 4: (0.7, 3.3, 3.422), 5: (0.8, 4.2, 4.334), 6: (1.0, 5.0, 5.153), 8: (1.25, 6.8, 6.912), 10: (1.5, 8.5, 8.676), 12: (1.75, 10.2, 10.441)}
 
 
 @pytest.mark.parametrize("code", sorted({q["insert"] for q in T.values() if q.get("insert") in INSERTS}))
@@ -22,7 +25,7 @@ def test_insert_sizes_follow_the_code(code):
     assert r == int(code[8:10]) / 10
 
 
-@pytest.mark.parametrize("t", [1, 2])
+@pytest.mark.parametrize("t", [1])
 def test_shank_and_length_follow_the_holder_code(t):
     # Reference: ISO 5608: digits after the hand letter are shank height and width, letter F = 80 mm long
     q = T[t]
@@ -47,37 +50,70 @@ def test_boring_insert_clears_the_smallest_bore():
     assert abs(R - q["f"]) + q["d"] / 2 < R
 
 
-def test_thread_bar_clears_its_smallest_bore():
-    # Reference: closed form, as above; smallest bore 8 mm read from the maker's list
-    q = T[8]
-    R, d, n = q["min_bore"] / 2, 1.8, neck_d(q)
+@pytest.mark.parametrize("q", BARS, ids=lambda q: q["id"])
+def test_thread_bars_clear_their_smallest_bore(q):
+    # Reference: closed form, as above; smallest bores read from the maker's list
+    R, d, (n0, n1) = q["min_bore"] / 2, q["edge_z"], q["neck"]
     assert math.hypot(R - d * math.tan(math.radians(q["relief"])), d) < R
-    assert abs(R - (q["f"] + q["d"] / 2 - n / 2)) + n / 2 < R
+    assert abs(R - (n0 + n1) / 2) + (n1 - n0) / 2 < R
+    assert q["neck"][0] > 0.5413 * q["pitch"][1]                  # the tooth stands clear of the neck by a full thread height
+    assert q["tooth"] > 0.5413 * q["pitch"][1]                    # ISO 68-1: internal thread height 5/8 H = 0.5413 P
 
 
-def test_threads_the_set_must_cut():
-    # Reference: ISO 724 minor diameters D1 = D - 1.0825 P: M12 10.106, M18x1 16.917; internal thread
-    # height 0.5413 P (ISO 68-1); ISO 2306 tapping drill for M12 is 10.2
-    q = T[8]
-    for D, P, d1 in ((12, 1.75, 10.106), (18, 1.0, 16.917)):
-        assert D - 1.082532 * P == pytest.approx(d1, abs=0.001)
-        assert q["min_bore"] <= d1 and q["pitch"][0] <= P <= q["pitch"][1]
-    assert q["tooth"] > 0.5413 * q["pitch"][1]
-    assert T[6]["d"] == 10.2 and T[6]["d"] >= T[7]["min_bore"]
+def test_large_thread_bar_clears_its_smallest_bore():
+    # Reference: closed form; smallest bore 16 mm read on the seller's page
+    q = tool("is-thread-m20")
+    R, a = q["min_bore"] / 2, math.radians(q["tilt"])
+    pts = [(-y, -x - q["edge_x"]) for x, y in thread_outline(q)[0]]
+    far = max(x for x, _ in pts) - 0.73 * 1.2                    # 60 deg corner rounded with 1.2: r (2 cos 30 - 1) shorter along its side
+    lean = q["insert_s"] * math.tan(math.radians(q["relief"]))    # the sides lean inwards from the edge down
+    for top, bottom in ((0.0, lean), (far, far - lean)):
+        for x, z in ((top, 0.0), (bottom, -q["insert_s"])):
+            assert math.hypot(R - (x * math.cos(a) - z * math.sin(a)), x * math.sin(a) + z * math.cos(a)) <= R
+    assert abs(R - q["f"]) + q["d_neck"] / 2 < R
+    for D, P in ((20, 2.5), (24, 3.0)):
+        assert D - 1.082532 * P > q["min_bore"] and q["pitch"][0] <= P <= q["pitch"][1]
+
+
+@pytest.mark.parametrize("D", COARSE)
+def test_inside_threads_from_m3(D):
+    # Reference: ISO 724 minor diameter D - 1.0825 P, ISO 965-1 6H upper limit, ISO 2306 tapping drills
+    P, drill, d1_max = COARSE[D]
+    assert D - 1.082532 * P < drill < d1_max
+    assert drill in [q["d"] for q in every_tool() if q["kind"] == "drill"]
+    assert [q["id"] for q in BARS if q["min_bore"] <= drill and q["pitch"][0] <= P <= q["pitch"][1]]
+
+
+def test_outside_threads_from_m2():
+    # Reference: ISO 261 coarse pitches: M2 0.4, M3 0.5, M24 3.0
+    out = [q for q in every_tool() if q["kind"] == "threading"]
+    for P in (0.4, 0.5, 3.0):
+        assert any(q["pitch"][0] <= P <= q["pitch"][1] for q in out)
+
+
+def test_drills_follow_din_1897():
+    # Reference: DIN 1897 l1/l2 as listed by ZPS-FN; the upper three are also in IntuiCAM's table from the standard
+    table = {2.5: (43, 14), 3.3: (49, 18), 4.2: (55, 22), 5.0: (62, 26), 6.8: (74, 34), 8.5: (79, 37), 10.2: (89, 43)}
+    assert {q["d"]: (q["total_l"], q["flute_l"]) for q in every_tool() if q["kind"] == "drill"} == table
 
 
 def test_everything_fits_the_turret():
     # Reference: none outside the project; regression test on the turret's interface (tools.yaml holding):
     # outside tools 64 mm from the tip, bars and chuck 90 mm out of the disc, nut 34 mm
     h = load("tools")["holding"]
-    assert sorted(load("tools")["stations"]) == list(range(1, 9))
-    for i, t in enumerate(load("tools")["stations"]):
-        assert ("b" in T[t]) == (i % 2 == 0)                    # outside tools on the radial stations
-    for t in (1, 2, 3, 4):
+    stations = load("tools")["stations"]
+    assert len(stations) == 8 and sorted(t for t in stations if t) == sorted(T)
+    for i, t in enumerate(stations):
+        assert t is None or ("b" in T[t]) == (i % 2 == 0)                    # outside tools on the radial stations
+    for t in (1, 3, 4):
         assert T[t]["sold_l"] >= h["outside"]["cut_to"] and h["outside"]["cut_to"] - T[t]["head_l"] >= 28
-    assert T[6]["out"] + h["chuck"]["nose_l"] <= 90 and h["chuck"]["nut_d"] <= 34
+    for q in every_tool():
+        assert q.get("out", 0) + (h["chuck"]["nose_l"] if q["kind"] == "drill" else h["sleeve"]["collar_l"]) <= 90
+    assert h["chuck"]["nut_d"] <= 34
+    # no chuck beside a tool that goes to the spindle axis: its nut would reach the lathe chuck
+    for i in (stations.index(1), stations.index(3)):
+        assert 6 not in (stations[i - 1], stations[(i + 1) % 8])
     for t in (5, 7, 8):
-        assert T[t]["out"] + h["sleeve"]["collar_l"] <= 90
         assert T[t].get("d", T[t].get("d_shank")) == h["sleeve"]["bore"]
         assert T[t].get("total_l", T[t].get("sold_l")) >= T[t]["out"] + h["sleeve"]["collar_l"] + 20
 
@@ -88,7 +124,7 @@ def test_library_plan_holds_the_insert_behind_the_edges():
     pts = rhombic("CCMT09T304", 95)[0]
     assert math.degrees(math.atan2(pts[0][1] - pts[1][1], pts[1][0] - pts[0][0])) == pytest.approx(5)
     lib = {t["number"]: t["kind"] for t in library()["tools"]}
-    for t in (1, 2, 3, 4):
+    for t in (1, 3, 4):
         s, lo, hi = lib[t]["body"]["plan"][-1]
         assert hi - lo == pytest.approx(12) and s == pytest.approx(64, abs=0.45)
     assert Polygon(pts).contains(Point(4, -4))

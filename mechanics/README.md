@@ -8,7 +8,7 @@
 | `params/process.yaml` | shop rates and material prices |
 | `intuilathe/` | frame solver, tool-to-work loop, chatter screen, cost model, SolidCraft scenes |
 | `concepts/<id>/` | one concept: `concept.py` drives model, CAD, mass and cost; `result.json` is the score |
-| `tools/` | [the standard tool set](tools/README.md): eight tools, models, limits, prices |
+| `tools/` | [the standard tool set](tools/README.md): seven tools and their swap parts, models, limits, prices |
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
 | `docs/` | reports and research notes |
 

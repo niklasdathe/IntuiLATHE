@@ -59,13 +59,13 @@
   {
    "job": "J1",
    "cut": "finish outside, 5 mm from the jaws",
-   "tool": "T2",
+   "tool": "T1",
    "x_axis": 108.0,
    "x_tip_slide": 18.0,
    "z_plane": 89.0,
    "gap_mm": 5.1,
    "between": [
-    "tool_5_insert",
+    "tool_3_insert",
     "chuck"
    ],
    "in_work_mm3": 0.0
@@ -105,9 +105,9 @@
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
    "z_plane": 89.0,
-   "gap_mm": 5.6,
+   "gap_mm": 5.4,
    "between": [
-    "tool_3",
+    "tool_3_insert",
     "chuck"
    ],
    "in_work_mm3": 0.0
@@ -119,7 +119,7 @@
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
    "z_plane": 254.0,
-   "gap_mm": 4.0,
+   "gap_mm": 6.5,
    "between": [
     "tool_3",
     "tailstock"
@@ -129,13 +129,13 @@
   {
    "job": "J2",
    "cut": "finish at the tailstock end",
-   "tool": "T2",
+   "tool": "T1",
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
    "z_plane": 254.0,
    "gap_mm": 6.5,
    "between": [
-    "tool_5",
+    "tool_3",
     "tailstock"
    ],
    "in_work_mm3": 0.0
@@ -171,13 +171,13 @@
   {
    "job": "J3",
    "cut": "hard finish, 5 mm from the jaws",
-   "tool": "T2",
+   "tool": "T1",
    "x_axis": 110.0,
    "x_tip_slide": 20.0,
    "z_plane": 89.0,
    "gap_mm": 5.0,
    "between": [
-    "tool_5_insert",
+    "tool_3_insert",
     "chuck"
    ],
    "in_work_mm3": 0.0
@@ -231,7 +231,7 @@
    "x_axis": 68.0,
    "x_tip_slide": -22.0,
    "z_plane": 108.0,
-   "gap_mm": 3.0,
+   "gap_mm": 2.7,
    "between": [
     "tool_3",
     "work"

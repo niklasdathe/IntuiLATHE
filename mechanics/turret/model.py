@@ -429,9 +429,11 @@ def tool_place(t, station):
 
 
 def standard_tools():
-    """[(name, part, matrix)] of the whole set; tool_1 .. tool_8 are the holders by station."""
+    """[(name, part, matrix)] of the whole set; tool_1 .. tool_8 are the holders by station, free stations left out."""
     out = []
     for k, t in enumerate(STATIONS):
+        if t is None:
+            continue
         for n, p in toolset.tool_parts(t):
             out.append((f"tool_{k + 1}" if n in ("Holder", "Drill") else f"tool_{k + 1}_{n.lower()}", p, tool_place(t, k)))
     return out

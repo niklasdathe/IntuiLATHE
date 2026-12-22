@@ -1,6 +1,6 @@
 # The tool turret
 
-Eight stations for the [standard tool set](../tools/README.md): four 12 x 12 mm slots for outside tools, four 20 mm bores for
+Eight stations for the [standard tool set](../tools/README.md), one of them free: four 12 x 12 mm slots for outside tools, four 20 mm bores for
 bars and drills, alternating. One stepper motor turns and clamps it. Data: [`params/turret.yaml`](../params/turret.yaml).
 Everything below is **calculated or checked in the model**. Nothing is built or measured.
 
@@ -40,7 +40,7 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 - T3 parts bars up to 28 mm in diameter.
 - The disc of J4 (D100) must be drilled before it is faced: facing to the centre puts the boring bar next to T1 into the outside jaws. Its bore needs T7 set 36 mm out instead of 32.
 - The tailstock centre has to stand 20 mm out of the quill (the lathe model has 13), otherwise T1 meets the quill at the end of a shaft.
-- The bottom corner of T2's head turns at radius 90.5; the lathe leaves 90.2.
+- The bottom corner of T1's head turns at radius 90.5; the lathe leaves 90.2.
 - No coolant nozzle yet, and no price quotes.
 
 ## Run

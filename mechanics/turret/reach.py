@@ -36,12 +36,12 @@ def cuts():
     disc, disc_d = [(JAW - 8, f4, 100, 0)], [(JAW - 8, f4, 100, 10.2)]
     return [
         ("J1", "face to the centre", 1, -0.4, f1, bush, ""), ("J1", "centre drill", 5, 0, f1 - 6, bush, ""), ("J1", "drill 10.2, 33 deep", 6, 0, f1 - 33, bush, ""),
-        ("J1", "bore 16, 30 deep", 7, 8, f1 - 30, bored, ""), ("J1", "finish outside, 5 mm from the jaws", 2, 18, JAW + 5, [(JAW - 15, JAW + 4.9, 40, 0), (JAW + 4.9, f1, 35.98, 16.1)], ""),
+        ("J1", "bore 16, 30 deep", 7, 8, f1 - 30, bored, ""), ("J1", "finish outside, 5 mm from the jaws", 1, 18, JAW + 5, [(JAW - 15, JAW + 4.9, 40, 0), (JAW + 4.9, f1, 35.98, 16.1)], ""),
         ("J1", "thread M18x1, 12 deep", 8, 8.95, f1 - 12, thread, ""), ("J1", "part off through the bore", 3, 7.9, f1 - 28, done, ""),
         ("J2", "rough to 25, 5 mm from the jaws", 1, 12.5, JAW + 5, shaft, "tail"), ("J2", "rough at the tailstock end", 1, 12.5, f2, shaft, "tail"),
-        ("J2", "finish at the tailstock end", 2, 12.5, f2, shaft, "tail"), ("J2", "groove 2 mm deep near the jaws", 3, 10.5, JAW + 15, [(JAW - 15, JAW + 4.9, 40, 0), (JAW + 4.9, JAW + 15, 24.98, 0), (JAW + 15, JAW + 17.02, 20.9, 0), (JAW + 17.02, f2, 24.98, 0)], "tail"),
+        ("J2", "finish at the tailstock end", 1, 12.5, f2, shaft, "tail"), ("J2", "groove 2 mm deep near the jaws", 3, 10.5, JAW + 15, [(JAW - 15, JAW + 4.9, 40, 0), (JAW + 4.9, JAW + 15, 24.98, 0), (JAW + 15, JAW + 17.02, 20.9, 0), (JAW + 17.02, f2, 24.98, 0)], "tail"),
         ("J2", "thread M24x1.5 at the tailstock end", 4, 11.1, f2 - 25, [(JAW - 15, JAW + 4.9, 40, 0), (JAW + 4.9, f2, 22.1, 0)], "tail"),
-        ("J3", "hard finish, 5 mm from the jaws", 2, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
+        ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
         ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),
