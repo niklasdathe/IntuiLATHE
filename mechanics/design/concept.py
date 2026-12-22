@@ -15,21 +15,22 @@ from methods import machine, methods
 
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 335.0), BED_Z=(-262.0, 545.0), ZS_X=159.0, X_BACK=65.0,
                     ZS_H=28.0, XS_H=25.0,            # room for nuts and support units
+                    HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
                     BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 300 mm 161, pair 250.
 M.PARTS["stiffness"].update({"screw_axial_x": {"k": 65}, "screw_axial_z": {"k": 65}})
-Q = machine.load(methods.__file__, "design_methods", MACHINE=M, BENCH_SUM=-396.0)
+Q = machine.load(methods.__file__, "design_methods", MACHINE=M, BENCH_SUM=-403.0)
 
 NAME = "Bent sheet, version 3"
-SUMMARY = "one 6 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds"
+SUMMARY = "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds"
 SLANT_DEG, STRUCTURE_GROUPS = M.SLANT_DEG, M.STRUCTURE_GROUPS
 
 S = Q.Sheet
-S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 6.0, 0.0, 2.0, 3.0, SUMMARY, 9
+S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 5.0, 0.0, 2.0, 3.0, SUMMARY, 9
 S.ribs = (*S.ribs, 500.0)                     # beside the Z bearing: its axis is 28 mm above the sheet; without this plate Z stiffness is 17 % lower
 GLUE_G, GLUE_T = 600.0, 0.3                   # two-part epoxy, N/mm2 (assumed) and bond line, mm (glass beads)
-FLANGE, EDGE = 20.0, 10.0                     # glued flange of the inner plates; the 10 mm headstock ends stand on their edge
+FLANGE, EDGE = 20.0, 20.0                     # glued flange of the inner plates; the 20 mm headstock ends stand on their edge
 FLANGE_KG = 5.0                               # flanges of cross plates and floor, not in the shell model (from the flat parts, rounded up)
 
 
@@ -64,7 +65,7 @@ class Glued(Q.Machine):
         c = M.shared_cost()
         c.ops = [o for o in c.ops if o.process != "weld"]
         w, k, L = Q.lengths(S.path), 2 + len(S.ribs), Q.L
-        c.laser("bed", "S235_sheet", 6, w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 24, utilisation=0.9)
+        c.laser("bed", "S235_sheet", int(S.t), w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 24, utilisation=0.9)
         c.op("bed", "2 folds", "brake", 20, 3.0)
         c.laser("cross plates and side walls", "S235_sheet", 3, len(S.ribs) * 0.10 + 2 * 0.27, k * 2.0, 8 * k, parts=k)
         c.bends("cross plates and side walls", 4 * k)
@@ -78,6 +79,9 @@ class Glued(Q.Machine):
         c.bought.append(("thread bars 2 x 500 x 30 x 12, two pads", 9.0, "assumed"))
         c.op("bed", "align first rail with a dial gauge, second with the saddle; torque in three steps", "assembly", 5, 20, tolerance="0.02")
         M.mill_face(c)
+        c.mat("rail shoulder", "cold_drawn_flat", 0.25)
+        c.op("bed", "glue the shoulder strip before milling; mill its edge and top in the same clamping", "mill_small", 0, 3.0, "+Y", "master rail strip",
+             "3 jacks + 4 toe clamps", "D16 end mill", "0.010")
         c.coat_m2 = 2.6
         c.one_time += [("bending trial and glue fixture", 200.0)]
         return c
@@ -97,8 +101,17 @@ COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wi
           ("X bellows 124 wide, 107 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
 
 
+def shoulder_cost():
+    """X rail seats and shoulder on the saddle, milled in one clamping; minutes assumed."""
+    c = M.Cost()
+    c.mat("saddle shoulder", "cold_drawn_flat", 0.08)
+    c.op("saddle", "glue the shoulder strip, mill two X rail seats and the shoulder edge", "mill_small", 30, 12.0, "+Y", "Z block faces", "4 toe clamps",
+         "D40 face mill, D16 end mill", "0.015")
+    return c
+
+
 def delta_cost_eur():
-    return M.DELTA + COVERS
+    return M.DELTA + COVERS + [("X rail seats and shoulder milled on the saddle", shoulder_cost().total(100))]
 
 
 X_TIP = (-27.0, 65.0)                         # boring at the axis, X bellows closed
@@ -108,6 +121,7 @@ MOTOR_X = 241.0                               # inner face of the plate behind t
 # Mounting parts. Heights from HIWIN support units (BK12 25, BK15 28, BF12 25), nuts from the Sorotec sheet (SFU1605, SFU2005)
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
 X_MOTOR_DZ = 195.0                            # X motor beside the slide, belt 1:1, 97 mm between the axes
+SHOULDER = {"z": 3.5, "x": 3.0, "w": 12.0}    # height of the rail shoulders, HIWIN assembly manual table 12.9: HG20 3.5, HG15 3.0 mm
 RAIL_BAR = (30.0, 12.0)                       # steel bars glued behind the bed face: thread for rail screws, 2 x M5 needs 10 mm
 
 
@@ -227,6 +241,11 @@ def mounts(z0, xa):
         add(f"rail_bar{i}", "#4d555c", "structure", "machined").box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]])
     for i, (a, b) in enumerate(((0, 24), (508, 543))):
         add(f"screw_pad{i}", "#4d555c", "structure", "machined").box([zs - 38, y - t, a], [zs + 38, y - 0.3, b])
+    # shoulders below the rails, so the weight of the slides rests against them
+    x = M.ZR_X[0] - 10
+    add("z_shoulder", "#e0c060", "rails", "machined").box([x - SHOULDER["w"], M.Y_FACE, M.ZR_Z[0]], [x, M.Y_FACE + SHOULDER["z"], M.ZR_Z[1]])
+    zr = z0 + M.XB_Z[0] - 7.5
+    add("x_shoulder", "#e0c060", "rails", "machined").box([M.XR_X[0], M.Y_SAD, zr - SHOULDER["w"]], [M.XR_X[1], M.Y_SAD + SHOULDER["x"], zr])
     return out
 
 
@@ -261,8 +280,8 @@ def scene(pose):
     foot = B("scan_foot", (180, top, z0 + a), (215, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 5), 2, 8)
-    xb = folds("x_bellows", (xa + M.XB_X[1] + 28, M.Y_SAD + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
-    lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + 5), (b, M.HS_TOP, M.HS_Z[1] - 5), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
+    xb = folds("x_bellows", (xa + M.XB_X[1] + 28, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
+    lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + M.HS_T / 2), (b, M.HS_TOP, M.HS_Z[1] - M.HS_T / 2), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
     p = xa + M.FT_X[0]
     roof = B("x_lip", (p - ROOF, ROOF_Y, z0 + M.FT_DZ[0]), (p, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
     up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + 28, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")

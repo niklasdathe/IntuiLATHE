@@ -176,8 +176,8 @@ def shared_cost() -> Cost:
     """Headstock, casting to the test bar and final checks: the same for every bed. The saddle is a moving
     axis, which the owner's brief keeps out of the structure cost; it is in slide_cost."""
     c = Cost()
-    c.laser("headstock", "S235_sheet", 10, 0.034, 1.4, 6, parts=2)
-    c.laser("headstock", "S235_sheet", 5, 0.033, 1.1, 12, parts=2)
+    c.laser("headstock", "S235_sheet", int(HS_T), 0.034, 1.4, 6, parts=2)
+    c.laser("headstock", "S235_sheet", int(HS_TS), 0.033, 1.1, 12, parts=2)
     c.bends("headstock", 2)                       # foot flanges of the side plates
     c.weld("headstock", 0.45, 5.0, setup_min=10)
     c.op("headstock", "cartridge and test bar on jacks, pour fill, strap, bolt down", "assembly", 10, 25, tolerance="0.010/100 to Z")
@@ -191,8 +191,8 @@ def shared_cost() -> Cost:
 
 def slide_cost() -> Cost:
     c = Cost()
-    c.laser("saddle", "S355_plate", 20, (SAD_X[1] - SAD_X[0]) * (SAD_DZ[1] - SAD_DZ[0]) * 1e-6 + 35 * 140e-6, 1.7, 40, utilisation=0.85)
-    c.laser("turret pad", "S355_plate", 20, (FT_X[1] - FT_X[0]) * 122e-6, 0.6, 9, utilisation=0.85)
+    c.laser("saddle", "S355_plate", int(T_SADDLE), (SAD_X[1] - SAD_X[0]) * (SAD_DZ[1] - SAD_DZ[0]) * 1e-6 + 35 * 140e-6, 1.7, 40, utilisation=0.85)
+    c.laser("turret pad", "S355_plate", int(T_FOOT), (FT_X[1] - FT_X[0]) * 122e-6, 0.6, 9, utilisation=0.85)
     c.op("saddle", "tap the laser pilot holes, tapping arm", "saw_drill", 5, 8, status="awaiting trial")
     c.op("saddle", "rails bedded in epoxy on a glass plate", "assembly", 10, 20, tolerance="0.02")
     return c

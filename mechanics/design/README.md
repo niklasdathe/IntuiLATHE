@@ -9,15 +9,15 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 ## Body
 
-One 6 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
+One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
 end modules share.
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
-| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.4 / 6.7 / 9.2 |
-| Chatter-free depth, mm | 1.3 | 1.7 |
-| Structure, kg | 39 | 65 |
+| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 8.0 / 6.9 / 9.8 |
+| Chatter-free depth, mm | 1.3 | 1.6 |
+| Structure, kg | 39 | 62 |
 | Structure at 100 pieces, EUR | 233 | 392 (now also back wall, floor and side walls of the enclosure) |
 | Lid, tub, covers, controls at 100 pieces, EUR | 358 | 419 (now also end modules, cable chain, hand wheel, dial) |
 | Together, EUR | 591 | 811 |
@@ -63,8 +63,9 @@ the cones (35° angle of repose). Its weight moves the Z rails 0.2 µm out of pl
 
 | Part | Maker's rule | Here |
 |---|---|---|
-| Z rails HGR20 | thread at least 2 x d (M5: 10 mm); end distance 7 to 53 mm | steel bars 30 x 12 glued behind the 6 mm sheet, 17 mm; 10 mm |
-| Rails without a shoulder | align with a dial gauge, tighten in three steps | cost has 20 min for it; second rail follows the saddle |
+| Z rails HGR20 | thread at least 2 x d (M5: 10 mm); end distance 7 to 53 mm | steel bars 30 x 12 glued behind the 5 mm sheet, 16 mm after milling; 10 mm |
+| Shoulder at the master rail | at most 3.5 mm high for HG20, 3.0 mm for HG15; press the rail against it, tighten in three steps | strips 12 mm wide glued on before milling, edge milled together with the rail seats; on the downhill side in Z, so the weight of the slides rests against it |
+| Second rail, no shoulder | align with a dial gauge or the saddle | cost has 20 min for it |
 | Rail tolerance, HG20 ZA at 134 mm | parallel 20 µm, height 23 µm | faces milled in one clamping to 15 µm |
 | Ball screws | axial load only; fixed bearing at the drive, supported at the other end | BK15 and BF12 in Z; BK12 and a plate with a 6000 bearing in X |
 | Nuts | flange square to the axis, room for 44 mm (SFU2005) and 40 mm (SFU1605) | axes raised to 28 mm over the bed and 25 mm over the saddle; Z nut sits in a window of the saddle |
@@ -73,6 +74,26 @@ the cones (35° angle of repose). Its weight moves the Z rails 0.2 µm out of pl
 Sources: HIWIN Linear Guideway Assembly Manual, HIWIN ballscrew assembly instructions, HIWIN support units, Sorotec ball screw sheet, Timken 32012X page,
 JTEKT table 9-6. Still open: preload value, seals and housing fit of the spindle, run-out checks. The window in the saddle is not in the stiffness model, the bars neither.
 The X motor now sits beside the slide and drives by a belt.
+
+## Vibration and sound
+
+![Vibration](vibration.png)
+
+`python3 -m design.vibration`, calculated with 3 % damping and assumed feet:
+
+| | empty | 87 kg sand (mass only) |
+|---|---|---|
+| Machine rocks on its feet at | 34.9 Hz, 2100 rpm | 29.7 Hz, 1780 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.3 µm | 0.3 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 1.7 µm | 1.8 µm |
+| Headstock, same part, mm/s rms | 19 | 12 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.37 | 1.32 |
+
+Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
+than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
+Not covered: belt teeth, motor torque ripple, interrupted cuts, damping by sand.
+
+Sound at 1 m, **from assumed source levels, ±10 dB**: about 56 dB(A) cutting with the lid closed, 74 with it open, 46 without a cut.
 
 ## Look
 
