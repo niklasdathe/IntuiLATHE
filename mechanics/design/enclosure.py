@@ -13,7 +13,7 @@ import math
 import sys
 
 import numpy as np
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Point, Polygon, box
 
 from intuilathe.cost import Cost
 from intuilathe.params import ROOT
@@ -28,7 +28,7 @@ Z = M.BED_Z                                   # inside of the side walls
 HF, HB = -181.0, 336.6                        # front and back of the profile
 TOP, SLOPE = 498.0, 425.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed
 SILL = 118.0                                  # lower edge of the lid, upper edge of the tub front
-CAP_L, CAP_R = 92.0, 45.0                    # depth of the end modules
+CAP_L, CAP_R, GAP_R = 22.0, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
 PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
 GAP, HEM = 4.0, 12.0                          # one shadow gap between all outer panels; edges folded back, so the sheet looks solid
 TOE = 18.0                                    # the plinth stands back, the body seems to float
@@ -122,21 +122,6 @@ def handle(name, u, length, deg=0.0):
     return [(bar.name, bar, None, "enclosure"), (balls.name, balls, None, "enclosure")]
 
 
-def front_controls():
-    """On the slope of the left module, square to it: hand wheel, load dial, emergency stop."""
-    y, z = (SLOPE + Q.BENCH / R2) / R2, Z[0] - TW - GAP - CAP_L / 2
-    disc = lambda P, x, d, a, b, op="join": P.cyl([x, y + a, z], [0, 1, 0], d, b - a, op=op)
-    W, K, D, F, N = (M.Part(n, kind="bought", color=c) for n, c in (("hand_wheel", STEEL), ("wheel_knob", BLACK), ("dial_ring", STEEL), ("dial_face", "#f4f1e6"), ("stop_button", "#c8202a")))
-    x = -60.0
-    disc(W, x, 40, 0.01, 12), disc(W, x, 80, 11, 21), disc(W, x, 66, 16, 22, "cut"), disc(W, x, 24, 11, 24)
-    K.cyl([x + 27, y + 16.01, z], [0, 1, 0], 9, 12)
-    K.sphere([x + 27, y + 33, z], 9)
-    x = 48.0
-    disc(D, x, 72, 0.01, 9), disc(D, x, 62, 4, 10, "cut"), disc(F, x, 61.8, 4, 5)
-    disc(N, 130.0, 38, 9, 20), disc(N, 130.0, 24, 0.01, 10)
-    return [(q.name, q, None, "enclosure") for q in (W, K, D, F, N)]
-
-
 def round_hole(P, ends, z, r):
     """Cut with rounded corners through a sheet; ends: two points (h, u) on the sheet, across z."""
     a, b = (np.array([*xy(*q), 0.0]) for q in ends)
@@ -144,6 +129,24 @@ def round_hole(P, ends, z, r):
     n = np.cross(e, [0, 0, 1.0])
     L = np.linalg.norm(b - a)
     P.prism([*(a - 15 * n)], [*e], [0, 0, 1], rounded([(0, z[0]), (L, z[0]), (L, z[1]), (0, z[1])], [r] * 4), 30.0, op="cut")
+
+
+LIP, BULB = 25.5, 7.0                         # drip lip of the lid behind the front; rubber bulb, pressed from 9 to 7 mm
+
+
+def seals():
+    """EPDM profiles pushed on or glued: around the opening of the lid on both walls, on the tub, under the hinge joint, between tub and walls."""
+    out = []
+    keep = Polygon([(HF - 1, SILL + T), (HB - R - 26, SILL + T), (HB - R - 26, TOP + 1), (HF - 1, TOP + 1)])
+    strip = Polygon(profile(T + 0.03)).difference(Polygon(profile(T + BULB))).intersection(keep)
+    strip = max(getattr(strip, "geoms", [strip]), key=lambda g: g.area)
+    for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] + 3), (Z[1] - 3, Z[1] + TW - 0.1))):
+        out.append(body(f"seal_wall{i}", BLACK, [(list(strip.exterior.coords)[:-1], z)]))
+    out.append(body("seal_tub", BLACK, [(quad((HF + 2, HF + HEM - 0.5), (SILL - GAP + 0.02, SILL - 0.02)), (Z[0] - TW, Z[1] + TW))]))
+    out.append(body("seal_hinge", BLACK, [(quad((HB - R - 25, HB - R - 13.1), (TOP - T - 4, TOP - T - 0.03)), (Z[0] + 3.1, Z[1] - 3.1))]))
+    for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] - 0.1), (Z[1] + 0.1, Z[1] + TW - 0.1))):
+        out.append(body(f"seal_front{i}", BLACK, [(quad((HF + 0.03, HF + 8.9), (32.0, SILL - GAP - T - 0.1)), z)]))
+    return out
 
 
 def lid(deg=0.0):
@@ -156,6 +159,9 @@ def lid(deg=0.0):
     w = (Z[0] + 60, Z[1] - 60)
     k = 14 / R2
     L = body("lid", GREEN, [(turned(ring, deg), z)])
+    # lower edge folded inwards: presses on the rubber on the tub and ends in a drip lip inside the chip drawer, so the tub comes out only with the lid open
+    poly(L[1], turned([(HF + T / 2, SILL), (HF + LIP, SILL), (HF + LIP, SILL + T), (HF + T / 2, SILL + T)], deg), (Z[0] + 11, Z[1] - 11))
+    poly(L[1], turned([(HF + LIP - T, SILL - 8), (HF + LIP, SILL - 8), (HF + LIP, SILL + T / 2), (HF + LIP - T, SILL + T / 2)], deg), (Z[0] + 11, Z[1] - 11))
     round_hole(L[1], turned([(a[0] + k, a[1] + k), (b[0] - k, b[1] - k)], deg), (w[0] + 14, w[1] - 14), 20.0)
     G = body("window", GLASS, [(turned(band(a, b, -T - 6, -T), deg), w)], opacity=0.35)
     # black border printed on the pane: hides tape and clamp strips, the pane presses outwards against the sheet
@@ -175,7 +181,7 @@ def tub():
     slots = [(quad((x, x + 60), (a - 1, a + T + 1)), (q, q + 3)) for q in np.arange(z[0] + 20, WEIR_Z - 20, 24.0) for x in (-180.0, -105.0, -30.0)]
     dr = body("chip_drawer", METAL, [(quad(h, (a, a + T)), z), (quad((h[1] - T, h[1]), (a, BACK)), z), (quad((h[0], h[0] + T), (a, b)), z),
                                      *[(quad(h, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
-    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), (quad((HF - T / 2, HF + HEM), (SILL - GAP - T, SILL - GAP)), wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), wide)])
+    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), (quad((HF - T / 2, HF + HEM), (SILL - GAP - T, SILL - GAP)), wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), (Z[0] + 0.5, Z[1] - 0.5))])
     plinth = body("tub_plinth", BLACK, [(quad((HF + TOE, HF + TOE + T), (u[0] - 4, 29.99)), wide)])
     pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (Z[1] - 95, Z[1] - 45))])
     filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 100, Z[1] - 25))])
@@ -186,7 +192,7 @@ HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
 
 
 def drive():
-    """Left module, dry: belt of the spindle, bar tube, electronics flat on the wall. The motor sits in its box in the bed."""
+    """Left end, dry and only 26 mm deep: belt of the spindle, bar tube. The motor sits in its box in the bed, the electronics in the bays at the back."""
     z0 = Z[0] - TW
     out = []
     P = M.Part("spindle_collar", kind="machined", color=INNER)       # closes the gap between side wall and headstock around the spindle
@@ -196,32 +202,50 @@ def drive():
     P.cyl([0, 0, Z[0] - 1], [0, 0, 1], 110.4, 60, op="cut")
     out.append(("spindle_collar", P, None, "enclosure"))
     (mx, my), (d1, d2) = MOTOR_XY, PULLEY
-    for name, d, bore, a, b, color, at in (("spindle_tail", 45, 27, z0 - 42, -183, "#b8bec5", (0, 0)), ("pulley_spindle", d2, 45.2, z0 - 32, z0 - 12, "#444c53", (0, 0)),
-                                           ("pulley_motor", d1, 24.2, z0 - 32, z0 - 12, "#444c53", MOTOR_XY), ("bar_tube", 34, 30, z0 - GAP - CAP_L, z0 - 44, "#b8bec5", (0, 0))):
+    f = z0 + concept.FLANGE_IN                                       # face of the motor flange
+    a, b = f - 45.0, z0 - 2.0                                        # pulleys: from the end of the motor shaft to the wall
+    for name, d, bore, a1, b1, color, at in (("spindle_tail", 45, 27, a, -183, "#b8bec5", (0, 0)), ("pulley_spindle", d2, 45.2, a, b, "#444c53", (0, 0)),
+                                             ("pulley_motor", d1, 24.2, a, b, "#444c53", MOTOR_XY)):
         P = M.Part(name, kind="bought", color=color)
-        P.cyl([*at, a], [0, 0, 1], d, b - a)
-        P.cyl([*at, a - 1], [0, 0, 1], bore, b - a + 2, op="cut")
+        P.cyl([*at, a1], [0, 0, 1], d, b1 - a1)
+        P.cyl([*at, a1 - 1], [0, 0, 1], bore, b1 - a1 + 2, op="cut")
         out.append((name, P, None, "drive"))
     P = M.Part("spindle_belt", kind="bought", color=BLACK)           # loop of 2.5 mm around both pulleys
     for op, t, e in (("join", 2.6, 0), ("cut", 0.1, 1)):
         loop = Point(0, 0).buffer(d2 / 2 + t, 24).union(Point(mx, my).buffer(d1 / 2 + t, 24)).convex_hull
-        P.prism([0, 0, z0 - 30 - e], [1, 0, 0], [0, 1, 0], list(loop.exterior.coords)[:-1], 15 + 2 * e, op=op)
+        P.prism([0, 0, a + 3 - e], [1, 0, 0], [0, 1, 0], list(loop.exterior.coords)[:-1], 15 + 2 * e, op=op)
     out.append(("spindle_belt", P, None, "drive"))
     P = M.Part("spindle_motor", kind="bought", color="#1f2327")      # A6M100-1500H2A1-M17, outline after drawing A5981
-    P.box([mx - 50, my - 50, z0], [mx + 50, my + 50, z0 + 107.0]), P.box([mx - 45, my - 45, z0 + 106], [mx + 45, my + 45, z0 + 147.4])
-    P.cyl([mx, my, z0 - 3], [0, 0, 1], 95, 5), P.cyl([mx, my, z0 - 45], [0, 0, 1], 24, 44)
-    P.cyl([mx + 48, my, z0 + 76], [1, 0, 0], 32, 47)
-    F = M.Part("motor_plate", kind="machined", color=METAL)          # carries the motor, slides on the wall to tighten the belt
-    plate = Polygon([(mx - 72, my - 72), (mx + 72, my - 72), (mx + 72, my + 72), (mx - 72, my + 72)]).intersection(Polygon([xy(*p) for p in profile(21.0)]))
-    F.prism([0, 0, z0 - 8], [1, 0, 0], [0, 1, 0], list(plate.exterior.coords)[:-1], 7.95), F.cyl([mx, my, z0 - 9], [0, 0, 1], 95.1, 10, op="cut")
+    P.box([mx - 50, my - 50, f], [mx + 50, my + 50, f + 107.0]), P.box([mx - 45, my - 45, f + 106], [mx + 45, my + 45, f + 147.4])
+    P.cyl([mx, my, f - 3], [0, 0, 1], 95, 5), P.cyl([mx, my, f - 45], [0, 0, 1], 24, 44)
+    P.cyl([mx + 48, my, f + 76], [1, 0, 0], 32, 47)
+    F = M.Part("motor_plate", kind="machined", color=METAL)          # carries the motor inside its box, on four lugs glued to the box; an idler tightens the belt
+    F.prism([0, 0, f - 8], [1, 0, 0], [0, 1, 0], [(mx + p * 55.5, my + q * 55.5) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 7.95), F.cyl([mx, my, f - 9], [0, 0, 1], 95.1, 10, op="cut")
     out.append(("motor_plate", F, None, "drive"))
     out.append(("spindle_motor", P, None, "drive"))
-    # drive of the spindle A6-1500RS: 182 high, 170 deep, 80 wide (maker's page), upright as it must hang; the rest are envelopes, assumed
-    for name, h, u, l in (("spindle_drive", (150, 320), (222, 404), 80), ("axis_drive_x", (-168, -20), (36, 86), 70), ("axis_drive_z", (-14, 36), (32, 170), 70),
-                          ("turret_drive", (274, 328), (30, 110), 60), ("controller", (165, 305), (412, 482), 50)):
-        out.append(body(name, DRY, [(quad(h, u), (z0 - 9 - l, z0 - 9))], group="drive"))
-    out.append(body("power_supply", DRY, [(quad((-166, -60), (152, 226)), (z0 - 80, z0 - 30))], group="drive"))       # on the pocket for the scanner
     return out
+
+
+# electronics in the bays: (bay, h, u, z). A6-1500RS 182 high, 170 deep, 80 wide (maker's page and model), upright, 50 mm in front of it for plugs; the rest assumed
+BOXES = {"spindle_drive": ("power", (248.0, 328.0), (114.0, 296.0), (290.0, 460.0)), "axis_drive_x": ("control", (248.0, 318.0), (146.0, 294.0), (118.0, 164.0)),
+         "axis_drive_z": ("control", (248.0, 318.0), (146.0, 294.0), (170.0, 216.0)), "turret_drive": ("control", (248.0, 308.0), (214.0, 294.0), (222.0, 264.0)),
+         "power_supply": ("control", (248.0, 298.0), (116.0, 142.0), (118.0, 216.0)), "controller": ("control", (248.0, 300.0), (116.0, 206.0), (222.0, 264.0))}
+BAY_H = 246.0                                 # floor of the bays, from the front
+
+
+def bays():
+    """Trays for the electronics, open to the back, each with a flat door on a rubber seal."""
+    out = [body(n, DRY, [(quad(h, u), z)], group="drive") for n, (_, h, u, z) in BOXES.items()]
+    back = HB - 1.3                                                  # outside of the back wall
+    for name, ((u0, u1), (z0, z1)) in concept.BAY.items():
+        t = concept.BOX_T
+        P = body(f"bay_{name}", INNER, [(quad((BAY_H - t, back - S5), (u0, u1)), (z0, z1))], [(quad((BAY_H, back + 1), (u0 + t, u1 - t)), (z0 + t, z1 - t))], group="structure")
+        D = body(f"bay_door_{name}", GREEN, [(quad((back + 0.1, back + 0.1 + T), (u0 - 9, u1 + 9)), (z0 - 9 if name == "control" else z0 - 3, z1 + 3 if name == "control" else z1 + 9))])
+        out += [P, D]
+    return out
+
+
+S5 = 5.2                                      # thickness of the bed sheet and glue
 
 
 def cap(name, z, wall_at_low):
@@ -246,22 +270,31 @@ def trim():
     """Dark bottom of the shadow gaps beside the lid, and the set-back plinth of the end modules."""
     zl, zr = Z[0] - TW, Z[1] + TW
     toe = lambda z: quad((HF - 1, HF + TOE + T), (BOT - 1, 29.0))
-    gaps = [body(f"reveal{i}", BLACK, [(profile(8.0), z)], [(profile(8.0 + HEM), (z[0] - 1, z[1] + 1)), (toe(z), (z[0] - 1, z[1] + 1))]) for i, z in enumerate(((zl - GAP, zl), (zr, zr + GAP)))]
-    ends = ((zl - GAP - CAP_L, zl - GAP), (zr + GAP, zr + GAP + CAP_R))
+    gaps = [body("reveal0", BLACK, [(profile(8.0), z)], [(profile(8.0 + HEM), (z[0] - 1, z[1] + 1)), (toe(z), (z[0] - 1, z[1] + 1))]) for z in ((zl - GAP, zl),)]
+    gaps.append(body("reveal1", BLACK, [(profile(5.0), (zr, zr + GAP_R))], [(profile(5.0 + HEM), (zr - 1, zr + GAP_R + 1)), (toe(0), (zr - 1, zr + GAP_R + 1))]))     # foam strip
+    ends = ((zl - GAP - CAP_L, zl - GAP),)
     return [*gaps, *[body(f"plinth{i}", BLACK, [(quad((HF + TOE, HF + TOE + T), (BOT + T + 0.05, 28.99)), (z[0] + T + 0.05, z[1] - T - 0.05))]) for i, z in enumerate(ends)]]
+
+
+def _edge():
+    """What the lid, its rubber and the front of the tub take away from the side walls."""
+    lid_side = Polygon(quad((HF - 5, HB - R - 25.5), (SILL - 1, TOP + 5))).difference(Polygon(profile(T + BULB + 0.03)))
+    g = max(getattr(lid_side, "geoms", [lid_side]), key=lambda q: q.area)
+    return [list(g.exterior.coords)[:-1], quad((HF - 1, HF + 9), (-1, SILL)), quad((HF - 1, HF + HEM + 1), (108, SILL)), quad((HF - 1, HF + TOE + T + 1), (-1, 31.9))]
+
+
+EDGE = _edge()
 
 
 def walls():
     out = []
     for name, z in (("wall_left", (Z[0] - TW, Z[0])), ("wall_right", (Z[1], Z[1] + TW))):
-        P = body(name, INNER, [(profile(T), z)], [(quad((HF - 1, TUB["h"][1] + 2), (-1, SILL - 1)), (z[0] - 1, z[1] + 1))], group="structure")
+        P = body(name, INNER, [(profile(T), z)], [(q, (z[0] - 1, z[1] + 1)) for q in EDGE], group="structure")
         h, u, d = CONDUIT
         P[1].cyl([*xy(h, u), z[0] - 1], [0, 0, 1], d, 6, op="cut")
         if name == "wall_left":
             P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
             P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
-        else:
-            P[1].cyl([M.ZS_X, concept.ZS_Y, z[0] - 1], [0, 0, 1], 40, 6, op="cut")                  # Z screw
         P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle" if name == "wall_left" else "z", -BOX_T), TW + 2, op="cut")
         out.append(P)
     return out
@@ -272,7 +305,7 @@ def outline(name, grow=0.0):
 
 
 # The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 26 mm more machine
-POCKET = {"x": (-152.0, -62.0), "y": (-68.0, 67.0), "z": -217.5}
+POCKET = {"x": (-152.0, -62.0), "y": (-68.0, 67.0), "z": -217.7}
 
 
 def scan_pocket():
@@ -289,16 +322,36 @@ def motor_boxes():
         P, left = M.Part(f"motor_box_{name}", kind="machined", color="#8b7765"), name == "spindle"
         P.prism([0, 0, a], [1, 0, 0], [0, 1, 0], outline(name), b - a)
         P.prism([0, 0, a - 1 if left else a + BOX_T], [1, 0, 0], [0, 1, 0], outline(name, -BOX_T), b - a - BOX_T + 1, op="cut")
+        if not left:                                         # the belt leaves through the top and the slot in the face; a sheet around it keeps the sand out
+            P.prism([0, 0, Z[1] - 16.0], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 17, op="cut")
+            g = Polygon(concept.z_loop(5.0)).intersection(box(0, -171.9, 300, M.Y_FACE - S_BED - 0.1))
+            D = M.Part("belt_duct", kind="machined", color=INNER)
+            D.prism([0, 0, Z[1] - 15.8], [1, 0, 0], [0, 1, 0], list(g.exterior.coords)[:-1], 15.8)
+            D.prism([0, 0, Z[1] - 14.8], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 16, op="cut")
+            out.append(("belt_duct", D, None, "structure"))
         out.append((P.name, P, None, "structure"))
     return out
 
 
-def scene(pose, open_deg=0.0, hide=()):
+S_BED = 5.0
+
+
+def _end_plate(z):
+    """Flat green sheet over the right wall: closes the box of the Z motor and its belt."""
+    return body("end_cover", GREEN, [(profile(), (z, z + CAP_R))], [(quad((HF - 1, HF + TOE), (BOT - 1, 29.0)), (z - 1, z + CAP_R + 1))])
+
+
+def scene(pose, open_deg=0.0, hide=(), folded=False):
+    from . import display
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
           "swing_master": -8.0 + M.BEAM_D}[pose]
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
     for n, P, *_ in parts:
+        if n == "bed_sheet":
+            for (u0, u1), (z0b, z1b) in concept.BAY.values():
+                poly(P, quad((HB - 24, HB), (u0, u1)), (z0b, z1b), "cut")
+            P.prism([0, 0, Z[1] - 16.0], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 17, op="cut")
         if n == "bed_sheet":                                 # sand openings under the cable chain, in the dry strip behind the covers
             for z in SAND_Z:
                 P.cyl([SAND_X, M.Y_FACE - 8, z], [0, 1, 0], SAND_D, 10, op="cut")
@@ -316,7 +369,9 @@ def scene(pose, open_deg=0.0, hide=()):
         P.cyl([SAND_X, M.Y_FACE + 0.05, z], [0, 1, 0], SAND_D + 10, 3)
         strip.append((P.name, P, None, "enclosure"))
     P = M.Part("conduit", kind="bought", color="#7d868e")
-    P.cyl([*xy(ho, uo), Z[0] - TW], [0, 0, 1], dc - 0.2, Z[1] - Z[0] + 2 * TW)
+    b = concept.BAY                                             # three pieces: left end, between the bays, right end
+    for lo, hi in ((Z[0] - TW, b["control"][1][0]), (b["control"][1][1], b["power"][1][0]), (b["power"][1][1], Z[1] + TW)):
+        P.cyl([*xy(ho, uo), lo + 0.05], [0, 0, 1], dc - 0.2, hi - lo - 0.1)
     P.cyl([*xy(ho, uo), Z[0] - TW - 1], [0, 0, 1], dc - 4, Z[1] - Z[0] + 2 * TW + 2, op="cut")
     strip.append(("conduit", P, None, "enclosure"))
     P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 8 mm downhill to the left
@@ -349,7 +404,7 @@ def scene(pose, open_deg=0.0, hide=()):
         feet.append((P.name, P, None, "enclosure"))
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), cap("end_cover", (zr + GAP, zr + GAP + CAP_R), False), *front_controls(), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *seals(), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     return [p for p in parts if p[0] not in hide]
 
 
@@ -388,14 +443,15 @@ def cost():
     c.bends("tank", 5)
     c.laser("chip drawer", "S235_sheet", 2, (L + .1) * 0.33, 12.0, 90)
     c.bends("chip drawer", 6)
-    c.laser("end covers", "S235_sheet", 2, 2 * 0.25 + (CAP_L + CAP_R) * 1.65e-3, 9.0, 40, parts=2)
-    c.bends("end covers", 12)
+    c.laser("end covers, bay doors", "S235_sheet", 2, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
+    c.bends("end covers", 6)
     c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", 2, 0.31, 10.5, 46, parts=8)
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking", 35.0, "assumed"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
+                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("touch screen 15.6 inch, USD 166.99 with case for one (Waveshare, read)", 150.0, "exchange rate, duty and discount assumed"),
+                 ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
     return c
@@ -409,6 +465,7 @@ def sand():
         s = (b - a) / (1 if a == Z[0] or b == Z[1] else 2)
         lost += (1 if a == Z[0] or b == Z[1] else 2) * s**2 / 2 * math.tan(math.radians(35)) * 250 / 3
     v = area * (Z[1] - Z[0]) * 1e-6 - sum(Polygon(o).area * (b - a) for o, (a, b) in MOTOR_BOX.values()) * 1e-6
+    v -= sum((q[1] - q[0]) * (w[1] - w[0]) for q, w in concept.BAY.values()) * concept.BAY_D * 1e-6
     return v, lost * 1e-6, 1.5 * (v - lost * 1e-6)
 
 
@@ -430,11 +487,11 @@ def bounds(pose):
 
 
 FIT_IGNORE = concept.FIT_IGNORE + [("spindle_shaft", "spindle_tail"), ("z_screw", "wall_right"), ("spindle_motor", "pulley_motor"), ("spindle_motor", "spindle_belt"), ("spindle_motor", "motor_plate"), ("z_motor", "z_belt"), ("pulley_spindle", "spindle_tail"),
-                                   ("chain_arm", "cable_chain"), ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls")]
+                                   ("chain_arm", "cable_chain"), ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate",
-           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base")
+           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "belt_duct", "display_", "seal_tub", "seal_front")
 
 
 def check(pose):

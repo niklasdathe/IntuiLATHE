@@ -2,7 +2,7 @@
 # check: a key computed by intuilathe/scorecard.py, or "claim" = the concept must supply
 # a statement, a number and an evidence level (calculated | catalogue | sketch | open).
 # All numeric thresholds are PROVISIONAL (set by us; the owner has not fixed them).
-version: "0.3.1"   # 0.3.1: R06 names the real top speed, 3500 instead of 4000 rpm; threshold unchanged (issue 33). 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
+version: "0.4.0"   # 0.4.0: R10 to D40 x 200 as designed, new R20 to R23 from the owner on 2026-12-22 (half pallet, ready to go, sealed, touch screen). 0.3.1: R06 names the real top speed, 3500 instead of 4000 rpm; threshold unchanged (issue 33). 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
 date: "2026-12-22"
 requirements:
   - {id: R01, name: Radial stiffness at the tool, check: k_xx, min: 11.5, unit: N/um, mandatory: true, was: 25.0,
@@ -25,7 +25,7 @@ requirements:
   - {id: R09, name: Structure cost for one prototype, check: cost_1, max: 300.0, unit: EUR, mandatory: false,
      why: "Owner's working target", verify: "Quote"}
   - {id: R10, name: Turning envelope, check: claim, mandatory: true,
-     why: "D100 x 100 in the chuck, D40 x 160 with the centre, D100 swing over the saddle", verify: "CAD poses"}
+     why: "D100 x 100 in the chuck, D40 x 200 with the centre, D100 swing over the saddle", verify: "CAD poses"}
   - {id: R11, name: Eight indexed tools incl. drill and boring bar, check: claim, mandatory: true,
      why: "Rough, hard/finish, groove+part, OD thread, centre drill, drill, bore, ID thread", verify: "Swept volume check"}
   - {id: R12, name: IntuiSCAN on the Z saddle, check: claim, mandatory: true,
@@ -44,3 +44,11 @@ requirements:
      why: "Centre, reclamps within 10 um, parks clear of the turret and scanner", verify: "Reclamp test"}
   - {id: R19, name: Machined directions, check: sides, max: 1.0, unit: sides, mandatory: false,
      why: "Brief: fewest sides, one clamping", verify: "Operation table"}
+  - {id: R20, name: Packs on a half pallet, check: claim, mandatory: true,
+     why: "Owner, 2026-12-22: cheaper shipping; 800 x 600 mm with packaging", verify: "Trial packing"}
+  - {id: R21, name: Ready to go, check: claim, mandatory: true,
+     why: "Owner, 2026-12-22: assembly by the customer only where unavoidable; sand and coolant are filled at home", verify: "Unpacking trial with a new user"}
+  - {id: R22, name: Sealed enclosure, check: claim, mandatory: true,
+     why: "Owner, 2026-12-22: a seal all around, for coolant, chips and noise", verify: "Spray trial, sound reading"}
+  - {id: R23, name: Large touch screen, check: claim, mandatory: true,
+     why: "Owner, 2026-12-22: may sit on a swivel arm to keep the machine small", verify: "Usability trial"}

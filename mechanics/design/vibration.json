@@ -2,78 +2,78 @@
  "empty": {
   "modes_hz": [
    34.0,
-   52.6,
-   73.7,
-   121.5,
-   133.6,
-   146.1,
-   170.4,
-   228.7
+   52.1,
+   73.5,
+   119.4,
+   133.9,
+   146.4,
+   167.1,
+   230.9
   ],
-  "mass_kg": 104.0,
+  "mass_kg": 103.7,
   "good_gmm": 72.2,
   "balanced": {
-   "tool_um_max": 0.32,
-   "at_rpm": 2970.0,
-   "tool_um_at_mode": 0.238,
-   "headstock_mm_s_rms_max": 2.69,
-   "headstock_at_rpm": 2050.0
+   "tool_um_max": 0.36,
+   "at_rpm": 3500.0,
+   "tool_um_at_mode": 0.199,
+   "headstock_mm_s_rms_max": 2.71,
+   "headstock_at_rpm": 2040.0
   },
   "off-centre part": {
-   "tool_um_max": 1.69,
+   "tool_um_max": 1.96,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 1.596,
-   "headstock_mm_s_rms_max": 18.32,
-   "headstock_at_rpm": 2050.0
+   "tool_um_at_mode": 1.332,
+   "headstock_mm_s_rms_max": 18.44,
+   "headstock_at_rpm": 2040.0
   },
   "cutting_force": {
-   "amplification_max": 1.338,
+   "amplification_max": 1.334,
    "order": 3,
-   "at_rpm": 3330.0,
-   "static_um_per_N": 0.1232,
-   "tool_um": 7.42
+   "at_rpm": 3270.0,
+   "static_um_per_N": 0.1286,
+   "tool_um": 7.72
   }
  },
  "with sand": {
   "modes_hz": [
-   29.6,
-   42.3,
-   56.1,
-   88.1,
-   105.3,
-   114.9,
-   133.3,
-   212.5
+   30.3,
+   43.5,
+   58.3,
+   91.3,
+   109.4,
+   119.6,
+   132.9,
+   222.8
   ],
-  "mass_kg": 178.0,
+  "mass_kg": 163.7,
   "good_gmm": 72.2,
   "balanced": {
-   "tool_um_max": 0.45,
-   "at_rpm": 3480.0,
-   "tool_um_at_mode": 0.135,
-   "headstock_mm_s_rms_max": 1.74,
-   "headstock_at_rpm": 1780.0
+   "tool_um_max": 0.59,
+   "at_rpm": 3500.0,
+   "tool_um_at_mode": 0.129,
+   "headstock_mm_s_rms_max": 1.89,
+   "headstock_at_rpm": 1820.0
   },
   "off-centre part": {
-   "tool_um_max": 2.17,
-   "at_rpm": 3400.0,
-   "tool_um_at_mode": 0.896,
-   "headstock_mm_s_rms_max": 11.91,
-   "headstock_at_rpm": 1780.0
+   "tool_um_max": 2.84,
+   "at_rpm": 3500.0,
+   "tool_um_at_mode": 0.844,
+   "headstock_mm_s_rms_max": 12.92,
+   "headstock_at_rpm": 1820.0
   },
   "cutting_force": {
-   "amplification_max": 1.34,
+   "amplification_max": 1.378,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.1232,
-   "tool_um": 7.43
+   "static_um_per_N": 0.1286,
+   "tool_um": 7.97
   }
  },
  "sound": {
-  "loss_db": 23.7,
-  "power_dBA": 63.7,
-  "pressure_1m_cutting_dBA": 55.7,
-  "pressure_1m_idle_dBA": 45.8,
+  "loss_db": 28.3,
+  "power_dBA": 59.4,
+  "pressure_1m_cutting_dBA": 51.4,
+  "pressure_1m_idle_dBA": 43.0,
   "lid_open_1m_cutting_dBA": 74.4,
   "evidence": "sources assumed, +-10 dB"
  }

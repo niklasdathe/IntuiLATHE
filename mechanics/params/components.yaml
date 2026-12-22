@@ -17,7 +17,7 @@ spindle: {shaft_d: 50, bore_d: 26, front_z: -35, rear_z: -135, housing_d: 110, m
           tag: "assumed cartridge, 32010 X, 100 mm span. z relative to the nose flange face"}
 spindle_drive:   # A6M100-1500H2A1-M17, data sheet and drawing A5981 (sent by the owner 2026-12-22); limits shared with IntuiCAM
   {rated_nm: 4.78, rated_rpm: 3000, max_rpm: 6000, back_emf_v_krpm: 38.85, supply_v: 220, rated_a: 8.80, resistance: 0.403, inertia_kgm2: 2.51e-4, mass: 4.30, radial_n: 686,
-   teeth: [30, 45], pitch: 5, efficiency: 0.95, spindle_rpm: 3500, tag: "read; efficiency and constant power above rated speed assumed, no torque curve published; peak torque not used"}
+   teeth: [30, 45], pitch: 5, efficiency: 0.95, seal_derating: 0.9, spindle_rpm: 3500, tag: "read; efficiency and constant power above rated speed assumed, no torque curve published; peak torque not used; 10 % less for the oil seal: A6-RS manual 10.6 (read by the motor thread)"}
 chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
         tag: "D, register, PCD, rpm, mass read (Paulimot 4031, Warco); l and jaws assumed"}
 turret: {stations: 8, disc_d: 190, disc_t: 32, body: [110, 110, 120], tip_r: 115, mass: 14.0, holder: [12, 12, 22],

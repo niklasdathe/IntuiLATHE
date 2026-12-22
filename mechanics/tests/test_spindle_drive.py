@@ -7,10 +7,11 @@ from design import spindle_drive as S
 
 
 def test_power_and_speed_limits():
-    # Reference: P = torque x angular speed; data sheet A6M100-1500H2A1-M17: 1500 W, 3000 rpm rated, 6000 max, 38.85 V/krpm, 220 V, 686 N on the shaft
+    # Reference: P = torque x angular speed; data sheet A6M100-1500H2A1-M17: 1500 W, 3000 rpm rated, 6000 max, 38.85 V/krpm, 220 V, 686 N on the shaft;
+    # A6-RS drive manual 10.6: 10 % less with an oil seal
     w = 2 * math.pi / 60
-    assert float(S.torque(2000)) * 2000 * w == pytest.approx(0.95 * 1500, rel=0.01)
-    assert float(S.torque(3500)) * 3500 * w == pytest.approx(0.95 * 1500, rel=0.01)
+    assert float(S.torque(2000)) * 2000 * w == pytest.approx(0.95 * 0.9 * 1500, rel=0.01)
+    assert float(S.torque(3500)) * 3500 * w == pytest.approx(0.95 * 0.9 * 1500, rel=0.01)
     assert 3500 * S.RATIO < 6000 and S.back_emf(3500) < 220
     assert S.belt_force()[1] < 686
 
@@ -25,7 +26,7 @@ def test_depth_uses_the_whole_torque():
     # Reference: Fc = 2 M / d
     from intuilathe.forces import kienzle_fc
     ap = S.depth(1500, 0.22, 60, 180, 0.15)
-    assert kienzle_fc(1500, 0.22, ap, 0.15) * 60 / 2000 == pytest.approx(6.81, abs=0.01)
+    assert kienzle_fc(1500, 0.22, ap, 0.15) * 60 / 2000 == pytest.approx(6.13, abs=0.01)
 
 
 def test_cooling_air():

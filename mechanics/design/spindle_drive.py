@@ -17,9 +17,9 @@ RATIO = D["teeth"][1] / D["teeth"][0]
 
 
 def torque(rpm):
-    """Continuous torque at the spindle, Nm: rated up to rated speed, then constant power (assumed)."""
+    """Continuous torque at the spindle, Nm: rated less 10 % for the oil seal (A6-RS manual, 10.6), above rated speed constant power (assumed)."""
     n = np.asarray(rpm, float) * RATIO
-    return D["efficiency"] * RATIO * D["rated_nm"] * np.minimum(1.0, D["rated_rpm"] / np.maximum(n, 1.0))
+    return D["efficiency"] * D["seal_derating"] * RATIO * D["rated_nm"] * np.minimum(1.0, D["rated_rpm"] / np.maximum(n, 1.0))
 
 
 def back_emf(rpm):
@@ -91,7 +91,7 @@ def main():
     ax[0].set(ylim=(0, 8), xlim=(0, 3600))
     ax[0].set_xlabel("Spindle speed, rpm", color=INK)
     ax[0].set_title("Torque the motor holds all day at the spindle, Nm", color=INK, loc="left")
-    ax[0].annotate("above 2000 rpm: constant 1.43 kW (assumed)", (2600, float(torque(2600))), (1500, 7.4), color=INK, arrowprops={"arrowstyle": "-", "color": MUTED})
+    ax[0].annotate("above 2000 rpm: constant 1.28 kW (assumed)", (2600, float(torque(2600))), (1500, 7.4), color=INK, arrowprops={"arrowstyle": "-", "color": MUTED})
     d = np.linspace(10, 100, 181)
     for (name, k, m, vc, f), col in zip(JOBS, ("#2a78d6", "#1baf7a", "#eb6834")):
         y = [depth(k, m, q, vc, f) for q in d]
