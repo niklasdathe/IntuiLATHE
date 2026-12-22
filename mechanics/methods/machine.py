@@ -54,6 +54,9 @@ TS_Z, TS_HW = (400.0, 500.0), 36.0    # tailstock parked
 RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
 X_BACK = 75.0                         # tool tip radius when the turret is out of the way
+Z_END = 0.0                           # the Z bearing and everything beyond moves by this
+TS_WORK, TS_TOOL = (285.0, 385.0), 230.0      # tailstock and tool plane with the longest work
+WORK_L = 160.0
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
 globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
 FACE_BREAKS = sorted({FACE_X[0], -HS_X, HS_X, *(x + d for x in ZR_X for d in (-10, 10)), ZS_X - 25, ZS_X + 25, FACE_X[1]})
@@ -101,7 +104,7 @@ def patches():
     for i, x in enumerate(ZR_X):
         for j, dz in enumerate(ZB_DZ):
             p[f"seat{i}{j}"] = ((x, Y_FACE, Z0 + dz), on(((x - 10, x + 10),), Z0 + dz - 40, Z0 + dz + 40))
-    p["z_bearing"] = ((ZS_X, Y_FACE, 517), on(((ZS_X - 25, ZS_X + 25),), 490, 540))
+    p["z_bearing"] = ((ZS_X, Y_FACE, 517 + Z_END), on(((ZS_X - 25, ZS_X + 25),), 490 + Z_END, 540 + Z_END))
     return p
 
 
@@ -164,7 +167,7 @@ def model(bed: Bed, z_from_jaws=40.0):
     tip = add_turret(m, "cs", tuple(pt))
     m.mass(far, 2.0, at=(XR_X[1] + 40, Y_XB - 10, z0 + XS_DZ))                    # X motor
     m.mass(f"s{xs[0]:g}_{zs[0]:g}", params("components")["scanner"]["mass"] + 1.0, at=(40, 60, z0 - BEAM_D - 60))     # scanner and bridge
-    m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + 20, 590))                         # Z motor
+    m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + 20, 590 + Z_END))                         # Z motor
     m.mass("z_bearing", 4.0, at=(0, -70, 440))                                    # tailstock
     return m, tip, work, pt
 
@@ -224,10 +227,10 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 
 def moving_parts(pose):
     """Everything except the bed."""
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": 230.0, "chuck": 86.0}[pose]
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "chuck": 86.0}[pose]
     xt = {"cut": 20.0, "bore": -27.0, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
-    tsz = (285.0, 385.0) if pose == "tailstock" else TS_Z
+    tsz = TS_WORK if pose == "tailstock" else TS_Z
     out = []
     hs = Part("headstock", kind="machined", color=GREEN)
     o, h = HS_X + HS_TS / 2, HS_T / 2
@@ -241,7 +244,7 @@ def moving_parts(pose):
     ca.cyl([0, 0, -148], [0, 0, 1], 110, 128)
     ca.cyl([0, 0, -150], [0, 0, 1], 60.2, 132, op="cut")
     out.append(("cartridge", ca, None, "headstock"))
-    out += S.spindle_parts(work=(40, 160) if pose != "bore" else (90, 30))
+    out += S.spindle_parts(work=(40, WORK_L) if pose != "bore" else (90, 30))
     if pose == "bore":
         out[-1][1].cyl([0, 0, 72], [0, 0, 1], 40, 60, op="cut")       # ring blank, D40 already open
     ld = Part("master_land", kind="bought", color="#ffcc00")

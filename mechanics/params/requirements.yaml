@@ -2,7 +2,7 @@
 # check: a key computed by intuilathe/scorecard.py, or "claim" = the concept must supply
 # a statement, a number and an evidence level (calculated | catalogue | sketch | open).
 # All numeric thresholds are PROVISIONAL (set by us; the owner has not fixed them).
-version: "0.3.0"   # 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
+version: "0.3.1"   # 0.3.1: R06 names the real top speed, 3500 instead of 4000 rpm; threshold unchanged (issue 33). 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
 date: "2026-12-22"
 requirements:
   - {id: R01, name: Radial stiffness at the tool, check: k_xx, min: 11.5, unit: N/um, mandatory: true, was: 25.0,
@@ -17,7 +17,7 @@ requirements:
   - {id: R05, name: Chatter-free roughing depth, check: b_lim, min: 0.6, unit: mm, mandatory: true,
      why: "Mild-steel roughing in passes of ap 0.5 at f 0.15; Tlusty limit with assumed damping", verify: "Tap test, then cutting trial"}
   - {id: R06, name: First mode that moves tool against work, check: f1_cut, min: 70.0, unit: Hz, mandatory: true,
-     why: "Above spindle rotation at 4000 rpm (66.7 Hz). Counted when a mode carries at least 5 % of the static flexibility in any axis; rocking on the feet does not cut into the part", verify: "Tap test"}
+     why: "Above spindle rotation at 3500 rpm (58.3 Hz), the limit of the chuck and of the motor with its belt. Counted when a mode carries at least 5 % of the static flexibility in any axis; rocking on the feet does not cut into the part", verify: "Tap test"}
   - {id: R07, name: Empty shipped mass of the structure, check: mass_structure, max: 45.0, unit: kg, mandatory: true,
      why: "Whole machine must ship on a pallet, structure lifted by two people (25 kg each, less with tooling)", verify: "Scale"}
   - {id: R08, name: Structure cost at batch 100, check: cost_100, max: 235.0, unit: EUR, mandatory: false, was: 150.0,

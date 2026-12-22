@@ -38,3 +38,11 @@ def test_ridge_splits_the_flow():
     s[0], s[-1] = 1, 2
     L = drains_to(H, s)
     assert (L[:15] == 1).all() and (L[16:] == 2).all()
+
+
+def test_a_drain_inside_a_basin_empties_it():
+    # Reference: communicating vessels: with an open drain in the floor nothing stands above it, whatever the height of the rim
+    H = np.full((30, 40), 10.0)
+    H[5:25, 5:35] = 4.0
+    H[14, 20] = -np.inf
+    assert pools(H).max() == 0

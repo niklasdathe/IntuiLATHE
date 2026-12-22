@@ -1,0 +1,121 @@
+{
+ "total_100": 3853,
+ "double_counted": 390,
+ "lines": [
+  [
+   "scanner",
+   530,
+   "assumed"
+  ],
+  [
+   "lid, tub, modules, controls",
+   435,
+   "calculated"
+  ],
+  [
+   "turret 8",
+   420,
+   "assumed"
+  ],
+  [
+   "body: sheet, plates, headstock",
+   402,
+   "calculated"
+  ],
+  [
+   "saddle, covers, bridge, other slide parts",
+   272,
+   "calculated"
+  ],
+  [
+   "tool holders and inserts",
+   260,
+   "assumed"
+  ],
+  [
+   "spindle servo 1k5",
+   240,
+   "assumed"
+  ],
+  [
+   "axis servos 2x400",
+   200,
+   "read"
+  ],
+  [
+   "spindle shaft housing",
+   140,
+   "assumed"
+  ],
+  [
+   "controller drives psu",
+   130,
+   "assumed"
+  ],
+  [
+   "cabinet wiring safety",
+   110,
+   "assumed"
+  ],
+  [
+   "tailstock quill centre",
+   95,
+   "assumed"
+  ],
+  [
+   "rails z 20 600 4blocks",
+   75,
+   "assumed"
+  ],
+  [
+   "screws supports",
+   75,
+   "assumed"
+  ],
+  [
+   "z scale 1um",
+   70,
+   "assumed"
+  ],
+  [
+   "spindle bearings",
+   68,
+   "read"
+  ],
+  [
+   "mist filter fan",
+   60,
+   "assumed"
+  ],
+  [
+   "collet er40 flange",
+   58,
+   "read"
+  ],
+  [
+   "rails x 15 300 4blocks",
+   50,
+   "assumed"
+  ],
+  [
+   "chuck 100",
+   48,
+   "read"
+  ],
+  [
+   "coolant pump tank filter",
+   45,
+   "assumed"
+  ],
+  [
+   "spindle belt drive",
+   35,
+   "assumed"
+  ],
+  [
+   "spindle encoder",
+   35,
+   "assumed"
+  ]
+ ]
+}

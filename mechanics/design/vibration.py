@@ -17,17 +17,19 @@ from intuilathe.params import ROOT, load
 from . import concept as C
 
 ZETA = 0.03                                   # modal damping, assumed as in the chatter screen
-SAND_KG = 87.0                                # design.enclosure sand()
+SAND_KG = 74.0                                # design.enclosure sand()
 RPM = np.arange(200, 3501, 10.0)              # chuck limit 3500, components.yaml
 PART_KG = 1.0                                 # D40 x 100 steel
 G_CHUCK = 6.3                                 # balance grade, e x omega in mm/s (ISO 21940-11), at the highest speed
 BAD_GMM = 500.0                               # an off-centre part: 1 kg, 0.5 mm (assumed)
-MOTOR = {"kg": 1.5, "at": (0.0, -92.0, -300.0)}        # rotor of the spindle motor with pulley, belt 1:1 (assumed)
+MOTOR = {"kg": 1.5, "at": (*C.MOTOR_XY, -215.0)}       # rotor of the spindle motor with pulley (assumed), turns faster than the spindle by RATIO
+RATIO = load("components")["spindle_drive"]["teeth"][1] / load("components")["spindle_drive"]["teeth"][0]
 FP, VARY = 150.0, 0.3                         # hard finishing force on the radius, N, and its variation (requirement R01)
 
 
 def model(sand: bool):
     m, tool, work, pt = C.Glued().build_model()
+    m.mass("cg", load("components")["spindle_drive"]["mass"], at=(*C.MOTOR_XY, -110.0))
     if sand:
         q = np.array([C.Q.A, C.Q.B, C.Q.C, C.Q.D], float).mean(axis=0)
         z = sum(C.M.BED_Z) / 2
@@ -62,15 +64,15 @@ def run(sand):
     rx = _pair(m, tool, work, pt, (1, 0, 0))
     body = [m.point_vector("cart_f", (0, 0, 0), e) for e in np.eye(3)]
     good = permissible(load("components")["chuck"]["mass"] + PART_KG, RPM[-1])
-    motor = permissible(MOTOR["kg"], RPM[-1])
+    motor = permissible(MOTOR["kg"], RPM[-1] * RATIO)
     mx, my = (m.point_vector("cg", MOTOR["at"], e) for e in ((1, 0, 0), (0, 1, 0)))
     r = {"modes_hz": fn[:8].round(1).tolist(), "mass_kg": round(m.total_mass_kg(), 1), "good_gmm": round(good, 1)}
     curves = {}
     for name, gmm in (("balanced", good), ("off-centre part", BAD_GMM)):
-        F, Fm = unbalance_force(gmm, RPM), unbalance_force(motor, RPM)
-        # rotating force: x and y a quarter turn apart; motor in its worst phase
+        F, Fm = unbalance_force(gmm, RPM), unbalance_force(motor, RPM * RATIO)
+        # rotating force: x and y a quarter turn apart; the motor turns at another speed, so its peaks simply add in the worst moment
         spin = lambda o: abs(response(fn, V, o, fx, f1) - 1j * response(fn, V, o, fy, f1)) * F + \
-            abs(response(fn, V, o, mx, f1) - 1j * response(fn, V, o, my, f1)) * Fm
+            abs(response(fn, V, o, mx, f1 * RATIO) - 1j * response(fn, V, o, my, f1 * RATIO)) * Fm
         tip = spin(rx) * 1e3
         v = np.sqrt(sum(spin(o) ** 2 for o in body)) * 2 * np.pi * f1 / math.sqrt(2)
         curves[name] = tip

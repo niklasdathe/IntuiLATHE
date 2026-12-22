@@ -55,7 +55,7 @@ def move(m, joints, own, f):
     return splu(K.tocsc()).solve(f.ravel()).reshape(-1, 6)
 
 
-def rail_lines(m, own, u, zs=np.linspace(35, 515, 17)):
+def rail_lines(m, own, u, zs=np.linspace(M.ZR_Z[0] + 10, M.ZR_Z[1] - 10, 18)):
     """X and Y movement along both Z rails, um, without the rigid motion of the whole bed face."""
     rows = []
     for x in M.ZR_X:

@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VIEWS = {"closed": {}, "open": {"open_deg": 78.0}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
                                "wall_right", "bellows", "x_bellows", "x_lip", "x_lip_up", "turret_disc", "turret_body", "tool_1", "tool_2", "tool_3", "tool_4", "tool_5", "tool_6",
                                "tool_7", "tool_8", "ts_sole", "ts_column", "ts_head", "ts_quill", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
-                               "cable_chain", "chain_arm", "turret_foot", "steel_line", "plinth1", "hinge_rail", "back_strip")},
-         "drive": {"hide": ("drive_cover", "name_plate", "steel_line", "plinth0")}}
+                               "cable_chain", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip")},
+         "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
 CAMS = {"closed": ((-1.05, -2.55, 1.05), (0.09, 0.02, 0.215), 62), "open": ((0.45, -2.75, 1.45), (0.09, 0.02, 0.37), 50), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
@@ -26,7 +26,12 @@ def export(view):
     OUT.mkdir(exist_ok=True)
     parts = E.scene("cut", **VIEWS[view])
     run_script(scene_cmds(parts, 45.0), str(OUT / f"photo_{view}_cad.json"), outs=[str(OUT / f"photo_{view}.obj")], extra=("--chord", "0.05", "--flat-faces", "compact"))
-    (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18, "dial_z": E.Z[1] + E.TW + E.CAP_R / 2}))
+    h, (u0, u1), (z0, z1) = E.HF - 1.8, E.PLATE["u"], E.PLATE["z"]
+    foot, head = E.turned([(h, u0), (h, u1)], VIEWS[view].get("open_deg", 0.0))
+    rise = E.Q.BENCH / E.R2                                              # bench frame -> picture frame
+    plate = {"z": (z0 + z1) / 2, "foot": (foot[0], foot[1] + rise), "head": (head[0], head[1] + rise)}
+    (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18, "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2,
+                                                        "plate": plate, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
 
 
 PAINT = ("lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
@@ -82,26 +87,24 @@ def picture(view, samples=96, scale=100):
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(28))
         o.select_set(False)
 
-    def words(text, at, size, color):
+    def words(text, at, size, color, tilt):
         c = bpy.data.curves.new(text, "FONT")
         c.body, c.size, c.align_x, c.align_y, c.extrude = text, size, "CENTER", "CENTER", 0.0003
         c.space_character = 1.15
         o = bpy.data.objects.new(text, c)
-        o.location, o.rotation_euler = at, (math.radians(45), 0, 0)
+        o.location, o.rotation_euler = at, (tilt, 0, 0)
         m, _ = material(text, color, Roughness=0.4)
         c.materials.append(m)
         bpy.context.collection.objects.link(o)
     z0 = info["bench"] / 1000
     if view in ("closed", "open"):
-        # plate centre: machine x 129 and 1.8 mm above the slope
-        X, Y = 0.129, 0.1043
-        k = math.sqrt(0.5)
-        for text, dx, size in (("INTUI", 0.008, 0.026), ("DREHMASCHINE", -0.0135, 0.0085)):
-            words(text, (-0.3675, (X + dx) * k - Y * k, (X + dx) * k + Y * k), size, (0.01, 0.01, 0.01, 1))
+        (h0, v0), (h1, v1) = info["plate"]["foot"], info["plate"]["head"]
+        for text, at, size in (("INTUI", 0.64, 0.024), ("DREHMASCHINE", 0.2, 0.0085)):          # at: share of the plate height
+            words(text, (info["plate"]["z"] / 1000, (h0 + at * (h1 - h0)) / 1000, (v0 + at * (v1 - v0)) / 1000), size, (0.01, 0.01, 0.01, 1), math.atan2(v1 - v0, h1 - h0))
 
     # scale and needle of the load dial, mm in the plane of the slope: a along z, b up the slope
     bpy.context.view_layer.update()
-    k, X, Y, Z = math.sqrt(0.5), 0.048, 0.1077, info["dial_z"] / 1000
+    k, X, Y, Z = math.sqrt(0.5), 0.048, info["slope_y"] / 1000 + 0.0052, info["dial_z"] / 1000
     for i in range(11 if view != "mounts" else 0):
         a = math.radians(225 - 27 * i)
         for r0, r1, wd in ((0.021, 0.027, 0.0012),) + (((0.0, 0.022, 0.0016),) if i == 2 else ()):

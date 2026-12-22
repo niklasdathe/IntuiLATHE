@@ -13,30 +13,34 @@ import math
 import sys
 
 import numpy as np
+from shapely.geometry import Point, Polygon
 
 from intuilathe.cost import Cost
 from intuilathe.params import ROOT
 
 from . import concept
+from .concept import BOX_T, MOTOR_BOX, MOTOR_XY
 
 M, Q = concept.M, concept.Q
 R2 = math.sqrt(2)
 T, TW = 1.5, 3.0                              # covers; side walls
 Z = M.BED_Z                                   # inside of the side walls
-HF, HB = -195.0, 346.8                        # front and back of the profile
+HF, HB = -181.0, 336.6                        # front and back of the profile
 TOP, SLOPE = 498.0, 425.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed
 SILL = 118.0                                  # lower edge of the lid, upper edge of the tub front
-CAP_L, CAP_R = 205.0, 112.0                    # depth of the end modules
+CAP_L, CAP_R = 92.0, 45.0                    # depth of the end modules
+PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
+GAP, HEM = 4.0, 12.0                          # one shadow gap between all outer panels; edges folded back, so the sheet looks solid
+TOE = 18.0                                    # the plinth stands back, the body seems to float
 R, BOT = 30.0, -4.7                          # outer corner radius and lower edge of the profile
-TUB = {"h": (HF + 1.0, 38.0), "u": (3.0, 62.0), "z": (Z[0] + 4, Z[1] - 4)}      # settling tank
+TUB = {"h": (HF + 21.0, 38.0), "u": (3.0, 62.0), "z": (Z[0] + 4, Z[1] - 4)}      # settling tank
 DRAWER_U, BACK = (66.0, 114.0), 98.0          # chip drawer on the tank, low rear wall under the chute
-LEVEL, WEIR, WEIR_Z = 45.0, 47.0, 430.0       # coolant depth in the tank; the weir keeps settled fines out of the clean end
-CHUTE = ((42.2, 113.0), (18.0, 101.0))
-BELT = {"x": (-45.0, 45.0), "y": (M.Y_FACE, 45.0), "z": (Z[0], -152.0)}         # belt tunnel, open to the drive module only
-MOTOR_XY = (0.0, -92.0)                       # spindle motor under the spindle, 80 mm flange (assumed)
-CHAIN = {"h": (311.5, 336.5), "u": (416.0, 488.0)}                              # cable chain, 25 wide, bend radius 28
-SAND_X, SAND_D, SAND_Z = 285.0, 36.0, (-200.0, -83.0, 40.0, 190.0, 340.0, 480.0)
-CONDUIT = (304.0, 322.0, 32.0)                # h, u, diameter: cables from end to end through the sand
+LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank; the weir keeps settled fines out of the clean end
+CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
+PULLEY = (47.7, 71.6)                         # 30 and 45 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
+CHAIN = {"h": (299.0, 324.0), "u": (416.0, 488.0)}                              # cable chain, 25 wide, bend radius 28
+SAND_X, SAND_D, SAND_Z = 285.0, 36.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)
+CONDUIT = (305.0, 200.0, 32.0)                # h, u, diameter: cables from end to end through the sand
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
 POSES = ("cut", "chuck", "bore", "scan", "master", "tailstock", "swing", "swing_master")
@@ -119,8 +123,8 @@ def handle(name, u, length, deg=0.0):
 
 
 def front_controls():
-    """On the slope of the end cap, square to it: hand wheel, load dial, emergency stop. On the drive module: name plate."""
-    y, z = (SLOPE + Q.BENCH / R2) / R2, Z[1] + TW + CAP_R / 2
+    """On the slope of the left module, square to it: hand wheel, load dial, emergency stop."""
+    y, z = (SLOPE + Q.BENCH / R2) / R2, Z[0] - TW - GAP - CAP_L / 2
     disc = lambda P, x, d, a, b, op="join": P.cyl([x, y + a, z], [0, 1, 0], d, b - a, op=op)
     W, K, D, F, N = (M.Part(n, kind="bought", color=c) for n, c in (("hand_wheel", STEEL), ("wheel_knob", BLACK), ("dial_ring", STEEL), ("dial_face", "#f4f1e6"), ("stop_button", "#c8202a")))
     x = -60.0
@@ -130,10 +134,16 @@ def front_controls():
     x = 48.0
     disc(D, x, 72, 0.01, 9), disc(D, x, 62, 4, 10, "cut"), disc(F, x, 61.8, 4, 5)
     disc(N, 130.0, 38, 9, 20), disc(N, 130.0, 24, 0.01, 10)
-    P = M.Part("name_plate", kind="bought", color=STEEL)
-    zc = Z[0] - TW - CAP_L / 2
-    P.box([106, y + 0.01, zc - 62], [152, y + 1.6, zc + 62])
-    return [(q.name, q, None, "enclosure") for q in (W, K, D, F, N, P)]
+    return [(q.name, q, None, "enclosure") for q in (W, K, D, F, N)]
+
+
+def round_hole(P, ends, z, r):
+    """Cut with rounded corners through a sheet; ends: two points (h, u) on the sheet, across z."""
+    a, b = (np.array([*xy(*q), 0.0]) for q in ends)
+    e = (b - a) / np.linalg.norm(b - a)
+    n = np.cross(e, [0, 0, 1.0])
+    L = np.linalg.norm(b - a)
+    P.prism([*(a - 15 * n)], [*e], [0, 0, 1], rounded([(0, z[0]), (L, z[0]), (L, z[1]), (0, z[1])], [r] * 4), 30.0, op="cut")
 
 
 def lid(deg=0.0):
@@ -145,66 +155,72 @@ def lid(deg=0.0):
                                  (q[0] + n[0] * t1, q[1] + n[1] * t1), (p[0] + n[0] * t1, p[1] + n[1] * t1)]
     w = (Z[0] + 60, Z[1] - 60)
     k = 14 / R2
-    L = body("lid", GREEN, [(turned(ring, deg), z)], [(turned(band((a[0] + k, a[1] + k), (b[0] - k, b[1] - k), -4, 4), deg), (w[0] + 14, w[1] - 14))])
+    L = body("lid", GREEN, [(turned(ring, deg), z)])
+    round_hole(L[1], turned([(a[0] + k, a[1] + k), (b[0] - k, b[1] - k)], deg), (w[0] + 14, w[1] - 14), 20.0)
     G = body("window", GLASS, [(turned(band(a, b, -T - 6, -T), deg), w)], opacity=0.35)
-    F = body("window_frame", BLACK, [(turned(band((a[0] - 8 / R2, a[1] - 8 / R2), (b[0] + 8 / R2, b[1] + 8 / R2), 0, 3), deg), (w[0] - 8, w[1] + 8))],
-             [(turned(band((a[0] + k, a[1] + k), (b[0] - k, b[1] - k), -4, 9), deg), (w[0] + 14, w[1] - 14))])
-    return [L, G, F, *handle("lid", SILL + 38, 300.0, deg)]
+    # black border printed on the pane: hides tape and clamp strips, the pane presses outwards against the sheet
+    F = body("window_frame", BLACK, [(turned(band(a, b, -T - 6.6, -T - 6.01), deg), w)])
+    round_hole(F[1], turned([(a[0] + 2 * k, a[1] + 2 * k), (b[0] - 2 * k, b[1] - 2 * k)], deg), (w[0] + 28, w[1] - 28), 14.0)
+    N = body("name_plate", STEEL, [(turned(quad((HF - 1.6, HF - 0.01), PLATE["u"]), deg), PLATE["z"])])
+    return [L, G, F, N, *handle("lid", SILL + 36, 300.0, deg)]
 
 
 def tub():
     h, u, z = TUB["h"], TUB["u"], TUB["z"]
     f = (HF - T, HF)
     wide = (Z[0] - TW, Z[1] + TW)
-    tank = body("tank", METAL, [(quad(h, (u[0], u[0] + T)), z), *[(quad(q, u), z) for q in ((h[0], h[0] + T), (h[1] - T, h[1]))],
-                                *[(quad(h, u), (a, a + T)) for a in (z[0], z[1] - T)], (quad(h, (u[0], u[0] + WEIR)), (WEIR_Z, WEIR_Z + T))])
+    tank = body("tank", METAL, [(quad(h, u), z)], [(quad((h[0] + T, h[1] - T), (u[0] + T, u[1] + 1)), (z[0] + T, z[1] - T))])
+    poly(tank[1], quad((h[0] + T / 2, h[1] - T / 2), (u[0] + T / 2, u[0] + WEIR)), (WEIR_Z, WEIR_Z + T))
     a, b = DRAWER_U
     slots = [(quad((x, x + 60), (a - 1, a + T + 1)), (q, q + 3)) for q in np.arange(z[0] + 20, WEIR_Z - 20, 24.0) for x in (-180.0, -105.0, -30.0)]
     dr = body("chip_drawer", METAL, [(quad(h, (a, a + T)), z), (quad((h[1] - T, h[1]), (a, BACK)), z), (quad((h[0], h[0] + T), (a, b)), z),
                                      *[(quad(h, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
-    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - 6)), wide)])
-    plinth = body("tub_plinth", BLACK, [(quad(f, (u[0] - 4, 29.0)), wide)])
-    pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (450, 500))])
-    filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (445, 520))])
-    return [tank, dr, front, plinth, *handle("tub", 72.0, 180.0), pump, filt]
+    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), (quad((HF - T / 2, HF + HEM), (SILL - GAP - T, SILL - GAP)), wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), wide)])
+    plinth = body("tub_plinth", BLACK, [(quad((HF + TOE, HF + TOE + T), (u[0] - 4, 29.99)), wide)])
+    pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (Z[1] - 95, Z[1] - 45))])
+    filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 100, Z[1] - 25))])
+    return [tank, dr, front, plinth, *handle("tub", 72.0, 300.0), pump, filt]
 
 
 HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
 
 
-def drive(open_cover=False):
-    """Dry module on the left wall: spindle motor and belt, bar tube, electronics."""
+def drive():
+    """Left module, dry: belt of the spindle, bar tube, electronics flat on the wall. The motor sits in its box in the bed."""
     z0 = Z[0] - TW
     out = []
-    P = M.Part("belt_tunnel", kind="machined", color=INNER)
-    (xa, xb), (ya, yb), (za, zb) = BELT["x"], BELT["y"], BELT["z"]
-    P.box([xa, ya, za], [xb, yb, zb])
-    # as wide as the headstock on the uphill side, or water ponds behind the headstock; the top sheds away from the tunnel
-    P.prism([0, 0, za], [1, 0, 0], [0, 1, 0], [(xb - 1, ya), (HS, ya), (HS, -32), (xb - 1, -1)], M.HS_Z[0] - M.HS_T / 2 - za)
-    P.cyl([0, 0, zb], [0, 0, 1], 111, 20, op="cut")
-    P.box([xa + T, ya + T, za - 1], [xb - T, yb - T, zb - T], op="cut")
-    P.cyl([0, 0, zb - 14], [0, 0, 1], 84, 20, op="cut")
-    out.append(("belt_tunnel", P, None, "enclosure"))
-    P = M.Part("tunnel_seal", kind="bought", color=BLACK)            # foam ring between tunnel and spindle housing
-    P.cyl([0, 0, zb], [0, 0, 1], 110, 2)
-    P.cyl([0, 0, zb - 1], [0, 0, 1], 96, 4, op="cut")
-    out.append(("tunnel_seal", P, None, "enclosure"))
-    for name, d, a, b, color, at in (("spindle_tail", 45, -250, -183, "#b8bec5", (0, 0)), ("pulley_spindle", 72, -245, -215, "#444c53", (0, 0)),
-                                     ("pulley_motor", 48, -245, -215, "#444c53", MOTOR_XY), ("bar_tube", 34, z0 - CAP_L, -252, "#b8bec5", (0, 0))):
+    P = M.Part("spindle_collar", kind="machined", color=INNER)       # closes the gap between side wall and headstock around the spindle
+    P.cyl([0, 0, Z[0]], [0, 0, 1], 114, M.HS_Z[0] - M.HS_T / 2 - 0.2 - Z[0])
+    x = M.HS_X + M.HS_TS / 2                                         # and roofs the pit behind the headstock: from its side wall tangent to the ring
+    P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], [(55.3, 13.7), (x, -60.0), (x, M.Y_FACE), (x - T, M.Y_FACE), (x - T, -60.4), (53.7, 13.7)], M.HS_Z[0] - M.HS_T / 2 - 0.2 - Z[0])
+    P.cyl([0, 0, Z[0] - 1], [0, 0, 1], 110.4, 60, op="cut")
+    out.append(("spindle_collar", P, None, "enclosure"))
+    (mx, my), (d1, d2) = MOTOR_XY, PULLEY
+    for name, d, bore, a, b, color, at in (("spindle_tail", 45, 27, z0 - 42, -183, "#b8bec5", (0, 0)), ("pulley_spindle", d2, 45.2, z0 - 32, z0 - 12, "#444c53", (0, 0)),
+                                           ("pulley_motor", d1, 24.2, z0 - 32, z0 - 12, "#444c53", MOTOR_XY), ("bar_tube", 34, 30, z0 - GAP - CAP_L, z0 - 44, "#b8bec5", (0, 0))):
         P = M.Part(name, kind="bought", color=color)
         P.cyl([*at, a], [0, 0, 1], d, b - a)
-        if name in ("spindle_tail", "bar_tube", "pulley_spindle"):
-            P.cyl([*at, a - 1], [0, 0, 1], {"spindle_tail": 27, "bar_tube": 30, "pulley_spindle": 45.2}[name], b - a + 2, op="cut")
+        P.cyl([*at, a - 1], [0, 0, 1], bore, b - a + 2, op="cut")
         out.append((name, P, None, "drive"))
-    (mx, my) = MOTOR_XY
-    P = M.Part("spindle_motor", kind="bought", color="#1f2327")
-    P.box([mx - 40, my - 40, z0 - 175], [mx + 40, my + 40, z0])
-    P.cyl([mx, my, z0 - 1], [0, 0, 1], 19, 50)
+    P = M.Part("spindle_belt", kind="bought", color=BLACK)           # loop of 2.5 mm around both pulleys
+    for op, t, e in (("join", 2.6, 0), ("cut", 0.1, 1)):
+        loop = Point(0, 0).buffer(d2 / 2 + t, 24).union(Point(mx, my).buffer(d1 / 2 + t, 24)).convex_hull
+        P.prism([0, 0, z0 - 30 - e], [1, 0, 0], [0, 1, 0], list(loop.exterior.coords)[:-1], 15 + 2 * e, op=op)
+    out.append(("spindle_belt", P, None, "drive"))
+    P = M.Part("spindle_motor", kind="bought", color="#1f2327")      # A6M100-1500H2A1-M17, outline after drawing A5981
+    P.box([mx - 50, my - 50, z0], [mx + 50, my + 50, z0 + 107.0]), P.box([mx - 45, my - 45, z0 + 106], [mx + 45, my + 45, z0 + 147.4])
+    P.cyl([mx, my, z0 - 3], [0, 0, 1], 95, 5), P.cyl([mx, my, z0 - 45], [0, 0, 1], 24, 44)
+    P.cyl([mx + 48, my, z0 + 76], [1, 0, 0], 32, 47)
+    F = M.Part("motor_plate", kind="machined", color=METAL)          # carries the motor, slides on the wall to tighten the belt
+    plate = Polygon([(mx - 72, my - 72), (mx + 72, my - 72), (mx + 72, my + 72), (mx - 72, my + 72)]).intersection(Polygon([xy(*p) for p in profile(21.0)]))
+    F.prism([0, 0, z0 - 8], [1, 0, 0], [0, 1, 0], list(plate.exterior.coords)[:-1], 7.95), F.cyl([mx, my, z0 - 9], [0, 0, 1], 95.1, 10, op="cut")
+    out.append(("motor_plate", F, None, "drive"))
     out.append(("spindle_motor", P, None, "drive"))
-    # envelopes assumed, no part chosen yet
-    for name, h, u, l in (("spindle_drive", (150, 320), (20, 100), 170), ("axis_drive_x", (150, 300), (115, 165), 150), ("axis_drive_z", (150, 300), (180, 230), 150),
-                          ("turret_drive", (150, 300), (245, 285), 120), ("power_supply", (-150, 65), (25, 75), 120), ("controller", (150, 310), (330, 360), 110)):
-        out.append(body(name, DRY, [(quad(h, u), (z0 - 15 - l, z0 - 15))], group="drive"))
+    # drive of the spindle A6-1500RS: 182 high, 170 deep, 80 wide (maker's page), upright as it must hang; the rest are envelopes, assumed
+    for name, h, u, l in (("spindle_drive", (150, 320), (222, 404), 80), ("axis_drive_x", (-168, -20), (36, 86), 70), ("axis_drive_z", (-14, 36), (32, 170), 70),
+                          ("turret_drive", (274, 328), (30, 110), 60), ("controller", (165, 305), (412, 482), 50)):
+        out.append(body(name, DRY, [(quad(h, u), (z0 - 9 - l, z0 - 9))], group="drive"))
+    out.append(body("power_supply", DRY, [(quad((-166, -60), (152, 226)), (z0 - 80, z0 - 30))], group="drive"))       # on the pocket for the scanner
     return out
 
 
@@ -213,6 +229,12 @@ def cap(name, z, wall_at_low):
     a, b = z
     inner = (a + T, b + 1) if wall_at_low else (a - 1, b - T)
     P = body(name, GREEN, [(profile(), z)], [(profile(T), inner)])
+    e = (b - T, b) if wall_at_low else (a, a + T)            # edge folded inwards, bright side of the shadow gap
+    o, i = profile(T / 2), profile(T + HEM)                 # ring with a 1 mm slit in the corner that the toe cuts away
+    poly(P[1], [*o, (o[0][0], o[0][1] + 1), (i[0][0], i[0][1] + 1), *i[::-1]], e)
+    # toe: the front stands back below the plinth line, like the tub between the modules
+    poly(P[1], quad((HF - 1, HF + TOE), (BOT - 1, 29.0)), (a - 1, b + 1), "cut")
+    poly(P[1], quad((HF + 0.5, HF + TOE + T), (29.0, 29.0 + T)), (a, b))
     if wall_at_low:
         P[1].cyl([0, 0, a - 1], [0, 0, 1], 35, 4, op="cut")
         for k in range(7):                                   # air outlet, filtered inlet is in the floor
@@ -221,11 +243,12 @@ def cap(name, z, wall_at_low):
 
 
 def trim():
-    """Bright line at the height of the sill around the end modules, plinth below."""
+    """Dark bottom of the shadow gaps beside the lid, and the set-back plinth of the end modules."""
     zl, zr = Z[0] - TW, Z[1] + TW
-    ends = ((zl - CAP_L, zl), (zr, zr + CAP_R))
-    return [body("steel_line", STEEL, [(quad((HF - 2, HF - 0.01), (SILL - 5, SILL - 1)), z) for z in ends] + [(quad((HF - 2, HF - 0.01), (SILL - 5, SILL - 1)), (zl - 1, zr + 1))]),
-            *[body(f"plinth{i}", BLACK, [(quad((HF - T, HF - 0.01), (BOT + 8, 29)), z)]) for i, z in enumerate(ends)]]
+    toe = lambda z: quad((HF - 1, HF + TOE + T), (BOT - 1, 29.0))
+    gaps = [body(f"reveal{i}", BLACK, [(profile(8.0), z)], [(profile(8.0 + HEM), (z[0] - 1, z[1] + 1)), (toe(z), (z[0] - 1, z[1] + 1))]) for i, z in enumerate(((zl - GAP, zl), (zr, zr + GAP)))]
+    ends = ((zl - GAP - CAP_L, zl - GAP), (zr + GAP, zr + GAP + CAP_R))
+    return [*gaps, *[body(f"plinth{i}", BLACK, [(quad((HF + TOE, HF + TOE + T), (BOT + T + 0.05, 28.99)), (z[0] + T + 0.05, z[1] - T - 0.05))]) for i, z in enumerate(ends)]]
 
 
 def walls():
@@ -235,15 +258,43 @@ def walls():
         h, u, d = CONDUIT
         P[1].cyl([*xy(h, u), z[0] - 1], [0, 0, 1], d, 6, op="cut")
         if name == "wall_left":
-            P[1].box([BELT["x"][0] + T, BELT["y"][0] + 2 * T, z[0] - 1], [BELT["x"][1] - T, BELT["y"][1] - T, z[1] + 1], op="cut")
+            P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
+            P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
         else:
             P[1].cyl([M.ZS_X, concept.ZS_Y, z[0] - 1], [0, 0, 1], 40, 6, op="cut")                  # Z screw
+        P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle" if name == "wall_left" else "z", -BOX_T), TW + 2, op="cut")
         out.append(P)
     return out
 
 
+def outline(name, grow=0.0):
+    return list(Polygon(MOTOR_BOX[name][0]).buffer(grow, join_style="mitre").exterior.coords)[:-1]
+
+
+# The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 26 mm more machine
+POCKET = {"x": (-152.0, -62.0), "y": (-68.0, 67.0), "z": -217.5}
+
+
+def scan_pocket():
+    (x0, x1), (y0, y1), z = POCKET["x"], POCKET["y"], POCKET["z"]
+    P = M.Part("scan_pocket", kind="machined", color=INNER)
+    P.box([x0, y0, z - T], [x1, y1, Z[0] - TW])
+    P.box([x0 + T, y0 + T, z], [x1 - T, y1 - T, Z[0]], op="cut")
+    return ("scan_pocket", P, None, "enclosure")
+
+
+def motor_boxes():
+    out = []
+    for name, (_, (a, b)) in MOTOR_BOX.items():
+        P, left = M.Part(f"motor_box_{name}", kind="machined", color="#8b7765"), name == "spindle"
+        P.prism([0, 0, a], [1, 0, 0], [0, 1, 0], outline(name), b - a)
+        P.prism([0, 0, a - 1 if left else a + BOX_T], [1, 0, 0], [0, 1, 0], outline(name, -BOX_T), b - a - BOX_T + 1, op="cut")
+        out.append((P.name, P, None, "structure"))
+    return out
+
+
 def scene(pose, open_deg=0.0, hide=()):
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": 230.0, "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
           "swing_master": -8.0 + M.BEAM_D}[pose]
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
@@ -253,8 +304,11 @@ def scene(pose, open_deg=0.0, hide=()):
                 P.cyl([SAND_X, M.Y_FACE - 8, z], [0, 1, 0], SAND_D, 10, op="cut")
         if n.startswith("rib"):
             z = float(n.split("_")[1])
-            for h, u, d in ((110.0, 90.0, 60), (230.0, 90.0, 60), (230.0, 220.0, 60), CONDUIT):
+            for h, u, d in ((78.0, 90.0, 40), *(((230.0, 220.0, 60),) if z < 500 else ((200.0, 90.0, 60),)), CONDUIT):
                 P.cyl([*xy(h, u), z - 5], [0, 0, 1], d, 10, op="cut")
+            for name, (_, (a, b)) in MOTOR_BOX.items():
+                if a < z < b:
+                    P.prism([0, 0, z - 5], [1, 0, 0], [0, 1, 0], outline(name, 0.2), 10, op="cut")
     strip = []
     for i, z in enumerate(SAND_Z):
         P = M.Part(f"sand_plug{i}", kind="bought", color=BLACK)
@@ -271,24 +325,31 @@ def scene(pose, open_deg=0.0, hide=()):
     P = M.Part("ramp", kind="machined", color=METAL)              # leads water past the headstock to its front end; passes under the apron
     P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(Z[0], M.Y_FACE), (M.HS_Z[1], M.Y_FACE), (M.HS_Z[1], M.Y_FACE + 0.5), (Z[0], M.Y_FACE + 27)], 250 - HS)
     strip.append(("ramp", P, None, "cover"))
-    strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB), (CONDUIT[1] + 20, TOP - R - 6)), Z)]))
+    strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB), (330.0, TOP - R - 6)), Z)]))
     strip.append(body("hinge_rail", GREEN, [(rounded(quad((HB - R - 13, HB), (TOP - R - 6, TOP)), [0, 0, R, 0]), Z)],
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
     strip.append(body("cable_chain", "#1b1e21", [(quad(CHAIN["h"], CHAIN["u"]), (30.0, Z[1] - 4))], group="motors"))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
-    P.box([235.0, M.Y_SAD, z0 + 162], [348.0, M.Y_SAD + 3, z0 + 184])
+    P.box([235.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + 3, z0 + 184])
     strip.append(("chain_arm", P, None, "cover"))
     (ha, ua), (hb, ub) = CHUTE
-    strip.append(body("chute", METAL, [([(ha, ua), (hb, ub), (hb, ub - T), (ha - T, ua - T - 1), (ha - T, ua - 14), (ha, ua - 14)], (Z[0] + 4, Z[1] - 4))]))
+    strip.append(body("chute", METAL, [([(ha, ua), (hb, ub), (hb, ub - T), (ha - T, ua - T - 1), (ha - T, ua - 14), (ha, ua - 14)], (Z[0], Z[1]))]))
+    # Drip edges along both walls: what runs down a wall ends in the drawer, not in the 4 mm between drawer and wall
+    for i, (zw, s) in enumerate(((Z[0], 1), (Z[1], -1))):
+        P = M.Part(f"drip{i}", kind="machined", color=METAL)
+        top, h0, h1 = DRAWER_U[1] + 2, TUB["h"][0] + T + 1.0, hb - 0.2          # the tip clears the end walls of the drawer (u 98)
+        pts = [(zw, top), (zw + s * 9, top - 9), (zw + s * 9, top - 11), (zw, top - 2)]
+        P.prism([*xy(h1, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], pts, h1 - h0)      # extruded towards the front
+        strip.append((P.name, P, None, "cover"))
     feet = []
-    for i, (h, z) in enumerate((h, z) for h in (-160.0, 70.0, 315.0) for z in (Z[0] + 25, Z[1] - 25)):
+    for i, (h, z) in enumerate((h, z) for h in (-150.0, 70.0, 305.0) for z in (Z[0] + 25, Z[1] - 25)):
         P = M.Part(f"foot{i}", kind="bought", color="#16181a")
         x, y = xy(h, -18)
         P.cyl([x, y, z], [1 / R2, 1 / R2, 0], 36, 14.8)
         feet.append((P.name, P, None, "enclosure"))
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
-    parts += [*walls(), *strip, *lid(open_deg), *t, *drive(), cap("drive_cover", (zl - CAP_L, zl), True), cap("end_cover", (zr, zr + CAP_R), False), *front_controls(), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), cap("end_cover", (zr + GAP, zr + GAP + CAP_R), False), *front_controls(), *trim(), *feet]
     return [p for p in parts if p[0] not in hide]
 
 
@@ -329,12 +390,12 @@ def cost():
     c.bends("chip drawer", 6)
     c.laser("end covers", "S235_sheet", 2, 2 * 0.25 + (CAP_L + CAP_R) * 1.65e-3, 9.0, 40, parts=2)
     c.bends("end covers", 12)
-    c.laser("belt tunnel, ramp, gutter, chute, hinge rail", "S235_sheet", 2, 0.30, 9.0, 40, parts=5)
-    c.bends("belt tunnel, ramp, gutter, chute, hinge rail", 10)
+    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", 2, 0.31, 10.5, 46, parts=8)
+    c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking", 35.0, "assumed"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed")]
+                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
     return c
@@ -342,13 +403,12 @@ def cost():
 
 def sand():
     """Litres inside, litres that stay empty under each filling cone, and kg at 1.5 kg per litre loose."""
-    from shapely.geometry import Polygon
     area = Polygon([Q.A, Q.B, Q.C, Q.D]).buffer(-S_T).area
     lost, edges = 0.0, sorted(SAND_Z)
     for a, b in zip([Z[0], *edges], [*edges, Z[1]]):         # ridge of 35 deg between openings, wall to opening at the ends
         s = (b - a) / (1 if a == Z[0] or b == Z[1] else 2)
         lost += (1 if a == Z[0] or b == Z[1] else 2) * s**2 / 2 * math.tan(math.radians(35)) * 250 / 3
-    v = area * (Z[1] - Z[0]) * 1e-6
+    v = area * (Z[1] - Z[0]) * 1e-6 - sum(Polygon(o).area * (b - a) for o, (a, b) in MOTOR_BOX.values()) * 1e-6
     return v, lost * 1e-6, 1.5 * (v - lost * 1e-6)
 
 
@@ -369,12 +429,12 @@ def bounds(pose):
     return pose, h.min() - HF, CHAIN["h"][0] - h.max(), TOP - u.max(), m[:, 2].min() - Z[0], ((SLOPE - (u - h)) / R2).min()
 
 
-FIT_IGNORE = concept.FIT_IGNORE + [("spindle_shaft", "spindle_tail"), ("z_screw", "wall_right"), ("spindle_motor", "pulley_motor"), ("pulley_spindle", "spindle_tail"),
+FIT_IGNORE = concept.FIT_IGNORE + [("spindle_shaft", "spindle_tail"), ("z_screw", "wall_right"), ("spindle_motor", "pulley_motor"), ("spindle_motor", "spindle_belt"), ("spindle_motor", "motor_plate"), ("z_motor", "z_belt"), ("pulley_spindle", "spindle_tail"),
                                    ("chain_arm", "cable_chain"), ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls")]
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate",
-           "steel_line", "plinth", "foot", "back_strip", "sand_plug", "conduit", "rib", "base")
+           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base")
 
 
 def check(pose):
