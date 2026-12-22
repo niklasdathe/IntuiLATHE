@@ -54,6 +54,10 @@ The disc turns with the tool tip backed off to X 65 (radius). The yellow rings a
 beam 90 mm ahead of the tool, drills longer than 62 mm hit the scanner. The beam now sits 125 mm ahead, which clears 90 mm
 drills by 7 mm. The swing was checked at two saddle positions: scanner at the master ring and at the part.
 
+## Cutting files
+
+DXF files, part list and assembly order for shop quotes: [cut/README.md](cut/README.md).
+
 ## Open
 
 - R01, R02 and R04 are still missed; structure cost EUR 233 against 150.
