@@ -5,9 +5,12 @@ covered down to the master ring. One bellows covers the other side. A lip on the
 """
 from __future__ import annotations
 
+import math
+
 from methods import machine, methods
 
-M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 250.0), ZS_X=159.0, X_BACK=65.0)
+M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 250.0), ZS_X=159.0, X_BACK=65.0,
+                    BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
 Q = machine.load(methods.__file__, "design_methods", MACHINE=M)
 
 NAME = "Bent sheet, version 2"
@@ -17,7 +20,7 @@ _MC = Q.Machine("sheet")
 build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _MC.cost
 
 Z_RANGE = (82.0, 312.0)                       # tool plane: scanner on the master ring, bellows closed
-APRON = {"x": (78.0, 250.0), "z": (-195.0, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
+APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
 BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -98.0)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
@@ -32,6 +35,8 @@ def delta_cost_eur():
 
 
 X_TIP = (-27.0, 65.0)                         # boring at the axis, X bellows closed
+BAR_L = 90.0                                  # longest drill or boring bar in front of the disc
+SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
 MOTOR_X = 241.0                               # inner face of the X motor plate
 
 
@@ -65,10 +70,26 @@ def folds(name, lo, hi, axis, n):
     return (name, P, None, "cover")
 
 
+def swing(parts, z0):
+    """The eight tools replaced by the rings they sweep in one turn of the disc."""
+    t = M.PARTS["turret"]
+    ax = X_TIP[1] + t["tip_r"]
+    od = M.Part("swept_turning", kind="bought", color="#e0b400", opacity=0.5)
+    r = math.hypot(t["tip_r"], 6)                                    # outer corner of the 12 mm shank
+    od.cyl([ax, 0, z0], [0, 0, 1], 2 * r, 9)
+    od.cyl([ax, 0, z0 - 1], [0, 0, 1], t["disc_d"] - 4, 11, op="cut")
+    ba = M.Part("swept_bars", kind="bought", color="#e0b400", opacity=0.5)
+    ba.cyl([ax, 0, z0 + 8 - BAR_L], [0, 0, 1], 2 * t["bar_r"] + 16, BAR_L + 1)
+    ba.cyl([ax, 0, z0 + 7 - BAR_L], [0, 0, 1], 2 * t["bar_r"] - 16, BAR_L + 3, op="cut")
+    return [p for p in parts if not p[0].startswith("tool_")] + [(q.name, q, None, "turret") for q in (od, ba)]
+
+
 def scene(pose):
+    if pose in SWING:
+        return swing(scene(SWING[pose][0]), SWING[pose][1])
     parts = _MC.scene(pose)
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": 230.0}[pose]
-    xt = {"cut": 20.0, "bore": -27.0, "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0}[pose]
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": 230.0, "chuck": 86.0}[pose]
+    xt = {"cut": 20.0, "bore": -27.0, "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -95,9 +116,9 @@ def scene(pose):
 FIT_IGNORE = M.FIT_IGNORE + [("saddle", "z_screw")]
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x 160 to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}", "evidence": "sketch"},
-    "R11": {"ok": True, "value": "8-station D146 disc; swing while indexing not checked", "evidence": "open"},
-    "R12": {"ok": True, "value": "beam 90 mm ahead of the tool, arms back beside the headstock", "evidence": "sketch"},
-    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 8 ml; splash, chips and tray not checked", "evidence": "open"},
+    "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
+    "R12": {"ok": True, "value": "beam 125 mm ahead of the tool, arms back beside the headstock", "evidence": "sketch"},
+    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; splash, chips and tray not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},

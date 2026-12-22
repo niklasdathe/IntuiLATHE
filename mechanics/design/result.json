@@ -7,9 +7,9 @@
   "k_yy": 7.4781,
   "k_zz": 9.2572,
   "c_xx_structure": 0.0408,
-  "b_lim": 1.2206,
-  "f1": 36.3964,
-  "f1_cut": 100.8791,
+  "b_lim": 1.3028,
+  "f1": 36.3858,
+  "f1_cut": 100.8083,
   "mass_structure": 38.9951,
   "cost_1": 1066.2759,
   "cost_10": 323.6749,
@@ -39,16 +39,16 @@
  "modes_hz": [
   36.4,
   57.9,
-  82.2,
-  100.9,
-  127.0,
-  149.0,
-  176.1,
-  228.2,
-  240.4,
-  250.2,
-  286.4,
-  346.8
+  82.1,
+  100.8,
+  125.9,
+  146.6,
+  175.4,
+  215.0,
+  240.3,
+  246.5,
+  281.6,
+  345.2
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
@@ -66,11 +66,11 @@
   "rail seats": 0.00154,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
-  "facing": 1.851,
-  "turning": 1.221
+  "facing": 1.763,
+  "turning": 1.303
  },
  "displacement_um": {
   "hard_finish": [
@@ -150,7 +150,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.2206,
+   "value": 1.3028,
    "evidence": "calculated"
   },
   {
@@ -158,7 +158,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 100.8791,
+   "value": 100.8083,
    "evidence": "calculated"
   },
   {
@@ -196,17 +196,17 @@
   {
    "id": "R11",
    "name": "Eight indexed tools incl. drill and boring bar",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "8-station D146 disc; swing while indexing not checked",
-   "evidence": "open"
+   "value": "8-station D146 disc; a full turn with the tip at X 65 clears everything with tools up to 90 mm long",
+   "evidence": "sketch"
   },
   {
    "id": "R12",
    "name": "IntuiSCAN on the Z saddle",
    "status": "pass",
    "mandatory": true,
-   "value": "beam 90 mm ahead of the tool, arms back beside the headstock",
+   "value": "beam 125 mm ahead of the tool, arms back beside the headstock",
    "evidence": "sketch"
   },
   {
@@ -214,7 +214,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 8 ml; splash, chips and tray not checked",
+   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; splash, chips and tray not checked",
    "evidence": "open"
   },
   {
@@ -272,7 +272,6 @@
   "R04"
  ],
  "mandatory_open": [
-  "R11",
   "R13",
   "R16",
   "R18"
