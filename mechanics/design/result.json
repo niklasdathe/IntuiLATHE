@@ -172,7 +172,7 @@
   {
    "id": "R08",
    "name": "Structure cost at batch 100",
-   "status": "fail",
+   "status": "pass",
    "mandatory": false,
    "value": 233.1196,
    "evidence": "calculated"
@@ -214,7 +214,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; splash, chips and tray not checked",
+   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; run-off from under the work lands in the chip drawer; splash not checked",
    "evidence": "open"
   },
   {

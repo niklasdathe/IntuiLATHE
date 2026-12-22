@@ -61,3 +61,19 @@ def pools(H):
                     F[a, b] = max(H[a, b], z)
                     heapq.heappush(q, (F[a, b], a, b))
     return np.where(np.isfinite(H), F - np.where(np.isfinite(H), H, 0), 0.0)
+
+
+def drains_to(H, sinks):
+    """Label of the sink every cell runs into, over the lowest saddle on its way. sinks: labels > 0 on sink cells,
+    0 elsewhere. Cells of -inf carry nothing and get 0."""
+    L = np.where(np.isfinite(H), sinks, 0).astype(int)
+    q = [(H[i, j], int(i), int(j)) for i, j in np.argwhere(L > 0)]
+    heapq.heapify(q)
+    while q:
+        z, i, j = heapq.heappop(q)
+        for a in (i - 1, i, i + 1):
+            for b in (j - 1, j, j + 1):
+                if 0 <= a < H.shape[0] and 0 <= b < H.shape[1] and L[a, b] == 0 and np.isfinite(H[a, b]):
+                    L[a, b] = L[i, j]
+                    heapq.heappush(q, (max(H[a, b], z), a, b))
+    return L
