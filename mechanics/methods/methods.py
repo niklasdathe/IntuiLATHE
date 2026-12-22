@@ -23,7 +23,9 @@ from intuilathe.scorecard import score
 from intuilathe.sclib import Part, mat
 from intuilathe.shell import ALU, STEEL, UHPC, Panel, rect_panel
 
-from . import machine as M
+from . import machine
+
+M = globals().get("MACHINE", machine)             # a design passes its own variant of the machine
 
 Y0, (X0, X1), (ZA, ZB) = M.Y_FACE, M.FACE_X, M.BED_Z
 BENCH = -332.0                                  # x + y of the bench plane at 45 deg
@@ -93,7 +95,7 @@ class Sheet(Method):
     t, tw, tb, te = 5.0, 3.0, 2.0, 3.0           # folded sheet, web, base, cross plates
     ribs = (*M.HS_Z, 109.0, 274.0)               # under the headstock plates and the Z blocks
     path = [D, A, B, C]
-    web = [(62.0, Y0), C]                        # from under the inner rail to the rear bench corner
+    web = [(M.ZR_X[0], Y0), C]                        # from under the inner rail to the rear bench corner
 
     def panels(self):
         p = wall(self.path[:2], self.t) + face(self.t) + wall(self.path[2:], self.t)

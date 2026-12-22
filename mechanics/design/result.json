@@ -1,0 +1,280 @@
+{
+ "id": "design",
+ "name": "Bent sheet, version 2",
+ "summary": "one 5 mm sheet with two folds is face, front and rear leg; thin web, base and six cross plates slot in from below",
+ "metrics": {
+  "k_xx": 8.0415,
+  "k_yy": 7.4781,
+  "k_zz": 9.2572,
+  "c_xx_structure": 0.0408,
+  "b_lim": 1.2206,
+  "f1": 36.3964,
+  "f1_cut": 100.8791,
+  "mass_structure": 38.9951,
+  "cost_1": 1066.2759,
+  "cost_10": 323.6749,
+  "cost_100": 233.1196,
+  "cost_1000": 219.0287,
+  "sides": 1.0,
+  "setups": 3.0,
+  "delta_eur": 251.9813
+ },
+ "flexibility_um_per_N": [
+  [
+   0.12435,
+   0.01289,
+   -0.02508
+  ],
+  [
+   0.01289,
+   0.13372,
+   8e-05
+  ],
+  [
+   -0.02508,
+   8e-05,
+   0.10802
+  ]
+ ],
+ "modes_hz": [
+  36.4,
+  57.9,
+  82.2,
+  100.9,
+  127.0,
+  149.0,
+  176.1,
+  228.2,
+  240.4,
+  250.2,
+  286.4,
+  346.8
+ ],
+ "c_xx_owners": {
+  "chuck": 0.03169,
+  "bed": 0.02706,
+  "spindle": 0.01328,
+  "x screw": 0.01235,
+  "spindle bearings": 0.00948,
+  "saddle": 0.00796,
+  "x blocks": 0.00557,
+  "headstock epoxy": 0.00426,
+  "turret": 0.00333,
+  "z blocks": 0.00303,
+  "work": 0.00218,
+  "headstock": 0.00184,
+  "rail seats": 0.00154,
+  "tool holder": 0.00075,
+  "rigid": 6e-05,
+  "z screw": 0.0
+ },
+ "b_lim": {
+  "facing": 1.851,
+  "turning": 1.221
+ },
+ "displacement_um": {
+  "hard_finish": [
+   17.35,
+   -6.33,
+   -0.58
+  ],
+  "hard_finish_hi": [
+   34.24,
+   -12.31,
+   -1.05
+  ],
+  "steel_rough": [
+   15.97,
+   -44.21,
+   13.86
+  ],
+  "steel_peak": [
+   43.29,
+   -102.94,
+   32.42
+  ],
+  "drill_d10": [
+   -22.12,
+   0.07,
+   95.28
+  ]
+ },
+ "cost_100": {
+  "material": 65.59,
+  "coating": 13.2,
+  "bought": 12.0,
+  "one-time": 4.5,
+  "cutting": 14.67,
+  "forming": 4.68,
+  "welding": 31.03,
+  "assembly": 26.77,
+  "inspection": 6.07,
+  "machining": 19.05,
+  "overhead": 35.56
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "name": "Radial stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 8.0415,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R02",
+   "name": "Tangential stiffness at the tool",
+   "status": "fail",
+   "mandatory": true,
+   "value": 7.4781,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R03",
+   "name": "Axial stiffness at the tool",
+   "status": "pass",
+   "mandatory": true,
+   "value": 9.2572,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R04",
+   "name": "Radial compliance owned by the structure",
+   "status": "fail",
+   "mandatory": true,
+   "value": 0.0408,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R05",
+   "name": "Chatter-free roughing depth",
+   "status": "pass",
+   "mandatory": true,
+   "value": 1.2206,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R06",
+   "name": "First mode that moves tool against work",
+   "status": "pass",
+   "mandatory": true,
+   "value": 100.8791,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R07",
+   "name": "Empty shipped mass of the structure",
+   "status": "pass",
+   "mandatory": true,
+   "value": 38.9951,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R08",
+   "name": "Structure cost at batch 100",
+   "status": "fail",
+   "mandatory": false,
+   "value": 233.1196,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R09",
+   "name": "Structure cost for one prototype",
+   "status": "fail",
+   "mandatory": false,
+   "value": 1066.2759,
+   "evidence": "calculated"
+  },
+  {
+   "id": "R10",
+   "name": "Turning envelope",
+   "status": "pass",
+   "mandatory": true,
+   "value": "D100 x 100 in the chuck, D40 x 160 to the centre; tool plane z 82 to 312",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R11",
+   "name": "Eight indexed tools incl. drill and boring bar",
+   "status": "open",
+   "mandatory": true,
+   "value": "8-station D146 disc; swing while indexing not checked",
+   "evidence": "open"
+  },
+  {
+   "id": "R12",
+   "name": "IntuiSCAN on the Z saddle",
+   "status": "pass",
+   "mandatory": true,
+   "value": "beam 90 mm ahead of the tool, arms back beside the headstock",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R13",
+   "name": "Drainage and chips",
+   "status": "open",
+   "mandatory": true,
+   "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 8 ml; splash, chips and tray not checked",
+   "evidence": "open"
+  },
+  {
+   "id": "R14",
+   "name": "Guides and screws out of the wet zone",
+   "status": "pass",
+   "mandatory": true,
+   "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R15",
+   "name": "Sand fill",
+   "status": "pass",
+   "mandatory": true,
+   "value": "closed sheet body",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R16",
+   "name": "Milling attachment",
+   "status": "open",
+   "mandatory": true,
+   "value": "no placeholder yet",
+   "evidence": "open"
+  },
+  {
+   "id": "R17",
+   "name": "Alignment without scrapping the frame",
+   "status": "pass",
+   "mandatory": true,
+   "value": "rails from one clamping; spindle and quill cast on a bar, can be recast",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R18",
+   "name": "Tailstock",
+   "status": "open",
+   "mandatory": true,
+   "value": "manual quill; reclamping not shown",
+   "evidence": "open"
+  },
+  {
+   "id": "R19",
+   "name": "Machined directions",
+   "status": "pass",
+   "mandatory": false,
+   "value": 1.0,
+   "evidence": "calculated"
+  }
+ ],
+ "mandatory_fail": [
+  "R01",
+  "R02",
+  "R04"
+ ],
+ "mandatory_open": [
+  "R11",
+  "R13",
+  "R16",
+  "R18"
+ ]
+}

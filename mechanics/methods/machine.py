@@ -3,7 +3,9 @@ bed differs. Frame model with the bed as a condensed shell (intuilathe.shell), s
 """
 from __future__ import annotations
 
+import importlib.util
 import math
+import sys
 
 import numpy as np
 
@@ -49,8 +51,10 @@ HS_T, HS_TS, HS_R = 10.0, 5.0, 56.5   # end plates, side plates, notch radius ar
 TS_Z, TS_HW = (400.0, 500.0), 36.0    # tailstock parked
 RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
+X_BACK = 75.0                         # tool tip radius when the turret is out of the way
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
-FACE_BREAKS = sorted({FACE_X[0], -HS_X, 52.0, HS_X, 72.0, 112.0, 162.0, 202.0, 222.0, FACE_X[1]})
+globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
+FACE_BREAKS = sorted({FACE_X[0], -HS_X, HS_X, *(x + d for x in ZR_X for d in (-10, 10)), ZS_X - 25, ZS_X + 25, FACE_X[1]})
 
 STRUCTURE_GROUPS = {"bed", "headstock epoxy", "rail seats", "saddle"}       # "bed" is bed plus headstock plates
 
@@ -68,6 +72,22 @@ def headstock():
     return sides + [Panel([(x, y, z) for x, y in head_outline()], HS_T, name="head") for z in HS_Z]
 
 
+def load(file, name, **preset):
+    """Runs a module file a second time with some names set beforehand."""
+    spec = importlib.util.spec_from_file_location(name, file, submodule_search_locations=None)
+    mod = importlib.util.module_from_spec(spec)
+    mod.__package__ = "methods"
+    vars(mod).update(preset)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def variant(name, **dims):
+    """This machine with other base dimensions, e.g. ZR_X or FACE_X; the comparison keeps its own."""
+    return load(__file__, name, OVERRIDE=dims)
+
+
 def patches():
     """Where the machine bolts to the bed: name -> (point, selector on the bed face)."""
     def on(x_ranges, z0, z1):
@@ -79,7 +99,7 @@ def patches():
     for i, x in enumerate(ZR_X):
         for j, dz in enumerate(ZB_DZ):
             p[f"seat{i}{j}"] = ((x, Y_FACE, Z0 + dz), on(((x - 10, x + 10),), Z0 + dz - 40, Z0 + dz + 40))
-    p["z_bearing"] = ((ZS_X, Y_FACE, 517), on(((112, 162),), 490, 540))
+    p["z_bearing"] = ((ZS_X, Y_FACE, 517), on(((ZS_X - 25, ZS_X + 25),), 490, 540))
     return p
 
 
@@ -203,7 +223,7 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 def moving_parts(pose):
     """Everything except the bed."""
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": 230.0}[pose]
-    xt = {"cut": 20.0, "bore": -27.0, "scan": 75.0, "master": 75.0, "tailstock": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": -27.0, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = (285.0, 385.0) if pose == "tailstock" else TS_Z
     out = []

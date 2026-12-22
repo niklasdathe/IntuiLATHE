@@ -69,7 +69,7 @@
   "feet": 0.00066,
   "rigid": 0.00022,
   "cartridge": 5e-05,
-  "screw z": 0.0
+  "screw z": -0.0
  },
  "b_lim": {
   "facing": 1.445,
