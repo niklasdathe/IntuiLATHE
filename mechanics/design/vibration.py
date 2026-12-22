@@ -17,7 +17,7 @@ from intuilathe.params import ROOT, load
 from . import concept as C
 
 ZETA = 0.03                                   # modal damping, assumed as in the chatter screen
-SAND_KG = 74.0                                # design.enclosure sand()
+SAND_KG = 60.0                                # design.enclosure sand()
 RPM = np.arange(200, 3501, 10.0)              # chuck limit 3500, components.yaml
 PART_KG = 1.0                                 # D40 x 100 steel
 G_CHUCK = 6.3                                 # balance grade, e x omega in mm/s (ISO 21940-11), at the highest speed
@@ -108,7 +108,7 @@ def composite(parts):
 SOUND = {"cutting, steady steel turning": (True, 82.0), "spindle motor and belt": (True, 70.0), "axis motors and screws": (True, 62.0),
          "coolant pump and jet": (True, 62.0), "cabinet fan": (False, 48.0)}
 F_CUT = 1000.0                                # Hz, one band stands for the A-weighted spectrum (assumed)
-WALLS = {"steel 1.5 mm": (1.1, 1.5 * 7.85), "window 4 mm polycarbonate": (0.35, 4 * 1.2), "gaps 2 mm along 2.5 m of seams": (0.005, 0.0)}
+WALLS = {"steel 1.5 mm": (1.1, 1.5 * 7.85), "window 4 mm polycarbonate": (0.35, 4 * 1.2), "leaks left in the rubber seals, 0.2 mm along 5 m": (0.001, 0.0)}
 INNER_GAIN = 5.0                              # sound builds up in a hard box, dB (assumed)
 
 
