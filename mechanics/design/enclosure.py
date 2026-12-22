@@ -26,17 +26,17 @@ Z = M.BED_Z                                   # inside of the side walls
 HF, HB = -195.0, 346.8                        # front and back of the profile
 TOP, SLOPE = 498.0, 425.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed
 SILL = 118.0                                  # lower edge of the lid, upper edge of the tub front
-CAP_L, CAP_R = 205.0, 95.0                    # depth of the end modules
+CAP_L, CAP_R = 205.0, 112.0                    # depth of the end modules
 R, BOT = 30.0, -4.7                          # outer corner radius and lower edge of the profile
 TUB = {"h": (HF + 1.0, 38.0), "u": (3.0, 62.0), "z": (Z[0] + 4, Z[1] - 4)}      # settling tank
 DRAWER_U, BACK = (66.0, 114.0), 98.0          # chip drawer on the tank, low rear wall under the chute
 LEVEL, WEIR, WEIR_Z = 45.0, 47.0, 430.0       # coolant depth in the tank; the weir keeps settled fines out of the clean end
 CHUTE = ((42.2, 113.0), (18.0, 101.0))
-BELT = {"x": (-45.0, 45.0), "y": (M.Y_FACE, 45.0), "z": (Z[0], -150.0)}         # belt tunnel, open to the drive module only
+BELT = {"x": (-45.0, 45.0), "y": (M.Y_FACE, 45.0), "z": (Z[0], -152.0)}         # belt tunnel, open to the drive module only
 MOTOR_XY = (0.0, -92.0)                       # spindle motor under the spindle, 80 mm flange (assumed)
 CHAIN = {"h": (311.5, 336.5), "u": (416.0, 488.0)}                              # cable chain, 25 wide, bend radius 28
 SAND_X, SAND_D, SAND_Z = 285.0, 36.0, (-200.0, -83.0, 40.0, 190.0, 340.0, 480.0)
-CONDUIT = (300.0, 330.0, 32.0)                # h, u, diameter: cables from end to end through the sand
+CONDUIT = (304.0, 322.0, 32.0)                # h, u, diameter: cables from end to end through the sand
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
 POSES = ("cut", "chuck", "bore", "scan", "master", "tailstock", "swing", "swing_master")
@@ -183,11 +183,11 @@ def drive(open_cover=False):
     P.prism([0, 0, za], [1, 0, 0], [0, 1, 0], [(xb - 1, ya), (HS, ya), (HS, -32), (xb - 1, -1)], M.HS_Z[0] - M.HS_T / 2 - za)
     P.cyl([0, 0, zb], [0, 0, 1], 111, 20, op="cut")
     P.box([xa + T, ya + T, za - 1], [xb - T, yb - T, zb - T], op="cut")
-    P.cyl([0, 0, zb - 5], [0, 0, 1], 62, 10, op="cut")
+    P.cyl([0, 0, zb - 14], [0, 0, 1], 84, 20, op="cut")
     out.append(("belt_tunnel", P, None, "enclosure"))
     P = M.Part("tunnel_seal", kind="bought", color=BLACK)            # foam ring between tunnel and spindle housing
     P.cyl([0, 0, zb], [0, 0, 1], 110, 2)
-    P.cyl([0, 0, zb - 1], [0, 0, 1], 62, 4, op="cut")
+    P.cyl([0, 0, zb - 1], [0, 0, 1], 96, 4, op="cut")
     out.append(("tunnel_seal", P, None, "enclosure"))
     for name, d, a, b, color, at in (("spindle_tail", 45, -250, -183, "#b8bec5", (0, 0)), ("pulley_spindle", 72, -245, -215, "#444c53", (0, 0)),
                                      ("pulley_motor", 48, -245, -215, "#444c53", MOTOR_XY), ("bar_tube", 34, z0 - CAP_L, -252, "#b8bec5", (0, 0))):
@@ -237,7 +237,7 @@ def walls():
         if name == "wall_left":
             P[1].box([BELT["x"][0] + T, BELT["y"][0] + 2 * T, z[0] - 1], [BELT["x"][1] - T, BELT["y"][1] - T, z[1] + 1], op="cut")
         else:
-            P[1].cyl([M.ZS_X, M.Y_FACE + 31, z[0] - 1], [0, 0, 1], 30, 6, op="cut")                  # Z screw
+            P[1].cyl([M.ZS_X, concept.ZS_Y, z[0] - 1], [0, 0, 1], 40, 6, op="cut")                  # Z screw
         out.append(P)
     return out
 

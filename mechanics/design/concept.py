@@ -14,22 +14,28 @@ from intuilathe import shell
 from methods import machine, methods
 
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 335.0), BED_Z=(-262.0, 545.0), ZS_X=159.0, X_BACK=65.0,
+                    ZS_H=28.0, XS_H=25.0,            # room for nuts and support units
                     BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
+# SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
+# core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 300 mm 161, pair 250.
+M.PARTS["stiffness"].update({"screw_axial_x": {"k": 65}, "screw_axial_z": {"k": 65}})
 Q = machine.load(methods.__file__, "design_methods", MACHINE=M, BENCH_SUM=-396.0)
 
 NAME = "Bent sheet, version 3"
-SUMMARY = "one 6 mm sheet with two folds is face, front and back of the machine; six equal cross plates and a floor glued in, no welds"
+SUMMARY = "one 6 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds"
 SLANT_DEG, STRUCTURE_GROUPS = M.SLANT_DEG, M.STRUCTURE_GROUPS
 
 S = Q.Sheet
-S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 6.0, 0.0, 2.0, 3.0, SUMMARY, 8
+S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 6.0, 0.0, 2.0, 3.0, SUMMARY, 9
+S.ribs = (*S.ribs, 500.0)                     # beside the Z bearing: its axis is 28 mm above the sheet; without this plate Z stiffness is 17 % lower
 GLUE_G, GLUE_T = 600.0, 0.3                   # two-part epoxy, N/mm2 (assumed) and bond line, mm (glass beads)
 FLANGE, EDGE = 20.0, 10.0                     # glued flange of the inner plates; the 10 mm headstock ends stand on their edge
 FLANGE_KG = 5.0                               # flanges of cross plates and floor, not in the shell model (from the flat parts, rounded up)
 
 
-def glued_bed(h=14.0):
-    """Shell model with every part on its own nodes, held only by the glue lines."""
+def glued_mesh(h=14.0):
+    """Shell mesh with every part on its own nodes, the springs of the glue lines, and the number of nodes before the
+    seams were taken apart."""
     plates, head = S().panels(), M.headstock()
     sheet = 2 + len(Q.face(S.t))
     group = [0] * sheet + list(range(1, len(plates) - sheet + 1))
@@ -39,7 +45,12 @@ def glued_bed(h=14.0):
     on_edge = (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
     glue = lambda w: GLUE_G * w / GLUE_T
     joints = shell.fasteners(m, pairs[~on_edge], 0.0, line=glue(FLANGE))[0] + shell.fasteners(m, pairs[on_edge], 0.0, line=glue(EDGE))[0]
-    return shell.condense(m, M.patches(), Q.feet(), joints=joints, own=len(m.x) - len(pairs))
+    return m, joints, len(m.x) - len(pairs)
+
+
+def glued_bed(h=14.0):
+    m, joints, own = glued_mesh(h)
+    return shell.condense(m, M.patches(), Q.feet(), joints=joints, own=own)
 
 
 class Glued(Q.Machine):
@@ -64,6 +75,8 @@ class Glued(Q.Machine):
         c.op("headstock", "glue and screw the four plates", "assembly", 5, 8, status="awaiting trial")
         c.mat("glue", "epoxy_structural", 0.9)
         c.bought.append(("60 rivets, 16 screws", 6.0, "assumed"))
+        c.bought.append(("thread bars 2 x 500 x 30 x 12, two pads", 9.0, "assumed"))
+        c.op("bed", "align first rail with a dial gauge, second with the saddle; torque in three steps", "assembly", 5, 20, tolerance="0.02")
         M.mill_face(c)
         c.coat_m2 = 2.6
         c.one_time += [("bending trial and glue fixture", 200.0)]
@@ -76,9 +89,9 @@ build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _
 Z_RANGE = (82.0, 312.0)                       # tool plane: scanner on the master ring, bellows closed
 APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
-BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -98.0)
+BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
-ROOF, ROOF_T = 76.0, 2.0                      # lip on the turret pad down the slope, over the X rails
+ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
 
 COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wide, 270 open, assumed", 28.0),
           ("X bellows 124 wide, 107 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
@@ -91,7 +104,11 @@ def delta_cost_eur():
 X_TIP = (-27.0, 65.0)                         # boring at the axis, X bellows closed
 BAR_L = 90.0                                  # longest drill or boring bar in front of the disc
 SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
-MOTOR_X = 241.0                               # inner face of the X motor plate
+MOTOR_X = 241.0                               # inner face of the plate behind the X rails
+# Mounting parts. Heights from HIWIN support units (BK12 25, BK15 28, BF12 25), nuts from the Sorotec sheet (SFU1605, SFU2005)
+ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
+X_MOTOR_DZ = 195.0                            # X motor beside the slide, belt 1:1, 97 mm between the axes
+RAIL_BAR = (30.0, 12.0)                       # steel bars glued behind the bed face: thread for rail screws, 2 x M5 needs 10 mm
 
 
 LID_X = math.sqrt(55.2**2 - M.HS_TOP ** 2)     # headstock lids reach the D110 cartridge
@@ -141,6 +158,81 @@ def swing(parts, z0):
     return [p for p in parts if not p[0].startswith("tool_")] + [(q.name, q, None, "turret") for q in (od, ba)]
 
 
+def mounts(z0, xa):
+    """Screws with nuts, support units and motors, spindle with its bearings, thread bars: as their makers ask."""
+    out = []
+
+    def add(name, color, group, kind="bought"):
+        P = M.Part(name, kind=kind, color=color)
+        out.append((name, P, None, group))
+        return P
+    zx, zs = (0, 0, 1), M.ZS_X
+    # Z: BF12 on a 3 mm shim at the headstock end, always under the apron; BK15 at the motor end
+    P = add("z_screw", "#d0d0d0", "screws")
+    P.cyl([zs, ZS_Y, 24], zx, 20, 487), P.cyl([zs, ZS_Y, 0], zx, 10, 25), P.cyl([zs, ZS_Y, 510], zx, 15, 45)
+    P = add("z_float", "#7d868e", "screws")
+    P.box([zs - 30, M.Y_FACE, 2], [zs + 30, M.Y_FACE + 46, 22]), P.cyl([zs, ZS_Y, 1], zx, 10.2, 22, op="cut")
+    P = add("z_fixed", "#7d868e", "screws")
+    P.box([zs - 35, M.Y_FACE, 512], [zs + 35, M.Y_FACE + 48, 539]), P.cyl([zs, ZS_Y, 511], zx, 15.2, 30, op="cut")
+    P = add("z_nut", "#c7b26a", "screws")
+    f = z0 + 80
+    P.cyl([zs, ZS_Y, f - 10], zx, 58, 10), P.cyl([zs, ZS_Y, f - 1], zx, 36, 42)
+    for q in (-1, 1):                                              # flange flats, 44 mm apart
+        P.box([zs - 30, ZS_Y + (22 if q > 0 else -30), f - 11], [zs + 30, ZS_Y + (30 if q > 0 else -22), f + 0.5], op="cut")
+    P.cyl([zs, ZS_Y, f - 11], zx, 20.2, 55, op="cut")
+    P = add("z_nut_block", M.BLUE, "saddle", "machined")
+    P.box([124, M.Y_FACE + 6, f], [194, M.Y_ZB, f + 14]), P.box([138.5, M.Y_ZB - 1, f], [179.5, M.Y_SAD, f + 14])
+    P.cyl([zs, ZS_Y, f - 1], zx, 36.2, 16, op="cut")
+    P = add("z_coupling", "#4d555c", "motors")
+    P.cyl([zs, ZS_Y, 545.5], zx, 32, 26), P.cyl([zs, ZS_Y, 545], zx, 15.2, 28, op="cut")
+    add("z_motor", "#222222", "motors").box([zs - 30, ZS_Y - 30, 573], [zs + 30, ZS_Y + 30, 653])
+    # X: bearing plate at the lower end, BK12 behind the rails, belt to the motor beside the slide
+    zc, ex = z0 + M.XS_DZ, (1, 0, 0)
+    P = add("x_screw", "#d0d0d0", "screws")
+    P.cyl([-12, XS_Y, zc], ex, 16, 251), P.cyl([-24, XS_Y, zc], ex, 10, 13), P.cyl([238, XS_Y, zc], ex, 12, 48)
+    P = add("x_float", "#7d868e", "screws", "machined")
+    P.box([-24, M.Y_SAD, zc - 24], [-13, M.Y_SAD + 43, zc + 24]), P.cyl([-25, XS_Y, zc], ex, 10.2, 13, op="cut")
+    P = add("x_fixed", "#7d868e", "screws")
+    P.box([244, M.Y_SAD, zc - 30], [269, M.Y_SAD + 43, zc + 30]), P.cyl([243, XS_Y, zc], ex, 12.2, 27, op="cut")
+    a = xa + M.FT_X[1]                                             # nut flange on the uphill end of the block under the turret foot
+    P = add("x_nut", "#c7b26a", "screws")
+    P.cyl([a, XS_Y, zc], ex, 48, 10), P.cyl([a - 40, XS_Y, zc], ex, 28, 41)
+    for q in (-1, 1):
+        P.box([a - 0.5, XS_Y + (20 if q > 0 else -25), zc - 25], [a + 11, XS_Y + (25 if q > 0 else -20), zc + 25], op="cut")
+    P.cyl([a - 41, XS_Y, zc], ex, 16.2, 53, op="cut")
+    P = add("x_nut_block", "#6f93b8", "cross", "machined")
+    P.box([a - 40, M.Y_SAD + 4, zc - 24], [a, M.Y_XB, zc + 24]), P.cyl([a - 41, XS_Y, zc], ex, 28.2, 42, op="cut")
+    P = add("x_belt", "#1b1e21", "motors")                         # pulleys and belt as one body
+    ym, zm = M.Y_SAD + 41.0, z0 + X_MOTOR_DZ
+    P.cyl([271, XS_Y, zc], ex, 34, 14), P.cyl([271, ym, zm], ex, 34, 14)
+    dy, dz = (ym - XS_Y) / math.hypot(ym - XS_Y, zm - zc), (zm - zc) / math.hypot(ym - XS_Y, zm - zc)
+    P.prism([271, 0, 0], [0, 1, 0], [0, 0, 1], [(XS_Y + 17 * dz, zc - 17 * dy), (ym + 17 * dz, zm - 17 * dy), (ym - 17 * dz, zm + 17 * dy), (XS_Y - 17 * dz, zc + 17 * dy)], 14)
+    P.cyl([270, XS_Y, zc], ex, 12.2, 16, op="cut")
+    add("x_motor", "#222222", "motors").box([186, ym - 30, zm - 30], [266, ym + 30, zm + 30])
+    # spindle: 32012 X (60 x 95 x 23) back to back; collar 72 and land 85 inside the maker's limits (shaft at least 68, housing at most 86)
+    ca = add("cartridge", "#9aa3ad", "headstock")
+    ca.cyl([0, 0, -150], zx, 110, 130), ca.cyl([0, 0, -151], zx, 85, 132, op="cut")
+    ca.cyl([0, 0, -39.5], zx, 95.01, 20, op="cut"), ca.cyl([0, 0, -151], zx, 95.01, 24.5, op="cut")
+    sh = add("spindle_shaft", "#b8bec5", "spindle")
+    sh.cyl([0, 0, -183], zx, 59.98, 183), sh.cyl([0, 0, -16.5], zx, 72, 4.4)
+    for name, z, back in (("bearing_front", -39.5, 1), ("bearing_rear", -149.5, -1)):
+        B = add(name, "#8e8f60", "spindle")
+        cup = z if back > 0 else z + 5.5
+        B.cyl([0, 0, cup], zx, 95, 17.5), B.cyl([0, 0, z], zx, 78, 23), B.cyl([0, 0, z - 1], zx, 60, 25, op="cut")
+    N = add("bearing_nut", "#555c63", "spindle")
+    N.cyl([0, 0, -160.5], zx, 80, 11), N.cyl([0, 0, -161], zx, 60, 12, op="cut")
+    w, t = RAIL_BAR
+    y = M.Y_FACE - S.t
+    for i, x in enumerate(M.ZR_X):
+        add(f"rail_bar{i}", "#4d555c", "structure", "machined").box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]])
+    for i, (a, b) in enumerate(((0, 24), (508, 543))):
+        add(f"screw_pad{i}", "#4d555c", "structure", "machined").box([zs - 38, y - t, a], [zs + 38, y - 0.3, b])
+    return out
+
+
+REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "spindle_shaft", "spindle_pulley_guard")
+
+
 def scene(pose):
     if pose in SWING:
         return swing(scene(SWING[pose][0]), SWING[pose][1])
@@ -153,24 +245,34 @@ def scene(pose):
     top = M.Y_SAD
     ap = [B("apron", (x0, top - t, z0 + a), (x1, top, z0 + b), C, 1, "cover"),
           B("apron_lip", (x0, top - APRON["lip"], z0 + a), (x0 + t, top - t, z0 + b), C, 1, "cover")]
-    parts = [p for p in parts if p[0] != "saddle"]
+    parts = [p for p in parts if p[0] not in REPLACED]
     sd = M.Part("saddle", kind="machined", color=M.BLUE)
     sd.box([M.SAD_X[0], M.Y_ZB, z0 + M.SAD_DZ[0]], [M.SAD_X[1], M.Y_SAD, z0 + M.SAD_DZ[1]])
+    sd.box([M.SAD_X[1] - 1, M.Y_ZB, z0 + 62], [270, M.Y_SAD, z0 + M.SAD_DZ[1]])               # X bearing and motor
+    sd.box([138, M.Y_ZB - 1, z0 + 66], [180, M.Y_SAD + 1, z0 + 130], op="cut")                 # window for the Z nut
+    sd.box([M.ZS_X - 30, M.Y_ZB - 1, z0 + 66], [M.ZS_X + 30, M.Y_SAD + 1, z0 + 80.5], op="cut")   # its flange
+    sd.box([M.ZS_X - 11.5, M.Y_ZB - 1, z0 + M.SAD_DZ[0] - 1], [M.ZS_X + 11.5, ZS_Y + 11.5, z0 + M.SAD_DZ[1] + 1], op="cut")
+    for q in parts:                                                                             # cross plates make way for the thread bars
+        if q[0] == "turret_foot":
+            q[1].box([xa + M.FT_X[0] - 1, M.Y_XB - 1, z0 + M.XS_DZ - 15], [xa + M.FT_X[1] + 1, M.Y_SAD + 40, z0 + M.XS_DZ + 15], op="cut")
+        if q[0].startswith("rib"):
+            for x in M.ZR_X:
+                q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
     foot = B("scan_foot", (180, top, z0 + a), (215, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 5), 2, 8)
-    xb = folds("x_bellows", (xa + M.XB_X[1] + 28, M.Y_SAD + 0.5, z0 + 36), (MOTOR_X, M.Y_XB + 3, z0 + 160), 0, 4)
+    xb = folds("x_bellows", (xa + M.XB_X[1] + 28, M.Y_SAD + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
     lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + 5), (b, M.HS_TOP, M.HS_Z[1] - 5), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
     p = xa + M.FT_X[0]
-    roof = B("x_lip", (p - ROOF, M.Y_XB + 1, z0 + M.FT_DZ[0]), (p, M.Y_XB + 1 + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
-    up = B("x_lip_up", (xa + M.FT_X[1], M.Y_XB + 1, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + 28, M.Y_XB + 1 + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
-    plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, M.Y_XB + 8, z0 + 162), "#55606b")
-    plate[1].cyl([MOTOR_X - 1, M.Y_XB - 14, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
+    roof = B("x_lip", (p - ROOF, ROOF_Y, z0 + M.FT_DZ[0]), (p, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
+    up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + 28, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
+    plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, ROOF_Y + 5, z0 + 162), "#55606b")
+    plate[1].cyl([MOTOR_X - 1, XS_Y, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
     foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1], [194.1, top + 6, z0 - M.BEAM_D - 69.9], op="cut")  # slot for the post
-    return parts + [up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
+    return parts + mounts(z0, xa) + [up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
-FIT_IGNORE = M.FIT_IGNORE + [("saddle", "z_screw")]
+FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor"), ("z_coupling", "z_screw")]
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x 160 to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},

@@ -9,18 +9,18 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 ## Body
 
-One 6 mm sheet with two folds is bed face, back wall and front edge. Six cross plates, a floor and two side walls are glued
+One 6 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
 end modules share.
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
-| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.6 / 6.7 / 8.5 |
-| Chatter-free depth, mm | 1.3 | 1.0 |
-| Structure, kg | 39 | 63 |
-| Structure at 100 pieces, EUR | 233 | 357 (now also back wall, floor and side walls of the enclosure) |
+| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.4 / 6.7 / 9.2 |
+| Chatter-free depth, mm | 1.3 | 1.7 |
+| Structure, kg | 39 | 65 |
+| Structure at 100 pieces, EUR | 233 | 392 (now also back wall, floor and side walls of the enclosure) |
 | Lid, tub, covers, controls at 100 pieces, EUR | 358 | 419 (now also end modules, cable chain, hand wheel, dial) |
-| Together, EUR | 591 | 776 |
+| Together, EUR | 591 | 811 |
 
 The accepted limit of EUR 235 for the structure and the 45 kg limit are **missed**.
 
@@ -52,9 +52,27 @@ wedge on the left picture is under the apron, where a ramp leads the water past 
 ## Sand
 
 Six plugged openings of 36 mm sit in the dry strip under the cable chain. 60 l of cavity take about 87 kg dry sand; about 1.6 l stay empty between
-the cones (35° angle of repose). How far the weight moves the rails is not calculated yet.
+the cones (35° angle of repose). Its weight moves the Z rails 0.2 µm out of plane and
+0.1 µm out of parallel; the maker allows 23 and 20 µm (`python3 -m design.mounting`, sand without wall friction).
 
 ![Section](enclosure_section.png)
+
+## Mounting of guides, screws and bearings
+
+![Rails, screws and motors without covers](photo_mounts.png)
+
+| Part | Maker's rule | Here |
+|---|---|---|
+| Z rails HGR20 | thread at least 2 x d (M5: 10 mm); end distance 7 to 53 mm | steel bars 30 x 12 glued behind the 6 mm sheet, 17 mm; 10 mm |
+| Rails without a shoulder | align with a dial gauge, tighten in three steps | cost has 20 min for it; second rail follows the saddle |
+| Rail tolerance, HG20 ZA at 134 mm | parallel 20 µm, height 23 µm | faces milled in one clamping to 15 µm |
+| Ball screws | axial load only; fixed bearing at the drive, supported at the other end | BK15 and BF12 in Z; BK12 and a plate with a 6000 bearing in X |
+| Nuts | flange square to the axis, room for 44 mm (SFU2005) and 40 mm (SFU1605) | axes raised to 28 mm over the bed and 25 mm over the saddle; Z nut sits in a window of the saddle |
+| Spindle bearings 32012 X | shaft shoulder at least 68, housing shoulder at most 86 mm; shaft k5 for precision spindles | back to back, 72 and 85 mm, set by a nut at the rear |
+
+Sources: HIWIN Linear Guideway Assembly Manual, HIWIN ballscrew assembly instructions, HIWIN support units, Sorotec ball screw sheet, Timken 32012X page,
+JTEKT table 9-6. Still open: preload value, seals and housing fit of the spindle, run-out checks. The window in the saddle is not in the stiffness model, the bars neither.
+The X motor now sits beside the slide and drives by a belt.
 
 ## Look
 
@@ -64,13 +82,12 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-No overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm, to the cable chain 4 mm.
+No overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm.
 
 ## Open
 
-- Rails, ball screws and spindle bearings do not yet follow the makers' mounting rules (issue 26).
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
 - Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
 `python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.enclosure --fit`,
-`python3 -m design.flow`, `python3 -m design.photo export closed`
+`python3 -m design.flow`, `python3 -m design.mounting`, `python3 -m design.photo export closed`
