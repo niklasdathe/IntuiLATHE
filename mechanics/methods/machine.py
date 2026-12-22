@@ -203,7 +203,7 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 def moving_parts(pose):
     """Everything except the bed."""
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": 230.0}[pose]
-    xt = {"cut": 20.0, "bore": -32.0, "scan": 75.0, "master": 75.0, "tailstock": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": -27.0, "scan": 75.0, "master": 75.0, "tailstock": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = (285.0, 385.0) if pose == "tailstock" else TS_Z
     out = []
@@ -220,6 +220,8 @@ def moving_parts(pose):
     ca.cyl([0, 0, -150], [0, 0, 1], 60.2, 132, op="cut")
     out.append(("cartridge", ca, None, "headstock"))
     out += S.spindle_parts(work=(40, 160) if pose != "bore" else (90, 30))
+    if pose == "bore":
+        out[-1][1].cyl([0, 0, 72], [0, 0, 1], 40, 60, op="cut")       # ring blank, D40 already open
     ld = Part("master_land", kind="bought", color="#ffcc00")
     ld.cyl([0, 0, -12], [0, 0, 1], 96, 8)
     out.append(("master_land", ld, None, "spindle"))
@@ -247,11 +249,11 @@ def moving_parts(pose):
     out.append(_box("z_motor", (ZS_X - 30, Y_FACE + 1, 550), (ZS_X + 30, Y_FACE + 61, 630), "#222222", 1, "motors"))
     out.append(_box("x_motor", (XR_X[1] + 5, Y_XB - 44, z0 + XS_DZ - 30), (XR_X[1] + 85, Y_XB + 16, z0 + XS_DZ + 30), "#222222", 1, "motors"))
     out.append(_box("spindle_pulley_guard", (-45, -45, -215), (45, 45, -184), "#444444", 1, "motors"))
-    out += S.turret_parts((xt, 0, z0))
-    out.append(_box("ts_sole", (-72, Y_FACE, tsz[0]), (0, Y_FACE + 15, tsz[1]), GREEN, 1, "tailstock"))
-    out.append(_box("ts_column", (-70, Y_FACE + 15, tsz[0] + 10), (-18, -26, tsz[1] - 10), GREEN, 1, "tailstock"))
+    out += S.turret_parts((xt, 0, z0), index=1 if pose == "bore" else 0)
+    out.append(_box("ts_sole", (-80, Y_FACE, tsz[0]), (-26, Y_FACE + 15, tsz[1]), GREEN, 1, "tailstock"))
+    out.append(_box("ts_column", (-78, Y_FACE + 15, tsz[0] + 10), (-28, -26, tsz[1] - 10), GREEN, 1, "tailstock"))
     q = Part("ts_head", kind="machined", color=GREEN)
-    q.box([-70, -26, tsz[0]], [TS_HW, 10, tsz[1]])
+    q.box([-78, -26, tsz[0]], [TS_HW, 10, tsz[1]])
     q.cyl([0, 0, tsz[0] - 1], [0, 0, 1], 35.2, tsz[1] - tsz[0] + 2, op="cut")
     out.append(("ts_head", q, None, "tailstock"))
     ce = Part("ts_quill", kind="bought", color=STEEL_)
