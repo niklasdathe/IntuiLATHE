@@ -43,9 +43,10 @@ def spindle_parts(adapter=0.0, work=(40, 60)):
     return [(p.name, p, None, "spindle") for p in (sh, ck, w)]
 
 
-def turret_parts(tip, body_side=+1):
+def turret_parts(tip, body_side=+1, index=0):
     """8-station disc turret whose active OD tool tip is at `tip` (x, y, z); the body is on the
-    +Z side for body_side = +1. Tools: 4 radial 12 x 12, 4 axial D16 bars pointing to -Z."""
+    +Z side for body_side = +1. Tools: 4 radial 12 x 12, 4 axial D16 bars pointing to -Z.
+    index: stations turned on; odd brings a bar to the work."""
     t = load("components")["turret"]
     x0, y0, z0 = tip
     ax = x0 + t["tip_r"]
@@ -57,7 +58,7 @@ def turret_parts(tip, body_side=+1):
     b.box([ax - t["body"][0] / 2, y0 - t["body"][1] / 2, bz], [ax + t["body"][0] / 2, y0 + t["body"][1] / 2, bz + t["body"][2]])
     tl = []
     for i in range(8):
-        a = math.pi + i * math.pi / 4
+        a = math.pi + (i + index) * math.pi / 4
         u = np.array([math.cos(a), math.sin(a), 0])
         v = np.array([-u[1], u[0], 0])
         p = bought(f"tool_{i + 1}", "#e0b400" if i == 0 else "#a58a1f")
@@ -134,6 +135,7 @@ def interference(parts, slant_deg, tag, ignore=(), min_mm3=1.0):
 CAMERAS = {   # same for every concept
     "iso": {"target": [150, 40, -40], "yaw": 0.65, "pitch": 0.42, "distance": 1050, "fov": 0},
     "bed": {"target": [195, -30, -140], "yaw": 0.65, "pitch": 0.3, "distance": 900, "fov": 0},
+    "apart": {"target": [195, -30, -330], "yaw": 0.65, "pitch": 0.3, "distance": 1500, "fov": 0},
     "inside": {"target": [250, -30, -140], "yaw": -0.95, "pitch": 0.25, "distance": 800, "fov": 0},
     # seen from the tailstock, operator on the left
     "end": {"target": [100, 40, -20], "yaw": -1.5708, "pitch": 0.0, "distance": 850, "fov": 0},

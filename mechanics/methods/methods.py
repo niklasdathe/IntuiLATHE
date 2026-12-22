@@ -4,6 +4,7 @@ A method = shell panels for the simulation, solids for the pictures, operations 
 All beds stand on the bench on the same four feet and give the same mounting face.
   python3 -m methods.methods [id ...]      scores into methods/<id>/result.json
   python3 -m methods.methods --scene [id ...]   fit check and pictures
+  python3 -m methods.methods --poses            the bent-sheet lathe boring, scanning, at the master ring and with the tailstock
 """
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ from shapely.ops import unary_union
 from intuilathe import shell
 from intuilathe.params import ROOT, using
 from intuilathe.scorecard import score
-from intuilathe.sclib import Part
+from intuilathe.sclib import Part, mat
 from intuilathe.shell import ALU, STEEL, UHPC, Panel, rect_panel
 
 from . import machine as M
@@ -85,54 +86,59 @@ class Method:
     pieces = 1                                   # made pieces of the bed
 
 class Sheet(Method):
+    """Only two folds, so a press brake can make it: the closed four-fold profile can not (methods/bending.py)."""
     id, name = "sheet", "One bent sheet"
-    summary = "one 5 mm sheet, four bends, one closing seam: face, legs, base and the web under the inner rail; six slotted 3 mm cross plates"
-    pieces = 7
-    t, te = 5.0, 3.0
-    ribs = (-83.0, -18.0, 109.0, 274.0)
-    # web from under the inner rail to the rear bench corner, base, front leg, mounting face, rear leg
-    path = [(62.0, Y0), C, D, A, B, C]
-    ends = (ZA, ZB)
+    summary = "one 5 mm sheet with two folds is face, front and rear leg; thin web, base and six cross plates slot in from below"
+    pieces = 9
+    t, tw, tb, te = 5.0, 3.0, 2.0, 3.0           # folded sheet, web, base, cross plates
+    ribs = (*M.HS_Z, 109.0, 274.0)               # under the headstock plates and the Z blocks
+    path = [D, A, B, C]
+    web = [(62.0, Y0), C]                        # from under the inner rail to the rear bench corner
 
     def panels(self):
-        p = self.path
-        return wall(p[:4], self.t) + face(self.t) + wall(p[4:], self.t) + [cross([A, B, C, D], z, self.te) for z in (*self.ends, *self.ribs)]
+        p = wall(self.path[:2], self.t) + face(self.t) + wall(self.path[2:], self.t)
+        p += wall(self.web, self.tw) if self.tw else []
+        p += wall([C, D], self.tb) if self.tb else []
+        return p + [cross([A, B, C, D], z, self.te) for z in (ZA, ZB, *self.ribs)]
 
     def solids(self):
-        out = [sweep("bed_sheet", [(self.path[:2], self.t), (self.path[1:], self.t)], STEELC)]
-        skin = LineString(self.path).buffer(self.t / 2 + 0.2)
-        for g in Polygon([A, B, C, D]).difference(skin).geoms:            # cross plates, one half each side of the web
+        out = [sweep("bed_sheet", [(self.path, self.t)], STEELC)]
+        inner = Polygon([A, B, C, D]).difference(LineString([*self.path, D]).buffer(self.t / 2 + 0.2))
+        dy = -self.t / 2                         # the solids lie below the mounting face
+        lower = lambda g: [(x, y + dy) for x, y in g.simplify(0.05).exterior.coords[:-1]]
+        if self.tw:
+            strip = LineString(self.web).buffer(self.tw / 2, cap_style="flat").intersection(inner)
+            out.append(slab("web", lower(strip), ZA, L, "#8b7765"))
+            inner = inner.difference(LineString(self.web).buffer(self.tw / 2 + 0.2))
+        if self.tb:
+            out.append(slab("base", lower(LineString([C, D]).buffer(self.tb / 2, cap_style="flat")
+                                          .difference(LineString(self.path).buffer(self.t / 2 + 0.2))), ZA, L, "#5b6066"))
+        for g in getattr(inner, "geoms", [inner]):   # cross plates, drawn as one half each side of the web
             if g.area > 1000:
-                pts = [(x, y - self.t / 2) for x, y in g.simplify(0.05).exterior.coords[:-1]]
-                out += [slab(f"rib{g.centroid.x:.0f}_{z:g}", pts, z - self.te / 2, self.te, "#8b7765") for z in self.ribs]
+                out += [slab(f"rib{g.centroid.x:.0f}_{z:g}", lower(g), z - self.te / 2, self.te, "#8b7765") for z in self.ribs]
         return out + [slab(f"end{i}", LEG, z, self.te, DARK) for i, z in enumerate((ZA - self.te, ZB))]
 
     def cost(self, c, kg):
-        w = lengths(self.path)
-        n = len(self.path) - 2
-        c.laser("bed", "S235_sheet", int(self.t), w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 40, utilisation=0.9)
-        c.op("bed", f"{n} bends, two people", "brake", 25, n * 2.5)
-        k = 2 + len(self.ribs)
-        # closing seam, plug welds of the web, tabs of the cross plates; tabs and slots locate everything
-        c.weld("bed", 0.69 + 0.35 + 0.3 * k, 8.0 + k)
+        w, k = lengths(self.path), 2 + len(self.ribs)
+        c.laser("bed", "S235_sheet", int(self.t), w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 30, utilisation=0.9)
+        c.op("bed", "2 folds", "brake", 20, 3.0)
         c.laser("cross plates", "S235_sheet", int(self.te), k * 0.055, k * 1.2, 5 * k, parts=k)
+        c.weld("bed", 0.3 * k, 4.0 + k)              # tabs of the cross plates; tabs and slots locate everything
+        if self.tw:
+            c.laser("web", "S235_sheet", int(self.tw), lengths(self.web) * L * 1e-6, 2.6, 12)
+            c.weld("bed", 0.6, 1.5, setup_min=0)     # plug welds to the face, stitches at the rear corner
+        if self.tb:
+            c.laser("base", "S235_sheet", int(self.tb), 0.226 * L * 1e-3, 1.9, 6)
+            c.weld("bed", 0.6, 1.5, setup_min=0)
         M.mill_face(c)
         c.coat_m2 = 1.2
-        c.one_time += [("bending trial and weld jig", 120.0)]
+        c.one_time += [("bending trial and weld jig", 100.0)]
 
 
 class SheetSimple(Sheet):
     id, name = "sheet_open", "One bent sheet, no web"
-    summary = "one 8 mm sheet, three bends, one closing seam, no web under the inner rail"
-    t, ribs, pieces = 8.0, (), 3
-    path = [C, D, A, B, C]
-
-    def panels(self):
-        return wall(self.path[:3], self.t) + face(self.t) + wall(self.path[3:], self.t) + [cross([A, B, C, D], z, self.te) for z in self.ends]
-
-    def solids(self):
-        return [sweep("bed_sheet", [(self.path, self.t)], STEELC)] + \
-               [slab(f"end{i}", LEG, z, self.te, DARK) for i, z in enumerate((ZA - self.te, ZB))]
+    summary = "the bent sheet in 8 mm with two end plates, nothing under the face"
+    t, tw, tb, ribs, pieces = 8.0, 0.0, 0.0, (), 3
 
 
 def legs(t=6.0, mat=STEEL):
@@ -444,6 +450,15 @@ def evaluate(mid):
     return r
 
 
+def draw_pose(pose):
+    """The bent-sheet lathe in another position: fit check and picture."""
+    from intuilathe.scene import interference, render
+    mc = Machine("sheet")
+    parts = mc.scene(pose)
+    print("sheet", pose, "overlaps:", interference(parts, mc.SLANT_DEG, f"m_{pose}", mc.FIT_IGNORE) or "none", flush=True)
+    render(parts, mc.SLANT_DEG, f"m_{pose}", ROOT / "methods" / "sheet" / f"{pose}.png")
+
+
 def draw(mid):
     from intuilathe.scene import interference, render
     mc, d = Machine(mid), ROOT / "methods" / mid
@@ -454,10 +469,17 @@ def draw(mid):
     render(mc.m.solids(), mc.SLANT_DEG, f"b_{mid}", d / "bed.png", "bed")
     if mid == "sheet":
         render(mc.m.solids(), mc.SLANT_DEG, "b_inside", d / "inside.png", "inside", hide=("end1",))
+        far = {"web": (-130, -130, 0), "rib": (-130, -130, 0), "base": (-240, -240, 0), "end0": (0, 0, -130), "end1": (0, 0, 130)}
+        apart = [(n, P, mat(np.eye(3), next((v for k, v in far.items() if n.startswith(k)), (0, 0, 0))), g) for n, P, _, g in mc.m.solids()]
+        render(apart, mc.SLANT_DEG, "b_apart", d / "apart.png", "apart")
 
 
 def main(argv):
     ids = [a for a in argv if not a.startswith("-")] or list(METHODS)
+    if "--poses" in argv:
+        with ProcessPoolExecutor(3) as ex:
+            list(ex.map(draw_pose, ("bore", "scan", "master", "tailstock")))
+        return
     if "--scene" in argv:
         with ProcessPoolExecutor(3) as ex:
             list(ex.map(draw, ids))
