@@ -3,12 +3,16 @@ bed differs. Frame model with the bed as a condensed shell (intuilathe.shell), s
 """
 from __future__ import annotations
 
+import math
+
+import numpy as np
+
 from intuilathe import scene as S
 from intuilathe.cost import Cost
 from intuilathe.frame import Model, rect, tube
 from intuilathe.params import k
 from intuilathe.sclib import Part
-from intuilathe.shell import Bed
+from intuilathe.shell import Bed, Panel, rect_panel
 from intuilathe.units import add_block, add_spindle_and_work, add_turret
 
 SLANT_DEG = 45.0
@@ -35,19 +39,33 @@ Y_SAD = Y_ZB + T_SADDLE
 Y_XB = Y_SAD + 28.0
 ZR_X, ZR_Z = (62.0, 212.0), (25.0, 525.0)
 ZB_DZ = (-15.0, 150.0)
-XB_X, XB_Z = (-31.0, 31.0), (55.0, 141.0)     # X block centres from the turret axis / the tool plane
-SAD_X, SAD_DZ, XR_X = (-8.0, 232.0), (-55.0, 190.0), (-8.0, 228.0)
+XB_X, XB_Z = (-45.0, 45.0), (55.0, 141.0)     # X block centres from the turret axis / the tool plane
+SAD_X, SAD_DZ, XR_X = (-24.0, 242.0), (-55.0, 190.0), (-24.0, 238.0)
 FT_X, FT_DZ = (-48.0, 48.0), (38.0, 160.0)
 XS_DZ, ZS_X = 98.0, 137.0
 BEAM_D, SCAN_AZ = 90.0, 90.0          # scanner beam ahead of the tool plane, arms back beside the headstock
-HS_HW, HS_Z, HS_T, HS_TOP = 75.0, (-148.0, -18.0), 8.0, -25.0
+HS_X, HS_Z, HS_TOP = 71.0, (-138.0, -28.0), -25.0      # headstock box mid-lines, plates under the bearings
+HS_T, HS_TS, HS_R = 10.0, 5.0, 56.5   # end plates, side plates, notch radius around the D110 cartridge
 TS_Z, TS_HW = (400.0, 500.0), 36.0    # tailstock parked
 RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
-FACE_BREAKS = sorted({FACE_X[0], -HS_HW, -60.0, 52.0, 60.0, 72.0, HS_HW, 112.0, 162.0, 202.0, 222.0, FACE_X[1]})
+FACE_BREAKS = sorted({FACE_X[0], -HS_X, 52.0, HS_X, 72.0, 112.0, 162.0, 202.0, 222.0, FACE_X[1]})
 
-STRUCTURE_GROUPS = {"bed", "headstock", "headstock foot", "headstock epoxy", "rail seats", "saddle"}
+STRUCTURE_GROUPS = {"bed", "headstock epoxy", "rail seats", "saddle"}       # "bed" is bed plus headstock plates
+
+
+def head_outline():
+    """Headstock end plate in (x, y): open notch for the cartridge at the top."""
+    a0 = math.asin(HS_TOP / HS_R)
+    arc = [(HS_R * math.cos(a0 - i * (math.pi + 2 * a0) / 12), HS_R * math.sin(a0 - i * (math.pi + 2 * a0) / 12)) for i in range(13)]
+    return [(HS_X, Y_FACE), (HS_X, HS_TOP), *arc, (-HS_X, HS_TOP), (-HS_X, Y_FACE)]
+
+
+def headstock():
+    """Four plates in a box: an open tube racks like a parallelogram (issue 10)."""
+    sides = [rect_panel((x, Y_FACE, HS_Z[0]), (0, HS_TOP - 5 - Y_FACE, 0), (0, 0, HS_Z[1] - HS_Z[0]), HS_TS, name="head") for x in (-HS_X, HS_X)]
+    return sides + [Panel([(x, y, z) for x, y in head_outline()], HS_T, name="head") for z in HS_Z]
 
 
 def patches():
@@ -55,9 +73,9 @@ def patches():
     def on(x_ranges, z0, z1):
         return lambda x: (abs(x[:, 1] - Y_FACE) < 1) & (x[:, 2] > z0 - .1) & (x[:, 2] < z1 + .1) & \
             sum((x[:, 0] > a - .1) & (x[:, 0] < b + .1) for a, b in x_ranges).astype(bool)
-    walls, mid = ((-HS_HW, -60.0), (60.0, HS_HW)), sum(HS_Z) / 2
-    p = {"hs_seat_f": ((0, Y_FACE, (mid + HS_Z[1]) / 2), on(walls, mid, HS_Z[1])),
-         "hs_seat_r": ((0, Y_FACE, (mid + HS_Z[0]) / 2), on(walls, HS_Z[0], mid))}
+    def notch(z):
+        return lambda x: (abs(x[:, 2] - z) < 1) & (np.hypot(x[:, 0], x[:, 1]) < HS_R + 1)
+    p = {f"cart_seat_{t}": ((0, 0, z), notch(z)) for t, z in zip("rf", HS_Z)}
     for i, x in enumerate(ZR_X):
         for j, dz in enumerate(ZB_DZ):
             p[f"seat{i}{j}"] = ((x, Y_FACE, Z0 + dz), on(((x - 10, x + 10),), Z0 + dz - 40, Z0 + dz + 40))
@@ -77,15 +95,10 @@ def model(bed: Bed, z_from_jaws=40.0):
     m.superelement(bed.names, bed.K)
     m.mass("cg", bed.mass_kg, size=(300, 200, 690))
 
-    hs = tube((HS_Z[1] - HS_Z[0]) / 2, 2 * 0.8 * HS_HW, HS_T)
     for tag, z in (("f", PARTS["spindle"]["front_z"]), ("r", PARTS["spindle"]["rear_z"])):
-        zs = bed.at[f"hs_seat_{tag}"][2]
-        for n, p in (("foot", (0, Y_FACE, zs)), ("hs", (0, HS_TOP, zs)), ("cart", (0, 0, z))):
-            m.node(f"{n}_{tag}", p)
-        m.spring(f"foot_{tag}", f"hs_seat_{tag}", [K_BOLTED] * 3 + [K_BOLTED * 65**2] * 3, group="headstock foot")
-        m.beam(f"foot_{tag}", f"hs_{tag}", hs, group="headstock", ref=(0, 0, 1))
-        # cartridge sunk about 30 mm into the resin fill: 3e6 N/mm per bearing (assumed)
-        m.spring(f"cart_{tag}", f"hs_{tag}", [3e6] * 3 + [1e9] * 3, group="headstock epoxy")
+        m.node(f"cart_{tag}", (0, 0, z))
+        # resin bond of 55 mm radius, 3e6 N/mm per bearing (assumed); in roll that is 3e6 x 55^2
+        m.spring(f"cart_{tag}", f"cart_seat_{tag}", [3e6] * 3 + [1e9, 1e9, 9e9], group="headstock epoxy")
     m.beam("cart_r", "cart_f", tube(100, 100, 8), group="headstock", ref=(0, 1, 0))
     work, pt = add_spindle_and_work(m, "cart_f", "cart_r", work_d=40.0, z_from_jaws=z_from_jaws)
 
@@ -134,24 +147,32 @@ def model(bed: Bed, z_from_jaws=40.0):
     return m, tip, work, pt
 
 
-HEAD_KG = (2 * HS_HW * (HS_TOP - Y_FACE) - (2 * HS_HW - 16) * (HS_TOP - Y_FACE - 16)) * (HS_Z[1] - HS_Z[0]) * RHO * 1e-9 + 2.0
+FILL_KG = 2.0                         # resin around the cartridge
 
 
 def shared_cost() -> Cost:
-    """Headstock tube, saddle, casting to the test bar and final checks: the same for every bed."""
+    """Headstock, casting to the test bar and final checks: the same for every bed. The saddle is a moving
+    axis, which the owner's brief keeps out of the structure cost; it is in slide_cost."""
     c = Cost()
-    c.mat("headstock", "steel_tube", (HEAD_KG - 2) * 1.3)
-    c.op("headstock", "tube laser: length and cartridge notch", "laser", 10, 4)
-    c.laser("saddle", "S355_plate", 20, (SAD_X[1] - SAD_X[0]) * (SAD_DZ[1] - SAD_DZ[0]) * 1e-6 + 35 * 140e-6, 1.6, 40, utilisation=0.85)
-    c.laser("turret pad", "S355_plate", 20, (FT_X[1] - FT_X[0]) * 122e-6, 0.6, 9, utilisation=0.85)
-    c.op("saddle", "tap the laser pilot holes, tapping arm", "saw_drill", 5, 8, status="awaiting trial")
-    c.op("saddle", "rails bedded in epoxy on a glass plate", "assembly", 10, 20, tolerance="0.02")
+    c.laser("headstock", "S235_sheet", 10, 0.034, 1.4, 6, parts=2)
+    c.laser("headstock", "S235_sheet", 5, 0.033, 1.1, 12, parts=2)
+    c.bends("headstock", 2)                       # foot flanges of the side plates
+    c.weld("headstock", 0.45, 5.0, setup_min=10)
     c.op("headstock", "cartridge and test bar on jacks, pour fill, strap, bolt down", "assembly", 10, 25, tolerance="0.010/100 to Z")
     c.op("tailstock seat", "cast quill housing on the test bar", "assembly", 5, 10)
     c.op("bed", "strip straightness and flatness, record", "inspect", 10, 8)
     c.mat("epoxy", "epoxy_grout", 1.2)
     c.bought.append(("jack screws, strap, bolts, rubber feet", 12.0, "assumed"))
     c.one_time += [("test bar and dams", 150.0)]
+    return c
+
+
+def slide_cost() -> Cost:
+    c = Cost()
+    c.laser("saddle", "S355_plate", 20, (SAD_X[1] - SAD_X[0]) * (SAD_DZ[1] - SAD_DZ[0]) * 1e-6 + 35 * 140e-6, 1.7, 40, utilisation=0.85)
+    c.laser("turret pad", "S355_plate", 20, (FT_X[1] - FT_X[0]) * 122e-6, 0.6, 9, utilisation=0.85)
+    c.op("saddle", "tap the laser pilot holes, tapping arm", "saw_drill", 5, 8, status="awaiting trial")
+    c.op("saddle", "rails bedded in epoxy on a glass plate", "assembly", 10, 20, tolerance="0.02")
     return c
 
 
@@ -166,9 +187,9 @@ def mill_face(c: Cost, minutes=10.0, holes=8.0, setup=40.0):
     c.one_time += [("mill program and 3-point fixture", 200.0)]
 
 
-DELTA = [("scanner bridge, flat laser-cut 4 mm and post, assumed", 12.0), ("tailstock riser and sole, assumed", 30.0),
+DELTA = [("saddle and turret pad, batch 100", slide_cost().total(100)), ("scanner bridge, flat laser-cut 4 mm and post, assumed", 12.0), ("tailstock riser and sole, assumed", 30.0),
          ("medium preload (ZA) on 8 blocks, assumed", 30.0), ("SFU2005 screws and angular-contact end bearings, assumed", 45.0),
-         ("32012 X bearings and D60 shaft, assumed", 25.0), ("Z rails 500 not 600, X rails 240 not 300, shorter screws, assumed", -17.0)]
+         ("32012 X bearings and D60 shaft, assumed", 25.0), ("Z rails 500 not 600, X rails 262 not 300, shorter screws, assumed", -15.0)]
 
 GREY, BLUE, GREEN, STEEL_, ORANGE = "#6b7785", "#4f6d8a", "#557a55", "#b8bec5", "#c96a2b"
 
@@ -187,9 +208,12 @@ def moving_parts(pose):
     tsz = (285.0, 385.0) if pose == "tailstock" else TS_Z
     out = []
     hs = Part("headstock", kind="machined", color=GREEN)
-    hs.box([-HS_HW, Y_FACE, HS_Z[0]], [HS_HW, HS_TOP, HS_Z[1]])
-    hs.box([-HS_HW + HS_T, Y_FACE + HS_T, HS_Z[0] - 1], [HS_HW - HS_T, HS_TOP - HS_T, HS_Z[1] + 1], op="cut")
-    hs.cyl([0, 0, HS_Z[0] - 2], [0, 0, 1], 113, HS_Z[1] - HS_Z[0] + 4, op="cut")
+    o, h = HS_X + HS_TS / 2, HS_T / 2
+    pts = [(math.copysign(o, x) if abs(x) == HS_X else x, y) for x, y in head_outline()]
+    for z in HS_Z:
+        hs.prism([0, 0, z - h], [1, 0, 0], [0, 1, 0], pts, HS_T)
+    for x in (-o, HS_X - HS_TS / 2):
+        hs.box([x, Y_FACE, HS_Z[0] + h - 1], [x + HS_TS, HS_TOP - 5, HS_Z[1] - h + 1])
     out.append(("headstock", hs, None, "headstock"))
     ca = Part("cartridge", kind="bought", color="#9aa3ad")
     ca.cyl([0, 0, -148], [0, 0, 1], 110, 128)

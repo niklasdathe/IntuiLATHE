@@ -11,17 +11,21 @@ All values are **calculated**; joint stiffness, shop rates and most prices are *
 
 | Bed | k X / Y / Z at the tool, N/µm | Bed's share in X, µm/N | Bed kg | Chatter screen, mm | Bed EUR at 1 / 10 / 100 / 1000 |
 |---|---|---|---|---|---|
-| One bent sheet | 7.2 / 7.1 / 9.4 | 0.013 | 36 | 2.8 | 722 / 224 / 163 / 153 |
-| Welded box | 7.4 / 7.2 / 10.5 | 0.010 | 36 | 2.6 | 745 / 239 / 175 / 164 |
-| Cast concrete | 7.0 / 7.0 / 9.2 | 0.017 | 37 | 1.7 | 5180 / 653 / 185 / 134 |
-| Cast aluminium | 6.5 / 6.7 / 8.6 | 0.026 | 20 | 1.8 | 4830 / 740 / 290 / 233 |
-| One square tube | 6.2 / 6.8 / 9.5 | 0.034 | 34 | 2.4 | 535 / 180 / 132 / 123 |
-| Welded tube frame | 6.0 / 5.6 / 7.9 | 0.040 | 32 | 0.7 | 835 / 267 / 199 / 188 |
-| Bare plate | 5.5 / 5.4 / 5.2 | 0.053 | 39 | 0.5 | 510 / 183 / 135 / 126 |
-| Aluminium profiles | 4.9 / 5.5 / 7.5 | 0.075 | 21 | 0.6 | 617 / 259 / 195 / 180 |
-| One bent sheet, no web | 4.2 / 3.5 / 6.0 | 0.095 | 42 | 0.5 | 716 / 214 / 152 / 142 |
+| One bent sheet | 8.3 / 7.9 / 9.4 | 0.013 | 36 | 2.6 | 722 / 224 / 163 / 153 |
+| Welded box | 8.5 / 7.9 / 10.5 | 0.012 | 36 | 1.9 | 745 / 239 / 175 / 164 |
+| Cast concrete | 8.1 / 7.7 / 9.2 | 0.017 | 37 | 1.0 | 5180 / 653 / 185 / 134 |
+| Cast aluminium | 7.5 / 7.3 / 8.6 | 0.022 | 20 | 1.9 | 4830 / 740 / 290 / 233 |
+| One square tube | 7.0 / 7.6 / 9.8 | 0.032 | 34 | 1.3 | 535 / 180 / 132 / 123 |
+| Welded tube frame | 6.9 / 7.4 / 9.2 | 0.034 | 32 | 1.8 | 835 / 267 / 199 / 188 |
+| Bare plate | 6.3 / 6.0 / 5.3 | 0.042 | 39 | 0.6 | 510 / 183 / 135 / 126 |
+| Aluminium profiles | 5.4 / 6.6 / 8.2 | 0.070 | 21 | 0.8 | 617 / 259 / 195 / 180 |
+| One bent sheet, no web | 5.0 / 4.1 / 7.1 | 0.070 | 42 | 0.4 | 716 / 214 / 152 / 142 |
 
-The headstock tube, saddle, casting to the test bar and inspection add EUR 139 at batch 100 to every bed.
+The headstock, casting to the test bar and inspection add EUR 85 at batch 100 to every bed, so the structure on the
+bent sheet costs EUR 248 against the target of 150. The saddle (EUR 57) is a moving axis and is counted outside the structure.
+
+The headstock is a box of four laser-cut plates. An open square tube was tried first and scored with a beam
+model that hid its weakness: the shell model shows it racks sideways and leaves 2.4 N/µm at the tool (issue #10).
 
 ## Decision: one bent sheet
 
@@ -34,8 +38,8 @@ under the headstock and the Z blocks. One milling set-up from the face side.
 
 - Second stiffest, and EUR 12 cheaper than the welded box, which is within the error of the assumed rates. It also gives
   the base, the legs and a closed cavity for sand, which the beam-type beds need extra parts for.
-- The web matters: without it an 8 mm sheet is heavier and 42 % softer.
-- **One square tube** is the fallback: EUR 31 cheaper, 13 % softer. Its top wall bends under the headstock.
+- The web matters: without it an 8 mm sheet is heavier and 39 % softer.
+- **One square tube** is the fallback: EUR 31 cheaper, 15 % softer. Its top wall bends under the headstock.
 - **Concrete** passes the sheet in cost at about 200 machines. One prototype costs about EUR 5200 because of the mould,
   and long-term shrinkage under the rails is not covered here.
 - **Cast aluminium** is lightest and never cheapest up to 1000.
@@ -45,12 +49,13 @@ under the headstock and the Z blocks. One milling set-up from the face side.
 ## Not settled
 
 - The last fold closes the profile around the punch. A press-brake shop must confirm that it can be made.
-- Structure and saddle own 0.052 µm/N against the 0.030 allowed (R04), and no bed reaches 11.5 N/µm (R01).
-  The bent sheet itself owns only 0.013 of 0.139 µm/N; the rest is headstock, saddle and shared parts.
-- Scored in one pose, tool 40 mm from the jaws. Welds and folds count as continuous, bolted joints as 1e6 N/mm.
-- Refining the mesh from 14 to 10 mm moved the bent sheet's stiffness by 1.1 % at most.
-- Also tried and dropped: a turret on one sliding and turning bar (7.7 N/µm, but 64 kg and EUR 461 at 100);
-  headstock plates standing up through the sheet (EUR 10 dearer than the bolted headstock tube and softer in Z).
+- Structure and saddle own 0.038 µm/N against the 0.030 allowed (R04), and no bed reaches 11.5 N/µm (R01).
+  The bent sheet itself owns 0.013 of 0.121 µm/N. A perfectly rigid structure and saddle would give 12 N/µm, so R01 also
+  needs a stiffer chuck joint, spindle or X slide.
+- Y stiffness on the bent sheet is 7.9 against 8 N/µm (R02).
+- Scored in one pose, tool 40 mm from the jaws. Welds, folds and the headstock's bolted foot count as continuous, rail seats as 1e6 N/mm.
+- Refining the mesh from 14 to 10 mm moved the bent sheet's stiffness by 1.2 % at most.
+- Also tried and dropped: a turret on one sliding and turning bar (7.7 N/µm, but 64 kg and EUR 461 at 100).
 
 ## Sources for the beds
 

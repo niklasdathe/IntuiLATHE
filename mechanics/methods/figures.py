@@ -15,7 +15,7 @@ from intuilathe.figures import BG, FIG, GRID, INK, MUTED, RAMP
 from intuilathe.params import ROOT
 from intuilathe.scene import rot_to_world
 
-from .methods import METHODS, Machine, bed
+from .methods import METHODS, Machine
 
 ORDER = ("sheet", "box", "concrete", "cast_alu", "tube", "pipes", "plate", "extrusion", "sheet_open")
 LOAD = 100.0
@@ -23,12 +23,10 @@ LOAD = 100.0
 
 def flex(mid):
     """Bed movement in um under a radial 100 N pair at the tool, whole-body motion removed."""
-    m, tool, work, pt = Machine(mid).build_model()
-    b = bed(mid)
-    u = m.solve((m.point_vector(tool, pt, (1, 0, 0)) - m.point_vector(work, pt, (1, 0, 0))) * LOAD)
-    ui = np.concatenate([u[m._index()[n]:m._index()[n] + 6] for n in b.names])
-    s = (b.H @ (b.K @ ui)).reshape(-1, 6)[:, :3]
-    s = s - (ui[-6:-3] + np.cross(ui[-3:], b.mesh.x - b.cg))
+    mc = Machine(mid)
+    b = mc.bed
+    s, body = mc.shell_motion(LOAD)
+    s = s[:, :3] - (body[:3] + np.cross(body[3:], b.mesh.x - b.cg))
     return b.mesh.x, b.mesh.q, s * 1e3
 
 
@@ -48,10 +46,10 @@ def simulation():
         for k, f in enumerate((a.set_xlim, a.set_ylim, a.set_zlim)):
             mid_ = (y[:, k].min() + y[:, k].max()) / 2
             f(mid_ - 265, mid_ + 265)
-        a.set_box_aspect((1, 1, 1), zoom=1.45)
+        a.set_box_aspect((1, 1, 1), zoom=1.3)
         a.view_init(elev=26, azim=-62)
         a.set_axis_off()
-        a.set_title(f"{METHODS[mid].name}\nbed adds {res[mid]['c_xx_owners']['bed'] * LOAD:.1f} µm at the tool",
+        a.set_title(f"{METHODS[mid].name}\nbed adds {res[mid]['bed_share'] * LOAD:.1f} µm at the tool",
                     fontsize=12, color=INK, y=1.03)
     fig.subplots_adjust(0, 0.07, 1, 0.95, 0, 0.08)
     cax = fig.add_axes([0.3, 0.05, 0.4, 0.012])
@@ -82,7 +80,7 @@ def chart():
         a.set_facecolor(BG)
         for s in a.spines.values():
             s.set_visible(False)
-    fig.text(0.01, 0.01, "Same headstock, slides, turret and scanner on every bed. Simulated stiffness; shop rates and most prices assumed.", fontsize=9, color=MUTED)
+    fig.text(0.01, 0.01, "Same headstock (not in the cost), slides, turret and scanner on every bed. Simulated stiffness; shop rates and most prices assumed.", fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(FIG / "methods_chart.png", dpi=130, facecolor=BG)
 

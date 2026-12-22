@@ -3,115 +3,114 @@
  "name": "One bent sheet, no web",
  "summary": "one 8 mm sheet, three bends, one closing seam, no web under the inner rail",
  "metrics": {
-  "k_xx": 4.1984,
-  "k_yy": 3.4726,
-  "k_zz": 5.9975,
-  "c_xx_structure": 0.1503,
-  "b_lim": 0.5213,
-  "f1": 34.6234,
-  "f1_cut": 68.6538,
-  "mass_structure": 49.496,
-  "cost_1": 1161.3792,
-  "cost_10": 392.0668,
-  "cost_100": 290.5937,
-  "cost_1000": 273.085,
+  "k_xx": 5.0403,
+  "k_yy": 4.1228,
+  "k_zz": 7.053,
+  "c_xx_structure": 0.1118,
+  "b_lim": 0.4079,
+  "f1": 34.7534,
+  "f1_cut": 69.9844,
+  "mass_structure": 48.6761,
+  "cost_1": 1080.2353,
+  "cost_10": 330.7017,
+  "cost_100": 237.0266,
+  "cost_1000": 221.9393,
   "sides": 1.0,
   "setups": 3.0,
-  "delta_eur": 125.0
+  "delta_eur": 185.9813
  },
  "flexibility_um_per_N": [
   [
-   0.23819,
-   0.01524,
-   0.01821
+   0.1984,
+   0.03145,
+   0.00557
   ],
   [
-   0.01524,
-   0.28797,
-   -0.05265
+   0.03145,
+   0.24255,
+   -0.02647
   ],
   [
-   0.01821,
-   -0.05265,
-   0.16674
+   0.00557,
+   -0.02647,
+   0.14178
   ]
  ],
  "modes_hz": [
-  34.6,
-  56.4,
-  68.7,
-  105.6,
-  116.3,
-  130.4,
-  148.8,
-  160.9,
-  182.0,
-  208.5,
-  265.6,
-  292.7
+  34.8,
+  56.6,
+  70.0,
+  110.2,
+  120.2,
+  132.0,
+  152.4,
+  174.0,
+  205.3,
+  217.5,
+  283.3,
+  303.6
  ],
  "c_xx_owners": {
-  "bed": 0.09478,
+  "bed": 0.09484,
   "chuck": 0.03169,
-  "headstock epoxy": 0.02373,
   "spindle": 0.01328,
-  "headstock": 0.01299,
   "x screw": 0.01235,
-  "x blocks": 0.01165,
   "spindle bearings": 0.00948,
-  "saddle": 0.00874,
-  "headstock foot": 0.00844,
+  "headstock epoxy": 0.00831,
+  "saddle": 0.00717,
+  "x blocks": 0.00559,
+  "headstock": 0.00503,
   "turret": 0.00333,
-  "z blocks": 0.0031,
+  "z blocks": 0.00286,
   "work": 0.00218,
-  "rail seats": 0.00163,
+  "rail seats": 0.0015,
   "tool holder": 0.00075,
-  "rigid": 8e-05,
+  "rigid": 6e-05,
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.592,
-  "turning": 0.521
+  "facing": 1.053,
+  "turning": 0.408
  },
  "displacement_um": {
   "hard_finish": [
-   35.81,
-   -17.12,
-   11.03
+   28.37,
+   -11.05,
+   6.74
   ],
   "hard_finish_hi": [
-   70.7,
-   -33.43,
-   21.84
+   56.05,
+   -21.5,
+   13.38
   ],
   "steel_rough": [
-   45.49,
-   -106.95,
-   51.25
+   29.65,
+   -83.24,
+   35.19
   ],
   "steel_peak": [
-   118.55,
-   -250.4,
-   122.8
+   79.33,
+   -193.75,
+   84.29
   ],
   "drill_d10": [
-   16.06,
-   -46.44,
-   147.06
+   4.92,
+   -23.35,
+   125.05
   ]
  },
  "cost_100": {
-  "material": 101.43,
+  "material": 76.13,
   "coating": 13.2,
   "bought": 12.0,
   "one-time": 4.7,
-  "cutting": 19.68,
-  "machining": 24.42,
-  "assembly": 40.17,
+  "cutting": 10.47,
+  "forming": 9.61,
+  "welding": 22.87,
+  "assembly": 26.77,
   "inspection": 6.07,
-  "forming": 8.4,
-  "welding": 16.2,
-  "overhead": 44.33
+  "machining": 19.05,
+  "overhead": 36.16
  },
  "rows": [
   {
@@ -119,7 +118,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 4.1984,
+   "value": 5.0403,
    "evidence": "calculated"
   },
   {
@@ -127,7 +126,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 3.4726,
+   "value": 4.1228,
    "evidence": "calculated"
   },
   {
@@ -135,7 +134,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.9975,
+   "value": 7.053,
    "evidence": "calculated"
   },
   {
@@ -143,7 +142,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.1503,
+   "value": 0.1118,
    "evidence": "calculated"
   },
   {
@@ -151,7 +150,7 @@
    "name": "Chatter-free roughing depth",
    "status": "fail",
    "mandatory": true,
-   "value": 0.5213,
+   "value": 0.4079,
    "evidence": "calculated"
   },
   {
@@ -159,7 +158,7 @@
    "name": "First mode that moves tool against work",
    "status": "fail",
    "mandatory": true,
-   "value": 68.6538,
+   "value": 69.9844,
    "evidence": "calculated"
   },
   {
@@ -167,7 +166,7 @@
    "name": "Empty shipped mass of the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 49.496,
+   "value": 48.6761,
    "evidence": "calculated"
   },
   {
@@ -175,7 +174,7 @@
    "name": "Structure cost at batch 100",
    "status": "fail",
    "mandatory": false,
-   "value": 290.5937,
+   "value": 237.0266,
    "evidence": "calculated"
   },
   {
@@ -183,7 +182,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 1161.3792,
+   "value": 1080.2353,
    "evidence": "calculated"
   },
   {
@@ -286,6 +285,8 @@
   "R17",
   "R18"
  ],
+ "bed_share": 0.06978,
+ "head_share": 0.02502,
  "bed_kg": 41.63,
  "pieces": 3,
  "bed_cost": {

@@ -3,114 +3,114 @@
  "name": "Cast concrete",
  "summary": "55 mm slab with two 35 mm end walls in ultra-high-performance concrete, steel strips cast in",
  "metrics": {
-  "k_xx": 6.9986,
-  "k_yy": 6.973,
-  "k_zz": 9.203,
-  "c_xx_structure": 0.0555,
-  "b_lim": 1.6724,
-  "f1": 33.133,
-  "f1_cut": 218.9414,
-  "mass_structure": 44.7783,
-  "cost_1": 5625.6314,
-  "cost_10": 831.1365,
-  "cost_100": 323.7273,
-  "cost_1000": 265.1003,
+  "k_xx": 8.1281,
+  "k_yy": 7.7363,
+  "k_zz": 9.1941,
+  "c_xx_structure": 0.0404,
+  "b_lim": 0.953,
+  "f1": 33.1478,
+  "f1_cut": 147.011,
+  "mass_structure": 43.9584,
+  "cost_1": 5544.4875,
+  "cost_10": 769.7714,
+  "cost_100": 270.1602,
+  "cost_1000": 213.9546,
   "sides": 0.0,
   "setups": 0.0,
-  "delta_eur": 125.0
+  "delta_eur": 185.9813
  },
  "flexibility_um_per_N": [
   [
-   0.14289,
-   0.0142,
-   -0.02681
+   0.12303,
+   0.01116,
+   -0.02263
   ],
   [
-   0.0142,
-   0.14341,
-   -0.00846
+   0.01116,
+   0.12926,
+   -0.00576
   ],
   [
-   -0.02681,
-   -0.00846,
-   0.10866
+   -0.02263,
+   -0.00576,
+   0.10877
   ]
  ],
  "modes_hz": [
   33.1,
-  51.9,
-  74.9,
-  107.9,
-  141.9,
-  176.7,
-  218.9,
-  246.1,
-  272.3,
-  310.9,
-  336.8,
-  445.7
+  52.1,
+  75.1,
+  111.4,
+  147.0,
+  175.7,
+  223.2,
+  256.9,
+  285.3,
+  323.6,
+  346.0,
+  460.0
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
-  "bed": 0.0172,
+  "bed": 0.02887,
   "spindle": 0.01328,
   "x screw": 0.01235,
-  "x blocks": 0.01169,
-  "headstock foot": 0.01089,
   "spindle bearings": 0.00948,
-  "headstock epoxy": 0.00921,
-  "headstock": 0.00876,
-  "saddle": 0.00817,
+  "saddle": 0.00654,
+  "x blocks": 0.00559,
+  "headstock epoxy": 0.00371,
   "turret": 0.00333,
   "z blocks": 0.00254,
   "work": 0.00218,
+  "headstock": 0.00138,
   "rail seats": 0.0013,
   "tool holder": 0.00075,
-  "rigid": 8e-05,
+  "rigid": 6e-05,
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.672,
-  "turning": 1.975
+  "facing": 0.953,
+  "turning": 1.107
  },
  "displacement_um": {
   "hard_finish": [
-   20.03,
-   -6.99,
-   -0.29
+   17.33,
+   -6.49,
+   0.18
   ],
   "hard_finish_hi": [
-   39.54,
-   -13.6,
-   -0.5
+   34.2,
+   -12.64,
+   0.43
   ],
   "steel_rough": [
-   18.91,
-   -48.83,
-   16.62
+   16.74,
+   -44.02,
+   16.53
   ],
   "steel_peak": [
-   51.08,
-   -113.8,
-   38.8
+   45.05,
+   -102.64,
+   38.79
   ],
   "drill_d10": [
-   -23.65,
-   -7.47,
-   95.84
+   -19.96,
+   -5.08,
+   95.93
   ]
  },
  "cost_100": {
-  "material": 75.51,
+  "material": 50.22,
   "coating": 0.0,
   "bought": 46.0,
   "one-time": 43.5,
-  "cutting": 13.34,
-  "machining": 5.37,
-  "assembly": 46.9,
+  "cutting": 4.12,
+  "forming": 1.21,
+  "welding": 6.67,
+  "assembly": 33.5,
   "inspection": 6.07,
   "casting": 37.65,
-  "overhead": 49.38
+  "overhead": 41.21
  },
  "rows": [
   {
@@ -118,7 +118,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.9986,
+   "value": 8.1281,
    "evidence": "calculated"
   },
   {
@@ -126,7 +126,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.973,
+   "value": 7.7363,
    "evidence": "calculated"
   },
   {
@@ -134,7 +134,7 @@
    "name": "Axial stiffness at the tool",
    "status": "pass",
    "mandatory": true,
-   "value": 9.203,
+   "value": 9.1941,
    "evidence": "calculated"
   },
   {
@@ -142,7 +142,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0555,
+   "value": 0.0404,
    "evidence": "calculated"
   },
   {
@@ -150,7 +150,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.6724,
+   "value": 0.953,
    "evidence": "calculated"
   },
   {
@@ -158,7 +158,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 218.9414,
+   "value": 147.011,
    "evidence": "calculated"
   },
   {
@@ -166,7 +166,7 @@
    "name": "Empty shipped mass of the structure",
    "status": "pass",
    "mandatory": true,
-   "value": 44.7783,
+   "value": 43.9584,
    "evidence": "calculated"
   },
   {
@@ -174,7 +174,7 @@
    "name": "Structure cost at batch 100",
    "status": "fail",
    "mandatory": false,
-   "value": 323.7273,
+   "value": 270.1602,
    "evidence": "calculated"
   },
   {
@@ -182,7 +182,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 5625.6314,
+   "value": 5544.4875,
    "evidence": "calculated"
   },
   {
@@ -282,6 +282,8 @@
   "R17",
   "R18"
  ],
+ "bed_share": 0.01697,
+ "head_share": 0.01134,
  "bed_kg": 36.91,
  "pieces": 1,
  "bed_cost": {

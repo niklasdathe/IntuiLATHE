@@ -383,7 +383,7 @@ METHODS = {c.id: c for c in (Sheet, SheetSimple, Extrusion, Pipes, Tube, Plate, 
 
 @lru_cache(maxsize=None)
 def bed(mid: str, h=14.0):
-    m = shell.mesh(METHODS[mid]().panels(), h)
+    m = shell.mesh(METHODS[mid]().panels() + M.headstock(), h)
     feet = [(at, (lambda c, z: lambda x: (np.hypot(x[:, 0] - c[0], x[:, 1] - c[1]) < 45) & (abs(x[:, 2] - z) < 45))(c, z)) for at, c, z in FEET]
     return shell.condense(m, M.patches(), feet)
 
@@ -394,6 +394,8 @@ class Machine:
 
     def __init__(self, mid):
         self.m, self.bed = METHODS[mid](), bed(mid)
+        self.head_kg = shell.mass_kg(M.headstock())
+        self.bed_kg = self.bed.mass_kg - self.head_kg
         self.NAME, self.SUMMARY = self.m.name, self.m.summary
         sand = {"ok": self.m.sand, "value": "closed cavity" if self.m.sand else "no closed cavity", "evidence": "sketch"}
         self.CLAIMS = {"R15": sand}
@@ -402,12 +404,27 @@ class Machine:
         with using(M.PARTS):
             return M.model(self.bed, z_from_jaws)
 
+    def shell_motion(self, load=1.0):
+        """Shell node motions (n, 6) and motion of the whole body, for a radial load pair at the tool, N."""
+        m, tool, work, pt = self.build_model()
+        u = m.solve((m.point_vector(tool, pt, (1, 0, 0)) - m.point_vector(work, pt, (1, 0, 0))) * load)
+        ix, b = m._index(), self.bed
+        ui = np.concatenate([u[ix[n]:ix[n] + 6] for n in b.names])
+        return (b.H @ (b.K @ ui)).reshape(-1, 6), ui[-6:]
+
+    def shares(self):
+        """Radial compliance at the tool owned by the bed and by the headstock plates, um/N."""
+        u = self.shell_motion()[0]
+        e = 2e3 * shell.quad_energy(self.bed.mesh, u)
+        head = self.bed.mesh.panel >= len(self.m.panels())
+        return {"bed": float(e[~head].sum()), "head": float(e[head].sum())}
+
     def mass_structure_kg(self):
-        return self.bed.mass_kg + M.HEAD_KG + 1.7
+        return self.bed.mass_kg + M.FILL_KG + 1.7
 
     def cost(self):
         c = M.shared_cost()
-        self.m.cost(c, self.bed.mass_kg)
+        self.m.cost(c, self.bed_kg)
         return c
 
     def delta_cost_eur(self):
@@ -421,7 +438,9 @@ class Machine:
 def evaluate(mid):
     mc = Machine(mid)
     r = score(mc, mid)
-    r["bed_kg"], r["pieces"] = round(mc.bed.mass_kg, 2), mc.m.pieces
+    s = mc.shares()
+    r["bed_share"], r["head_share"] = round(s["bed"], 5), round(s["head"], 5)
+    r["bed_kg"], r["pieces"] = round(mc.bed_kg, 2), mc.m.pieces
     return r
 
 
@@ -452,7 +471,7 @@ def main(argv):
         d.mkdir(exist_ok=True)
         (d / "result.json").write_text(json.dumps(r, indent=1) + "\n")
         v = r["metrics"]
-        print(f"{mid:11s} k {v['k_xx']:5.2f} {v['k_yy']:5.2f} {v['k_zz']:5.2f}  own {v['c_xx_structure']:.4f} bed {r['c_xx_owners']['bed']:.4f} "
+        print(f"{mid:11s} k {v['k_xx']:5.2f} {v['k_yy']:5.2f} {v['k_zz']:5.2f}  own {v['c_xx_structure']:.4f} bed {r['bed_share']:.4f} head {r['head_share']:.4f} "
               f"blim {v['b_lim']:.2f} f1 {v['f1']:.0f}/{v['f1_cut']:.0f}  bed {r['bed_kg']:5.1f} kg all {v['mass_structure']:5.1f}  "
               f"bed EUR {list(r['bed_cost'].values())}")
 

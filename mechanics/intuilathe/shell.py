@@ -165,6 +165,17 @@ def element_matrices(m: Mesh):
     return np.einsum("nai,nab,nbj->nij", T, K, T), m.rho * area * t
 
 
+def mass_kg(panels) -> float:
+    a = lambda p: np.linalg.norm(sum(np.cross(np.subtract(p.pts[i], p.pts[0]), np.subtract(p.pts[i + 1], p.pts[0])) for i in range(1, len(p.pts) - 1))) / 2
+    return float(sum(a(p) * p.t * p.mat["rho"] for p in panels) * 1e3)
+
+
+def quad_energy(m: Mesh, u):
+    """Strain energy of every quad for node motions u (n, 6)."""
+    d = u[m.q].reshape(len(m.q), 24)
+    return 0.5 * np.einsum("ni,nij,nj->n", d, element_matrices(m)[0], d)
+
+
 def assemble(m: Mesh):
     ke, me = element_matrices(m)
     d = (m.q[:, :, None] * 6 + np.arange(6)).reshape(len(m.q), 24)
