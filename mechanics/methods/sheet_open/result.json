@@ -172,7 +172,7 @@
   {
    "id": "R08",
    "name": "Structure cost at batch 100",
-   "status": "fail",
+   "status": "pass",
    "mandatory": false,
    "value": 204.9606,
    "evidence": "calculated"

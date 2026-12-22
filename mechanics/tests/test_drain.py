@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from intuilathe.drain import height_map, pools
+from intuilathe.drain import drains_to, height_map, pools
 
 
 def test_rectangular_basin_holds_its_volume_and_a_notch_drains_it():
@@ -28,3 +28,13 @@ def test_height_of_a_tilted_triangle():
     H, x0, _ = height_map(np.array([[0, 0, 0], [40, 0, 40], [0, 40, 0.0]]), np.array([[0, 1, 2]]), 2.0)
     i, j = 8, 6
     assert H[i, j] == pytest.approx(x0 + (i + 0.5) * 2)
+
+
+def test_ridge_splits_the_flow():
+    # Reference: closed form. A gabled roof sheds each side into its own gutter.
+    x = np.arange(41)
+    H = np.repeat((20.0 - abs(x - 15))[:, None], 9, axis=1)
+    s = np.zeros(H.shape, int)
+    s[0], s[-1] = 1, 2
+    L = drains_to(H, s)
+    assert (L[:15] == 1).all() and (L[16:] == 2).all()

@@ -118,7 +118,7 @@ CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x 160 to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
     "R12": {"ok": True, "value": "beam 125 mm ahead of the tool, arms back beside the headstock", "evidence": "sketch"},
-    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; splash, chips and tray not checked", "evidence": "open"},
+    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; pour test leaves 5 to 9 ml; run-off from under the work lands in the chip drawer; splash not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},

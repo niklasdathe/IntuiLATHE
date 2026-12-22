@@ -22,7 +22,7 @@ All values are **calculated**; joint stiffness, shop rates and most prices are *
 | One bent sheet, no web | 4.0 / 3.6 / 5.2 | 0.094 | 32 | 0.4 | 642 / 176 / 120 / 112 |
 
 The headstock, casting to the test bar and inspection add EUR 85 at batch 100 to every bed, so the structure on the
-bent sheet costs EUR 232 against the target of 150. The saddle (EUR 57) is a moving axis and is counted outside the structure.
+bent sheet costs EUR 232 against the target of 150 (the owner accepted about 233 on 2026-12-22). The saddle (EUR 57) is a moving axis and is counted outside the structure.
 
 The headstock is a box of four laser-cut plates. An open square tube was tried first and scored with a beam
 model that hid its weakness: the shell model shows it racks sideways and leaves 2.4 N/µm at the tool (issue #10).

@@ -7,7 +7,7 @@
   "k_yy": 7.9627,
   "k_zz": 9.3408,
   "c_xx_structure": 0.0377,
-  "b_lim": 1.7233,
+  "b_lim": 1.7242,
   "f1": 35.5183,
   "f1_cut": 98.2392,
   "mass_structure": 37.5329,
@@ -69,7 +69,7 @@
   "z screw": -0.0
  },
  "b_lim": {
-  "facing": 1.723,
+  "facing": 1.724,
   "turning": 2.511
  },
  "displacement_um": {
@@ -150,7 +150,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.7233,
+   "value": 1.7242,
    "evidence": "calculated"
   },
   {
@@ -172,7 +172,7 @@
   {
    "id": "R08",
    "name": "Structure cost at batch 100",
-   "status": "fail",
+   "status": "pass",
    "mandatory": false,
    "value": 231.5935,
    "evidence": "calculated"

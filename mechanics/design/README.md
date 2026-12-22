@@ -58,10 +58,33 @@ drills by 7 mm. The swing was checked at two saddle positions: scanner at the ma
 
 DXF files, part list and assembly order for shop quotes: [cut/README.md](cut/README.md).
 
+## Enclosure, coolant pan and chip drawer
+
+![Closed](enclosure_closed.png)
+![Open](enclosure_open.png)
+
+One folded pan under the whole machine is sump and spill tray; nothing passes through it. A chip drawer with a perforated floor hangs above the
+coolant and pulls out to the front. Door and front half of the roof are one piece. Outside about 920 x 520 x 500 mm.
+
+| | value | basis |
+|---|---|---|
+| Least gap to a moving part in eight positions | 14 mm | calculated from the CAD |
+| Coolant at 25 mm depth, spare up to the rim | 11.8 l, 7.1 l | calculated |
+| Chip drawer | 8.4 l | calculated |
+| Pieces until the drawer is full, aluminium bush | 57 short, 29 mixed, 7 stringy chips | loose volume 5, 10, 40 times solid, assumed |
+| Cost at 100 pieces | EUR 358 (allowance was 190) | assumed shop rates |
+
+![Where it drains](flow.png)
+
+The flow map shows where water and chips run over the CAD surfaces. Without the chute at the lower bed edge the run-off fell behind the
+drawer; with it, all of it from under the work lands in the drawer. The area behind the rail covers drains into the pan.
+
 ## Open
 
-- R01, R02 and R04 are still missed; structure cost EUR 233 against 150.
-- Bellows life with hot chips, wiper on the fence line, chip tray, enclosure and noise.
+- R01, R02 and R04 are still missed; structure cost EUR 233 was accepted by the owner on 2026-12-22 (limit now 235).
+- Bellows life with hot chips, wiper on the fence line, noise, coolant pump curve, mist.
+- Enclosure: window and door strength against a thrown jaw or part (ISO 23125) needs a specialist; no space reserved yet for the spindle motor.
 - Travel: tool plane Z 82 to 312, tool tip X -27 to 65 (radius).
 
-`python3 -m intuilathe.scorecard design`, `python3 -m design.pour`, `python3 -m design.simulation`
+`python3 -m intuilathe.scorecard design`, `python3 -m design.pour`, `python3 -m design.simulation`,
+`python3 -m design.enclosure --fit`, `python3 -m design.flow`
