@@ -20,8 +20,13 @@ from .loop import cutting_modes, flexibility, stable_depth, under_load
 from .params import ROOT, load
 
 
+def folder(cid: str):
+    """concepts/<id>, or the chosen design in design/."""
+    return ROOT / "design" if cid == "design" else ROOT / "concepts" / cid
+
+
 def load_concept(cid: str):
-    p = ROOT / "concepts" / cid / "concept.py"
+    p = folder(cid) / "concept.py"
     spec = importlib.util.spec_from_file_location(f"concept_{cid}", p)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
@@ -30,7 +35,11 @@ def load_concept(cid: str):
 
 
 def evaluate(cid: str) -> dict:
-    c = load_concept(cid)
+    return score(load_concept(cid), cid)
+
+
+def score(c, cid: str) -> dict:
+    """Scores an object with the concept interface above."""
     m, tool, work, pt = c.build_model()
     C, owners = flexibility(m, tool, work, pt)
     unknown = set(c.STRUCTURE_GROUPS) - {g for _, g, *_ in m.elems}
@@ -73,10 +82,10 @@ def evaluate(cid: str) -> dict:
 
 
 def main(argv):
-    ids = argv or sorted(p.name for p in (ROOT / "concepts").iterdir() if (p / "concept.py").exists())
+    ids = argv or sorted(p.name for p in (ROOT / "concepts").iterdir() if (p / "concept.py").exists()) + (["design"] if (ROOT / "design" / "concept.py").exists() else [])
     for cid in ids:
         r = evaluate(cid)
-        out = ROOT / "concepts" / cid / "result.json"
+        out = folder(cid) / "result.json"
         out.write_text(json.dumps(r, indent=1) + "\n")
         print(f"== {cid}: {r['name']}")
         print("   " + "  ".join(f"{k}={v:.4g}" for k, v in r["metrics"].items()))

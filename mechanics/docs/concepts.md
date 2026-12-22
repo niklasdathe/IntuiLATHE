@@ -1,5 +1,7 @@
 # Concept round 1 (2026-12-21)
 
+> Superseded for the bed: see [construction-methods.md](construction-methods.md).
+
 Four structures were developed independently against the same jobs, requirements, bought parts and
 shop rates. Values are **calculated**; joint stiffness, most prices and all rates are **assumed**.
 

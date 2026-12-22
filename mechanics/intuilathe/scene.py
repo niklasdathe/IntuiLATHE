@@ -66,15 +66,17 @@ def turret_parts(tip, body_side=+1):
             r0, r1 = t["disc_d"] / 2 - 2, t["tip_r"]
             p.prism(list(c + u * r0 - v * 6 + np.array([0, 0, z0])), list(u), list(v), [(0, 0), (r1 - r0, 0), (r1 - r0, 12), (0, 12)], 9)
         else:
-            q = c + u * (t["disc_d"] / 2 - 16)
+            q = c + u * t.get("bar_r", t["disc_d"] / 2 - 16)
             p.cyl([q[0], q[1], zd - 55], [0, 0, 1], 16, 56)
         tl.append(p)
     return [(p.name, p, None, "turret") for p in [d, b, *tl]]
 
 
-def scanner_parts(beam_z, azimuth_deg, flip=False):
+def scanner_parts(beam_z, azimuth_deg, flip=False, arms=+1):
     """IntuiSCAN v2.6 envelopes and beam. azimuth: angle of the scanned radius r from machine +X
-    about +Z (180 = the edge on the far side from the turret). flip swaps rx and tx."""
+    about +Z (180 = the edge on the far side from the turret). flip swaps rx and tx.
+    arms: +1 long arms towards the tailstock (v2.6), -1 mirrored, back beside the headstock
+    (asked for by the owner 2026-12-21, not designed yet on the scanner side)."""
     s = load("components")["scanner"]
     a = math.radians(azimuth_deg)
     r = np.array([math.cos(a), math.sin(a), 0])
@@ -87,7 +89,7 @@ def scanner_parts(beam_z, azimuth_deg, flip=False):
         o = p * e["p"][0] + r * e["r"][0]
         w, h = e["p"][1] - e["p"][0], e["r"][1] - e["r"][0]
         x_dir, y_dir, ww, hh = (p, r, w, h) if np.cross(p, r)[2] > 0 else (r, p, h, w)
-        P.prism(list(o + z * (beam_z + e["z"][0])), list(x_dir), list(y_dir), [(0, 0), (ww, 0), (ww, hh), (0, hh)], e["z"][1] - e["z"][0])
+        P.prism(list(o + z * (beam_z + (e["z"][0] if arms > 0 else -e["z"][1]))), list(x_dir), list(y_dir), [(0, 0), (ww, 0), (ww, hh), (0, hh)], e["z"][1] - e["z"][0])
         out.append((P.name, P, None, "scanner"))
     return out
 
@@ -130,9 +132,11 @@ def interference(parts, slant_deg, tag, ignore=(), min_mm3=1.0):
 
 
 CAMERAS = {   # same for every concept
-    "iso": {"target": [150, 40, -40], "yaw": 0.65, "pitch": 0.42, "distance": 850, "fov": 0},
+    "iso": {"target": [150, 40, -40], "yaw": 0.65, "pitch": 0.42, "distance": 1050, "fov": 0},
+    "bed": {"target": [195, -30, -140], "yaw": 0.65, "pitch": 0.3, "distance": 900, "fov": 0},
+    "inside": {"target": [250, -30, -140], "yaw": -0.95, "pitch": 0.25, "distance": 800, "fov": 0},
     # seen from the tailstock, operator on the left
-    "end": {"target": [100, 40, -20], "yaw": -1.5708, "pitch": 0.0, "distance": 700, "fov": 0},
+    "end": {"target": [100, 40, -20], "yaw": -1.5708, "pitch": 0.0, "distance": 850, "fov": 0},
     "front": {"target": [150, 0, -20], "yaw": 0.0, "pitch": 0.0, "distance": 850, "fov": 0},
 }
 
@@ -146,9 +150,9 @@ def render(parts, slant_deg, tag, out_png, cam="iso", hide=(), w=1500, h=1000):
 
 def main(argv):
     """python -m intuilathe.scene <concept id> [pose ...]: fit check and renders of each pose."""
-    from .scorecard import load_concept
+    from .scorecard import folder, load_concept
     c = load_concept(argv[0])
-    d = ROOT / "concepts" / argv[0]
+    d = folder(argv[0])
     for pose in argv[1:] or ["cut", "scan"]:
         parts = c.scene(pose)
         bad = interference(parts, c.SLANT_DEG, f"{argv[0]}_{pose}", getattr(c, "FIT_IGNORE", ()))

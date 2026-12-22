@@ -20,7 +20,7 @@ FIG = ROOT / "docs" / "figures"
 
 
 def results(ids):
-    return [json.loads((ROOT / "concepts" / i / "result.json").read_text()) for i in ids]
+    return [json.loads(((ROOT / "design" if i == "design" else ROOT / "concepts" / i) / "result.json").read_text()) for i in ids]
 
 
 def comparison(ids=("monoplate", "foldbox", "twintube", "spindletable"), out="concepts_compared.png"):
