@@ -1,0 +1,65 @@
+# The standard tool set: 8 tools for 8 turret stations. One source for the CAD model, the turret's
+# fit check and IntuiCAM's library "intui-standard" (written by `python -m tools.export`).
+#
+# Tool frame (mm): the cutting corner is the origin, the shank runs to -y, z is up out of the
+# cutting face (z = 0 is the plane of the cutting edge), x is across the shank.
+#   outside tools: x is the lathe's +Z (towards the tailstock), -y is +X (away from the axis)
+#   bars: x points from the bore wall to the spindle axis, -y is +Z; drills: x is any radius
+# s = distance behind the tip (s = -y). Tags: read (on the page named in `src`), calculated,
+# assumed (no source: check on the first real tool). Nothing here has been measured on a tool.
+version: "0.1.0"
+# order round the disc, station 1 first: odd stations radial (shank 12 x 12), even ones axial (bore 20 H7).
+# The two centre-going outside tools, T3 and T1, stand between slim 8 mm shanks.
+stations: [3, 7, 1, 5, 2, 6, 4, 8]
+holding:
+  outside: {shank: [12, 12], cut_to: 64, tag: "turret limit 64 from the tip; the tools are sold 80 to 100 long and are cut"}
+  sleeve: {od: 20, bore: 8, collar_d: 26, collar_l: 5, length_sold: 50, in_disc: 30, slit: 1.5,
+           tag: "read except slit; tail cut from 50 to 30", src: "https://www.protool-ltd.co.uk/products/om20202"}
+  chuck: {collet: ER20, shank_d: 20, nose_l: 36.4, body_d: 34, nut_d: 34, nut_l: 19, length_sold: 111.4, in_disc: 30,
+          tag: "read: shank, body D34, 111.4 - 75 = 36.4 in front of the shank; nut length assumed; shank cut from 75 to 30",
+          src: "https://www.haastooling.com/p/04-1486"}
+tools:
+  - {t: 1, id: is-rough, kind: turning, name: "SCLCR1212F09 facing and roughing", holder: SCLCR1212F09, insert: CCMT09T304,
+     b: 12, h: 12, f: 16, head_l: 13, sold_l: 80, kapr: 95, tag: read,
+     src: "https://www.sfs.ch/CH/en/dl/p/566208"}
+  - {t: 2, id: is-finish, kind: turning, name: "SDJCR1212F07 finishing and profiles", holder: SDJCR1212F07, insert: DCMT070204,
+     b: 12, h: 12, f: 16, head_l: 17, sold_l: 80, kapr: 93, tag: read,
+     src: "https://hoffmann-group.com/IN/en/hin/p/260308-12%402F07"}
+  - {t: 3, id: is-part, kind: parting, name: "MGEHR1212-2 grooving and parting", holder: MGEHR1212-2, insert: MGMN200,
+     b: 12, h: 12, f: 14.25, head_l: 36, sold_l: 100, width: 2.0, reach: 14.0, corner_r: 0.2, blade_t: 1.6,
+     insert_l: 16, insert_h: 3.5, head_up: 5, head_down: 4,
+     tag: "read: f 14.25 and reach 14 (Haas; other sellers say 14.5, 15 and 16 for the same code, the smallest is used), head 36 (64 of 100 mm can be clamped); insert_l, insert_h, corner_r, blade_t, head_up, head_down assumed",
+     src: "https://www.haastooling.com/p/01-0456, https://strugarstvo.com/en/shop/drzala-struzne-ploscice/mgehr-1212-2"}
+  - {t: 4, id: is-thread-out, kind: threading, name: "SER1212F16 outside threads, 16ER AG60", holder: SER1212F16, insert: 16ER-AG60,
+     b: 12, h: 12, f: 16, head_l: 22, sold_l: 83, pitch: [0.5, 3.0], edge_x: 1.7, edge_y: 1.2, insert_ic: 9.525, insert_s: 3.5,
+     tag: "read: shank, f, head and length; pitch range as read for the 16ER A60 insert; edge_x, edge_y, insert_s assumed (usual 16ER AG60 values)",
+     src: "https://www.hoffmann-group.com/FI/en/ravemaf/p/272001-12%402F16, https://www.paulimot.de/en-gb/detail/231d673ba645453baf77167541308c71"}
+  - {t: 5, id: is-centre, kind: centre, name: "Centre drill DIN 333 A3.15 x 8", d_pilot: 3.15, d_shank: 8, total_l: 50, pilot_l: 3.9, out: 20,
+     hole: [6.7, 5.9],   # cone diameter at the face and depth of the centre hole A3.15/6.70, IS 2473:1975 cl. 2.1
+     tag: "read; stick-out chosen", src: "https://www.galaxus.ch/en/s4/product/neriox-centre-drill-60-shape-a-hss-e-co8-din-333-315-millimetres-drill-bit-insert-18226526"}
+  - {t: 6, id: is-drill, kind: drill, name: "Drill 10.2 mm DIN 1897, ER20 chuck", d: 10.2, total_l: 89, flute_l: 43, point: 130, out: 47,
+     tag: "read; stick-out chosen", src: "https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2"}
+  - {t: 7, id: is-bore, kind: boring, name: "A08H-SCLCR06 boring bar 8 mm", holder: A08H-SCLCR06, insert: CCMT060204,
+     d: 8, f: 5, head_l: 16, flat: 7, sold_l: 100, min_bore: 10, out: 32, kapr: 95,
+     tilt: 10, head_c: [4.75, 8.5], head_s: [0.9, 9.5],
+     tag: "read: D8, smallest bore 10 (Sandvik and Garant), f 5 (S08K-SCLCR 06 of the same size), head 16, flat 7; stick-out 4 x D chosen; tilt (radial rake) and head stub assumed so that the insert clears a 10 mm bore",
+     src: "https://shop.butlerbros.com/catalogue/product/1398819, https://shop.butlerbros.com/catalogue/product/1403912, https://hoffmann-group.com/MY/en/hmy/p/260032-8%402F06"}
+  - {t: 8, id: is-thread-in, kind: threading_in, name: "MIR 8 L22 A60 inside threads, solid carbide", holder: "MIR 8 L22 A60", insert: "solid carbide",
+     d: 8, f: 3.6, reach: 22, total_l: 64, min_bore: 8, pitch: [1.0, 2.0], tooth: 1.35, edge_y: 1.6, relief: 15, out: 29,
+     tag: "read: D8, f 3.6, L 22, L1 64, smallest bore 8, pitch 1 to 2; tooth height, edge_y (tip behind the front end), relief and stick-out assumed",
+     src: "https://bo-import.cz/data/user-content/media/katalogove-listy/CPT-A06-Karbidove-noziky.pdf"}
+# One set at retail, read on the shops' pages 2026-12-22. vat: true = consumer price, taken as including 19 % (assumed).
+# Exchange rates are assumed. No quote for 100 sets was found; the makers have to be asked.
+prices:
+  eur: {EUR: 1.0, GBP: 1.15, USD: 0.87}
+  items:
+    - {t: T1, item: "SCLCR1212F09 holder", price: 14.50, cur: EUR, vat: true, src: "https://www.paulimot.de/en-gb/detail/5708fc77976f4e7782b08b3accb4bc88"}
+    - {t: T2, item: "SDJCR1212H07 holder with insert (cut to length)", price: 14.50, cur: EUR, vat: true, src: "https://www.paulimot.de/en-gb/turning-tool-with-insert-12-x-12-mm-sdjcr1212h07"}
+    - {t: T3, item: "MGEHR1212H02 holder with insert", price: 22.90, cur: EUR, vat: true, src: "https://www.paulimot.de/en-gb/detail/4627eb328cd84e9a90b66f1119402692"}
+    - {t: T4, item: "SER1212H16 holder with ten 16ER inserts", price: 24.80, cur: USD, vat: true, src: "https://www.ebay.de/itm/163596356947"}
+    - {t: T5, item: "Centre drill DIN 333 A3.15", price: 4.11, cur: EUR, vat: false, src: "https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS"}
+    - {t: T6, item: "Drill 10.2 DIN 1897", price: 47.03, cur: EUR, vat: false, src: "https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2"}
+    - {t: T6, item: "ER20 chuck, 20 mm shank", price: 69.95, cur: USD, vat: false, src: "https://www.haastooling.com/p/04-1486"}
+    - {t: T7, item: "A08H-SCLCR06 boring bar", price: 29.58, cur: GBP, vat: false, src: "https://www.cutwel.co.uk/a08h-sclcl-06-8mm-shank-100mm-long-left-hand-95-degree-approach-screw-on-clamp-through-coolant-steel-shank-boring-bar-for-ccmt06-inserts-sclcr-l-series-teknik-ka232"}
+    - {t: T8, item: "MIR 8 L22 A60 thread bar", price: 36.74, cur: GBP, vat: false, src: "https://www.protool-ltd.co.uk/collections/carmex-carbide-tiny-tools-small-threading-partial-profile-60-tool-mir"}
+    - {t: "T5, T7, T8", item: "Split sleeve 20/8", price: 16.07, cur: GBP, n: 3, vat: false, src: "https://www.protool-ltd.co.uk/products/om20202"}
