@@ -222,8 +222,8 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 
 def moving_parts(pose):
     """Everything except the bed."""
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": 230.0}[pose]
-    xt = {"cut": 20.0, "bore": -27.0, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0}[pose]
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": 230.0, "chuck": 86.0}[pose]
+    xt = {"cut": 20.0, "bore": -27.0, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = (285.0, 385.0) if pose == "tailstock" else TS_Z
     out = []

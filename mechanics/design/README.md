@@ -33,7 +33,7 @@ Covers add about EUR 66 at 100 pieces (assumed), counted outside the structure a
 ![Pour test](pour.png)
 
 The pour test floods the model at the 45 deg tilt and reports what can not run off. It found 225 ml in the open headstock
-box and 28 ml between the X blocks; lids, lips and the X bellows bring it to 5 to 8 ml. What is left is mostly behind the
+box and 28 ml between the X blocks; lids, lips and the X bellows bring it to 5 to 9 ml. What is left is mostly behind the
 upper edge of the saddle, where the rear wall of the enclosure has to shed the water. The rest sits in slits a few
 millimetres wide and up to 40 mm deep between the turret pad and the small bellows; they need a seal or a drain. Splash, chips and slits under 2 mm are not covered.
 
@@ -43,15 +43,20 @@ millimetres wide and up to 40 mm deep between the turret pad and the small bello
 
 Parts we make cause 4.0 of the 12.4 µm the tool moves at 100 N. The assumed chuck joint alone causes 3.2.
 
-## Collisions
+## Collisions and turret swing
 
-`python3 -m intuilathe.scene design cut bore scan master tailstock`: no overlaps in all five positions,
-except bodies that belong together (listed in `FIT_IGNORE`).
+`python3 -m intuilathe.scene design cut chuck bore scan master tailstock swing swing_master`: no overlaps in all eight
+positions, except bodies that belong together (listed in `FIT_IGNORE`).
+
+![Turret swing](swing_iso.png)
+
+The disc turns with the tool tip backed off to X 65 (radius). The yellow rings are the space the eight tools sweep. With the scanner
+beam 90 mm ahead of the tool, drills longer than 62 mm hit the scanner. The beam now sits 125 mm ahead, which clears 90 mm
+drills by 7 mm. The swing was checked at two saddle positions: scanner at the master ring and at the part.
 
 ## Open
 
 - R01, R02 and R04 are still missed; structure cost EUR 233 against 150.
-- The turret was not checked while it turns.
 - Bellows life with hot chips, wiper on the fence line, chip tray, enclosure and noise.
 - Travel: tool plane Z 82 to 312, tool tip X -27 to 65 (radius).
 
