@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_deg": 78.0}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
                                "wall_right", "bellows", "x_bellows", "x_lip", "x_lip_up", "turret_disc", "turret_body", "tool_1", "tool_2", "tool_3", "tool_4", "tool_5", "tool_6",
                                "tool_7", "tool_8", "ts_sole", "ts_column", "ts_head", "ts_quill", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
-                               "cable_chain", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip")},
+                               "cable_chain", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
 CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((0.45, -2.75, 1.45), (0.09, 0.02, 0.37), 50), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}

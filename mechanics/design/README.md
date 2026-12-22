@@ -156,7 +156,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m intuilathe.scene` with the repaired check (issue 32: it used to pass when it ran out of time): no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm.
+`python3 -m intuilathe.scene` with the repaired check (issue 32: it used to pass when it ran out of time): no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
 
 ## Open
 
