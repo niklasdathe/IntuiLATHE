@@ -15,12 +15,12 @@ end modules share.
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
-| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 8.0 / 6.9 / 9.8 |
-| Chatter-free depth, mm | 1.3 | 1.6 |
-| Structure, kg | 39 | 62 |
-| Structure at 100 pieces, EUR | 233 | 392 (now also back wall, floor and side walls of the enclosure) |
-| Lid, tub, covers, controls at 100 pieces, EUR | 358 | 419 (now also end modules, cable chain, hand wheel, dial) |
-| Together, EUR | 591 | 811 |
+| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.9 / 6.6 / 8.9 |
+| Chatter-free depth, mm | 1.3 | 1.15 |
+| Structure, kg | 39 | 59 |
+| Structure at 100 pieces, EUR | 233 | 402 (now also back wall, floor and side walls of the enclosure) |
+| Lid, tub, covers, controls at 100 pieces, EUR | 358 | 435 (now also end modules, cable chain, hand wheel, dial) |
+| Together, EUR | 591 | 837 |
 
 The accepted limit of EUR 235 for the structure and the 45 kg limit are **missed**.
 
@@ -34,25 +34,47 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Module | Holds | Comes off |
 |---|---|---|
 | Lid | window, handle | hinged at the back, opens the whole top |
-| Tub | chip drawer (5.9 l) with slotted floor, settling tank (7.1 l), weir, filter basket, pump | pulls out to the front |
-| Drive module, left | spindle motor, belt in a closed tunnel, bar tube 30 mm, drives, controller | cover slides off |
-| End cap, right | Z motor, plugs, stop button, load dial, hand wheel | four screws |
+| Tub | chip drawer (4.8 l) with slotted floor, settling tank (5.8 l), weir, filter basket, pump | pulls out to the front |
+| Left module, 92 mm | spindle belt, drives, controller, bar tube 30 mm, hand wheel, load dial, stop button | cover slides off |
+| Right end cap, 45 mm | belt of the Z motor | cover slides off |
 
-Bars pass from the left through belt tunnel and spindle (bore 27). Cables run in a chain in the dry upper corner and through a
-conduit in the sand from end to end.
+Both motors sit in closed 2 mm boxes inside the bed, glued into the cross plates. The spindle motor goes in from the left with its cables on;
+a channel beside it gives room for the plug, which stands 95 mm off the axis. Bars pass through the left module and the spindle (bore 27). Cables run
+in a chain in the dry upper corner and through a conduit in the sand from end to end.
+
+## Size and working volume
+
+| | before | now |
+|---|---|---|
+| Length x depth, mm (without handles) | 1138 x 542 | 928 x 518 |
+| In the chuck | D100 x 100 | D100 x 100 |
+| To the centre | D40 x 160 | D40 x 200 |
+| Travel of the tool plane, mm | 230 | 270 |
+| Scanner reaches, from the jaws | 103 | 143 |
+
+What it costs: stiffness 8.0 / 6.9 / 9.8 to 7.9 / 6.6 / 8.9 N/µm and chatter-free depth 1.65 to 1.15 mm, because of the opening for the motor.
+
+## Spindle drive
+
+![What the motor can cut](spindle_drive.png)
+
+Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt 30 : 45, so 6.8 Nm at the spindle up to 2000 rpm and 1.43 kW above
+(`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used: the maker gives no
+overload time. In steel the motor holds 1.0 mm depth at 40 mm diameter and 0.4 mm at 100 mm (0.15 mm per turn), and drills up to 11 mm. The motor loses about
+140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
 
 ## Coolant and chips
 
 ![Where it drains](flow.png)
 
 Everything that falls inside runs into the chip drawer, drips through its slots into the settling tank, over a weir through a filter to the pump. At
-5 l/min, round aluminium grains down to 24 µm and steel down to 12 µm settle in even flow (ideal). 20 to 100 ml stay behind covers; most of the purple
+5 l/min, round aluminium grains down to 26 µm and steel down to 13 µm settle in even flow (ideal). 25 to 90 ml stay behind covers; most of the purple
 wedge on the left picture is under the apron, where a ramp leads the water past the headstock (right picture).
 
 ## Sand
 
-Six plugged openings of 36 mm sit in the dry strip under the cable chain. 60 l of cavity take about 87 kg dry sand; about 1.6 l stay empty between
-the cones (35° angle of repose). Its weight moves the Z rails 0.2 µm out of plane and
+Six plugged openings of 36 mm sit in the dry strip under the cable chain. 51 l of cavity take about 74 kg dry sand; about 1.6 l stay empty between
+the cones (35° angle of repose). Its weight moves the Z rails 0.3 µm out of plane and
 0.1 µm out of parallel; the maker allows 23 and 20 µm (`python3 -m design.mounting`, sand without wall friction).
 
 ![Section](enclosure_section.png)
@@ -81,19 +103,25 @@ The X motor now sits beside the slide and drives by a belt.
 
 `python3 -m design.vibration`, calculated with 3 % damping and assumed feet:
 
-| | empty | 87 kg sand (mass only) |
+| | empty | 74 kg sand (mass only) |
 |---|---|---|
-| Machine rocks on its feet at | 34.9 Hz, 2100 rpm | 29.7 Hz, 1780 rpm |
-| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.3 µm | 0.3 µm |
-| Tool against work, 1 kg part 0.5 mm off centre | 1.7 µm | 1.8 µm |
-| Headstock, same part, mm/s rms | 19 | 12 |
-| Cutting force varying up to 3 times per turn, factor on the static bend | 1.37 | 1.32 |
+| Machine rocks on its feet at | 34.0 Hz, 2050 rpm | 29.6 Hz, 1780 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.32 µm | 0.45 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 1.7 µm | 2.2 µm |
+| Headstock, same part, mm/s rms | 18 | 12 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.34 | 1.34 |
 
 Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
 than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
 Not covered: belt teeth, motor torque ripple, interrupted cuts, damping by sand.
 
 Sound at 1 m, **from assumed source levels, ±10 dB**: about 56 dB(A) cutting with the lid closed, 74 with it open, 46 without a cut.
+
+## What it costs
+
+![Every euro](machine_cost.png)
+
+`python3 -m design.machine_cost`: about EUR 3850 per machine at 100 pieces, without assembly, testing, freight and VAT. No quotes yet.
 
 ## Look
 
@@ -103,7 +131,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-No overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm.
+`python3 -m intuilathe.scene` with the repaired check (issue 32: it used to pass when it ran out of time): no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm.
 
 ## Open
 

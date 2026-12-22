@@ -84,7 +84,7 @@ def scanner_parts(beam_z, azimuth_deg, flip=False, arms=+1):
     z = np.array([0, 0, 1.0])
     p = np.cross(z, r) * (-1 if flip else 1)
     out = []
-    for key, col, op in (("rx", "#2f6db3", 1.0), ("tx", "#2a8f6a", 1.0), ("beam", "#ff3030", 0.35)):
+    for key, col, op in (("rx", "#2f6db3", 1.0), ("tx", "#2a8f6a", 1.0), ("gland", "#1b1e21", 1.0), ("beam", "#ff3030", 0.35)):
         e = s[key]
         P = Part(f"scan_{key}", kind="beam" if key == "beam" else "bought", color=col, opacity=op)
         o = p * e["p"][0] + r * e["r"][0]
@@ -111,7 +111,13 @@ def interference(parts, slant_deg, tag, ignore=(), min_mm3=1.0):
     one shared bought group (turret with turret, spindle with spindle)."""
     grp = {n: g for n, _, _, g in parts}
     names = list(grp)
-    cmds = scene_cmds(parts, slant_deg) + [{"command": "inspect.interference", "params": {"bodies": names}}]
+    # Two cubes far away that share 500 mm3: a run that does not report them has not checked anything.
+    canary = []
+    for n, x in (("canary_a", 5000.0), ("canary_b", 5005.0)):
+        P = Part(n, kind="bought", color="#ffffff")
+        P.box([x, 0, 0], [x + 10, 10, 10])
+        canary.append((n, P, None, n))
+    cmds = scene_cmds([*parts, *canary], slant_deg) + [{"command": "inspect.interference", "params": {"bodies": [*names, "canary_a", "canary_b"], "budget_s": 1500}}]
     f = OUT / f"{tag}_fit.json"
     r = run_script(cmds, str(f), results=True)
     found = []
@@ -126,7 +132,19 @@ def interference(parts, slant_deg, tag, ignore=(), min_mm3=1.0):
         elif isinstance(o, list):
             for x in o:
                 walk(x)
-    walk(r["results"][-1] if "results" in r else r)
+    res = r.get("results") if isinstance(r, dict) else r            # the CLI prints one entry per command
+    if not isinstance(res, list) or len(res) != len(cmds):
+        raise RuntimeError(f"overlap check of {tag} gave no readable result: {str(r)[:500]}")
+    last = res[-1]
+    # the CLI stops at its time budget and lists what it has found so far, so a busy computer can look like a clean design
+    left = {k: last.get(k) for k in ("budget_exceeded", "truncated", "pairs_not_checked", "unchecked", "skipped_pairs")}
+    if any(v is None or v for v in left.values()):
+        raise RuntimeError(f"overlap check of {tag} is not complete: {left}")
+    walk(last)
+    seen = [v for a, b, v in found if {a, b} == {"canary_a", "canary_b"}]
+    if not seen or abs(seen[0] - 500) > 1:
+        raise RuntimeError(f"overlap check of {tag} missed the known overlap: {seen}")
+    found = [q for q in found if not q[0].startswith("canary")]
     ig = {frozenset(p) for p in ignore}
     return [(a, b, round(v, 1)) for a, b, v in found if v > min_mm3 and frozenset((a, b)) not in ig
             and not (grp.get(a) == grp.get(b) and grp.get(a) in ("turret", "spindle"))]

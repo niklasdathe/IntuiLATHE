@@ -42,7 +42,7 @@ def run(pose):
     s[room & (D < E.TUB["h"][1]) & (H < BENCH + E.DRAWER_U[0] + 4)] = 1
     s[~room] = 2                                              # over a wall or out of the machine
     H = np.where(np.isfinite(H), H, np.nanmin(H[np.isfinite(H)]))
-    W = drain.pools(np.where(s == 1, H.min() - 50, H))
+    W = drain.pools(np.where(s == 1, -np.inf, H))           # the drawer takes everything: open, not a basin that fills to its brim
     return pose, H, np.where(room, drain.drains_to(H, s), 0), np.where(room & (s == 0), W, 0), (z, h)
 
 
