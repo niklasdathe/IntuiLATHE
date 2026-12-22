@@ -12,7 +12,7 @@ import numpy as np
 from intuilathe import scene as S
 from intuilathe.cost import Cost
 from intuilathe.frame import Model, rect, tube
-from intuilathe.params import k
+from intuilathe.params import k, load as params
 from intuilathe.sclib import Part
 from intuilathe.shell import Bed, Panel, rect_panel
 from intuilathe.units import add_block, add_spindle_and_work, add_turret
@@ -45,6 +45,7 @@ XB_X, XB_Z = (-45.0, 45.0), (55.0, 141.0)     # X block centres from the turret 
 SAD_X, SAD_DZ, XR_X = (-24.0, 242.0), (-55.0, 190.0), (-24.0, 238.0)
 FT_X, FT_DZ = (-48.0, 48.0), (38.0, 160.0)
 XS_DZ, ZS_X = 98.0, 137.0
+ZS_H, XS_H = 18.0, 14.0               # screw axes above bed face and saddle
 BEAM_D, SCAN_AZ = 90.0, 90.0          # scanner beam ahead of the tool plane, arms back beside the headstock
 BRIDGE_Y = 66.0                       # under side of the scanner bridge, on top of the receiver
 HS_X, HS_Z, HS_TOP = 71.0, (-138.0, -28.0), -25.0      # headstock box mid-lines, plates under the bearings
@@ -148,7 +149,7 @@ def model(bed: Bed, z_from_jaws=40.0):
             m.spring(f"rail{i}{j}", f"seat{i}{j}", [K_BOLTED] * 3 + [1e9] * 3, at=(x, Y_FACE, z), group="rail seats")
             add_block(m, f"s{x:g}_{z:g}", f"rail{i}{j}", p, k("rail_block_20"), (0, 0, 1), "z blocks")
     near = min(xs, key=lambda x: abs(x - ZS_X))
-    m.spring(f"s{near:g}_{z0 + XB_Z[0]:g}", "z_bearing", [0, 0, k("screw_axial_z")], at=(ZS_X, Y_FACE + 18, z0 + XB_Z[0]), group="z screw")
+    m.spring(f"s{near:g}_{z0 + XB_Z[0]:g}", "z_bearing", [0, 0, k("screw_axial_z")], at=(ZS_X, Y_FACE + ZS_H, z0 + XB_Z[0]), group="z screw")
 
     yc = Y_XB + T_FOOT / 2
     m.node("cs", (xa, yc, z0 + XS_DZ))
@@ -159,10 +160,10 @@ def model(bed: Bed, z_from_jaws=40.0):
             add_block(m, n, f"s{p[0]:g}_{p[2]:g}", (p[0], Y_XB - 14, p[2]), k("rail_block_15"), (1, 0, 0), "x blocks")
             m.rigid("cs", n)
     far = f"s{max(xs):g}_{z0 + XS_DZ:g}"
-    m.spring("cs", far, [k("screw_axial_x")], at=(xa, Y_XB - 14, z0 + XS_DZ), group="x screw")
+    m.spring("cs", far, [k("screw_axial_x")], at=(xa, Y_SAD + XS_H, z0 + XS_DZ), group="x screw")
     tip = add_turret(m, "cs", tuple(pt))
     m.mass(far, 2.0, at=(XR_X[1] + 40, Y_XB - 10, z0 + XS_DZ))                    # X motor
-    m.mass(f"s{xs[0]:g}_{zs[0]:g}", 2.6 + 1.0, at=(40, 60, z0 - BEAM_D - 60))     # scanner and bridge
+    m.mass(f"s{xs[0]:g}_{zs[0]:g}", params("components")["scanner"]["mass"] + 1.0, at=(40, 60, z0 - BEAM_D - 60))     # scanner and bridge
     m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + 20, 590))                         # Z motor
     m.mass("z_bearing", 4.0, at=(0, -70, 440))                                    # tailstock
     return m, tip, work, pt
