@@ -33,7 +33,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
     (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|turret_foot_bolts|pump|filter", None, None),
-    (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
+    (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|supply_5v|scanner_board|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
     # stands still
