@@ -66,7 +66,7 @@
   "rail seats": 0.00132,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 1.415,
@@ -82,6 +82,11 @@
    50.33,
    -10.0,
    1.91
+  ],
+  "steel_day": [
+   19.81,
+   -42.67,
+   17.53
   ],
   "steel_rough": [
    22.63,
@@ -264,6 +269,38 @@
    "mandatory": false,
    "value": 1.0,
    "evidence": "calculated"
+  },
+  {
+   "id": "R20",
+   "name": "Packs on a half pallet",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R21",
+   "name": "Ready to go",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R22",
+   "name": "Sealed enclosure",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R23",
+   "name": "Large touch screen",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
   }
  ],
  "mandatory_fail": [
@@ -279,7 +316,11 @@
   "R14",
   "R16",
   "R17",
-  "R18"
+  "R18",
+  "R20",
+  "R21",
+  "R22",
+  "R23"
  ],
  "bed_share": 0.06963,
  "head_share": 0.0168,
