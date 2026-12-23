@@ -138,8 +138,12 @@ def basic_stiffness():
     from methods import machine, methods
     keep = deepcopy(machine.PARTS)
     out = {}
+    shank = {"holder": [12, 12, 30]}             # 30 mm of free 12 x 12 shank for all, as in design/concept.py
+    flex = json.loads((ROOT / "turret" / "stiffness.json").read_text())["matrices"]
+    kg = json.loads((ROOT / "turret" / "mass.json").read_text())
     try:
-        for name, extra in (("turret as in the comparison", {}), ("tool plate, plain screws", {"stiffness": O["tool_plate_stiffness"], "turret": {"mass": 4.0}})):
+        for name, extra in (("finished turret", {"turret": {**shank, "flex": flex, "mass_kg": kg}}),
+                            ("tool plate, plain screws", {"stiffness": O["tool_plate_stiffness"], "turret": {**shank, "mass": 4.0}})):
             machine.PARTS.clear()
             machine.PARTS.update(deepcopy(keep))
             for k, v in extra.items():

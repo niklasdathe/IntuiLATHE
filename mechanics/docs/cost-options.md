@@ -8,8 +8,8 @@ Inputs: [`params/cost_options.yaml`](../params/cost_options.yaml). Run: `python3
 
 | | As designed | Same machine, cheaper parts | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4119 | 2776 | 1533 | 1114 |
-| Price with VAT this leads to, EUR | 7270 | 4990 | 2880 | 2170 |
+| Parts at 100 pieces, EUR without VAT | 4040 | 2782 | 1539 | 1114 |
+| Price with VAT this leads to, EUR | 7140 | 5000 | 2890 | 2170 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -24,11 +24,11 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 
 ## What the savings are
 
-From the design to the same machine with cheaper parts (EUR 1343):
+From the design to the same machine with cheaper parts (EUR 1258):
 
 - no built-in screen and arm: 242. The operator page would have to run on the user's own tablet or monitor.
-- scanner at the cost of its parts: 260. The old line of 530 contained VAT, single-order freight, a second spindle encoder and calibration
-  standards that can stay in the factory.
+- scanner at the cost of its parts: 175. The list of 445 contains single-order freight, a second spindle encoder and calibration standards
+  that can stay in the factory. (It used to stand at 530, with VAT, while all other lines are without; corrected.)
 - the turret added up part by part: 180 (240 instead of 420, still assumed)
 - starter tools instead of the price kept for a set: 150. The [full standard set](../tools/README.md) costs EUR 598 in shops.
 - 750 W spindle motor: 122. Collet chuck as an extra: 58. Closed-loop steppers instead of axis servos: 86. No separate Z scale: 70.
@@ -58,10 +58,10 @@ Stiffness at the tool, N/µm, in the same machine model of `methods/`:
 
 | Open bed with | X | Y | Z | Chatter-free depth, mm |
 |---|---|---|---|---|
-| assumed turret, better screws | 8.3 | 8.0 | 9.3 | 1.7 |
-| **bolted tool plate, plain screws** | 8.1 | 8.7 | 9.8 | 1.4 |
+| the finished turret, better screws | 7.8 | 6.4 | 6.5 | 1.7 |
+| **bolted tool plate, plain screws** | 8.1 | 7.6 | 8.5 | 1.4 |
 
-The plate's joint stiffness is assumed. The radial target of 11.5 is missed by every version. For the h6 seat of J3 the last pass has to be
+Both with 30 mm of free 12 x 12 shank. The plate's joint stiffness is assumed. The plate reaches the target of 8 in Z and just misses it in Y. The radial target of 11.5 is missed by every version. For the h6 seat of J3 the last pass has to be
 measured and corrected, as with the turret.
 
 ## What the basic lathe gives up
@@ -76,10 +76,10 @@ It adds no parts in any version: every tool takes a light cut on a scrap bar, th
 offsets are calculated. Not tried on metal yet. It needs a spindle that can run in reverse and X travel to 15 mm past the axis for boring bars. The own bed keeps both
 (servo, 27 mm); on a converted lathe both must be checked first. A touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
 
-## From EUR 1533 to about 1000
+## From EUR 1539 to about 1000
 
-- Computer (78) and starter tools (110) as extras: **1345**.
-- Still too dear by about 330 for a price of EUR 2,000. The large blocks are bed, hood and saddle (521) and the spindle (shaft, housing, bearings: 233).
+- Computer (78) and starter tools (110) as extras: **1351**.
+- Still too dear by about 330 for a price of EUR 2,000. The large blocks are bed, hood and saddle (525) and the spindle (shaft, housing, bearings: 233).
   Both are priced at assumed German or Polish shop rates. Quotes for 100 and 1000 sets decide whether 1000 can be reached.
 
 ## Converted hobby lathe

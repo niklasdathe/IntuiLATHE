@@ -1,14 +1,14 @@
 {
  "parts_eur": {
-  "As designed": 4119,
-  "Same machine, cheaper parts": 2776,
-  "Basic lathe, own bed": 1533,
+  "As designed": 4040,
+  "Same machine, cheaper parts": 2782,
+  "Basic lathe, own bed": 1539,
   "Converted hobby lathe": 1114
  },
  "shop_price_eur": {
-  "As designed": 7270.0,
-  "Same machine, cheaper parts": 4990.0,
-  "Basic lathe, own bed": 2880.0,
+  "As designed": 7140.0,
+  "Same machine, cheaper parts": 5000.0,
+  "Basic lathe, own bed": 2890.0,
   "Converted hobby lathe": 2170.0
  },
  "parts_for_price": {
@@ -23,7 +23,7 @@
   "tailstock": 125,
   "coolant with tank": 82
  },
- "basic_without_computer_and_tools": 1345,
+ "basic_without_computer_and_tools": 1351,
  "tools_side_by_side": {
   "D20": 3,
   "D40": 2,
@@ -32,16 +32,16 @@
  "groups": {
   "As designed": {
    "body and enclosure": 1104,
-   "slides and screws": 542,
+   "slides and screws": 547,
    "spindle and motor": 624,
    "axis motors and control": 440,
    "turret and tools": 680,
-   "scanner": 530,
+   "scanner": 445,
    "coolant, tailstock, rest": 200
   },
   "Same machine, cheaper parts": {
    "body and enclosure": 862,
-   "slides and screws": 346,
+   "slides and screws": 351,
    "spindle and motor": 437,
    "axis motors and control": 312,
    "turret and tools": 350,
@@ -50,7 +50,7 @@
   },
   "Basic lathe, own bed": {
    "body and enclosure": 418,
-   "slides and screws": 232,
+   "slides and screws": 237,
    "spindle and motor": 437,
    "axis motors and control": 312,
    "turret and tools": 135,
@@ -75,7 +75,7 @@
    ],
    [
     "scanner",
-    530
+    445
    ],
    [
     "turret 8",
@@ -87,7 +87,7 @@
    ],
    [
     "saddle, covers, bridge, other slide parts",
-    272
+    277
    ],
    [
     "tool holders and inserts",
@@ -173,7 +173,7 @@
    ],
    [
     "saddle, covers, bridge",
-    217
+    222
    ],
    [
     "rails",
@@ -259,11 +259,11 @@
    ],
    [
     "hood, chip drawer, guard lock",
-    186
+    187
    ],
    [
     "saddle, metal covers",
-    103
+    108
    ],
    [
     "rails",
@@ -385,26 +385,26 @@
   "push needed for that drill, N": 692
  },
  "stiffness": {
-  "turret as in the comparison": {
-   "k_xx": 8.28,
-   "k_yy": 7.96,
-   "k_zz": 9.34,
-   "b_lim": 1.72,
+  "finished turret": {
+   "k_xx": 7.75,
+   "k_yy": 6.43,
+   "k_zz": 6.53,
+   "b_lim": 1.66,
    "hard_finish_um": [
-    17.06,
-    -6.41,
-    -0.66
+    17.98,
+    -8.18,
+    -1.38
    ]
   },
   "tool plate, plain screws": {
-   "k_xx": 8.13,
-   "k_yy": 8.67,
-   "k_zz": 9.83,
+   "k_xx": 8.11,
+   "k_yy": 7.6,
+   "k_zz": 8.48,
    "b_lim": 1.42,
    "hard_finish_um": [
-    17.47,
-    -5.78,
-    -0.5
+    17.51,
+    -6.78,
+    -0.02
    ]
   }
  }

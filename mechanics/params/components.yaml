@@ -47,7 +47,7 @@ bought_eur:  # excl. VAT, common to all concepts
   tailstock_quill_centre: {eur: 95, tag: "assumed; live centre EUR 15.50 read"}
   z_scale_1um: {eur: 70, tag: assumed}
   spindle_encoder: {eur: 35, tag: assumed}
-  scanner: {eur: 530, tag: "IntuiSCAN TLS-2 lathe BOM (predicted)"}
+  scanner: {eur: 445, tag: "IntuiSCAN TLS-2 lathe BOM (predicted), without VAT; was 530 with VAT (issue 77)"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}
