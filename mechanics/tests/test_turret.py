@@ -246,3 +246,17 @@ def test_every_part_under_load_meets_the_next_one():
     rows = json.loads((HERE / "play.json").read_text())
     assert [(a, b) for a, b, _ in rows] == [(a, b) for a, _, b in M.LOAD_PATH]
     assert all(t is not None and t <= 0.3 for _, _, t in rows), [r for r in rows if r[2] is None or r[2] > 0.3]
+
+
+def test_wheel_stays_on_its_hub():
+    # Reference: Lame's thick rings, p = i / d / (((do2 + d2) / (do2 - d2) + nu) / E + ((d2 + di2) / (d2 - di2) - nu) / E), by hand for i = 0.018: 13.9 MPa, 41.9 Nm.
+    # ISO 286-2, over 30 to 40 mm: H7 0/+25, s6 +43/+59, r6 +34/+50 um (from memory, unverified)
+    stall = T.drive()["wheel_nm"] / T.P["motor"]["usable"]
+    assert T.press_fit_nm(0.043 - 0.025) == pytest.approx(41.9, rel=0.005)
+    assert T.press_fit_nm(0.043 - 0.025) > 1.3 * stall > T.press_fit_nm(0.034 - 0.025)
+
+
+def test_every_drawing_is_there():
+    # No outside reference: regression, every sheet of turret/drawings.py is committed as pdf, png and step
+    from turret.drawings import PARTS
+    assert all((HERE / "drawings" / f"{n}.{e}").exists() for n in PARTS for e in ("pdf", "png", "step"))

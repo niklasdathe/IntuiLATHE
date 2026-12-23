@@ -178,6 +178,15 @@ def worm_thrust():
     return {"clamping_N": f[0], "stall_N": f[1], "share_of_C0": [x / B["worm_bearings"]["C0"] for x in f]}
 
 
+def press_fit_nm(interference, mu=0.1):
+    """Torque the bought wheel holds on the bronze hub, Nm, after Lame for two thick rings. interference: on the diameter, mm; mu dry, assumed."""
+    q = B["worm_wheel"]
+    d, inner, outer = 40.0, P["shaft"]["thread"]["d"], (P["worm"]["z2"] - 2.4) * P["worm"]["m"]             # joint, thread, root of the teeth
+    ring, hub = (outer ** 2 + d ** 2) / (outer ** 2 - d ** 2) + NU, (d ** 2 + inner ** 2) / (d ** 2 - inner ** 2) - 0.34
+    p = interference / d / (ring / E_STEEL + hub / 110e3)
+    return math.pi / 2 * d ** 2 * q["face"] * p * mu * 1e-3
+
+
 def belt_length():
     """Length of the belt around both pulleys at the drawn distance, mm."""
     g = P["belt"]
