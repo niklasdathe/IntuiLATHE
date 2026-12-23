@@ -112,6 +112,14 @@ overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N o
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
 
+### Spindle and headstock, taken apart
+
+![Exploded view of spindle, headstock and spindle drive](exploded_spindle.png)
+
+`design/exploded.py` slides the bodies of the lathe model apart along the spindle axis and up or down; the shapes and sizes stay as designed. The headstock stands
+upright here, in the machine it is tilted by 45°. The model has the shaft and the master ring as full cylinders, so the picture adds their bores (27 and 60 mm).
+Bearings and chuck are outlines. Not designed yet: how the chuck bolts to the shaft, bearing seals and how the pulley is held.
+
 ## Coolant and chips
 
 ![Where it drains](flow.png)
