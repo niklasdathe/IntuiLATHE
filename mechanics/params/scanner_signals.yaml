@@ -1,0 +1,12 @@
+# What the lathe gives the scanner at the cable chain (issue 125). The board that makes the signals: IntuiSCAN electronics/lathe_board, issue 183 there
+needs: {volts: 4.75, amps: 0.6, z_um_per_count: 1.0, z_counts_s: 1.0e+6, tag: "issue 125, from IntuiSCAN docs/electronics/carrier-board.md"}
+z_drive:
+  model: StepperOnline A6-RS (A6-400RS with the Z motor)
+  source: "https://files.omc-stepperonline.com/A6-RS_series_servo_drive_manual.pdf, sections 3.7 and 4.1.6, read 2026-12-23"
+  cn1: {A+: 21, A-: 22, B+: 25, B-: 23, Z+: 13, Z-: 24, GND: 29}      # differential; pin 44 is a single line for the index only
+  settings: {C00.1A: 0, C00.28: 1250, C00.2A: 0}                      # encoder as source, pulses per turn (delivered: 2500), index not inverted; restart after a change
+  max_pulses_s: 4.0e+6
+spindle: {encoder: "params/spindle.yaml", to: [controller, scanner], tag: "bare line to the controller, buffered copy to the scanner"}
+board: {size: [70, 44, 16], tag: "IntuiSCAN electronics/lathe_board/design.py; height with plugs assumed"}
+supply: {model: "Mean Well RS-15-5", size: [62.5, 51, 28], volts: 5.2, range: [4.75, 5.5], amps: 3, eur: 6.72, tag: "size, range and price read: it-tronics.de 2026-12-23, EUR 8.00 with VAT; set to 5.2 V at the board; amps from memory, unverified"}
+drop_ohm: {fuse: 0.21, cable: 0.42, tag: "fuse from memory, unverified; 3 m, two cores each way, 0.14 ohm/m a core assumed"}

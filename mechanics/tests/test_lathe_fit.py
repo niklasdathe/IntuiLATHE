@@ -130,11 +130,18 @@ def test_rounded_corner_is_an_arc_of_the_given_radius():
 
 
 def test_scanner_cables_have_room_for_their_bends():
-    # No outside reference: 5 x d is the design value of IntuiSCAN and of the turret's cables; no maker's figure for these cables was read
+    # Reference for the USB cable: LAPP UNITRONIC FD CP (TP) plus product information, 0030919: 6.6 mm, 4 x d fixed, 7.5 x d moving; the
+    # chain bends at 75 mm. The others: no outside reference, 5 x d is the design value of IntuiSCAN and of the turret's cables
     from design.scan_head import room
     for n, c in load("scanner_head")["cables"].items():
         assert min(room(c["path"])) >= -0.01, n
-        assert all(r >= 4.98 * c["d"] for _, r in c["path"][1:-1]), n
+        assert all(r >= 4.98 / 5 * c.get("fixed_bend", 5) * c["d"] for _, r in c["path"][1:-1]), n
+
+
+def test_usb_cable_is_the_makers():
+    # Reference: as above
+    c = load("scanner_head")["cables"]["scan_cable_usb"]
+    assert (c["d"], c["fixed_bend"]) == (6.6, 4) and 7.5 * c["d"] <= 75
 
 
 def test_one_chuck_everywhere():
