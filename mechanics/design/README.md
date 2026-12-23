@@ -113,6 +113,15 @@ overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N o
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
 
+## Speeds and ramps
+
+![Limits of axes and spindle](motion.png)
+
+Rapids 10 m/min and 2 m/s² on both axes, spindle 2000 rpm/s (0 to 3500 rpm in 1.75 s). Chosen in [`params/motion.yaml`](../params/motion.yaml), checked by
+`python3 -m design.motion` against the real motors and screws: X needs 0.44 and Z 0.51 of the motor's continuous 1.27 Nm, the Z screw turns at 80 % of the limit
+taken for its nut. The motor keeps the spindle ramp at every speed with a steel part D100 x 100. Friction, the nut's limit and some masses are assumed.
+[`motion.json`](motion.json) also gives travel, machine zero and chuck size: the simulator and IntuiCAM's machine profile copy it.
+
 ### Spindle and headstock with makers' parts
 
 ![Exploded view of spindle, headstock, encoder and spindle drive](exploded_spindle.png)
