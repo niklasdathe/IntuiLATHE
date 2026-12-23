@@ -4,7 +4,7 @@ python3 -m design.enclosure [--fit]  prints volumes and cost; --fit adds clearan
 
 The bed is back, floor and front edge of the machine; two side walls are glued to its ends and give the profile that lid
 and end modules share. Modules come off without tools or with four screws: tub (chips, coolant, pump, filter), lid,
-drive module (spindle motor, belt, bar tube, electronics), end cap (Z motor).
+drive module (spindle motor, belt, bar tube, electronics), end plate.
 Bench frame: h to the rear, u up from the bench, z along the spindle (ISO 841), all mm.
 """
 from __future__ import annotations
@@ -295,7 +295,8 @@ def walls():
         if name == "wall_left":
             P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
             P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
-        P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle" if name == "wall_left" else "z", -BOX_T), TW + 2, op="cut")
+            P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle", -BOX_T), TW + 2, op="cut")
+            P[1].cyl([M.ZS_X, M.Y_FACE + 46, z[0] - 1], [0, 0, 1], 32, 6, op="cut")          # plugs of the Z motor pass, rubber gland
         out.append(P)
     return out
 
@@ -319,16 +320,9 @@ def scan_pocket():
 def motor_boxes():
     out = []
     for name, (_, (a, b)) in MOTOR_BOX.items():
-        P, left = M.Part(f"motor_box_{name}", kind="machined", color="#8b7765"), name == "spindle"
+        P = M.Part(f"motor_box_{name}", kind="machined", color="#8b7765")
         P.prism([0, 0, a], [1, 0, 0], [0, 1, 0], outline(name), b - a)
-        P.prism([0, 0, a - 1 if left else a + BOX_T], [1, 0, 0], [0, 1, 0], outline(name, -BOX_T), b - a - BOX_T + 1, op="cut")
-        if not left:                                         # the belt leaves through the top and the slot in the face; a sheet around it keeps the sand out
-            P.prism([0, 0, Z[1] - 16.0], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 17, op="cut")
-            g = Polygon(concept.z_loop(5.0)).intersection(box(0, -171.9, 300, M.Y_FACE - S_BED - 0.1))
-            D = M.Part("belt_duct", kind="machined", color=INNER)
-            D.prism([0, 0, Z[1] - 15.8], [1, 0, 0], [0, 1, 0], list(g.exterior.coords)[:-1], 15.8)
-            D.prism([0, 0, Z[1] - 14.8], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 16, op="cut")
-            out.append(("belt_duct", D, None, "structure"))
+        P.prism([0, 0, a - 1], [1, 0, 0], [0, 1, 0], outline(name, -BOX_T), b - a - BOX_T + 1, op="cut")
         out.append((P.name, P, None, "structure"))
     return out
 
@@ -337,7 +331,7 @@ S_BED = 5.0
 
 
 def _end_plate(z):
-    """Flat green sheet over the right wall: closes the box of the Z motor and its belt."""
+    """Flat green sheet over the right wall."""
     return body("end_cover", GREEN, [(profile(), (z, z + CAP_R))], [(quad((HF - 1, HF + TOE), (BOT - 1, 29.0)), (z - 1, z + CAP_R + 1))])
 
 
@@ -351,8 +345,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         if n == "bed_sheet":
             for (u0, u1), (z0b, z1b) in concept.BAY.values():
                 poly(P, quad((HB - 24, HB), (u0, u1)), (z0b, z1b), "cut")
-            P.prism([0, 0, Z[1] - 16.0], [1, 0, 0], [0, 1, 0], concept.z_loop(3.0), 17, op="cut")
-        if n == "bed_sheet":                                 # sand openings under the cable chain, in the dry strip behind the covers
+                                                             # sand openings under the cable chain, in the dry strip behind the covers
             for z in SAND_Z:
                 P.cyl([SAND_X, M.Y_FACE - 8, z], [0, 1, 0], SAND_D, 10, op="cut")
         if n.startswith("rib"):
@@ -374,12 +367,23 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         P.cyl([*xy(ho, uo), lo + 0.05], [0, 0, 1], dc - 0.2, hi - lo - 0.1)
     P.cyl([*xy(ho, uo), Z[0] - TW - 1], [0, 0, 1], dc - 4, Z[1] - Z[0] + 2 * TW + 2, op="cut")
     strip.append(("conduit", P, None, "enclosure"))
-    P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 8 mm downhill to the left
-    P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(-22, 251), (Z[1], 260), (Z[1], 261.5), (-22, 252.5)], 22)
+    P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 9 mm downhill to the left
+    P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(-158, 251), (Z[1], 260), (Z[1], 261.5), (-158, 252.5)], 22)
     strip.append(("gutter", P, None, "cover"))
-    P = M.Part("ramp", kind="machined", color=METAL)              # leads water past the headstock to its front end; passes under the apron
-    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(Z[0], M.Y_FACE), (M.HS_Z[1], M.Y_FACE), (M.HS_Z[1], M.Y_FACE + 0.5), (Z[0], M.Y_FACE + 27)], 250 - HS)
+    # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
+    P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 102.0         # just behind the motor
+    x0 = concept.Z_GUARD["x"][1] + 0.5
+    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (24, M.Y_FACE), (24, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
     strip.append(("ramp", P, None, "cover"))
+    P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
+    (xa, xb), (za, zb), up = (HS, concept.Z_GUARD["x"][0] - 1), (Z[0], M.HS_Z[1]), 20.0
+    P.prism([0, M.Y_FACE + 0.02, 0], [0, 0, 1], [1, 0, 0], [(za, xa), (zb, xa), (za, xb)], up)
+    e, d = np.array([0, up, za - zb]), np.array([xb - xa, 0, za - zb])                      # two edges of the sheet from its front end
+    e, d = e / np.linalg.norm(e), d / np.linalg.norm(d)
+    n = np.cross(e, d) if np.cross(e, d)[1] > 0 else np.cross(d, e)
+    d = np.cross(n, e)
+    P.prism([xa, M.Y_FACE + 0.02, zb], [*e], [*d], [(-300, -300), (300, -300), (300, 300), (-300, 300)], 60, op="cut")
+    strip.append(("motor_chute", P, None, "cover"))
     strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB), (330.0, TOP - R - 6)), Z)]))
     strip.append(body("hinge_rail", GREEN, [(rounded(quad((HB - R - 13, HB), (TOP - R - 6, TOP)), [0, 0, R, 0]), Z)],
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
@@ -447,10 +451,14 @@ def cost():
     c.bends("end covers", 6)
     c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", 2, 0.31, 10.5, 46, parts=8)
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
+    c.laser("bracket of the Z motor", "S235_sheet", 6, 0.0062, 0.55, 7)
+    c.bends("bracket of the Z motor", 1)
+    c.laser("guard and chute of the Z drive", "S235_sheet", 2, 0.026, 1.0, 5, parts=2)
+    c.bends("guard and chute of the Z drive", 5)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
+                 ("cable chain, conduit", 16.0, "assumed"), ("coupling of the Z screw, D32 x 40, bores 14 and 12, cable gland", 7.0, "assumed"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
@@ -486,12 +494,12 @@ def bounds(pose):
     return pose, h.min() - HF, CHAIN["h"][0] - h.max(), TOP - u.max(), m[:, 2].min() - Z[0], ((SLOPE - (u - h)) / R2).min()
 
 
-FIT_IGNORE = concept.FIT_IGNORE + [("spindle_shaft", "spindle_tail"), ("z_screw", "wall_right"), ("spindle_motor", "pulley_motor"), ("spindle_motor", "spindle_belt"), ("spindle_motor", "motor_plate"), ("z_motor", "z_belt"), ("pulley_spindle", "spindle_tail"),
+FIT_IGNORE = concept.FIT_IGNORE + [("spindle_shaft", "spindle_tail"), ("spindle_motor", "pulley_motor"), ("spindle_motor", "spindle_belt"), ("spindle_motor", "motor_plate"), ("z_motor", "z_coupling"), ("pulley_spindle", "spindle_tail"),
                                    ("chain_arm", "cable_chain"), ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate",
-           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "belt_duct", "display_", "seal_tub", "seal_front")
+           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 
 def check(pose):
