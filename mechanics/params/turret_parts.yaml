@@ -3,7 +3,7 @@
 # noted, from memory and unverified. Text of data sheets was read by a program, so check a drawing before ordering. Nothing is bought.
 version: "0.1.0"
 motor: {type: "StepperOnline 17HS19-2004S1", frame: 42.3, length: 48.0, pilot: [22.0, 2.0], shaft: [5.0, 24.0], flat: [4.5, 15.0], holes: 31.0, thread: "M3, 4.5 deep", tag: read,
-        src: "https://static.maritex.eu/file/display/5sXxpHH1SP-JwnhJEZ0lhfX-xdYKZRi3/17HS19-2004S1_Full_Datasheet.pdf"}
+        src: "https://files.omc-stepperonline.com/17HS19-2004S1_Full_Datasheet.pdf, drawing A0842"}
 pulley_worm: {type: "HTD 48-3M-09, aluminium, no flanges", teeth: 48, od: 45.1, rim: 13.4, hub: 33.0, length: 22.2, bore: 8.0, cut_hub: 4.0, tag: "read, the same on two pages; hub turned 4 mm shorter, set screw M4 added",
               src: "https://docs.rs-online.com/e4ba/A700000016215035.pdf, https://bepltd.com/cdn/shop/files/HTD3M-PB.pdf"}
 pulley_motor: {type: "HTD 15-3M-09F, aluminium, steel flanges", teeth: 15, od: 13.6, rim: 10.2, flange: 17.5, hub: 17.5, length: 17.5, bore: 4.0, tag: "read, the same on two pages; bored to 5",
