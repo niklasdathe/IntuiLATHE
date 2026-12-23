@@ -7,9 +7,9 @@
   "k_yy": 7.9627,
   "k_zz": 9.3408,
   "c_xx_structure": 0.0377,
-  "b_lim": 1.3839,
+  "b_lim": 1.384,
   "f1": 36.1195,
-  "f1_cut": 166.8419,
+  "f1_cut": 166.8426,
   "mass_structure": 37.5329,
   "cost_1": 1063.546,
   "cost_10": 321.7726,
@@ -155,7 +155,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.3839,
+   "value": 1.384,
    "evidence": "calculated"
   },
   {
@@ -163,7 +163,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 166.8419,
+   "value": 166.8426,
    "evidence": "calculated"
   },
   {

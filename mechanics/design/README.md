@@ -179,19 +179,25 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3418 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3385 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Flat patterns for quotes
 
 ![Flat patterns](flat/flat.png)
 
 `python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
-of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, rail holes are drilled after milling. Lid, tub,
-motor boxes and bays are not in it yet.
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, rail holes are drilled after milling. The small
+sheets that guide coolant and the 22 mm deep left cover are not in it.
+
+![Covers, tub, motor box and trays](flat/covers.png)
 
 What unfolding the parts showed:
 
 - The sand openings ran 4 mm into the bend at the back. They are now 24 mm wide instead of 36 and stand 10 mm clear of it.
+- One row of slots in the chip drawer ran through its front fold. The slots are now 56 instead of 60 mm long and clear of both folds.
+- The box of the spindle motor can not be folded in one piece; it is made of two halves and an end.
+- Lid, tub and covers were priced at 2 mm but drawn in 1.5 mm; the price now follows the drawing.
+- Motor box and trays are glued only to the edge of the sheet they pass, 3 and 5 mm wide instead of 20; the stiffness falls by less than 1 %.
 - The side walls are larger than the bed, so they can not have flanges. Eight loose angles hold them.
 - The cross plate at z 274 has no room for its flange beside the bays (12 mm between them), so 200 mm of its joint to the back wall are missing. The stiffness model still counts it.
 - The opening for the spindle motor in the cross plate at z -138 reaches the fold of its front flange.

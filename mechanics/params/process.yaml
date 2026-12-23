@@ -22,7 +22,7 @@ rate_eur_per_h:
   assembly: 40
   inspect: 45
   cast: 45
-laser_m_per_min: {2: 12.0, 3: 8.0, 4: 6.0, 5: 4.5, 6: 3.5, 8: 2.6, 10: 2.0, 12: 1.6, 15: 1.2, 20: 0.8, 25: 0.5}
+laser_m_per_min: {1.5: 15.0, 2: 12.0, 3: 8.0, 4: 6.0, 5: 4.5, 6: 3.5, 8: 2.6, 10: 2.0, 12: 1.6, 15: 1.2, 20: 0.8, 25: 0.5}
 pierce_s: 1.0
 bend_min: 0.5
 weld_m_per_min: 0.25   # MAG, incl. torch-off time
