@@ -355,9 +355,10 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(-158, 251), (Z[1], 260), (Z[1], 261.5), (-158, 252.5)], 22)
     strip.append(("gutter", P, None, "cover"))
     # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
-    P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 102.0         # just behind the motor
+    P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 92.0          # just behind the motor
     x0 = concept.Z_GUARD["x"][1] + 0.5
     P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (24, M.Y_FACE), (24, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
+    P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     strip.append(("ramp", P, None, "cover"))
     P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
     (xa, xb), (za, zb), up = (HS, concept.Z_GUARD["x"][0] - 1), (Z[0], M.HS_Z[1]), 20.0
@@ -373,7 +374,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
     strip.append(body("cable_chain", "#1b1e21", [(quad(CHAIN["h"], CHAIN["u"]), (30.0, Z[1] - 4))], group="motors"))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
-    P.box([168.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + 3, z0 + 184])
+    P.box([168.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + concept.ARM_T, z0 + 184])
+    P.box([concept.X_BRACKET, M.Y_SAD, z0 + 183], [270.0, M.Y_SAD + concept.ARM_T, z0 + concept.X_MOTOR_DZ + 30])      # lies under the bracket of the X motor
     strip.append(("chain_arm", P, None, "cover"))
     (ha, ua), (hb, ub) = CHUTE
     strip.append(body("chute", METAL, [([(ha, ua), (hb, ub), (hb, ub - T), (ha - T, ua - T - 1), (ha - T, ua - 14), (ha, ua - 14)], (Z[0], Z[1]))]))
@@ -435,14 +437,14 @@ def cost():
     c.bends("end covers", 6)
     c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", T, 0.31, 10.5, 46, parts=8)
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
-    c.laser("bracket of the Z motor", "S235_sheet", 6, 0.0062, 0.55, 7)
-    c.bends("bracket of the Z motor", 1)
+    c.laser("brackets of the axis motors", "S235_sheet", 6, 0.0124, 1.1, 14, parts=2)
+    c.bends("brackets of the axis motors", 2)
     c.laser("guard and chute of the Z drive", "S235_sheet", T, 0.026, 1.0, 5, parts=2)
     c.bends("guard and chute of the Z drive", 5)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed"), ("coupling of the Z screw, D32 x 40, bores 14 and 12, cable gland", 7.0, "assumed"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
+                 ("cable chain, conduit", 16.0, "assumed"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
