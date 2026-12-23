@@ -75,6 +75,18 @@ Sizes marked unverified there come from memory of the standard. Data sheets were
 
 The stall happens at most once per power-up. The bench test (issue 56) has to show that the bearing stands it; otherwise the motor gets less current for that move.
 
+## Workshop drawings
+
+![Drawing of the housing](drawings/housing.png)
+
+Ten sheets for the nine machined parts, in [`drawings/`](drawings/) as PDF, picture and STEP. `python -m turret.drawings` makes them from the same solids as every other picture, so a
+changed size changes the sheet. Fits after ISO 286, form and position after ISO 1101, the rest ISO 2768-mK. **The tolerances are our choice** and no workshop has looked at them yet.
+
+- Tight where the seat needs it: faces of roller ring, grooved ring and housing floor flat within 0.01, the three rollers at the same height within 0.01.
+- Loose where only the return counts: a groove may sit 0.02 off its place, because each station keeps its own tool offsets.
+- The wheel is pressed on its hub with H7/s6, which holds 42 Nm at the least (**calculated**, friction 0.1); the stalled motor gives 30 Nm. The usual H7/r6 would have held 21.
+- No sheet yet for the sheet metal parts, wedges and the worm shaft (a cut bar with one hole).
+
 ## Cost
 
 EUR 358 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
