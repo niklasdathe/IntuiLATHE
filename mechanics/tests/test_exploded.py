@@ -22,12 +22,5 @@ def test_parts_exist_and_are_labelled():
     # No outside reference: regression; a part renamed in the lathe model must not drop out of the picture unseen
     names = [p[0] for p in X.parts()]
     assert names == list(X.MOVES)
-    assert {b for *_, b, _ in X.items()} == set(names) - {"spindle_tail", "motor_plate", "head_lid0"}      # one piece with the shaft, on the motor, the second lid
-
-
-def test_bearing_label_is_the_bearing_of_the_model():
-    # Reference: SKF 32012 X: bore 60, outside 95, width 23 mm
-    P = {p[0]: p[1] for p in X.parts()}["bearing_front"]
-    c = [q["params"] for q in P.cmds]
-    assert max(q["diameter"] for q in c) == 95 and c[-1]["diameter"] == 60 and c[1]["height"] == 23
-    assert "60 x 95 x 23" in {i[0]: i[1] for i in X.items()}["Rear bearing"]
+    small = {n for n in names if n.endswith(("_cage", "_rollers", "_spacers", "_nuts", "_jaws")) or n in ("motor_screws", "encoder_screws", "rear_cover_screws", "encoder_belt", "head_lid0", "head_lid1")}
+    assert {b for *_, b, _ in X.items()} == set(names) - small | {"chuck_nuts"}

@@ -16,6 +16,7 @@ import numpy as np
 from intuilathe.params import load
 
 from . import model as M
+from . import setter as TS
 
 CH = load("components")["chuck"]
 JAW = CH["l"] + CH["jaws"]                     # front of the jaws
@@ -45,7 +46,7 @@ def cuts():
         ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
-        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting()
+        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting() + setter()
 
 
 def setting():
@@ -67,6 +68,28 @@ def setting():
     ]
 
 
+
+
+def setter():
+    """The tool setter in the chuck (docs/tool-setting.md): a cup on a touch switch. Outside tools and drills touch its
+    outside, bars its bore, and all of them the rim at its front. Each tool where it touches."""
+    f, j = JAW + TS.C["front"], "tool setter"
+    ro, ri = TS.C["outside"] / 2, TS.C["bore"] / 2
+    back = f - TS.FREE - TS.W["body_l"]
+    cup = [(back - TS.W["shank_l"], back, TS.W["shank_d"], 0), (back, f - TS.FREE, TS.W["body_d"], 0), (f - TS.FREE, f - TS.LENGTH, TS.W["seat_d"], 0)]
+    cup += [(f + a, f + b, d, i) for a, b, d, i in reversed(TS.rings())]
+    out = []
+    for t, name in ((1, "turning tool"), (3, "blade"), (4, "thread tool")):
+        side = M.toolset.tool(t).get("edge_x", 0.0)        # the flank of the thread tooth touches the rim, its tip stands further out
+        out += [(j, f"{name}, X", t, ro, f - 3, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f + side, cup, "")]
+    for t, name in ((5, "centre drill"), (6, "drill 10.2")):
+        q = M.toolset.tool(t)
+        out += [(j, f"{name}, X", t, ro + q.get("d", q.get("d_shank")) / 2, f - 8, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f, cup, "")]
+    for t, name in ((7, "boring bar"), (8, "inside thread bar")):
+        out += [(j, f"{name}, X", t, ri, f - 5, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f, cup, "")]
+    return out
+
+
 def cyl(m3, z0, z1, d, n=180):
     return m3.Manifold.cylinder(z1 - z0, d / 2 / math.cos(math.pi / n), quality=n).translate((0, 0, z0))
 
@@ -81,9 +104,15 @@ def surroundings(m3, work, extra):
         c = cyl(m3, a, b, od)
         w += c - m3.Manifold.cylinder(b - a + 2, bore / 2, quality=180).translate((0, 0, a - 1)) if bore else c
     out = {"chuck": chuck, "work": w}
-    if extra == "tail":                        # quill and head as in methods/machine.py, centre in the work
-        f = work[-1][1]
-        out["tailstock"] = cyl(m3, f + CENTRE_OUT, f + CENTRE_OUT + 127, 35) + m3.Manifold.cube((114, 36, 100)).translate((-78, -26, f + CENTRE_OUT + 23))
+    if extra == "tail":                        # the bodies of tailstock/model.py, centre in the work
+        from tailstock import model as K
+        from .meshfit import meshes
+        outside = ("ts_plate", "ts_jaw", "ts_levers", "ts_rail", "ts_quill", "ts_cup", "ts_grip", "ts_thrust_ring")
+        q = [p for p in K.scene(work[-1][1] + CENTRE_OUT + K.P["quill"]["work_out"], K.P["quill"]["work_out"]) if p[0].startswith(outside)]
+        solid, t = meshes(q, 0.1), m3.Manifold()
+        for n, _, A, _ in q:
+            t += solid[n] if A is None else solid[n].transform(np.asarray(A))
+        out["tailstock"] = t
     return out
 
 
@@ -228,7 +257,7 @@ def picture(name, k, folder):
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["render"]:
-    for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone")):
+    for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone"), ("tool_setter_drill", "drill 10.2, X"), ("tool_setter_bar", "boring bar, X")):
         print(picture(name, k, Path(__file__).parents[1] / "docs/figures"))
 elif __name__ == "__main__":
     rows, (r, out) = check(), swing()

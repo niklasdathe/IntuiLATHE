@@ -1,14 +1,14 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3385,
-  "Basic lathe, own bed": 1655,
+  "Full machine now": 3449,
+  "Basic lathe, own bed": 1672,
   "Converted hobby lathe": 1200
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6030.0,
-  "Basic lathe, own bed": 3080.0,
+  "Full machine now": 6130.0,
+  "Basic lathe, own bed": 3110.0,
   "Converted hobby lathe": 2310.0
  },
  "parts_for_price": {
@@ -18,12 +18,12 @@
   "2500": 1311
  },
  "add_ons": {
-  "turret": 324,
-  "scanner": 375,
-  "tailstock": 125,
+  "turret": 328,
+  "scanner": 338,
+  "tailstock": 181,
   "coolant with tank": 79
  },
- "basic_without_computer_and_tools": 1467,
+ "basic_without_computer_and_tools": 1484,
  "tools_side_by_side": {
   "D20": 3,
   "D40": 2,
@@ -40,17 +40,17 @@
    "coolant, tailstock, rest": 200
   },
   "Full machine now": {
-   "body and enclosure": 974,
-   "slides and screws": 394,
+   "body and enclosure": 997,
+   "slides and screws": 412,
    "spindle and motor": 584,
    "axis motors and control": 436,
-   "turret and tools": 459,
-   "scanner": 363,
-   "coolant, tailstock, rest": 175
+   "turret and tools": 463,
+   "scanner": 326,
+   "coolant, tailstock, rest": 231
   },
   "Basic lathe, own bed": {
-   "body and enclosure": 447,
-   "slides and screws": 253,
+   "body and enclosure": 446,
+   "slides and screws": 271,
    "spindle and motor": 422,
    "axis motors and control": 398,
    "turret and tools": 135,
@@ -101,23 +101,23 @@
   "Full machine now": [
    [
     "lid, tub, modules, controls",
-    562
+    585
    ],
    [
     "body: sheet, plates, headstock",
     412
    ],
    [
-    "scanner",
-    363
+    "turret 8",
+    353
    ],
    [
-    "turret 8",
-    349
+    "scanner",
+    326
    ],
    [
     "saddle, covers, bridge, other slide parts",
-    249
+    267
    ],
    [
     "spindle servo 1k5",
@@ -126,6 +126,10 @@
    [
     "axis servos 2x400",
     200
+   ],
+   [
+    "tailstock quill centre",
+    151
    ],
    [
     "spindle shaft housing",
@@ -142,10 +146,6 @@
    [
     "cabinet wiring safety",
     110
-   ],
-   [
-    "tailstock quill centre",
-    95
    ],
    [
     "screws supports",
@@ -199,7 +199,7 @@
    ],
    [
     "saddle, metal covers",
-    108
+    126
    ],
    [
     "rails",
@@ -327,7 +327,7 @@
    "k_xx": 6.91,
    "k_yy": 5.44,
    "k_zz": 6.42,
-   "b_lim": 1.35,
+   "b_lim": 1.37,
    "hard_finish_um": [
     20.89,
     -12.33,
@@ -338,7 +338,7 @@
    "k_xx": 8.11,
    "k_yy": 7.6,
    "k_zz": 8.48,
-   "b_lim": 1.14,
+   "b_lim": 1.16,
    "hard_finish_um": [
     17.51,
     -6.78,

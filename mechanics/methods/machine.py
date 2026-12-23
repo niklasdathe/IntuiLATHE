@@ -57,7 +57,8 @@ RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
 X_BACK = 75.0                         # tool tip radius when the turret is out of the way
 Z_END = 0.0                           # the Z bearing and everything beyond moves by this
-TS_WORK, TS_TOOL = (287.0, 387.0), 230.0      # tailstock and tool plane with the longest work
+TS_WORK, TS_TOOL, TS_NEAR = (287.0, 387.0), 230.0, 190.0      # tailstock and tool plane with the longest work; tailstock at its nearest
+TS_MASS = 7.8                                # kg, tailstock/model.py: 5.8 moving, 2.0 rail, pads and screws
 WORK_L = 160.0
 X_BORE = -27.0                               # inner end of the X travel, tip of an outside tool
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
@@ -176,7 +177,7 @@ def model(bed: Bed, z_from_jaws=40.0):
     m.mass(far, 2.0, at=(XR_X[1] + 40, Y_XB - 10, z0 + XS_DZ))                    # X motor
     m.mass(f"s{xs[0]:g}_{zs[0]:g}", params("components")["scanner"]["mass"] + 1.0, at=(40, 60, z0 - BEAM_D - 60))     # scanner and bridge
     m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + ZS_H, Z_MOTOR_Z))                         # Z motor
-    m.mass("ts_seat", 4.0, at=(-30, -70, sum(TS_Z) / 2))                          # tailstock, parked
+    m.mass("ts_seat", TS_MASS, at=(-30, -70, sum(TS_Z) / 2))                      # tailstock, parked, with its rail
     return m, tip, work, pt
 
 
@@ -237,10 +238,10 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 
 def moving_parts(pose):
     """Everything except the bed."""
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "chuck": 86.0}[pose]
-    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "chuck": 20.0}[pose]
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0], "chuck": 86.0}[pose]
+    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
-    tsz = TS_WORK if pose == "tailstock" else TS_Z
+    tsz = {"tailstock": TS_WORK, "tailstock_near": (TS_NEAR, TS_NEAR + 100.0)}.get(pose, TS_Z)
     out = []
     hs = Part("headstock", kind="machined", color=GREEN)
     o, h = HS_X + HS_TS / 2, HS_T / 2
@@ -254,7 +255,7 @@ def moving_parts(pose):
     ca.cyl([0, 0, -148], [0, 0, 1], 110, 128)
     ca.cyl([0, 0, -150], [0, 0, 1], 60.2, 132, op="cut")
     out.append(("cartridge", ca, None, "headstock"))
-    out += S.spindle_parts(work=(40, WORK_L) if pose != "bore" else (90, 30))
+    out += S.spindle_parts(work=(90, 30) if pose == "bore" else (40, WORK_L - (TS_WORK[0] - TS_NEAR if pose == "tailstock_near" else 0)))
     if pose == "bore":
         out[-1][1].cyl([0, 0, 72], [0, 0, 1], 40, 60, op="cut")       # ring blank, D40 already open
     ld = Part("master_land", kind="bought", color="#ffcc00")

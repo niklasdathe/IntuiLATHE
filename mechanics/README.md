@@ -10,6 +10,7 @@
 | `concepts/<id>/` | one concept: `concept.py` drives model, CAD, mass and cost; `result.json` is the score |
 | `tools/` | [the standard tool set](tools/README.md): seven tools and their swap parts, models, limits, prices |
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
+| `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
 | `docs/` | reports and research notes |
 
 ```sh

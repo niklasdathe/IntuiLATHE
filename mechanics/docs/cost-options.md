@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3385** | 1655 | 1200 |
-| Price with VAT this leads to, EUR | 7140 | **6030** | 3080 | 2310 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3449** | 1672 | 1200 |
+| Price with VAT this leads to, EUR | 7140 | **6130** | 3110 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -23,7 +23,7 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 |---|---|---|---|---|
 | Parts may cost, EUR | 428 | 722 | 1016 | 1311 |
 
-## Round 1 and small steps after it: EUR 655 less
+## Round 1 and small steps after it: EUR 591 less
 
 `python3 -m design.cost_rounds`
 
@@ -39,6 +39,8 @@ What changes on the machine:
 - a plain fan with a filter instead of a ready-made mist filter; whether it holds back the mist has to be tried
 
 The safety lock of the lid got dearer: 65 instead of 35. A 24 V guard lock was read at USD 58 to 73, certificate not stated; Siemens and Bernstein ask EUR 187 to 233 net.
+
+The [tailstock](../tailstock/README.md) got dearer: 181 instead of 125, now that it is designed: it slides on its own rail and the bed gets three more plates below it.
 
 The rest is better counting, not a cheaper machine: bought parts of the cover carry no shop overhead any more, like all other bought parts; scanner part by part, rail prices read, preload and bearings no longer counted twice. The computer
 was missing and is now in.
@@ -58,11 +60,11 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 562, body 412, scanner 363, turret 349, slide parts 249, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+Cover and controls 562, body 412, scanner 326, turret 353, slide parts 249, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
 so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring (110), and the EUR 71 of assembly work in the body.
 
-Extras for the basic lathe, in parts: turret 324, scanner 375, tailstock 125, coolant 79.
+Extras for the basic lathe, in parts: turret 328, scanner 338, tailstock 181, coolant 79.
 
 ## Does the basic lathe still cut everything?
 

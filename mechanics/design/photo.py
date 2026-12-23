@@ -10,13 +10,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_deg": 78.0}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
+VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_deg": 78.0}, "tailstock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "stop_button", "wall_right", "end_cover", "seal_wall1", "reveal1")}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
                                "wall_right", "bellows", "x_bellows", "x_lip", "x_lip_up", "turret_disc", "turret_body", "tool_1", "tool_2", "tool_3", "tool_4", "tool_5", "tool_6",
-                               "tool_7", "tool_8", "ts_sole", "ts_column", "ts_head", "ts_quill", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
+                               "tool_7", "tool_8", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
                                "cable_chain", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
-CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
+CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
 def export(view):
@@ -24,9 +24,9 @@ def export(view):
     from intuilathe.scene import OUT, scene_cmds
     from intuilathe.sclib import run_script
     OUT.mkdir(exist_ok=True)
-    parts = E.scene("cut", **VIEWS[view])
+    parts = E.scene("tailstock" if view == "tailstock" else "cut", **VIEWS[view])
     if view == "mounts":
-        parts = [p for p in parts if p[3] not in ("turret", "scanner")]
+        parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
     if view == "packed":
         from design import packing
         parts.append(packing.pallet())
@@ -42,10 +42,10 @@ def export(view):
 
 
 PAINT = ("bay_door_control", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
-BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
+BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
 FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
-          ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("ts_", "#64745a"),
+          ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("ts_plate", "#64745a"), ("ts_jaw", "#64745a"), ("ts_rail_screws", "#23272a"), ("ts_centre_nut", "#23272a"),
           ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("turret_drive", "#c9cbc6"), ("power_supply", "#b4babf"), ("controller", "#4a5a48"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
 GLOSS = ("display_bezel", "display_glass", "lid_balls", "tub_balls", "wheel_knob", "stop_button")
 
