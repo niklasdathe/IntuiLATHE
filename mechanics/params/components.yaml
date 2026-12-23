@@ -17,7 +17,7 @@ spindle: {shaft_d: 50, bore_d: 26, front_z: -35, rear_z: -135, housing_d: 110, m
           tag: "assumed cartridge, 32010 X, 100 mm span. z relative to the nose flange face"}
 spindle_drive:   # A6M100-1500H2A1-M17, data sheet and drawing A5981 (sent by the owner 2026-12-22); limits shared with IntuiCAM
   {rated_nm: 4.78, rated_rpm: 3000, max_rpm: 6000, back_emf_v_krpm: 38.85, supply_v: 220, rated_a: 8.80, resistance: 0.403, inertia_kgm2: 2.51e-4, mass: 4.30, radial_n: 686,
-   teeth: [30, 45], pitch: 5, efficiency: 0.95, seal_derating: 0.9, spindle_rpm: 3500, tag: "read; efficiency and constant power above rated speed assumed, no torque curve published; peak torque not used; 10 % less for the oil seal: A6-RS manual 10.6 (read by the motor thread)"}
+   teeth: [32, 48], pitch: 5, efficiency: 0.95, seal_derating: 0.9, spindle_rpm: 3500, tag: "read; efficiency and constant power above rated speed assumed, no torque curve published; peak torque not used; 32 and 48 teeth are stock parts, 45 are not (was 30 : 45, same ratio); 10 % less for the oil seal: A6-RS manual 10.6 (read by the motor thread)"}
 chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
         tag: "D, register, PCD, rpm, mass read (Paulimot 4031, Warco); l and jaws assumed"}
 turret: {stations: 8, disc_d: 190, disc_t: 32, body: [110, 110, 120], tip_r: 115, mass: 14.0, holder: [12, 12, 22],
@@ -35,7 +35,7 @@ bought_eur:  # excl. VAT, common to all concepts
   chuck_100: {eur: 48, tag: read}
   collet_er32_flange: {eur: 30, tag: "read, Paulimot ER32 flange D100, register 72, PCD 84, EUR 35.50 with VAT for one; holds up to 20 mm, thicker bars go in the chuck; was ER40 at 58"}
   spindle_bearings: {eur: 66, tag: "read, 2 x SKF 32012-X at EUR 33.10 for 50 and more (123bearing), without VAT; was 68 for 32010 X with 25 on top for the larger size"}
-  spindle_shaft_housing: {eur: 140, tag: assumed}
+  spindle_shaft_housing: {eur: 140, tag: "assumed; the nut KM 12 and its washer MB 12, read at USD 14.76 together (acorn-ind.co.uk), are part of this sum"}
   spindle_servo_1k5: {eur: 240, tag: "kit A6-RS1500H2A1-M17, chosen by the owner; read USD 240.59 at 100 pieces (269.53 for one), freight, duty and exchange rate assumed; was 390 assumed"}
   spindle_belt_drive: {eur: 35, tag: assumed}
   axis_servos_2x400: {eur: 200, tag: read}
@@ -45,7 +45,7 @@ bought_eur:  # excl. VAT, common to all concepts
   turret_8: {eur: 349, tag: "part by part in turret/cost.py (PR 87), cheaper build, with driver and 18 % overhead, without 45 min of assembly; a fifth read, the rest on assumed machining minutes, 305 to 422; was 420 as one guess"}
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 95, tag: "assumed; live centre EUR 15.50 read"}
-  spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), belt 1:1 and one Hall sensor as index mark assumed; was 35"}
+  spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
   scanner: {eur: 363, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), about half read and half assumed, with head metal and machining, without spindle encoder; was 445"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}

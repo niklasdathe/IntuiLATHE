@@ -1,0 +1,45 @@
+# Spindle, headstock and spindle drive: the bought parts with the dimensions of their makers, and what we make around them. All mm unless noted.
+# tag: read = on the maker's or seller's page named in src; handbook = from a standard's table we could not open, unverified; ours = our own design; assumed = no source found.
+# z along the spindle, 0 on the back of the chuck (ISO 841). Nothing is built or measured.
+version: "1.0.0"
+date: "2026-12-23"
+bearing:                       # SKF 32012 X, two, back to back (O)
+  {model: "SKF 32012 X", d: 60, D: 95, T: 23, B: 23, C: 17.5, d1: 77.8, a: 21, r: 1.5, da_max: 67, Da_min: 85, C_kN: 95, C0_kN: 122, ref_rpm: 5300, limit_rpm: 6700, tag: read,
+   src: "bearingsize.info, SKF 32012 X/QCL7C; Timken X32012X (cad.timken.com): same d and B, shaft shoulder at least 68, pressure centre 1.8 inside the back face"}
+  # a runs from the small end of the inner ring, so the pressure centre lies T - a = 2 inside its back face. Rollers in the drawing are 24 x 14, count and length assumed.
+nut: {model: "SKF KM 12", thread: 60, pitch: 2, od: 80, w: 11, face_d: 73, slot: [8, 3.5], tag: "read: thread, od, w (acorn-ind.co.uk); face and slots handbook (DIN 981)"}
+washer: {model: "SKF MB 12", d: 60, od: 86, t: 1.5, tab: 8, key_r: 27.5, tag: "read: d, od, t (acorn-ind.co.uk); tab and groove handbook (DIN 5406)"}
+chuck: {model: "Paulimot 4031, 3 jaws (pattern K11-100)", d: 100, body: 55, total: 74.5, register: 72, register_deep: 3.5, pcd: 84, thread: 8, bolts: 3, bore: 22, rpm: 3500, mass: 3.2,
+        tag: read, src: "d, register, pcd, 3 x M8, bore, rpm: paulimot.de 4031; body, total and depth: K11-100 tables of syitools and korretto (55 / 74.5 / 3.5)"}
+motor:                         # drawing A5981 of the maker
+  {model: "StepperOnline A6M100-1500H2A1-M17", flange: 100, flange_t: 10.1, pilot: 95, pcd: 115, hole: 9, shaft_d: 24, shaft_l: 45, key: [8, 7], shaft_thread: "M8 x 16", length: 147.4, plug_z: 76, plug_x: 95,
+   radial_n: 686, tag: "read: drawing A5981; which figure belongs to flange_t taken from the text of the drawing; pilot height 3, key length 32 and the pockets behind the flange holes assumed"}
+encoder:                       # A, B and index; 600 pulses = 2400 counts per turn, what IntuiSCAN expects
+  {model: "Omron E6B2-CWZ6C 600P/R", ppr: 600, max_khz: 100, max_rpm: 6000, body_d: 40, body_l: 39, boss: [20, 5], shaft_d: 6, shaft_l: 15, screw_pcd: 30, screws: 3, screw_deep: 7, cable_d: 5,
+   radial_n: 30, axial_n: 20, supply_v: [5, 24], ip: 50, tag: "read: Omron E6B2-C data sheet; shaft_l counted from the end of the boss (assumed, the pulley also holds if it counts from the face)"}
+drive_belt: {profile: "HTD 5M", pitch: 5, teeth: 142, w: 15, back: 1.5, groove: 2.06, line: 0.5715, min_branch_n: 160, kw_32t_2850: 3.41, tag: "read: length 710, preload and power SIT Mustang Speed tables; back and groove handbook"}
+drive_pulleys:                 # Lenze Selection catalogue
+  motor: {teeth: 32, dp: 50.93, da: 49.79, flange: 54, hub: 38, w: 20.5, l: 28, tag: "read, stock pulley 32-5M-15 form 6F, steel, bored to 24 H7 with a key"}
+  spindle: {teeth: 48, dp: 76.39, da: 75.25, w: 20.5, tag: "read, cut from the stock toothed bar 48 x 5M, aluminium. 45 teeth are not sold for a 15 mm belt; 32 : 48 is the same 1.5 : 1"}
+encoder_belt: {profile: "2GT", pitch: 2, teeth: 200, w: 6, pulley_teeth: 100, line: 0.254, back: 0.63, tag: "profile handbook, length 400 assumed in stock. Not tighter than 15 N a branch: the encoder shaft carries 30 N. The least tension the belt maker asks for is not checked"}
+design:                        # ours
+  flange: {d: 96, z: [-12, 0], register: [72, 3]}         # the outside of the flange, z -12 to -4, is the reference ring of the scanner
+  stud: {z: [-19.5, 11.5], hole: 8.4, nut_af: 13, nut_h: 6.8}                    # ISO 4032 M8; holes ISO 273 fine
+  shoulder: 68                 # runs from the front bearing to the flange; the nuts of the chuck turn beside it
+  bearing_back: {front: -27.5, rear: -149.5}              # back faces of the inner rings
+  cartridge: {od: 110, z: [-150, -22], seat: 95, land: 85}
+  front_cover: {z: [-31, -22], rim: [94.95, -25.25], hub: 78, inside: [80, -27], gap: 0.25}
+  circlip: {od: 98.5, id: 82, t: 3, groove: [98.5, 3.15], tag: "DIN 472 - 95 x 3, handbook"}      # holds the front cover, so the tube reaches into the front plate
+  rear_cover: {inside: 90, z: [-165.5, -150], wall: 3, bore: 58}
+  tail: {d: 45, z: [-213.2, -166], relief: 57}
+  encoder_ring: {z: [-178, -166]}
+  spacer: {od: 54}
+  pulley_z: [-218, -197.5]
+  end_ring: {od: 58, id: 28, t: 4, recess: [60, 4.5], pcd: 36, screws: 6}          # M4 x 12 ISO 10642
+  encoder_at: {xy: [0, -100], face: -160, plate: 5, plate_x: 46, plate_y: [-124, -76], screw_x: 40}
+fits:                          # ISO 286; our choice after the bearing makers' usual advice for tapered bearings set by a nut, tables unverified
+  front inner ring on shaft: "60 k5, warmed on"
+  rear inner ring on shaft: "60 h5, the nut has to move it"
+  outer rings in cartridge: "95 JS6"
+  pulley, spacer and encoder ring on tail: "45 H7 / h6"
+  chuck register: "72 h6"

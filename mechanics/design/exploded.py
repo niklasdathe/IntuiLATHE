@@ -14,28 +14,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
-SIZE, YAW, PITCH = (2400, 1500), 33.0, 20.0             # pixels; camera to the right of the operator and above, degrees
-TARGET, WIDTH = (-20.0, 0.0, -62.0), 1000.0              # centre of the picture and its width, mm in the picture frame (along the spindle, to the rear, up)
+SIZE, YAW, PITCH = (3200, 1900), 33.0, 20.0             # pixels; camera to the right of the operator and above, degrees
+TARGET, WIDTH = (-5.0, 0.0, -100.0), 1130.0              # centre of the picture and its width, mm in the picture frame (along the spindle, to the rear, up)
 
-# body: (slides along the spindle, slides up, colour, metal), mm
+# body: (slides along the spindle, slides up), mm
 MOVES = {
-    "spindle_belt": (-335, 0, "#1b1e21", 0), "pulley_spindle": (-275, 0, "#5d666e", 1), "pulley_motor": (-275, 0, "#5d666e", 1),
-    "spindle_motor": (-215, 0, "#24282c", 0), "motor_plate": (-215, 0, "#aeb4b9", 1),
-    "spindle_collar": (-195, 0, "#c98b45", 0), "bearing_nut": (-140, 0, "#4d555c", 1), "bearing_rear": (-85, 0, "#c7a04a", 1),
-    "cartridge": (0, 0, "#8fa3b5", 1), "head_lid0": (0, 95, "#c98b45", 0), "head_lid1": (0, 95, "#c98b45", 0), "headstock": (0, -165, "#64745a", 0),
-    "bearing_front": (70, 0, "#c7a04a", 1), "spindle_shaft": (300, 0, "#c4c9cd", 1), "spindle_tail": (300, 0, "#c4c9cd", 1),
-    "master_land": (355, 0, "#d9bd55", 1), "chuck": (400, 0, "#8b9299", 1),
+    "end_ring_screws": (-345, 0), "end_ring": (-318, 0), "spindle_belt": (-330, 0), "pulley_spindle": (-285, 0), "pulley_motor": (-285, 0), "motor_screws": (-292, 0), "motor_plate": (-262, 0),
+    "spindle_motor": (-225, 0), "motor_nuts": (-225, 0), "tail_spacer": (-255, 0), "encoder_ring": (-225, 0), "encoder_belt": (-225, 0), "encoder_pulley": (-225, 0), "encoder_screws": (-190, 0),
+    "encoder_plate": (-165, 0), "encoder_spacers": (-150, 0), "encoder": (-120, 0), "rear_cover_screws": (-195, 0), "rear_cover": (-165, 0), "bearing_nut": (-125, 0), "lock_washer": (-108, 0),
+    "bearing_rear": (-82, 0), "bearing_rear_cage": (-82, 0), "bearing_rear_rollers": (-82, 0), "bearing_rear_cup": (-42, 0),
+    "cartridge": (0, 0), "headstock": (0, -235), "head_lid0": (0, 95), "head_lid1": (0, 95),
+    "bearing_front_cup": (42, 0), "bearing_front": (82, 0), "bearing_front_cage": (82, 0), "bearing_front_rollers": (82, 0), "front_cover": (115, 0), "cover_circlip": (135, 0),
+    "spindle_shaft": (350, 0), "chuck_nuts": (318, 0), "chuck_studs": (395, 0), "chuck": (425, 0), "chuck_jaws": (450, 0),
 }
+DULL = ("spindle_belt", "encoder_belt", "spindle_motor", "headstock", "head_lid0", "head_lid1", "encoder")
+PAINT = {"headstock": "#64745a", "spindle_motor": "#24282c", "head_lid0": "#c98b45", "head_lid1": "#c98b45"}
 
 
 def parts():
-    """[(name, part, None, group)] in the machine frame, assembled. The lathe model has shaft and ring as full cylinders; here they get their bores."""
-    from design import concept as C
+    """[(name, part, None, group)] in the machine frame, assembled."""
     from design import enclosure as E
     found = {p[0]: p for p in E.scene("cut") if p[0] in MOVES}
-    bore = C.M.PARTS["spindle"]["bore_d"]
-    found["spindle_shaft"][1].cyl([0, 0, -190], [0, 0, 1], bore, 200, op="cut")
-    found["master_land"][1].cyl([0, 0, -20], [0, 0, 1], C.M.PARTS["spindle"]["shaft_d"], 30, op="cut")
     return [found[n] for n in MOVES]
 
 
@@ -45,12 +44,22 @@ def moved(ps, share=1.0):
 
 
 def export():
-    from intuilathe.scene import scene_cmds
-    from intuilathe.sclib import run_script
+    """Meshes with manifold3d: every body of this picture is made of boxes, cylinders, cones and extrusions."""
+    import numpy as np
+    from design.flat import solid
     OUT.mkdir(exist_ok=True)
+    ps = parts()
+    body = {n: solid(p, 120) for n, p, *_ in ps}
     for tag, share in (("apart", 1.0), ("together", 0.0)):
-        run_script(scene_cmds(moved(parts(), share), 0.0), str(OUT / f"exploded_{tag}_cad.json"), outs=[str(OUT / f"exploded_{tag}.obj")],
-                   extra=("--chord", "0.03", "--flat-faces", "compact"))
+        lines, at = [], 1
+        for n, _, A, _ in moved(ps, share):
+            m = body[n].transform(np.asarray(A)).to_mesh()
+            v, t = np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts) + at
+            lines.append(f"o {n}")
+            lines += [f"v {z:.4f} {x:.4f} {y:.4f}" for x, y, z in v] + [f"f {i} {j} {k}" for i, j, k in t]       # picture frame: along the spindle, to the rear, up
+            at += len(v)
+        (OUT / f"exploded_{tag}.obj").write_text("\n".join(lines) + "\n")
+    (OUT / "exploded.json").write_text(json.dumps({n: [PAINT.get(n, p.color), 0 if n in DULL else 1] for n, p, *_ in ps}))
 
 
 def camera():
@@ -72,7 +81,8 @@ def pixel(x, y, z):
 
 # guide lines in the machine frame, drawn as thin bars: spindle axis, motor axis, headstock to cartridge
 def guides():
-    return [((0, 0, -590), (0, 0, 500)), ((-20, -262, -590), (-20, -262, -430)), ((0, -196, -83), (0, 100, -83))]
+    m = json.loads((ROOT / "design" / "spindle.json").read_text())["motor_xy"]
+    return [((0, 0, -580), (0, 0, 535)), ((*m, -580), (*m, -385)), ((0, -260, -83), (0, 100, -83)), ((0, -100, -412), (0, -100, -240))]
 
 
 def picture(tag, samples=96, scale=100):
@@ -90,9 +100,10 @@ def picture(tag, samples=96, scale=100):
         b.inputs["Base Color"].default_value = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c] + [1.0]
         b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = metal, rough
         return m
+    look = json.loads((OUT / "exploded.json").read_text())
     for o in list(s.objects):
         n = max((k for k in MOVES if o.name.startswith(k)), key=len)
-        _, _, color, metal = MOVES[n]
+        color, metal = look[n]
         o.data.materials.clear()
         o.data.materials.append(material(n, color, metal * 0.85, 0.33 if metal else 0.5))
         bpy.context.view_layer.objects.active = o
@@ -138,28 +149,40 @@ def picture(tag, samples=96, scale=100):
 
 
 def items():
-    """(name, second line, point on the part in the assembled machine, body, label position in pixels); numbers follow this order."""
-    from design import concept as C
-    from design.enclosure import PULLEY
-    from intuilathe.params import load
-    M, D, K = C.M, load("components")["spindle_drive"], load("components")["chuck"]
-    S, (mx, my) = M.PARTS["spindle"], C.MOTOR_XY
-    t = D["teeth"]
+    """(name, second line, point on the part in the assembled machine, body, row: 1 over, -1 under the picture)."""
+    from design import spindle as S
+    P, G, B, K, MO = S.P, S.G, S.B, S.K, S.MO
+    (mx, my), M8 = S.MOTOR_XY, S.STUDS[2]
+    brg = f"{B['d']} x {B['D']} x {B['T']}"
     return [
-        ("Toothed belt", f"{t[0]} : {t[1]} teeth, {D['pitch']} mm pitch", (-15, 36, -200), "spindle_belt", (190, 100)),
-        ("Spindle pulley", f"{t[1]} teeth", (0, -PULLEY[1] / 2, -205), "pulley_spindle", (385, 800)),
-        ("Splash collar", "seals the gap to the side wall", (0, 57, -170), "spindle_collar", (560, 100)),
-        ("Bearing nut", "sets the preload", (0, -40, -155), "bearing_nut", (790, 790)),
-        ("Rear bearing", "32012 X, 60 x 95 x 23", (0, 47.5, -138), "bearing_rear", (900, 100)),
-        ("Cartridge", f"tube D{S['housing_d']}, holds both bearings", (0, 55, -60), "cartridge", (1210, 190)),
-        ("Front bearing", "32012 X, back to back", (0, 47.5, -28), "bearing_front", (1560, 300)),
-        ("Spindle shaft", f"D{S['shaft_d']}, bore {S['bore_d']} for bars", (-15, -26, -90), "spindle_shaft", (1640, 980)),
-        ("Master ring", "D96 x 8, reference for the scanner", (0, 48, -8), "master_land", (1930, 430)),
-        ("Chuck", f"D{K['d']}, 3 jaws, {K['rpm']} rpm", (0, 50, 40), "chuck", (2230, 560)),
-        ("Two lids", "2 mm sheet, close the top", (60, -25, -60), "head_lid1", (1560, 100)),
-        ("Headstock", f"end plates {M.HS_T:g} mm, sides {M.HS_TS:g} mm steel", (-73.5, -110, -40), "headstock", (1570, 1200)),
-        ("Spindle motor", f"1.5 kW servo, {D['rated_nm']} Nm, on its plate", (mx - 50, my, -100), "spindle_motor", (860, 1420)),
-        ("Motor pulley", f"{t[0]} teeth", (mx, my - PULLEY[0] / 2, -205), "pulley_motor", (340, 1420)),
+        ("Six screws M4", "press the pulley on", (0, 18, -217), "end_ring_screws", 1),
+        ("End ring", "D58 x 4", (0, 27, -215), "end_ring", 1),
+        ("Pulley 48", "HTD 5M, on the D45 tail", (0, 37, -208), "pulley_spindle", 1),
+        ("Spacer", "D54", (0, 27, -188), "tail_spacer", 1),
+        ("Encoder ring", "100 teeth 2GT", (0, 31, -172), "encoder_ring", 1),
+        ("Rear cover", "keeps the grease in", (0, 55, -158), "rear_cover", 1),
+        (P["nut"]["model"], "M60 x 2, sets the preload", (0, 40, -156), "bearing_nut", 1),
+        (P["washer"]["model"], "locks the nut", (0, 40, -150), "lock_washer", 1),
+        (B["model"], f"rear, {brg}", (0, 38, -147), "bearing_rear", 1),
+        ("Outer ring", "rear", (0, 47, -135), "bearing_rear_cup", 1),
+        ("Cartridge", f"D{G['cartridge']['od']}, both seats D95", (0, 55, -60), "cartridge", 1),
+        ("Outer ring", "front", (0, 47, -40), "bearing_front_cup", 1),
+        (B["model"], "front, back to back", (0, 38, -29), "bearing_front", 1),
+        ("Front cover", "labyrinth, 0.25 mm gap", (0, 38, -24), "front_cover", 1),
+        ("Snap ring 95 x 3", "holds the cover", (0, 47, -24), "cover_circlip", 1),
+        ("Spindle", "one piece, bore 27", (0, 30, -90), "spindle_shaft", 1),
+        ("Chuck", f"D{K['d']}, Paulimot 4031", (0, 50, 30), "chuck", 1),
+        ("Belt 710-5M-15", "142 teeth", (mx + 20, my / 2, -208), "spindle_belt", -1),
+        ("Pulley 32", "stock part 32-5M-15", (mx, my - 26, -208), "pulley_motor", -1),
+        ("Motor plate", "slides 4 mm to tighten", (mx - 40, my - 55, -177), "motor_plate", -1),
+        ("Spindle motor", "A6M100-1500H2A1-M17", (mx - 30, my - 50, -100), "spindle_motor", -1),
+        ("Encoder pulley", "100 teeth, 1 : 1", (0, -133, -172), "encoder_pulley", -1),
+        ("Encoder plate", "slots set the belt", (30, -124, -162), "encoder_plate", -1),
+        ("Spindle encoder", "E6B2-CWZ6C, 600 pulses + index", (0, -120, -135), "encoder", -1),
+        ("Headstock", "20 and 5 mm steel", (-60, -140, -18), "headstock", -1),
+        ("Three nuts M8", "turned behind the flange", (M8[0], M8[1] - 6.5, -15), "chuck_nuts", -1),
+        ("Reference ring", "D96, read by the scanner", (0, -48, -8), "spindle_shaft", -1),
+        ("Three studs M8", f"on {K['pcd']} mm", (M8[0], M8[1] - 4, -8), "chuck_studs", -1),
     ]
 
 
@@ -167,32 +190,50 @@ def label():
     import matplotlib
     from PIL import Image, ImageDraw, ImageFont
     ttf = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
-    font = {k: ImageFont.truetype(str(ttf / f), s) for k, f, s in (("b", "DejaVuSans-Bold.ttf", 25), ("n", "DejaVuSans.ttf", 21), ("t", "DejaVuSans-Bold.ttf", 40))}
-    ink, muted = "#1d2329", "#5b6570"
-    img = Image.new("RGBA", SIZE, "#f4f5f3")
+    font = {k: ImageFont.truetype(str(ttf / f), s) for k, f, s in (("b", "DejaVuSans-Bold.ttf", 27), ("n", "DejaVuSans.ttf", 22))}
+    ink, muted, ground = "#1d2329", "#5b6570", "#f4f5f3"
+    img = Image.new("RGBA", SIZE, ground)
     img.alpha_composite(Image.open(OUT / "exploded_apart.png").convert("RGBA").resize(SIZE))
     d = ImageDraw.Draw(img)
-    for i, (name, more, (x, y, z), body, (px, py)) in enumerate(items(), 1):
-        dz, dy = MOVES[body][:2]
-        at = pixel(x, y + dy, z + dz)
-        w = max(d.textlength(name, font["b"]) + 48, d.textlength(more, font["n"]))
-        px = min(max(px, w / 2 + 20), SIZE[0] - w / 2 - 20)
-        below = at[1] > py
-        for r, w, color in ((8, 6, "#f4f5f3"), (5, 2, ink)):          # light edge, so the line shows on dark parts
-            d.line([(px, py + (62 if below else -34)), at], fill=color, width=w)
-            d.ellipse([at[0] - r, at[1] - r, at[0] + r, at[1] + r], fill=color)
-        x0 = px - (d.textlength(name, font["b"]) + 48) / 2
-        d.ellipse([x0, py - 19, x0 + 38, py + 19], fill="#ffffff", outline=ink, width=2)
-        d.text((x0 + 19, py), str(i), font=font["n"], fill=ink, anchor="mm")
-        d.text((x0 + 48, py), name, font=font["b"], fill=ink, anchor="lm")
-        d.text((px, py + 38), more, font=font["n"], fill=muted, anchor="mm")
     small = Image.open(OUT / "exploded_together.png").convert("RGBA")
     small = small.crop(small.getbbox())
-    small.thumbnail((620, 430))
-    x0, y0 = SIZE[0] - small.width - 70, SIZE[1] - small.height - 60
-    d.rounded_rectangle([x0 - 30, y0 - 70, SIZE[0] - 40, SIZE[1] - 30], 14, fill="#ffffff", outline="#c9ced2", width=2)
-    d.text((x0, y0 - 40), "Put together", font=font["b"], fill=ink, anchor="lm")
-    img.alpha_composite(small, (x0, y0))
+    small.thumbnail((640, 520))
+    x1, y1 = SIZE[0] - small.width - 60, SIZE[1] - small.height - 50
+    todo = []
+    for i, (name, more, (x, y, z), body, row) in enumerate(items(), 1):
+        dz, dy = MOVES[body]
+        w = max(d.textlength(name, font["b"]) + 52, d.textlength(more, font["n"])) + 26
+        todo.append({"n": i, "name": name, "more": more, "at": pixel(x, y + dy, z + dz), "w": w, "row": row})
+    for row, lines, right in ((1, (70, 170, 270), SIZE[0] - 20), (-1, (SIZE[1] - 270, SIZE[1] - 170, SIZE[1] - 70), x1 - 60)):
+        q = sorted((t for t in todo if t["row"] == row), key=lambda t: t["at"][0])
+        end = {k: 20.0 for k in range(3)}
+        for j, t in enumerate(q):                                   # three lines in turn; each label as near above its part as the one before it allows
+            k = j % 3
+            t["x"], t["y"] = max(end[k], t["at"][0] - t["w"] / 2), lines[k]
+            end[k] = t["x"] + t["w"]
+        for k in range(3):                                          # and back from the right edge
+            lim = right
+            for t in reversed(q[k::3]):
+                t["x"] = min(t["x"], lim - t["w"])
+                lim = t["x"]
+    for t in todo:
+        px = t["x"] + t["w"] / 2
+        py = t["y"] + (56 if t["row"] == 1 else -26)
+        for r, w, color in ((8, 6, ground), (5, 2, ink)):           # light edge, so the line shows on dark parts
+            d.line([(px, py), t["at"]], fill=color, width=w)
+            a = t["at"]
+            d.ellipse([a[0] - r, a[1] - r, a[0] + r, a[1] + r], fill=color)
+    for t in todo:
+        px, y = t["x"] + t["w"] / 2, t["y"]
+        d.rounded_rectangle([t["x"] + 6, y - 24, t["x"] + t["w"] - 6, y + 52], 8, fill=ground)
+        x0 = px - (d.textlength(t["name"], font["b"]) + 50) / 2
+        d.ellipse([x0, y - 21, x0 + 42, y + 21], fill="#ffffff", outline=ink, width=2)
+        d.text((x0 + 21, y), str(t["n"]), font=font["n"], fill=ink, anchor="mm")
+        d.text((x0 + 50, y), t["name"], font=font["b"], fill=ink, anchor="lm")
+        d.text((px, y + 36), t["more"], font=font["n"], fill=muted, anchor="mm")
+    d.rounded_rectangle([x1 - 30, y1 - 64, SIZE[0] - 30, SIZE[1] - 25], 14, fill="#ffffff", outline="#c9ced2", width=2)
+    d.text((x1, y1 - 34), "Put together", font=font["b"], fill=ink, anchor="lm")
+    img.alpha_composite(small, (x1, y1))
     img.convert("RGB").save(ROOT / "design" / "exploded_spindle.png")
 
 
@@ -203,4 +244,5 @@ if __name__ == "__main__":
         label()
     else:
         for state in ("apart", "together"):
-            picture(state, *map(int, sys.argv[1:]))
+            n = [int(q) for q in sys.argv[1:]] or [48, 100]
+            picture(state, n[0], n[1] if state == "apart" else n[1] * 2 // 5)
