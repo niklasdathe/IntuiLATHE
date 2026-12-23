@@ -1,33 +1,33 @@
 {
  "as_drawn": {
   "total_eur": {
-   "1": 2883.0,
-   "10": 816.2,
-   "100": 539.8,
-   "1000": 492.5
+   "1": 2886.2,
+   "10": 818.9,
+   "100": 542.2,
+   "1000": 494.8
   },
   "by_group_100": {
    "disc": 55.9,
    "housing and covers": 76.0,
-   "seat: rings, rollers": 33.7,
+   "seat: rings, rollers": 34.0,
    "worm and wheel": 171.7,
-   "shaft, detent, spring, bearings": 41.1,
+   "shaft, detent, spring, bearings": 42.7,
    "motor, driver, belt": 48.1,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 94.3
+   "programs, purchasing": 94.7
   },
   "by_part_100": {
    "worm_wheel": 124.0,
-   "overhead": 82.3,
+   "overhead": 82.7,
    "turret_disc": 51.0,
    "turret_body": 41.2,
    "worm": 31.6,
    "groove_ring": 19.9,
    "driver": 17.4,
+   "shaft": 15.9,
    "rear_cover": 15.7,
    "pulleys": 15.5,
-   "shaft": 15.1,
-   "roller_ring": 12.8,
+   "roller_ring": 13.2,
    "wheel_hub": 12.2,
    "one-time": 12.0,
    "turret_cover": 11.8,
@@ -50,46 +50,47 @@
    "motor_plate": 1.9,
    "worm_shaft_parts": 1.5,
    "bearings_608_2x": 1.0,
+   "shaft_and_dog_fixings": 0.9,
    "rollers_3x": 0.9
   },
-  "machining_min": 168,
+  "machining_min": 169.5,
   "read_share": 0.34,
   "total_100_if_minutes_x0.7_x1.5": [
-   490,
-   622
+   492,
+   625
   ]
  },
  "cheaper": {
   "total_eur": {
-   "1": 2544.8,
-   "10": 588.0,
-   "100": 355.3,
-   "1000": 321.6
+   "1": 2548.1,
+   "10": 590.6,
+   "100": 357.7,
+   "1000": 323.9
   },
   "by_group_100": {
    "disc": 55.9,
    "housing and covers": 65.2,
-   "seat: rings, rollers": 28.8,
+   "seat: rings, rollers": 29.2,
    "worm and wheel": 35.4,
-   "shaft, detent, spring, bearings": 41.1,
+   "shaft, detent, spring, bearings": 42.7,
    "motor, driver, belt": 43.8,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 66.2
+   "programs, purchasing": 66.6
   },
   "by_part_100": {
-   "overhead": 54.2,
+   "overhead": 54.6,
    "turret_disc": 51.0,
    "turret_body": 41.6,
    "groove_ring": 19.2,
    "worm_and_wheel": 17.6,
+   "shaft": 15.9,
    "pulleys": 15.5,
-   "shaft": 15.1,
    "driver": 13.0,
    "wheel_hub": 12.2,
    "one-time": 12.0,
    "turret_cover": 11.8,
    "motor": 9.6,
-   "roller_ring": 8.7,
+   "roller_ring": 9.1,
    "ball_plungers_2x": 7.2,
    "cables_and_glands": 7.0,
    "station_board": 6.0,
@@ -110,14 +111,15 @@
    "worm": 1.6,
    "worm_shaft_parts": 1.5,
    "bearings_608_2x": 1.0,
+   "shaft_and_dog_fixings": 0.9,
    "rollers_3x": 0.9,
    "snap_ring_and_spacers": 0.9
   },
-  "machining_min": 141.5,
+  "machining_min": 143.0,
   "read_share": 0.21,
   "total_100_if_minutes_x0.7_x1.5": [
-   311,
-   429
+   313,
+   432
   ]
  },
  "assembly_eur_not_included": 30.0

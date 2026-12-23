@@ -13,6 +13,7 @@ bought:                   # the same in both builds
   thrust_washers_2x: {eur: 2.0, tag: assumed}
   bearings_608_2x: {eur: 1.0, tag: assumed}
   worm_shaft_parts: {eur: 1.5, tag: "assumed: 78 mm of ground bar 8 h6, 2 washers 8 x 12 x 1, pin 3 x 20, ring DIN 472 30 x 1.2"}
+  shaft_and_dog_fixings: {eur: 0.9, tag: "assumed: 4 x M4 x 14 ISO 10642, spring pin 3 x 26, spacer 40 x 45 x 1.5"}
   disc_spring: {eur: 2.5, tag: "assumed, DIN 2093 63 x 31 x 3.5"}
   rollers_3x: {eur: 0.9, tag: "assumed, DIN 6325 8 m6 x 10"}
   ball_plungers_2x: {eur: 7.2, tag: "read: EUR 4.28 with VAT for one, M8; GN 615-M8-KS assumed the same", src: "https://www.ebay.de/itm/274313720329"}
@@ -34,7 +35,7 @@ builds:
 work:                     # part: [[what, process, setup_min, run_min], ...]
   both:
     turret_disc: [[turn both sides, mill_small, 40, 12], ["4 flats, slots, wedge pockets, bores", mill_small, 60, 26], [8 set screw holes on the rim, mill_small, 30, 5]]
-    shaft: [["turn, thread Tr24 x 5", mill_small, 40, 11], [8 flutes, mill_small, 25, 5]]
+    shaft: [["turn, thread Tr24 x 5", mill_small, 40, 11], ["8 flutes, 4 countersunk holes, pin hole", mill_small, 25, 6]]
     dog: [[turn and mill, mill_small, 30, 4]]
     wedges: [[4 wedges from drawn bar, mill_small, 30, 6]]
     turret_body: [["front: spigot, bores, threads", mill_small, 40, 12], ["back, rails", mill_small, 25, 5], ["foot, bolt holes", mill_small, 25, 5], ["sides: worm, belt pocket, ball plungers", mill_small, 40, 10]]
@@ -42,12 +43,12 @@ work:                     # part: [[what, process, setup_min, run_min], ...]
     worm: [["cross hole through hub and shaft", mill_small, 10, 2]]
     worm_carrier: [["turn, from bar", mill_small, 20, 3]]
   as_drawn:
-    roller_ring: [["turn both sides, from bar", mill_small, 30, 7], ["3 roller seats, 6 countersinks", mill_small, 30, 7]]
+    roller_ring: [["turn both sides, from bar", mill_small, 30, 7], ["3 roller seats, 6 countersinks, 4 threads", mill_small, 30, 7.5]]
     groove_ring: [["turn both sides, from bar", mill_small, 35, 9], ["24 V grooves, 4 screw holes, groove of the O-ring", mill_small, 30, 11]]
     bearing_seat: [[turn and mill, mill_small, 30, 6]]
     rear_cover: [["mill both sides", mill_small, 45, 14]]
   cheaper:                # laser-cut blanks; bearing held by a snap ring, rear cover from sheet
-    roller_ring: [["3 roller seats, 6 countersinks", mill_small, 30, 7]]
+    roller_ring: [["3 roller seats, 6 countersinks, 4 threads", mill_small, 30, 7.5]]
     groove_ring: [["face, locate, groove of the O-ring", mill_small, 25, 5], ["24 V grooves", mill_small, 25, 9]]
     bearing_seat: [[turn and mill, mill_small, 30, 6]]
     turret_body: [[groove of the snap ring, mill_small, 0, 0.5]]

@@ -223,3 +223,11 @@ def test_ball_plungers():
 def test_dog_passes_the_snap_ring():
     # Reference: DIN 472, ring 68 x 2.5: circle of 51.6 mm stays free inside the lugs while it is fitted
     assert 2 * M.DOG_R + 1.0 <= load("turret_parts")["ring_housing"]["clear"]
+
+
+def test_every_part_under_load_meets_the_next_one():
+    # Reference: statics: a force only passes where parts touch. Committed result of `python -m turret.model play`; 0.3 mm covers the play of the snap ring in its
+    # groove (DIN 472: 2.7 for a 2.5 ring) and the disc spring, which meets its washer with an edge only
+    rows = json.loads((HERE / "play.json").read_text())
+    assert [(a, b) for a, b, _ in rows] == [(a, b) for a, _, b in M.LOAD_PATH]
+    assert all(t is not None and t <= 0.3 for _, _, t in rows), [r for r in rows if r[2] is None or r[2] > 0.3]

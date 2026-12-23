@@ -1,6 +1,6 @@
 """The turret as solid bodies in SolidCraft, every part of it, in any phase of a tool change.
 
-python3 -m turret.model [fit] [render]   checks all phases for overlaps, writes the renders
+python3 -m turret.model [fit] [play] [mass] [render]   checks all phases for overlaps, that parts under load meet, weighs, writes the renders
 Turret frame: origin on the index axis in the tool plane, -x to the work, +y out of the bed, +z to the tailstock.
 """
 from __future__ import annotations
@@ -93,10 +93,13 @@ def disc():
             d.cyl(list(u * (D["bore_r"] + 5) + [0, 0, z]), u, 8.0, 20, op="cut")
     for q in RING_BOLTS:
         d.hole(polar(38, q, D["pocket_z"]), [0, 0, -1], 5.0, 9.0)
+    for q in SHAFT_BOLTS:
+        d.cyl(polar(20, q, SH["head_z"]), ZX, 4.5, 12, op="cut")
     return d
 
 
 SET_Z = (16.0, 30.0)
+SHAFT_BOLTS = (45, 135, 225, 315)              # 4 x M4 x 14 countersunk: shaft head, through the disc, into the roller ring
 RING_BOLTS = (30, 60, 150, 210, 300, 330)      # clear of the rollers at 0, 120, 240 deg and of the wedges
 
 
@@ -140,6 +143,8 @@ def roller_ring():
     for q in RING_BOLTS:
         r.cyl(polar(38, q, a - 1), ZX, 5.5, 20, op="cut")
         r.cone(polar(38, q, b - 2.7), ZX, 5.5, 11.2, 2.8, op="cut")
+    for q in SHAFT_BOLTS:
+        r.cyl(polar(20, q, a - 1), ZX, 4.0, 12, op="cut")
     return r
 
 
@@ -159,7 +164,10 @@ def rollers():
     for q in RING_BOLTS:
         b.cone(polar(38, q, C["moving_z"][1] - 2.6), ZX, 5.0, 10.6, 2.5)
         b.cyl(polar(38, q, 16.2), ZX, 4.9, 14)
-    return out + [b]
+    c = part("shaft_screws", BLACK, "bought")
+    for q in SHAFT_BOLTS:
+        c.cone(polar(20, q, SH["head_z"] + .3), ZX, 8.4, 3.9, 2.3), c.cyl(polar(20, q, SH["head_z"] + 2.5), ZX, 3.9, 11.8)
+    return out + [b, c]
 
 
 def shaft():
@@ -169,6 +177,9 @@ def shaft():
     s.cyl([0, 0, z + 5], ZX, SH["d"], 70 - z - 5)
     s.cyl([0, 0, 69], ZX, SH["thread"]["d"], 32)
     s.cyl([0, 0, 100], ZX, 16, SH["end_z"] - 100)
+    for q in SHAFT_BOLTS:
+        s.cyl(polar(20, q, z - 1), ZX, 4.5, 10, op="cut"), s.cone(polar(20, q, z), ZX, 9.4, 4.4, 2.5, op="cut")
+    s.cyl([0, -20, DOG_PIN_Z], [0, 1, 0], 3, 40, op="cut")
     a, b = DETENT_Z
     for k in range(8):                                     # flutes for the ball plungers, long enough for the lift
         d = SH["d"] / 2 + 1 - FLUTE_R
@@ -177,6 +188,7 @@ def shaft():
 
 
 DETENT_Z = (56.4, 58.4)
+DOG_PIN_Z = 104.2
 PLATE_T = 1.5                                  # sheet of the motor plate
 PLATE_SCREWS = ((-16.0, 102.5), (-16.0, 110.0), (20.0, 102.5), (20.0, 110.0))
 PLUNGER_R = SH["d"] / 2 + .2                   # front face of the ball plungers
@@ -191,26 +203,32 @@ def dog():
     a = math.radians(DOG_DEG / 2)
     pts = [(12 * math.cos(q), 12 * math.sin(q)) for q in (-a, a)] + [(DOG_R * math.cos(q), DOG_R * math.sin(q)) for q in (a, -a)]
     d.prism([0, 0, 101.2], [1, 0, 0], [0, 1, 0], pts, 6)
+    d.cyl([0, -20, DOG_PIN_Z], [0, 1, 0], 3, 40, op="cut")
+    p = part("dog_pin", DARK, "bought")                                                    # spring pin 3 x 26 through dog and shaft
+    p.cyl([0, -13, DOG_PIN_Z], [0, 1, 0], 2.98, 26)
     m = part("magnet", RED, "bought")
     m.cyl(polar(20, 0, 107.2), ZX, 8, 3)
-    return [d, m]
+    return [d, m, p]
 
 
 # ---- worm wheel: turns, does not move along z -----------------------------------------------------
-def wheel():
-    w = part("worm_wheel", BRONZE)
+def wheel(ring=True):
+    """Bronze hub with the bought wheel pressed on; `ring` False: the hub alone, for its drawing."""
+    w = part("worm_wheel" if ring else "wheel_hub", BRONZE)
     z0, z1 = WHEEL["z"]
     zc = W["z"]
     w.cyl([0, 0, z0], ZX, WHEEL["hub"], z1 - z0)
     face = B["worm_wheel"]["face"]
-    w.cyl([0, 0, zc - face / 2], ZX, WHEEL["od"], face)
+    if ring:
+        w.cyl([0, 0, zc - face / 2], ZX, WHEEL["od"], face)
     n, r = W["z2"], WHEEL["od"] / 2
-    for k in range(n):                                     # tooth spaces, straight; the real wheel is hobbed
+    for k in range(n if ring else 0):                      # tooth spaces, straight; the real wheel is hobbed
         c = polar(r - 1.2, 360 / n * (k + .5))
         w.cyl([c[0], c[1], zc - face / 2 - 1], ZX, 2.6, face + 2, op="cut")
-    w.cyl([0, 0, z0 - 1], ZX, SH["thread"]["d"] + 0.05, z1 - z0 + 2, op="cut")
+    w.cyl([0, 0, z0], ZX, FLANGE_D, zc - face / 2 - z0)                    # flange: carries the clamp force into the thrust bearing, and the wheel is pressed against it from behind
     w.cyl([0, 0, 66.6], ZX, WHEEL["hub"], 5)                    # carries the thrust bearing
     w.cyl([0, 0, 65], ZX, SH["d"] + 1, 5.2, op="cut")
+    w.cyl([0, 0, 60], ZX, SH["thread"]["d"] + 0.05, z1 - 58, op="cut")      # last, so that it goes through everything
     w.cyl(polar(PIN_R, 0, z1 - 10), ZX, 5, 19)            # driving pin, meets the dog
     return w
 
@@ -231,8 +249,12 @@ def bearings():
         ring(t := part(name, DARK if name == "thrust_bearing" else STEEL, "bought"), z + a_ + .005, z + b_ - .015, T["D"], T["d"] + .02)
         out.append(t)
     Q = B["bearing"]
+    b = part("wheel_spacer", STEEL)                                                         # between wheel and bearing, takes the push while the disc is lifted
+    e = W["z"] + B["worm_wheel"]["face"] / 2
+    ring(b, e, BEARING_Z, 45, 40.02)
+    out.append(b)
     b = part("bearing_61808", DARK, "bought")
-    ring(b, 91, 91 + Q["B"], Q["D"], Q["d"] + .02)
+    ring(b, BEARING_Z, BEARING_Z + Q["B"], Q["D"], Q["d"] + .02)
     out.append(b)
     return out
 
@@ -279,7 +301,7 @@ def housing(opacity=1.0):
     h.box([-b, -b, Z_R - 1], [b, -b + 16, zf])                                         # mounting rails behind
     h.box([POCKET_X, b - 1, 64], [WORM_END, Y_W + 19, 98.6])                              # worm housing
     h.box([26.5, b - 1, 63.5], [WORM_END, Y_W + 19, 101])                                 # its open end, thicker around the groove of the ring
-    h.cyl([0, 0, Z_H - 1], ZX, C["ring"]["od"], 9, op="cut")                            # spigot of the grooved ring
+    h.cyl([0, 0, Z_H - 1], ZX, C["ring"]["od"], C["ring"]["z1"] - Z_H + 1, op="cut")        # spigot of the grooved ring, which stands on its floor
     h.cyl([0, 0, Z_H], ZX, SH["d"] + 0.4, 40, op="cut")
     h.cyl([0, 0, 61.6], ZX, BORE, 60, op="cut")
     h.cyl([0, 0, SNAP_Z], ZX, B["ring_housing"]["groove"], B["ring_housing"]["m"], op="cut")
@@ -308,7 +330,8 @@ def housing(opacity=1.0):
 
 
 POCKET_X = -28.5                               # floor of the belt pocket
-SNAP_Z, REAR_T = 98.2, 1.5                     # groove of the snap ring; sheet of the rear cover
+FLANGE_D = 56.0                                # flange of the wheel hub; passes 1.8 mm under the worm
+SNAP_Z, BEARING_Z, REAR_T = 98.2, 89.5, 1.5                     # groove of the snap ring; sheet of the rear cover
 
 
 def worm_x():
@@ -318,8 +341,16 @@ def worm_x():
     return {"left": WORM_X - w - q, "washer_1": WORM_X - w, "hub": WORM_X + a["face"], "washer_2": hub, "right": hub + w, "ring": hub + w + q + CARRIER_LIP}
 
 
-CARRIER_LIP = 1.5
+CARRIER_LIP, BOARD_T = 1.5, 1.6
 REAR_BOLTS = ((46.0, 45), (46.0, 135), (46.0, 225), (46.0, 315))
+
+
+def bearing_seat():
+    n = part("bearing_seat", STEEL)
+    ring(n, BEARING_Z, SNAP_Z, BORE - .05, 47)                                              # its lip behind the bearing takes the push while the disc is lifted
+    n.cyl([0, 0, BEARING_Z - 1], ZX, B["bearing"]["D"] + .02, B["bearing"]["B"] + 1, op="cut")
+    n.box([-40, 30.5, 85], [40, 40, 99], op="cut")                                          # clear of the worm
+    return n
 
 
 def fixed_small():
@@ -357,12 +388,9 @@ def fixed_small():
             c.box([x - 7.6, y0 - 1, za - 1], [x + 7.6, y0 + 7, z + 7.6], op="cut")
     out.append(c)
     for k, q in enumerate(REAR_BOLTS[:2]):
-        ring(e := part(f"cover_spacer_{k + 1}", ALU, "bought"), za, zb - t - .02, 7, 4.3, polar(*q)[:2])
+        ring(e := part(f"cover_spacer_{k + 1}", ALU, "bought"), za + BOARD_T + .02, zb - t - .02, 7, 4.3, polar(*q)[:2])
         out.append(e)
-    n = part("bearing_seat", STEEL)
-    ring(n, 91, 98.2, BORE - .05, 52.02)
-    n.box([-40, 30.5, 90], [40, 40, 99], op="cut")                                          # clear of the worm
-    out.append(n)
+    out.append(bearing_seat())
     q = B["ring_housing"]
     w = part("snap_ring", DARK, "bought")                                                   # its lugs leave a circle of `clear`; the dog passes inside
     ring(w, SNAP_Z + .1, SNAP_Z + .1 + q["s"], q["groove"] - .1, q["groove"] - 2 * q["b"])
@@ -371,10 +399,15 @@ def fixed_small():
     w.cyl([0, 0, SNAP_Z - 1], ZX, q["clear"] + .1, 5, op="cut")
     w.box([-4, -40, SNAP_Z - 1], [4, -20, SNAP_Z + 4], op="cut")
     out.append(w)
-    p = part("station_board", "#1f6b3a", "bought")
-    ring(p, 114.5, 116.1, 56, 24)
+    p = part("station_board", "#1f6b3a", "bought")                                          # lies on the rear face, held by two ears under the spacers of the cover
+    p.cyl([0, 0, Z_R + .02], ZX, 74, BOARD_T)
+    for q in REAR_BOLTS[:2]:
+        p.prism([0, 0, Z_R + .02], polar(1, q[1]), polar(1, q[1] + 90), [(30, -6), (51, -6), (51, 6), (30, 6)], BOARD_T)
+        p.cyl(polar(*q, Z_R - 1), ZX, 4.5, 5, op="cut")
+    p.cyl([0, 0, Z_R - 1], ZX, 24, 5, op="cut")
+    p.box([-40, -40, Z_R - 1], [40, -30, Z_R + 3], op="cut")                                 # inside the cover, clear of the mounting rails
     for k in range(8):
-        p.box(np.array(polar(20, 45 * k, 113.2)) - [2, 1.5, 0], np.array(polar(20, 45 * k, 114.6)) + [2, 1.5, 0])
+        p.box(np.array(polar(20, 45 * k, 113.2)) - [2, 1.5, 0], np.array(polar(20, 45 * k, Z_R + .1)) + [2, 1.5, 0])
     out.append(p)
     return out
 
@@ -468,7 +501,7 @@ def worm_and_motor():
         b.cyl([x0 - .04 - t - 3, y, z], ex, 5.5, 3), b.cyl([x0 - .05 - t, y, z], ex, 2.98, 5)
     d = part("plate_screws", BLACK, "bought")                                              # 4 x M3 x 8 countersunk, under the motor
     for x, z in PLATE_SCREWS:
-        c.cone([x, BOX - .4, z], [0, 1, 0], 3.2, 7.1, 1.95, op="cut")
+        c.cone([x, BOX - .25, z], [0, 1, 0], 2.95, 6.45, 1.8, op="cut")
         d.cyl([x, BOX - 6.6, z], [0, 1, 0], 2.9, 6.5), d.cone([x, BOX - .2, z], [0, 1, 0], 2.9, 6.0, 1.6)
     out += [c, b, d]
     return out
@@ -622,7 +655,7 @@ def cut_open(parts):
 
 # distance along z from the assembled place, for the picture of the parts one behind the other
 APART = [(("tool", "insert", "sleeve"), -230), (("wedge", "set_"), -170), (("shaft",), -330), (("turret_disc",), -105), (("roller_ring", "ring_bolts", "roller_1", "roller_2", "roller_3"), -40),
-         (("groove_ring", "o_ring"), 10), (("bush",), 30), (("ball_",), 75), (("turret_body", "foot_"), 75), (("disc_spring",), 165), (("thrust",), 185), (("worm_wheel",), 215), (("bearing_61808",), 250),
+         (("groove_ring", "o_ring"), 10), (("bush",), 30), (("ball_",), 75), (("turret_body", "foot_"), 75), (("disc_spring",), 165), (("thrust",), 185), (("worm_wheel",), 215), (("wheel_spacer",), 240), (("bearing_61808",), 250),
          (("bearing_seat", "snap"), 275), (("dog", "magnet"), 300), (("station",), 330), (("rear_cover", "cover_sp"), 345)]
 
 
@@ -656,7 +689,7 @@ def drive_cut():
     """The worm shaft cut open along its axis, seen from behind: everything with z above the axis taken away."""
     out = []
     for n, p, M, g in scene():
-        if n.startswith(("cable", "tool", "insert", "sleeve", "wedge", "set_", "foot_", "disc", "shaft", "dog", "magnet", "turret_motor", "motor_", "plate_", "pulley_motor", "station", "rear", "cover_s", "snap", "bearing", "ball")):
+        if n.startswith(("cable", "tool", "insert", "sleeve", "wedge", "set_", "foot_", "disc", "shaft", "dog", "magnet", "turret_motor", "motor_", "plate_", "pulley_motor", "station", "rear", "cover_s", "snap", "bearing", "ball", "wheel_spacer")):
             continue
         if not n.startswith(("turret_disc", "roller", "ring_bolts", "groove", "o_ring", "bush", "thrust", "worm_shaft", "worm_pin")):
             R = np.asarray(M)[:, :3].T
@@ -690,6 +723,33 @@ def fit():
     return {ph: [b for b in overlaps(scene(ph), solids) if frozenset(b[:2]) not in MEANT and not one_tool(*b[:2])] for ph in PHASES}
 
 
+X_, Y_ = (1, 0, 0), (0, 1, 0)
+NEG = lambda d: tuple(-q for q in d)
+# what carries a force: part, the way it is pushed, and what it has to meet
+LOAD_PATH = [("shaft", ZX, "turret_disc"), ("turret_disc", ZX, "roller_ring"), ("roller_ring", ZX, "roller_1"), ("roller_1", ZX, "groove_ring"), ("groove_ring", ZX, "turret_body"), ("bush", ZX, "turret_body"),
+             ("groove_ring_bolts", ZX, "groove_ring"), ("disc_spring", NEG(ZX), "turret_body"), ("thrust_washer_1", NEG(ZX), "disc_spring"), ("thrust_bearing", NEG(ZX), "thrust_washer_1"),
+             ("thrust_washer_2", NEG(ZX), "thrust_bearing"), ("worm_wheel", NEG(ZX), "thrust_washer_2"),
+             ("worm_wheel", ZX, "wheel_spacer"), ("wheel_spacer", ZX, "bearing_61808"), ("bearing_61808", ZX, "bearing_seat"), ("bearing_seat", ZX, "snap_ring"), ("snap_ring", ZX, "turret_body"),
+             ("worm", NEG(X_), "worm_washer_1"), ("worm_washer_1", NEG(X_), "worm_bearing_1"), ("worm_bearing_1", NEG(X_), "turret_body"), ("worm", X_, "worm_washer_2"), ("worm_washer_2", X_, "worm_bearing_2"),
+             ("worm_bearing_2", X_, "worm_carrier"), ("worm_carrier", X_, "worm_ring"), ("worm_ring", X_, "turret_body"),
+             ("turret_motor", NEG(X_), "motor_plate"), ("motor_screws", X_, "motor_plate"), ("motor_plate", NEG(Y_), "turret_body"), ("plate_screws", NEG(Y_), "motor_plate"), ("foot_bolts", NEG(Y_), "turret_body"),
+             ("station_board", NEG(ZX), "turret_body"), ("cover_spacer_1", NEG(ZX), "station_board"), ("rear_cover", NEG(ZX), "cover_spacer_1"), ("turret_cover", NEG(Y_), "turret_body")]
+
+
+def play():
+    """[(part, neighbour, mm)]: how far each part of LOAD_PATH moves before it meets the next one while clamped; None if it never does within 1 mm."""
+    from .meshfit import meshes
+    parts = scene()
+    solids = meshes(parts)
+    at = {n: solids[n].transform(np.asarray(A)) for n, _, A, _ in parts}
+    out = []
+    for a, d, b in LOAD_PATH:
+        v0 = (at[a] ^ at[b]).volume()
+        hit = next((t for t in (.02, .05, .1, .2, .3, .5, 1.0) if (at[a].translate([t * q for q in d]) ^ at[b]).volume() > v0 + .3), None)
+        out.append((a, b, hit))
+    return out
+
+
 def masses():
     """kg by group from the volumes. Aluminium: housing, belt wheels. Bronze: worm wheel, bush. Motor as in the params."""
     from .meshfit import meshes
@@ -712,5 +772,10 @@ if __name__ == "__main__":
     if "fit" in sys.argv:
         for ph, bad in fit().items():
             print(f"{ph:9s} overlaps: {bad or 'none'}")
+    if "play" in sys.argv:
+        rows = play()
+        for a, b, t in rows:
+            print(f"{a:18s} meets {b:16s} after {t} mm" if t else f"{a:18s} NEVER meets {b}")
+        (HERE / "play.json").write_text(json.dumps(rows, indent=0).replace(",\n", ", ").replace("], [", "],\n[") + "\n")
     if "render" in sys.argv:
-        pictures([a for a in sys.argv[1:] if a not in ("fit", "render", "mass")])
+        pictures([a for a in sys.argv[1:] if a not in ("fit", "render", "mass", "play")])
