@@ -1,7 +1,7 @@
 """Force models against published measurements."""
 import pytest
 
-from intuilathe.forces import HARD_MEASURED, drill_thrust, kienzle_fc, power_kw, tlusty_depth
+from intuilathe.forces import HARD_MEASURED, drill_thrust, drill_thrust_c45, kienzle_fc, power_kw, tlusty_depth
 from intuilathe.params import load
 
 
@@ -32,8 +32,10 @@ def test_hard_upper_bound():
 
 
 def test_drill_case():
-    # Reference: Sandvik drilling formula sheet (feed force), D10, f 0.15, C45
-    assert load("jobs")["load_cases"]["drill_d10"]["Ff"] == pytest.approx(drill_thrust(1500, 0.22, 10, 0.15), abs=1)
+    # Reference: drilling formula of Machinery's Handbook with chisel edge, D10 HSS in C45: 2.4 kN at 0.12 mm (IntuiCAM issue 488), feed exponent 0.8
+    assert load("jobs")["load_cases"]["drill_d10"]["Ff"] == pytest.approx(drill_thrust_c45(0.15), abs=1)
+    # Reference: Sandvik drilling formula sheet, main edges only, must stay well below: 0.5 x 1500 x 0.0643^-0.22 x 5 x 0.15 x 0.857 = 882 N
+    assert drill_thrust(1500, 0.22, 10, 0.15) == pytest.approx(882, abs=2)
 
 
 def test_tlusty_single_mode():

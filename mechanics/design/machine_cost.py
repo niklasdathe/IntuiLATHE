@@ -20,10 +20,17 @@ ADJUST = {"enclosure_window_door": (0.0, "drawn and priced as lid, tub and modul
 SOFT = "assumed"
 
 
+def cover_cost(n=100):
+    """Lid, tub, modules, controls. Their bought parts count at cost, like every bought part in components.yaml: the shop's overhead is for made parts."""
+    b = E.cost().breakdown(n)
+    over = load("process")["overhead"] - 1
+    return sum(b.values()) - over * b["bought"]
+
+
 def lines(n=100):
     b = load("components")["bought_eur"]
     out = [(k.replace("_", " "), ADJUST.get(k, (v["eur"],))[0], "assumed" if k in ADJUST or SOFT in v["tag"] or "predicted" in v["tag"] else "read") for k, v in b.items()]
-    out += [("body: sheet, plates, headstock", C.cost().total(n), "calculated"), ("lid, tub, modules, controls", E.cost().total(n), "calculated"),
+    out += [("body: sheet, plates, headstock", C.cost().total(n), "calculated"), ("lid, tub, modules, controls", cover_cost(n), "calculated"),
             ("saddle, covers, bridge, other slide parts", sum(e for _, e in C.delta_cost_eur()), "calculated")]
     return sorted((q for q in out if q[1] > 0), key=lambda q: -q[1])
 
