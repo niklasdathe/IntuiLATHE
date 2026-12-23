@@ -49,14 +49,14 @@ FLANGE_KG = 5.0                               # flanges of cross plates and floo
 # beside it leaves 55 mm for the mating plug and the bend of its cable (assumed), so the motor slides in with its cables on.
 # Placed so that the opening keeps clear of the back wall: 20 mm further back costs a third of the chatter-free depth.
 MOTOR_XY = MX, MY = (-20.0, -262.0)
-MOTOR_BOX = {"spindle": ([(MX - 58, MY - 58), (MX + 58, MY - 58), (MX + 58, MY - 22), (MX + 150, MY - 22), (MX + 150, MY + 22), (MX + 58, MY + 22), (MX + 58, MY + 58), (MX - 58, MY + 58)],
+MOTOR_BOX = {"spindle": ([(MX - 58, MY - 46), (MX - 46, MY - 58), (MX + 58, MY - 58), (MX + 58, MY - 22), (MX + 150, MY - 22), (MX + 150, MY + 22), (MX + 58, MY + 22), (MX + 58, MY + 58), (MX - 58, MY + 58)],
                          (M.BED_Z[0], -22.5)),
              "z": ([(20.0, -248.0), (96.0, -248.0), (96.0, -172.0), (20.0, -172.0)], (466.0, M.BED_Z[1]))}
 Z_MOTOR = (58.0, -210.0)
-BOX_T = 2.0
+BOX_T = 2.0                                   # one corner of the spindle box is cut off by 12 mm: room for the fold of the cross plate at the floor
 FLANGE_IN = 22.0                              # the flange of the spindle motor stands this far inside the left wall, so its shaft ends 23 mm outside
-# Bays for the electronics, open to the back: heights above the bench, along the spindle. Between the cross plates, so none of them is cut.
-BAY = {"control": ((110.0, 300.0), (114.0, 268.0)), "power": ((110.0, 300.0), (280.0, 516.0))}
+# Bays for the electronics, open to the back: heights above the bench, along the spindle. Between the cross plates and clear of their glue flanges (20 mm).
+BAY = {"control": ((110.0, 300.0), (114.0, 268.0)), "power": ((110.0, 300.0), (299.0, 516.0))}
 BAY_D = 88.0
 
 
