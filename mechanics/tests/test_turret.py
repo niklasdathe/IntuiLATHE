@@ -105,19 +105,44 @@ def test_committed_reach_check_is_clear():
 
 def test_lathe_model_carries_the_calculated_turret():
     # Reference: flexibilities in series add; the numbers per part are those of turret/stiffness.json (solid elements and Palmgren).
-    # The shank in front of the disc adds F L^3 / 3 E I + 1.2 F L / G A, 12 x 12 x 30 mm (beam theory)
+    # Without a calculated holder the shank in front of the disc adds F L^3 / 3 E I + 1.2 F L / G A, 12 x 12 x 30 mm (beam theory)
     from intuilathe.frame import STEEL, Model
     from intuilathe.params import using
     from intuilathe.units import add_turret
     s = json.loads((HERE / "stiffness.json").read_text())
-    m = Model()
-    m.node("slide", (110, -58, 200))
-    m.fix("slide")
     t = {"flex": s["matrices"], "tip_r": 90, "holder": [12, 12, 30], "body": [96, 96, 120], "disc_d": 146, "disc_t": 30, "mass_kg": json.loads((HERE / "mass.json").read_text())}
-    with using({"turret": t}):
-        tip = add_turret(m, "slide", (20.0, 0.0, 124.0))
-    f = [float(e @ m.solve(e)) * 1e6 for e in (m.point_vector(tip, (20.0, 0.0, 124.0), d) for d in np.eye(3))]              # um/kN
-    parts = np.sum(list(s["outside tool"]["um_per_kN"].values()), axis=0)
+
+    def tip_flex(t):
+        m = Model()
+        m.node("slide", (110, -58, 200))
+        m.fix("slide")
+        with using({"turret": t}):
+            tip = add_turret(m, "slide", (20.0, 0.0, 124.0))
+        return [float(e @ m.solve(e)) * 1e6 for e in (m.point_vector(tip, (20.0, 0.0, 124.0), d) for d in np.eye(3))]              # um/kN
+    per_part = s["outside tool"]["um_per_kN"]
+    assert tip_flex(t) == pytest.approx(np.sum(list(per_part.values()), axis=0), rel=0.01)
+    parts = np.sum([v for k, v in per_part.items() if k != "holder"], axis=0)
+    f = tip_flex(t | {"flex": {k: v for k, v in s["matrices"].items() if k != "holder"}})
     E, G, i, a = STEEL["E"], STEEL["G"], 12 ** 4 / 12, 144.0
     bend = 1e6 * (30 ** 3 / 3 / E / i + 1.2 * 30 / G / a)
     assert f == pytest.approx(parts + [1e6 * 30 / E / a, bend, bend], rel=0.01)
+
+
+def test_holder_is_softer_than_a_plain_shank_of_its_free_length():
+    # Reference: beam theory: a 12 x 12 shank free over the 18 mm from the rim of the disc to the tip bends F L^3 / 3 E I; a real holder also gives
+    # way inside the slot and at its head, so it cannot be stiffer
+    from turret import solidfe as F
+    free = T.P["tip_r"] - F.RIM
+    z = json.loads((HERE / "stiffness.json").read_text())["outside tool"]["um_per_kN"]["holder"][2]
+    assert z > 1e6 * free ** 3 / 3 / 206e3 / (12 ** 4 / 12)
+    assert F.RIM <= math.sqrt((T.P["disc"]["d"] / 2) ** 2 - T.P["slot"]["h"] ** 2)      # the round rim still backs the far edge of the shank
+
+
+def test_tightening_after_power_up():
+    # Reference: a screw moves its pitch per turn, so relaxing the spring by its travel takes travel / pitch x ratio turns; the seat must stay below
+    # the pressure of the strength load case even if the motor gives its whole holding torque (issue 72)
+    t = T.tighten_once()
+    assert t["turns"] == pytest.approx(T.spring_travel() / 5.0 * 40 * 45 / 15)
+    q = T.contact_forces((0, 0, 0), (0, 0, 0), t["worst_n"]).max()
+    assert T.line_pressure(q, 10, 4) < max(T.line_pressure(T.contact_forces(f, a, T.P["clamp_n"], k * 45).max(), 10, 4) for f, a in T.cases().values() for k in range(8))
+    assert t["worst_n"] < T.spring_force(T.P["spring"]["l0"] - T.P["spring"]["t"])          # the disc spring is not pressed flat
