@@ -107,19 +107,44 @@ so real values are worse). The post stands behind the hinge, so the open lid cle
 
 ![What the motor can cut](spindle_drive.png)
 
-Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt 30 : 45, so 6.1 Nm at the spindle up to 2000 rpm and 1.28 kW above, with the 10 % the maker takes off for the oil seal
+Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt HTD 5M, 15 mm wide, 32 : 48 (45 teeth are not sold as a stock part), so 6.1 Nm at the spindle up to 2000 rpm and 1.28 kW above, with the 10 % the maker takes off for the oil seal
 (`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used: the maker gives no
 overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
 
-### Spindle and headstock, taken apart
+### Spindle and headstock with makers' parts
 
-![Exploded view of spindle, headstock and spindle drive](exploded_spindle.png)
+![Exploded view of spindle, headstock, encoder and spindle drive](exploded_spindle.png)
+![Section through spindle and encoder](spindle_section.png)
 
-`design/exploded.py` slides the bodies of the lathe model apart along the spindle axis and up or down; the shapes and sizes stay as designed. The headstock stands
-upright here, in the machine it is tilted by 45°. The model has the shaft and the master ring as full cylinders, so the picture adds their bores (27 and 60 mm).
-Bearings and chuck are outlines. Not designed yet: how the chuck bolts to the shaft, bearing seals and how the pulley is held.
+`params/spindle.yaml` holds every dimension with its source, `design/spindle.py` draws the parts, `python3 -m design.spindle` prints the limits,
+`python3 -m design.spindle_section` the section and `design/exploded.py` the parts apart. In the machine all of it is tilted by 45°.
+
+| Part | Model | Read from |
+|---|---|---|
+| Spindle bearings | 2 x SKF 32012 X, 60 x 95 x 23, back to back | bearing data sheet values, Timken X32012X as second source |
+| Nut and washer | SKF KM 12 (M60 x 2) and MB 12 | seller's pages; slots and tab from handbook values, unverified |
+| Chuck | Paulimot 4031 (pattern K11-100): register 72, 3 x M8 on 84, body 55, 74.5 with jaws | seller's page, two tables of the pattern |
+| Spindle motor | StepperOnline A6M100-1500H2A1-M17: flange 100, pilot 95, holes 9 on 115, shaft 24 x 45 | drawing A5981 |
+| Spindle encoder | Omron E6B2-CWZ6C, 600 pulses, A, B and index: 2400 counts per turn | Omron data sheet |
+| Drive belt | 710-5M-15, stock pulley 32-5M-15, second pulley cut from the toothed bar with 48 teeth | Lenze Selection, SIT tables |
+| Encoder belt | 400-2GT-6, 100 : 100 teeth | profile only; stock not checked |
+
+How it goes together:
+
+- **Shaft.** One piece with the flange for the chuck. The outside of the flange is the reference ring of the scanner. Bearings sit against a shoulder of 68 mm and are set by the nut at the rear.
+- **Chuck.** Three studs in the chuck, three nuts behind the flange. There are 10 mm behind it, so a flat 13 mm spanner fits; pull the chuck forward by 4.5 mm and the nuts go on from the side.
+- **Seals.** Front: a cover with a 0.25 mm gap to the shaft, two grooves and a drain at the lowest point, held by a snap ring. Rear: a pot over the nut. No rubbing seal: the shaft runs at 12.5 m/s there.
+- **Pulley.** Spacer, encoder ring and pulley are pressed against a step of the shaft by a ring with six M4 screws. Friction holds 66 Nm, the peak of the motor is 21.5 Nm at the spindle. No key.
+- **Belt tension.** The motor slides in slots of its plate, 4 mm towards the spindle to put the belt on. No idler.
+- **Encoder.** Behind the headstock, its body looking through the rear plate, driven 1 : 1 by its own belt, so its index comes once per turn of the spindle. It runs at 35 kHz of 100 and 3500 rpm of 6000. Belt and pulleys run in a closed
+  room between side wall and headstock. Its cable goes through the wall into the dry left end and on to the bays.
+
+The bearings carry at their pressure centres, 2 mm inside the back faces, 118 mm apart. With this, the hole for the encoder and the new place of the motor, stiffness stays as it was: 6.4 / 4.6 / 5.7 N/µm, chatter-free depth 1.17 mm (1.16 before).
+
+Assumed: rollers and cage of the bearings, pockets and key length of the motor, shape of the jaws, whether the encoder shaft of 15 mm counts from the face or from the boss (both fit).
+Still open: preload value and how to measure it, fits (chosen, tables unverified), run-out, thread depth in the chuck, and the points in the issues.
 
 ## Coolant and chips
 
@@ -149,10 +174,10 @@ the cones (35° angle of repose). Its weight moves the Z rails 1.0 µm out of pl
 | Rail tolerance, HG20 ZA at 134 mm | parallel 20 µm, height 23 µm | faces milled in one clamping to 15 µm |
 | Ball screws | axial load only; fixed bearing at the drive, supported at the other end | BK15 and BF15 in Z; BK12 and a plate with a 6000 bearing in X |
 | Nuts | flange square to the axis, room for 44 mm (SFU2005) and 40 mm (SFU1605) | axes raised to 28 mm over the bed and 25 mm over the saddle; Z nut sits in a window of the saddle |
-| Spindle bearings 32012 X | shaft shoulder at least 68, housing shoulder at most 86 mm; shaft k5 for precision spindles | back to back, 72 and 85 mm, set by a nut at the rear |
+| Spindle bearings 32012 X | shaft shoulder at least 68, housing shoulder at least 85 mm; shaft k5 for precision spindles | back to back, 68 and 85 mm, set by a nut at the rear |
 
 All models and sizes: [bought-parts.md](../docs/bought-parts.md). Sources: HIWIN Linear Guideway Assembly Manual, HIWIN ballscrew assembly instructions, HIWIN support units, Sorotec ball screw sheet, Timken 32012X page,
-JTEKT table 9-6. Still open: preload value, seals and housing fit of the spindle, run-out checks. The window in the saddle is not in the stiffness model, the bars neither.
+JTEKT table 9-6. Still open: preload value and run-out checks of the spindle. The window in the saddle is not in the stiffness model, the bars neither.
 The X motor now sits beside the slide and drives by a belt.
 
 ## Vibration and sound
@@ -163,11 +188,11 @@ The X motor now sits beside the slide and drives by a belt.
 
 | | empty | 60 kg sand (mass only) |
 |---|---|---|
-| Machine rocks on its feet at | 34.9 Hz, 2090 rpm | 30.9 Hz, 1860 rpm |
-| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.32 µm | 0.47 µm |
-| Tool against work, 1 kg part 0.5 mm off centre | 1.8 µm | 2.4 µm |
-| Headstock, same part, mm/s rms | 20 | 14 |
-| Cutting force varying up to 3 times per turn, factor on the static bend | 1.29 | 1.32 |
+| Machine rocks on its feet at | 34.5 Hz, 2070 rpm | 30.7 Hz, 1840 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.34 µm | 0.52 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 1.9 µm | 2.7 µm |
+| Headstock, same part, mm/s rms | 19 | 13 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.34 | 1.36 |
 
 Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
 than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
@@ -179,7 +204,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3430 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3393 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Flat patterns for quotes
 
@@ -210,7 +235,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m design.fit`: no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
+`python3 -m design.fit`: no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only). This run is from before the spindle got its real parts; those were checked with `design.flat.solid` and manifold3d while turning, scanning and touching the reference ring, without overlaps apart from rollers drawn without clearance on their tracks (15 mm³).
 
 ## Open
 

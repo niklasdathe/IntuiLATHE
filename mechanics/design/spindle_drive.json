@@ -5,8 +5,8 @@
  "torque_top_nm": 3.5,
  "back_emf_top_v": 204.0,
  "belt_pull_shaft_load_n": [
-  200,
-  300
+  188,
+  282
  ],
  "depth_mm_by_motor": {
   "C45 steel": {
@@ -37,7 +37,7 @@
    "100": 0.59
   }
  },
- "depth_mm_by_chatter_C45": 0.99,
+ "depth_mm_by_chatter_C45": 1.19,
  "drill_torque_nm": {
   "D6 C45 f 0.15": 1.85,
   "D8 C45 f 0.15": 3.29,

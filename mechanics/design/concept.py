@@ -19,6 +19,7 @@ from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
 from design import bought, holes, scan_head
+from design import spindle as SP
 
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=146.0, X_BACK=65.0, X_BORE=-35.0,
                     SAD_X=(-24.0, 250.0),            # 8 mm more than the carriages need, for their screws
@@ -32,6 +33,8 @@ M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 195 mm 248
 # from the bearing at the headstock end to the nut in the scoring pose, pair 250.
 M.PARTS["stiffness"].update({"screw_axial_x": {"k": 65}, "screw_axial_z": {"k": 76}})
+# Spindle bearings carry at the pressure centres of 32012 X back to back, 2 mm inside the back faces of the inner rings (design/spindle.py)
+M.PARTS["spindle"].update(SP.PRESSURE)
 # The finished turret (issue 38): seat, disc and housing from solid elements, masses from the CAD volumes, the tool as T1
 M.PARTS["turret"].update({"flex": json.loads((ROOT / "turret" / "stiffness.json").read_text())["matrices"], "holder": [12, 12, 30],
                           "mass_kg": json.loads((ROOT / "turret" / "mass.json").read_text())})
@@ -43,7 +46,7 @@ SLANT_DEG, STRUCTURE_GROUPS = M.SLANT_DEG, M.STRUCTURE_GROUPS
 
 S = Q.Sheet
 S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 5.0, 0.0, 2.0, 3.0, SUMMARY, 9
-S.ribs = (*(-20.0 if z == -28.0 else z for z in S.ribs), 530.0)     # the second one makes room for the end of the spindle motor and stands under the Z motor; the last
+S.ribs = (*(-20.0 if z == M.HS_Z[1] else z for z in S.ribs), 530.0)     # the second one makes room for the end of the spindle motor and stands under the Z motor; the last
 #                    # carries the bed below the parked tailstock: without it the tool is as stiff, but the bed there gives way 1.7 times as much in X
 GLUE_G, GLUE_T = 600.0, 0.3                   # two-part epoxy, N/mm2 (assumed) and bond line, mm (glass beads)
 FLANGE, EDGE = 20.0, 20.0                     # glued flange of the inner plates; the 20 mm headstock ends stand on their edge
@@ -54,7 +57,7 @@ FLANGE_KG = 5.0                               # flanges of cross plates and floo
 # Spindle motor A6M100-1500H2A1-M17, drawing A5981: 100 x 100, 147.4 behind the flange, power plug up to 95 from the axis. The channel
 # beside it leaves 55 mm for the mating plug and the bend of its cable (assumed), so the motor slides in with its cables on.
 # Placed so that the opening keeps clear of the back wall: 20 mm further back costs a third of the chatter-free depth.
-MOTOR_XY = MX, MY = (-20.0, -262.0)
+MOTOR_XY = MX, MY = SP.MOTOR_XY             # one stock belt of 710 mm away from the spindle; the motor slides 4 mm towards it to put the belt on
 MOTOR_BOX = {"spindle": ([(MX - 58, MY - 46), (MX - 46, MY - 58), (MX + 58, MY - 58), (MX + 58, MY - 22), (MX + 150, MY - 22), (MX + 150, MY + 22), (MX + 58, MY + 22), (MX + 58, MY + 58), (MX - 58, MY + 58)],
                          (M.BED_Z[0], -22.5))}
 BOX_T = 2.0                                   # one corner of the spindle box is cut off by 12 mm: room for the fold of the cross plate at the floor
@@ -114,12 +117,28 @@ def panels_with_boxes():
     return out, part
 
 
+def head_with_hole():
+    """Plates of the headstock and the plate each belongs to; the rear end plate has a square opening for the encoder, as wide as its round hole, and is laid out in strips around it."""
+    head = M.headstock()
+    rear = Polygon([q[:2] for q in head[2].pts])
+    (x, y), r = SP.G["encoder_at"]["xy"], SP.HOLE["d"] / 2
+    z, out, own = M.HS_Z[0], head[:2], [0, 1]
+    for a, b in ((-1e3, x - r), (x - r, x + r), (x + r, 1e3)):
+        strip = rear.intersection(box(a, -1e3, b, 1e3))
+        if a == x - r:
+            strip = strip.difference(box(a - 1, y - r, b + 1, y + r))
+        for g in getattr(strip, "geoms", [strip]):
+            out.append(shell.Panel([(*q, z) for q in list(g.exterior.coords)[:-1]], M.HS_T, name="head"))
+            own.append(2)
+    return out + [head[3]], own + [3]
+
+
 def glued_mesh(h=14.0):
     """Shell mesh with every part on its own nodes, the springs of the glue lines, and the number of nodes before the
     seams were taken apart."""
-    (plates, group), head = panels_with_boxes(), M.headstock()
+    (plates, group), (head, own) = panels_with_boxes(), head_with_hole()
     n = max(group) + 1
-    group += [n + i for i in range(len(head))]              # two sides, then two ends
+    group += [n + i for i in own]                           # two sides, then two ends
     m, pairs = shell.loosen(shell.mesh(plates + head, h), group)
     on_edge = (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
     glue = lambda w: GLUE_G * w / GLUE_T
@@ -375,18 +394,7 @@ def mounts(z0, xa):
         bought.rail(add(f"xrail{j}", M.STEEL_, "rails"), [M.XR_X[0], M.Y_SAD, z0 + dz], ex, up, bought.B["guides"]["15"], M.XR_X[1] - M.XR_X[0])
         for i, dx in enumerate(M.XB_X):
             bought.block(add(f"xblock{i}{j}", M.ORANGE, "rails"), [xa + dx, M.Y_SAD, z0 + dz], ex, up, bought.B["guides"]["15"])
-    # spindle: 32012 X (60 x 95 x 23) back to back; collar 72 and land 85 inside the maker's limits (shaft at least 68, housing at most 86)
-    ca = add("cartridge", "#9aa3ad", "headstock")
-    ca.cyl([0, 0, -150], zx, 110, 130), ca.cyl([0, 0, -151], zx, 85, 132, op="cut")
-    ca.cyl([0, 0, -39.5], zx, 95.01, 20, op="cut"), ca.cyl([0, 0, -151], zx, 95.01, 24.5, op="cut")
-    sh = add("spindle_shaft", "#b8bec5", "spindle")
-    sh.cyl([0, 0, -183], zx, 59.98, 183), sh.cyl([0, 0, -16.5], zx, 72, 4.4)
-    for name, z, back in (("bearing_front", -39.5, 1), ("bearing_rear", -149.5, -1)):
-        B = add(name, "#8e8f60", "spindle")
-        cup = z if back > 0 else z + 5.5
-        B.cyl([0, 0, cup], zx, 95, 17.5), B.cyl([0, 0, z], zx, 78, 23), B.cyl([0, 0, z - 1], zx, 60, 25, op="cut")
-    N = add("bearing_nut", "#555c63", "spindle")
-    N.cyl([0, 0, -160.5], zx, 80, 11), N.cyl([0, 0, -161], zx, 60, 12, op="cut")
+    out += SP.turning_parts()
     w, t = RAIL_BAR
     bed = holes.bed(sys.modules[__name__])
     y = M.Y_FACE - S.t
@@ -404,7 +412,7 @@ def mounts(z0, xa):
     return out
 
 
-REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "spindle_shaft", "spindle_pulley_guard")
+REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "spindle_shaft", "master_land", "chuck", "spindle_pulley_guard")
 BOXED = ("zrail", "zblock", "xrail", "xblock")          # drawn as boxes in methods/machine.py, here as bought
 
 
@@ -443,6 +451,8 @@ def scene(pose):
                 q[1].cyl([xa + x, M.Y_XB + 1.5, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret
         if q[0] == "bed_sheet":
             holes.drill(q[1], holes.bed(sys.modules[__name__]), M.Y_FACE - S.t, M.Y_FACE)
+        if q[0] == "headstock":
+            SP.cut_headstock(q[1], (M.HS_Z[0] - M.HS_T / 2, M.HS_Z[0] + M.HS_T / 2))
         if q[0].startswith("rib"):
             for x in M.ZR_X:
                 q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, Z_FAR - 3.5], [M.ZS_X + 39, M.Y_FACE, Z_FAR + 24.5], op="cut") if x == M.ZR_X[0] else None
@@ -470,7 +480,7 @@ def scene(pose):
     return parts + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
-FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw")]
+FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{q}", "scan_beam") for q in ("", "_cup", "_rollers", "_cage")], ("chuck_studs", "scan_beam"), ("chuck_jaws", "work"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw")]
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
