@@ -4,7 +4,7 @@ A `Part` is a list of SolidCraft commands that build one body in the part's own 
 `emit(part, name, matrix)` gives the commands that build it as body `name` and move it
 by a rigid 3x4 matrix, so one part can be placed many times in an assembly.
 
-Command shapes follow `solidcraft-cli skill solidcraft-modeling reference.md` (v0.68.0):
+Command shapes follow `solidcraft-cli skill solidcraft-modeling reference.md` (v0.69.0):
 solid.box (centre + length/width/height along world x/y/z), solid.cylinder (base, axis,
 diameter, height), sketch.create on an explicit plane {origin, x_dir, y_dir}
 (normal = x_dir x y_dir), solid.extrude, solid.revolve, solid.move {matrix}.

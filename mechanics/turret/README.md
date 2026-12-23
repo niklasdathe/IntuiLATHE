@@ -116,4 +116,4 @@ The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`pa
 ## Run
 
 In `mechanics/`: `python -m turret.calc`, `python -m turret.solidfe` (stiffness), `python -m turret.model fit play mass render`,
-`python -m turret.reach`, `python -m turret.cables`. All but `calc` need SolidCraft's `solidcraft-cli`; the cables need 0.69 or later. `fit` and `reach` also need manifold3d.
+`python -m turret.reach`, `python -m turret.cables`. All but `calc` need SolidCraft's `solidcraft-cli`; the cables need 0.69 or later ([limits met](../docs/solidcraft-limits.md)). `fit` and `reach` also need manifold3d.
