@@ -49,3 +49,9 @@ def test_first_round_adds_up():
     same = set(old) - set(r["round_1"])
     assert all(now[n] == pytest.approx(old[n], abs=1) for n in same)
     assert set(now) == same | {q[0] for q in r["round_1"].values() if q[0]}
+
+
+def test_turret_price_is_the_calculated_one():
+    # No outside reference: regression, the machine uses the price that turret/cost.py adds up
+    from turret.cost import cost
+    assert K.load("components")["bought_eur"]["turret_8"]["eur"] == pytest.approx(cost("cheaper").total(100), abs=1)

@@ -252,6 +252,7 @@ def housing(opacity=1.0):
     h.cyl([0, 0, Z_H - 1], ZX, C["ring"]["od"], 9, op="cut")                            # spigot of the grooved ring
     h.cyl([0, 0, Z_H], ZX, SH["d"] + 0.4, 40, op="cut")
     h.cyl([0, 0, 61.6], ZX, BORE, 60, op="cut")
+    h.cyl([0, 0, 98.22], ZX, BORE + SNAP_D + .1, SNAP_D + .06, op="cut")                 # groove of the snap ring
     h.cyl([-22, Y_W, W["z"]], [1, 0, 0], 30, 41, op="cut")                              # worm
     h.box([-48.5, 18, 58.8], [-24, 70, 116], op="cut")                                 # belt pulley
     h.cyl([-31, Y_W, W["z"]], [1, 0, 0], 19.02, 70, op="cut")                           # its bearings 626
@@ -268,6 +269,7 @@ def housing(opacity=1.0):
     return h
 
 
+SNAP_D, REAR_T = 2.5, 1.5                       # wire of the round snap ring for a 68 mm bore; sheet of the rear cover
 REAR_BOLTS = ((46.0, 45), (46.0, 135), (46.0, 225), (46.0, 315))
 
 
@@ -292,21 +294,27 @@ def fixed_small():
         b.cyl([x, -BOX - 18, z], [0, 1, 0], 8, 34), b.cyl([x, -BOX + 14.05, z], [0, 1, 0], 13, 8)
         b.hexagon([x, -BOX + 24, z], [1, 0, 0], [0, 0, -1], 6, 3)
     out.append(b)
-    # rear cover, carries the outer thin bearing of the wheel, the station board and the clamp sensor
-    c = part("rear_cover", CREAM)
-    c.box([-BOX, -BOX + 16.2, Z_R + .02], [BOX, BOX, Z_R + 14])
-    c.cyl([0, 0, 98.22], ZX, BORE - .05, 20)                                             # tube that holds the bearing seat
-    c.cyl([0, 0, 98], ZX, 58, 27, op="cut")
+    # rear cover: a folded sheet pan on two spacers. It only keeps chips out and carries the station board
+    c = part("rear_cover", CREAM, "sheet")
+    (y0, y1), (za, zb), t = (-BOX + 16.2, BOX), (Z_R + .02, Z_R + 14), REAR_T
+    c.box([-BOX, y0, za], [BOX, y1, zb])
+    c.box([-BOX + t, y0 + t, za - 1], [BOX - t, y1 - t, zb - t], op="cut")
     c.cyl([10, 22, 119.5], [0, 1, 0], 7, 40, op="cut")                                    # wires of the station board go up into the motor cover
     for q in REAR_BOLTS[:2]:
-        c.cyl(polar(*q, Z_R - 1), ZX, 5.5, 20, op="cut")
+        c.cyl(polar(*q, Z_R + 5), ZX, 4.5, 20, op="cut")
     for x, z in FOOT_BOLTS:
         c.cyl([x, -BOX - 1, z], [0, 1, 0], 15.2, 2 * BOX + 2, op="cut")
     out.append(c)
+    for k, q in enumerate(REAR_BOLTS[:2]):
+        ring(e := part(f"cover_spacer_{k + 1}", ALU, "bought"), za, zb - t - .02, 7, 4.3, polar(*q)[:2])
+        out.append(e)
     n = part("bearing_seat", STEEL)
     ring(n, 91, 98.2, BORE - .05, 52.02)
     n.box([-40, 30.5, 90], [40, 40, 99], op="cut")                                          # clear of the worm
     out.append(n)
+    w = part("snap_ring", DARK, "bought")                                                   # round wire, no lugs: the dog passes inside it
+    ring(w, 98.25, 98.25 + SNAP_D, BORE + SNAP_D, BORE - SNAP_D)
+    out.append(w)
     p = part("station_board", "#1f6b3a", "bought")
     ring(p, 114.5, 116.1, 56, 24)
     for k in range(8):
@@ -490,7 +498,7 @@ def cut_open(parts):
     """The half of housing, disc and rings towards the work taken away; shafts and screws stay whole."""
     out = []
     for n, p, M, g in parts:
-        if n.startswith(("tool_1", "tool_2", "set_screw_2", "wedge_1", "wedge_screw_1", "turret_cover", "roller_2", "roller_3")):
+        if n.startswith(("tool_1", "tool_2", "set_screw_2", "wedge_1", "wedge_screw_1", "turret_cover", "roller_2", "roller_3", "cover_spacer")):
             continue
         if not n.startswith(WHOLE):
             R = np.asarray(M)[:, :3].T
@@ -502,7 +510,7 @@ def cut_open(parts):
 # distance along z from the assembled place, for the picture of the parts one behind the other
 APART = [(("tool", "insert", "sleeve"), -230), (("wedge", "set_"), -170), (("shaft",), -330), (("turret_disc",), -105), (("roller_ring", "ring_bolts", "roller_1", "roller_2", "roller_3"), -40),
          (("groove_ring",), 10), (("bush",), 30), (("ball_",), 75), (("turret_body", "foot_"), 75), (("disc_spring",), 165), (("thrust",), 185), (("worm_wheel",), 215), (("bearing_61808",), 250),
-         (("bearing_seat",), 275), (("dog", "magnet"), 300), (("station",), 330), (("rear_cover",), 345)]
+         (("bearing_seat", "snap"), 275), (("dog", "magnet"), 300), (("station",), 330), (("rear_cover", "cover_sp"), 345)]
 
 
 def apart(parts):
@@ -530,7 +538,7 @@ def picture(name, parts, cam, slant=45.0, w=1600, h=1100, folder=HERE):
     return snapshot(str(f), str(folder / f"{name}.png"), w, h, camera=CAMS[cam] if isinstance(cam, str) else cam)
 
 
-INSIDE = ("turret_body", "turret_cover", "rear_cover", "cable", "foot_")
+INSIDE = ("turret_body", "turret_cover", "rear_cover", "cover_spacer", "cable", "foot_")
 
 
 def pictures(only=()):
@@ -555,13 +563,13 @@ def fit():
 
 
 def masses():
-    """kg by group from the volumes. Aluminium: housing, covers, plate, belt wheels. Bronze: worm wheel, bush. Motor as in the params."""
+    """kg by group from the volumes. Aluminium: housing, belt wheels. Bronze: worm wheel, bush. Motor as in the params."""
     from .meshfit import meshes
     parts = scene()
     vol = {n: s.volume() for n, s in meshes(parts).items()}
     out = {"disc side": 0.0, "body side": 0.0, "tools": 0.0}
     for n, _, _, g in parts:
-        rho = 2.70 if n in ("turret_body", "turret_cover", "rear_cover", "motor_plate", "pulley_worm", "pulley_motor") else 8.8 if n in ("worm_wheel", "bush") else \
+        rho = 2.70 if n in ("turret_body", "pulley_worm", "pulley_motor") or n.startswith("cover_spacer") else 8.8 if n in ("worm_wheel", "bush") else \
             1.5 if n.startswith(("cable", "timing", "station_board")) else 7.85
         kg = P["motor"]["mass"] if n == "turret_motor" else vol[n] * rho * 1e-6
         out["tools" if n.startswith("tool_") else "disc side" if g == "turning" else "body side"] += kg
