@@ -96,6 +96,12 @@ def kind(q):
     raise ValueError(k)
 
 
+def places():
+    """The turret station of every tool. Swap parts name the station of the tool they replace, which is listed first."""
+    order = spec()["stations"]
+    return [{"tool": q.get("num", q["t"]), "pocket": order.index(q["t"]) + 1} for q in every_tool()]
+
+
 def library():
-    return {"id": "intui-standard", "name": "Intui standard set",
+    return {"id": "intui-standard", "name": "Intui standard set", "stations": places(),
             "tools": [{"id": q["id"], "name": q["name"], "number": q.get("num", q["t"]), "kind": kind(q)} for q in every_tool()]}
