@@ -184,6 +184,10 @@ def parts():
         g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
         g, f = flanged(g, int(S.te), sides, bay_strip(z, corners[2], corners[1]))
         out.append(dict(name=f"cross_plate_z{z:g}", t=int(S.te), shape=g, folds=f, bends=[90] * len(f)))
+    for n in sorted((k for k in s if k.startswith("ts_cross")), key=lambda k: float(k.split("_")[-1])):      # below the tailstock, in front of the bays
+        z = float(n.split("_")[-1])
+        g, f = flanged(section(solid(s[n]), (0, 0, z), X, Y), int(S.te), [sides[0], sides[3]])
+        out.append(dict(name=f"tailstock_plate_z{z:g}", t=int(S.te), shape=g, folds=f, bends=[90] * len(f)))
     c, d = corners[2], corners[3]
     e = np.subtract(d, c) / math.dist(c, d)
     g = section(solid(s["base"]), (*c, 0), (*e, 0), (0, 0, 1.0))

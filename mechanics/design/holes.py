@@ -24,6 +24,8 @@ def bed(C):
     out = [Hole(x, M.ZR_Z[0] + a, "M5", "tap", "Z rail") for x in M.ZR_X for a in K.rail_holes(g, M.ZR_Z[1] - M.ZR_Z[0])]
     out += [Hole(x, z, "M6", "tap", "BK15") for x, z in _support("BK15", M.ZS_X, C.Z_NEAR, -1)]
     out += [Hole(x, z, "M6", "tap", "BF15") for x, z in _support("BF15", M.ZS_X, C.Z_FAR, 1)]
+    from tailstock.model import bed_holes
+    out += [Hole(x, z, "M6", "pass", "tailstock rail") for x, z in bed_holes()]                     # their thread is in the bar only
     return out + [Hole(M.ZS_X + s * 33.5, sum(C.Z_PLATE) / 2, "M6", "tap", "Z motor plate") for s in (-1, 1)]
 
 

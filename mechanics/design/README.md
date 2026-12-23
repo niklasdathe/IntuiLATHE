@@ -151,7 +151,7 @@ Still open: preload value and how to measure it, fits (chosen, tables unverified
 ![Where it drains](flow.png)
 
 Everything that falls inside runs into the chip drawer, drips through its slots into the settling tank, over a weir through a filter to the pump. At
-5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal). 80 to 160 ml stay behind covers; most of the purple
+5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal). 75 to 160 ml stay behind covers; most of the purple
 wedge on the left picture is under the apron, where a ramp leads the water past the headstock (right picture).
 
 ## Sand
@@ -204,7 +204,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3393 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3449 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Flat patterns for quotes
 
@@ -235,7 +235,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m design.fit`: no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only). This run is from before the spindle got its real parts; those were checked with `design.flat.solid` and manifold3d while turning, scanning and touching the reference ring, without overlaps apart from rollers drawn without clearance on their tracks (15 mm³).
+`python3 -m design.fit`: no overlaps in nine positions (turning, chucking, boring, scanning, master ring, [tailstock](../tailstock/README.md) at a long and at a short shaft, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
 
 ## Open
 

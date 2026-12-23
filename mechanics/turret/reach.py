@@ -104,9 +104,15 @@ def surroundings(m3, work, extra):
         c = cyl(m3, a, b, od)
         w += c - m3.Manifold.cylinder(b - a + 2, bore / 2, quality=180).translate((0, 0, a - 1)) if bore else c
     out = {"chuck": chuck, "work": w}
-    if extra == "tail":                        # quill and head as in methods/machine.py, centre in the work
-        f = work[-1][1]
-        out["tailstock"] = cyl(m3, f + CENTRE_OUT, f + CENTRE_OUT + 127, 35) + m3.Manifold.cube((114, 36, 100)).translate((-78, -26, f + CENTRE_OUT + 23))
+    if extra == "tail":                        # the bodies of tailstock/model.py, centre in the work
+        from tailstock import model as K
+        from .meshfit import meshes
+        outside = ("ts_plate", "ts_jaw", "ts_levers", "ts_rail", "ts_quill", "ts_cup", "ts_grip", "ts_thrust_ring")
+        q = [p for p in K.scene(work[-1][1] + CENTRE_OUT + K.P["quill"]["work_out"], K.P["quill"]["work_out"]) if p[0].startswith(outside)]
+        solid, t = meshes(q, 0.1), m3.Manifold()
+        for n, _, A, _ in q:
+            t += solid[n] if A is None else solid[n].transform(np.asarray(A))
+        out["tailstock"] = t
     return out
 
 

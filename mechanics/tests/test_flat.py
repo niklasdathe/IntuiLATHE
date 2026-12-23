@@ -88,7 +88,7 @@ def test_openings_of_the_cross_plates_clear_the_folds(parts):
     # No outside reference: regression for issue 95. An opening must stay outside the bend itself, half its length from the bend line.
     from shapely.geometry import LineString, Polygon
     for n, p in parts.items():
-        if n.startswith("cross_plate"):
+        if n.startswith(("cross_plate", "tailstock_plate")):
             for q in list(F.rings(p["shape"]))[1:]:
                 assert min(Polygon(q).distance(LineString(f)) for f in p["folds"]) > F.arc(90, 3, 3) / 2, n
 

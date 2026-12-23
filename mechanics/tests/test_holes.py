@@ -4,6 +4,7 @@ import math
 import pytest
 
 pytest.importorskip("manifold3d")
+from tailstock import model as K
 from design import concept as C  # noqa: E402
 from design import flat as F  # noqa: E402
 from design import holes as H  # noqa: E402
@@ -39,7 +40,8 @@ def ring(h, depth):
 def test_screws_of_the_bed(solids):
     # Reference: HIWIN assembly manual p. 25, thread at least 2 d deep; the hole patterns of rails and bearing blocks stand in tests/test_bought_parts.py
     held = {"Z rail": "zrail", "BK15": "z_fixed", "BF15": "z_float", "Z motor plate": "z_motor_plate"}
-    hs = H.bed(C)
+    hs = [h for h in H.bed(C) if h.why != "tailstock rail"]                      # those are held by the bars of tailstock/model.py, see tests/test_tailstock.py
+    assert len(H.bed(C)) - len(hs) == len(K.P["pads"]["z"]) == 7
     assert {w: sum(h.why == w for h in hs) for w in held} == {"Z rail": 18, "BK15": 4, "BF15": 2, "Z motor plate": 2}
     for h in hs:
         up, down = pin(h, M.Y_FACE + 0.01, M.Y_FACE + 60), pin(h, M.Y_FACE - 20, M.Y_FACE)

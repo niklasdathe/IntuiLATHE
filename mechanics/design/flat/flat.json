@@ -10,7 +10,7 @@
   "kg": 23.86,
   "cut_m": 5.27,
   "openings": 8,
-  "drilled": 26,
+  "drilled": 33,
   "bends_deg": [
    45,
    135
@@ -156,6 +156,57 @@
    90,
    90,
    90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z195",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z360",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z445",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
    90,
    90
   ]

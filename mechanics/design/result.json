@@ -7,9 +7,9 @@
   "k_yy": 4.5732,
   "k_zz": 5.6966,
   "c_xx_structure": 0.0473,
-  "b_lim": 1.1645,
-  "f1": 34.5563,
-  "f1_cut": 138.8307,
+  "b_lim": 1.0139,
+  "f1": 33.9561,
+  "f1_cut": 136.0122,
   "mass_structure": 58.2712,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
@@ -37,18 +37,18 @@
   ]
  ],
  "modes_hz": [
-  34.6,
-  53.1,
-  75.4,
-  124.7,
-  138.8,
-  158.3,
-  184.4,
-  244.0,
-  256.9,
-  274.8,
-  317.7,
-  365.3
+  34.0,
+  52.3,
+  74.6,
+  113.4,
+  136.0,
+  156.6,
+  172.6,
+  200.2,
+  253.5,
+  269.3,
+  305.4,
+  361.6
  ],
  "c_xx_owners": {
   "bed": 0.0348,
@@ -71,8 +71,8 @@
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.078,
-  "turning": 1.165
+  "facing": 2.003,
+  "turning": 1.014
  },
  "displacement_um": {
   "hard_finish": [
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.1645,
+   "value": 1.0139,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 138.8307,
+   "value": 136.0122,
    "evidence": "calculated"
   },
   {
@@ -258,10 +258,10 @@
   {
    "id": "R18",
    "name": "Tailstock",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "manual quill; reclamping not shown",
-   "evidence": "open"
+   "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial",
+   "evidence": "sketch"
   },
   {
    "id": "R19",
@@ -314,7 +314,6 @@
  ],
  "mandatory_open": [
   "R13",
-  "R16",
-  "R18"
+  "R16"
  ]
 }

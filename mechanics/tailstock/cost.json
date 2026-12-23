@@ -1,0 +1,28 @@
+{
+ "total_eur": {
+  "1": 746,
+  "10": 250,
+  "100": 181
+ },
+ "at_100": {
+  "body plates": 46.5,
+  "rail": 17.7,
+  "cross plates": 16.3,
+  "quill": 11.0,
+  "bearings 7001, two": 10.6,
+  "hardened centre": 10.6,
+  "springs, plugs, seal, washers": 9.4,
+  "thread bars": 9.1,
+  "screws, knob, resin": 7.1,
+  "pads and thrust ring": 6.7,
+  "clamping levers M8, two": 5.9,
+  "screw and nut Tr12 x 3": 5.9,
+  "jaw": 5.7,
+  "knob cup": 4.6,
+  "sleeve": 3.7,
+  "honed tube 45 x 35": 3.5,
+  "chromed bar 35 f7": 3.5,
+  "programs, drill jig": 2.9
+ },
+ "assembly_min": 40
+}
