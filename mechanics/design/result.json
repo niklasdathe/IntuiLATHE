@@ -3,13 +3,13 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.3687,
-  "k_yy": 4.5732,
-  "k_zz": 5.6966,
-  "c_xx_structure": 0.0473,
-  "b_lim": 1.0139,
-  "f1": 33.9561,
-  "f1_cut": 136.0122,
+  "k_xx": 6.4468,
+  "k_yy": 4.6192,
+  "k_zz": 5.6594,
+  "c_xx_structure": 0.0479,
+  "b_lim": 1.214,
+  "f1": 33.9358,
+  "f1_cut": 131.6157,
   "mass_structure": 58.2712,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
@@ -21,89 +21,89 @@
  },
  "flexibility_um_per_N": [
   [
-   0.15702,
-   -0.003,
-   -0.04823
+   0.15511,
+   -0.0007,
+   -0.04845
   ],
   [
-   -0.003,
-   0.21866,
-   -0.02099
+   -0.0007,
+   0.21649,
+   -0.02096
   ],
   [
-   -0.04823,
-   -0.02099,
-   0.17554
+   -0.04845,
+   -0.02096,
+   0.1767
   ]
  ],
  "modes_hz": [
-  34.0,
-  52.3,
+  33.9,
+  52.1,
   74.6,
-  113.4,
-  136.0,
-  156.6,
-  172.6,
+  113.5,
+  131.6,
+  155.5,
+  169.0,
   200.2,
-  253.5,
-  269.3,
-  305.4,
-  361.6
+  241.7,
+  261.1,
+  300.7,
+  360.4
  ],
  "c_xx_owners": {
-  "bed": 0.0348,
+  "bed": 0.03578,
   "chuck": 0.03169,
   "tool holder": 0.01696,
   "x screw": 0.01538,
-  "spindle": 0.01411,
-  "spindle bearings": 0.00873,
-  "saddle": 0.00642,
+  "spindle": 0.0124,
+  "spindle bearings": 0.00802,
+  "saddle": 0.0065,
   "turret coupling": 0.00571,
-  "x blocks": 0.00501,
-  "headstock epoxy": 0.00451,
+  "x blocks": 0.00502,
   "turret housing": 0.00423,
-  "z blocks": 0.00307,
+  "headstock epoxy": 0.00411,
+  "z blocks": 0.00306,
   "work": 0.00218,
-  "rail seats": 0.00155,
-  "headstock": 0.00137,
+  "rail seats": 0.00154,
+  "headstock": 0.00125,
   "turret disc": 0.00124,
   "rigid": 5e-05,
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.003,
-  "turning": 1.014
+  "facing": 2.272,
+  "turning": 1.214
  },
  "displacement_um": {
   "hard_finish": [
-   22.61,
-   -14.64,
+   22.17,
+   -14.16,
    -0.76
   ],
   "hard_finish_hi": [
-   44.58,
-   -28.62,
+   43.71,
+   -27.66,
    -1.4
   ],
   "steel_day": [
-   21.02,
-   -70.65,
-   24.84
+   19.95,
+   -69.58,
+   24.97
   ],
   "steel_rough": [
-   24.01,
-   -80.81,
-   28.42
+   22.79,
+   -79.58,
+   28.57
   ],
   "steel_peak": [
-   63.49,
-   -189.7,
-   66.13
+   60.53,
+   -186.71,
+   66.48
   ],
   "drill_d10": [
-   -138.37,
-   -60.21,
-   503.64
+   -139.01,
+   -60.14,
+   506.94
   ]
  },
  "cost_100": {
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.3687,
+   "value": 6.4468,
    "evidence": "calculated"
   },
   {
@@ -132,7 +132,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 4.5732,
+   "value": 4.6192,
    "evidence": "calculated"
   },
   {
@@ -140,7 +140,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.6966,
+   "value": 5.6594,
    "evidence": "calculated"
   },
   {
@@ -148,7 +148,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0473,
+   "value": 0.0479,
    "evidence": "calculated"
   },
   {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.0139,
+   "value": 1.214,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 136.0122,
+   "value": 131.6157,
    "evidence": "calculated"
   },
   {
@@ -196,7 +196,7 @@
    "name": "Turning envelope",
    "status": "pass",
    "mandatory": true,
-   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 82 to 335, tip X -35 to 65: drills reach the axis",
+   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 77 to 335, tip X -35 to 65: drills reach the axis",
    "evidence": "sketch"
   },
   {
@@ -212,7 +212,7 @@
    "name": "IntuiSCAN on the Z saddle",
    "status": "fail",
    "mandatory": true,
-   "value": "beam 125 mm ahead of the tool, so it reaches z 210; the end of a 200 mm shaft stands at 284",
+   "value": "beam 125 mm ahead of the tool, so it reaches z 210; the end of a 200 mm shaft stands at 274.5",
    "evidence": "sketch"
   },
   {
@@ -276,7 +276,7 @@
    "name": "Packs on a half pallet",
    "status": "pass",
    "mandatory": true,
-   "value": "791 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
+   "value": "794 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
    "evidence": "sketch"
   },
   {

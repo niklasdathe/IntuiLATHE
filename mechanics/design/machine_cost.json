@@ -1,5 +1,5 @@
 {
- "total_100": 3449,
+ "total_100": 3435,
  "double_counted": 394,
  "lines": [
   [
@@ -19,7 +19,7 @@
   ],
   [
    "scanner",
-   326,
+   312,
    "assumed"
   ],
   [

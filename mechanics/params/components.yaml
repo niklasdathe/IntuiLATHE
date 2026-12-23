@@ -18,8 +18,8 @@ spindle: {shaft_d: 50, bore_d: 26, front_z: -35, rear_z: -135, housing_d: 110, m
 spindle_drive:   # A6M100-1500H2A1-M17, data sheet and drawing A5981 (sent by the owner 2026-12-22); limits shared with IntuiCAM
   {rated_nm: 4.78, rated_rpm: 3000, max_rpm: 6000, back_emf_v_krpm: 38.85, supply_v: 220, rated_a: 8.80, resistance: 0.403, inertia_kgm2: 2.51e-4, mass: 4.30, radial_n: 686,
    teeth: [32, 48], pitch: 5, efficiency: 0.95, seal_derating: 0.9, spindle_rpm: 3500, tag: "read; efficiency and constant power above rated speed assumed, no torque curve published; peak torque not used; 32 and 48 teeth are stock parts, 45 are not (was 30 : 45, same ratio); 10 % less for the oil seal: A6-RS manual 10.6 (read by the motor thread)"}
-chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
-        tag: "D, register, PCD, rpm, mass read (Paulimot 4031, Warco); l and jaws assumed"}
+chuck: {d: 100, l: 55, jaws: 19.5, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
+        tag: "read, Paulimot 4031 (pattern K11-100), the same as in params/spindle.yaml; l and jaws were 62 and 22 assumed"}
 turret: {stations: 8, disc_d: 190, disc_t: 32, body: [110, 110, 120], tip_r: 115, mass: 14.0, holder: [12, 12, 22],
          tag: "assumed 8-station disc, axis parallel to Z, 12 x 12 OD tools and D16 bars"}
 tailstock: {quill_d: 35, centre_out: 20.0, tag: "centre_out: face of the work to the quill; 20 so that T1 clears the quill at the end of a shaft (turret/reach.py); assumed centre"}
@@ -46,7 +46,7 @@ bought_eur:  # excl. VAT, common to all concepts
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 151, tag: "part by part in tailstock/cost.py: 181 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
   spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
-  scanner: {eur: 326, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; IntuiSCAN PR 174, EUR 168 of it assumed; was 363, first 445"}
+  scanner: {eur: 312, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; IntuiSCAN PR 174, EUR 168 of it assumed; was 326, 363, first 445"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}

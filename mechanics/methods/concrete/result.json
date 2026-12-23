@@ -3,13 +3,13 @@
  "name": "Cast concrete",
  "summary": "55 mm slab with two 35 mm end walls in ultra-high-performance concrete, steel strips cast in",
  "metrics": {
-  "k_xx": 8.1281,
-  "k_yy": 7.7363,
-  "k_zz": 9.1941,
-  "c_xx_structure": 0.0404,
-  "b_lim": 0.8491,
-  "f1": 33.1523,
-  "f1_cut": 151.4791,
+  "k_xx": 8.4372,
+  "k_yy": 8.0254,
+  "k_zz": 9.2554,
+  "c_xx_structure": 0.0385,
+  "b_lim": 0.8775,
+  "f1": 33.1412,
+  "f1_cut": 151.6683,
   "mass_structure": 43.9584,
   "cost_1": 5544.4875,
   "cost_10": 769.7714,
@@ -21,87 +21,87 @@
  },
  "flexibility_um_per_N": [
   [
-   0.12303,
-   0.01116,
-   -0.02263
+   0.11852,
+   0.01096,
+   -0.02231
   ],
   [
-   0.01116,
-   0.12926,
-   -0.00576
+   0.01096,
+   0.1246,
+   -0.00441
   ],
   [
-   -0.02263,
-   -0.00576,
-   0.10877
+   -0.02231,
+   -0.00441,
+   0.10805
   ]
  ],
  "modes_hz": [
-  33.2,
+  33.1,
   51.6,
   74.8,
-  106.6,
-  151.5,
-  164.7,
-  229.9,
-  296.8,
-  306.8,
-  317.6,
-  365.8,
-  484.2
+  106.7,
+  151.7,
+  164.6,
+  231.1,
+  296.0,
+  306.7,
+  316.9,
+  365.2,
+  489.1
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
-  "bed": 0.02887,
-  "spindle": 0.01328,
+  "bed": 0.02725,
   "x screw": 0.01235,
-  "spindle bearings": 0.00948,
-  "saddle": 0.00654,
+  "spindle": 0.01165,
+  "spindle bearings": 0.00868,
+  "saddle": 0.00653,
   "x blocks": 0.00559,
-  "headstock epoxy": 0.00371,
+  "headstock epoxy": 0.00338,
   "turret": 0.00333,
   "z blocks": 0.00254,
   "work": 0.00218,
-  "headstock": 0.00138,
   "rail seats": 0.0013,
+  "headstock": 0.00125,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.515,
-  "turning": 0.849
+  "facing": 1.683,
+  "turning": 0.878
  },
  "displacement_um": {
   "hard_finish": [
-   17.33,
-   -6.49,
-   0.18
+   16.67,
+   -6.19,
+   0.12
   ],
   "hard_finish_hi": [
-   34.2,
-   -12.64,
-   0.43
+   32.89,
+   -12.05,
+   0.32
   ],
   "steel_day": [
-   14.65,
-   -38.48,
-   14.44
+   13.97,
+   -36.89,
+   13.98
   ],
   "steel_rough": [
-   16.74,
-   -44.02,
-   16.53
+   15.96,
+   -42.19,
+   15.99
   ],
   "steel_peak": [
-   45.05,
-   -102.64,
-   38.79
+   43.01,
+   -98.35,
+   37.55
   ],
   "drill_d10": [
-   -64.92,
-   -16.53,
-   312.05
+   -64.01,
+   -12.66,
+   309.98
   ]
  },
  "cost_100": {
@@ -123,15 +123,15 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 8.1281,
+   "value": 8.4372,
    "evidence": "calculated"
   },
   {
    "id": "R02",
    "name": "Tangential stiffness at the tool",
-   "status": "fail",
+   "status": "pass",
    "mandatory": true,
-   "value": 7.7363,
+   "value": 8.0254,
    "evidence": "calculated"
   },
   {
@@ -139,7 +139,7 @@
    "name": "Axial stiffness at the tool",
    "status": "pass",
    "mandatory": true,
-   "value": 9.1941,
+   "value": 9.2554,
    "evidence": "calculated"
   },
   {
@@ -147,7 +147,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0404,
+   "value": 0.0385,
    "evidence": "calculated"
   },
   {
@@ -155,7 +155,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 0.8491,
+   "value": 0.8775,
    "evidence": "calculated"
   },
   {
@@ -163,7 +163,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 151.4791,
+   "value": 151.6683,
    "evidence": "calculated"
   },
   {
@@ -305,7 +305,6 @@
  ],
  "mandatory_fail": [
   "R01",
-  "R02",
   "R04",
   "R15"
  ],
@@ -323,8 +322,8 @@
   "R22",
   "R23"
  ],
- "bed_share": 0.01697,
- "head_share": 0.01134,
+ "bed_share": 0.0163,
+ "head_share": 0.01043,
  "bed_kg": 36.91,
  "pieces": 1,
  "bed_cost": {

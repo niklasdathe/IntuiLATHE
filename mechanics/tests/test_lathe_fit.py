@@ -135,3 +135,12 @@ def test_scanner_cables_have_room_for_their_bends():
     for n, c in load("scanner_head")["cables"].items():
         assert min(room(c["path"])) >= -0.01, n
         assert all(r >= 4.98 * c["d"] for _, r in c["path"][1:-1]), n
+
+
+def test_one_chuck_everywhere():
+    # Reference: Paulimot 4031 as read in params/spindle.yaml: body 55, with jaws 74.5 (issue 115)
+    from intuilathe.units import chuck_face_z
+    a, b = load("components")["chuck"], load("spindle")["chuck"]
+    assert chuck_face_z() == b["total"] == 74.5 and a["l"] == b["body"] and a["d"] == b["d"]
+    # and the tool plane still comes to 3 mm in front of its jaws, as job J4 asks (params/jobs.yaml through turret/reach.py)
+    assert C.Z_RANGE[0] <= chuck_face_z() + 3.0

@@ -15,7 +15,7 @@ from intuilathe.frame import Model, rect, tube
 from intuilathe.params import k, load as params
 from intuilathe.sclib import Part
 from intuilathe.shell import Bed, Panel, rect_panel
-from intuilathe.units import add_block, add_spindle_and_work, add_turret
+from intuilathe.units import add_block, add_spindle_and_work, add_turret, chuck_face_z
 
 SLANT_DEG = 45.0
 
@@ -57,11 +57,13 @@ RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
 X_BACK = 75.0                         # tool tip radius when the turret is out of the way
 Z_END = 0.0                           # the Z bearing and everything beyond moves by this
-TS_WORK, TS_TOOL, TS_NEAR = (287.0, 387.0), 230.0, 190.0      # tailstock and tool plane with the longest work; tailstock at its nearest
+JAWS = chuck_face_z()                # front of the jaws
+TS_WORK, TS_TOOL, TS_NEAR = (JAWS + 203.0, JAWS + 303.0), JAWS + 146.0, 190.0      # tailstock and tool plane with the longest work; tailstock at its nearest
 TS_MASS = 7.8                                # kg, tailstock/model.py: 5.8 moving, 2.0 rail, pads and screws
 WORK_L = 160.0
 X_BORE = -27.0                               # inner end of the X travel, tip of an outside tool
-Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
+Z_MIN = 0.0                           # nearest tool plane, where the machine can not reach the jaws
+Z0, X_TIP = JAWS + 40.0, 20.0               # tool plane and tip radius of the scoring pose
 Z_SUPPORT = None                      # screw bearing on the bed: (its middle, patch from, to); None = at the far end
 Z_MOTOR_Z = None                      # middle of the Z motor
 globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
@@ -236,9 +238,15 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
     return (name, p, None, group)
 
 
+def plane(pose):
+    """Tool plane in the poses of the pictures and overlap checks."""
+    return {"cut": Z0, "bore": Z0, "scan": JAWS + 30.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0],
+            "chuck": max(JAWS + 2.0, Z_MIN)}[pose]
+
+
 def moving_parts(pose):
     """Everything except the bed."""
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0], "chuck": 86.0}[pose]
+    z0 = plane(pose)
     xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = {"tailstock": TS_WORK, "tailstock_near": (TS_NEAR, TS_NEAR + 100.0)}.get(pose, TS_Z)

@@ -29,7 +29,7 @@ Z = M.BED_Z                                   # inside of the side walls
 HF, HB = -181.0, 336.6                        # front and back of the profile
 TOP, SLOPE = 498.0, 437.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed; 12 more than before, for the motor cover of the finished turret
 SILL = 118.0                                  # lower edge of the lid, upper edge of the tub front
-CAP_L, CAP_R, GAP_R = 22.0, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
+CAP_L, CAP_R, GAP_R = 24.5, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
 PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
 GAP, HEM = 4.0, 12.0                          # one shadow gap between all outer panels; edges folded back, so the sheet looks solid
 TOE = 18.0                                    # the plinth stands back, the body seems to float
@@ -193,7 +193,7 @@ HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
 
 
 def drive():
-    """Left end, dry and only 26 mm deep: belt of the spindle, bar tube. The motor sits in its box in the bed, the electronics in the bays at the back."""
+    """Left end, dry and only 28 mm deep: belt of the spindle, bar tube. The motor sits in its box in the bed, the electronics in the bays at the back."""
     z0 = Z[0] - TW
     zh = M.HS_Z[0] - M.HS_T / 2 - 0.2
     # Dry room between side wall and headstock: around the spindle, and below it around belt and front of the encoder
@@ -290,7 +290,7 @@ def outline(name, grow=0.0):
 
 
 # The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 26 mm more machine
-POCKET = {"x": (62.0, 152.0), "y": (-68.0, 67.0), "z": -217.7}
+POCKET = {"x": (62.0, 152.0), "y": (-68.0, 67.0), "z": -220.2}
 
 
 def scan_pocket():
@@ -321,8 +321,7 @@ def _end_plate(z):
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
     from . import display
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "tailstock_near": M.TS_NEAR + M.TS_TOOL - M.TS_WORK[0], "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
-          "swing_master": -8.0 + M.BEAM_D}[pose]
+    z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
     for n, P, *_ in parts:
@@ -356,8 +355,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     strip.append(("gutter", P, None, "cover"))
     # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
     P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 92.0          # just behind the motor
-    x0 = concept.Z_GUARD["x"][1] + 2.5
-    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (24, M.Y_FACE), (24, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
+    x0, front = concept.Z_GUARD["x"][1] + 2.5, concept.Z_NEAR + 1.0
+    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (front, M.Y_FACE), (front, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
     P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     strip.append(("ramp", P, None, "cover"))
     P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
