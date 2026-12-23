@@ -1,0 +1,411 @@
+{
+ "parts_eur": {
+  "As designed": 4040,
+  "Same machine, cheaper parts": 2782,
+  "Basic lathe, own bed": 1539,
+  "Converted hobby lathe": 1114
+ },
+ "shop_price_eur": {
+  "As designed": 7140.0,
+  "Same machine, cheaper parts": 5000.0,
+  "Basic lathe, own bed": 2890.0,
+  "Converted hobby lathe": 2170.0
+ },
+ "parts_for_price": {
+  "1000": 428,
+  "1500": 722,
+  "2000": 1016,
+  "2500": 1311
+ },
+ "add_ons": {
+  "turret": 215,
+  "scanner": 282,
+  "tailstock": 125,
+  "coolant with tank": 82
+ },
+ "basic_without_computer_and_tools": 1351,
+ "tools_side_by_side": {
+  "D20": 3,
+  "D40": 2,
+  "D100": 1
+ },
+ "groups": {
+  "As designed": {
+   "body and enclosure": 1104,
+   "slides and screws": 547,
+   "spindle and motor": 624,
+   "axis motors and control": 440,
+   "turret and tools": 680,
+   "scanner": 445,
+   "coolant, tailstock, rest": 200
+  },
+  "Same machine, cheaper parts": {
+   "body and enclosure": 862,
+   "slides and screws": 351,
+   "spindle and motor": 437,
+   "axis motors and control": 312,
+   "turret and tools": 350,
+   "scanner": 270,
+   "coolant, tailstock, rest": 200
+  },
+  "Basic lathe, own bed": {
+   "body and enclosure": 418,
+   "slides and screws": 237,
+   "spindle and motor": 437,
+   "axis motors and control": 312,
+   "turret and tools": 135,
+   "scanner": 0,
+   "coolant, tailstock, rest": 0
+  },
+  "Converted hobby lathe": {
+   "body and enclosure": 100,
+   "slides and screws": 155,
+   "spindle and motor": 437,
+   "axis motors and control": 312,
+   "turret and tools": 110,
+   "scanner": 0,
+   "coolant, tailstock, rest": 0
+  }
+ },
+ "lines": {
+  "As designed": [
+   [
+    "lid, tub, modules, controls",
+    687
+   ],
+   [
+    "scanner",
+    445
+   ],
+   [
+    "turret 8",
+    420
+   ],
+   [
+    "body: sheet, plates, headstock",
+    417
+   ],
+   [
+    "saddle, covers, bridge, other slide parts",
+    277
+   ],
+   [
+    "tool holders and inserts",
+    260
+   ],
+   [
+    "spindle servo 1k5",
+    240
+   ],
+   [
+    "axis servos 2x400",
+    200
+   ],
+   [
+    "spindle shaft housing",
+    140
+   ],
+   [
+    "controller drives psu",
+    130
+   ],
+   [
+    "cabinet wiring safety",
+    110
+   ],
+   [
+    "tailstock quill centre",
+    95
+   ],
+   [
+    "rails z 20 600 4blocks",
+    75
+   ],
+   [
+    "screws supports",
+    75
+   ],
+   [
+    "z scale 1um",
+    70
+   ],
+   [
+    "spindle bearings",
+    68
+   ],
+   [
+    "mist filter fan",
+    60
+   ],
+   [
+    "collet er40 flange",
+    58
+   ],
+   [
+    "rails x 15 300 4blocks",
+    50
+   ],
+   [
+    "chuck 100",
+    48
+   ],
+   [
+    "coolant pump tank filter",
+    45
+   ],
+   [
+    "spindle belt drive",
+    35
+   ],
+   [
+    "spindle encoder",
+    35
+   ]
+  ],
+  "Same machine, cheaper parts": [
+   [
+    "body",
+    417
+   ],
+   [
+    "enclosure without screen",
+    445
+   ],
+   [
+    "saddle, covers, bridge",
+    222
+   ],
+   [
+    "rails",
+    54
+   ],
+   [
+    "screws",
+    75
+   ],
+   [
+    "750 W servo",
+    118
+   ],
+   [
+    "belt",
+    35
+   ],
+   [
+    "shaft and housing",
+    140
+   ],
+   [
+    "bearings",
+    93
+   ],
+   [
+    "chuck",
+    48
+   ],
+   [
+    "index sensor",
+    3
+   ],
+   [
+    "closed-loop steppers",
+    114
+   ],
+   [
+    "48 V supply",
+    20
+   ],
+   [
+    "step board",
+    20
+   ],
+   [
+    "computer",
+    78
+   ],
+   [
+    "wiring and safety",
+    80
+   ],
+   [
+    "own turret",
+    240
+   ],
+   [
+    "starter tools",
+    110
+   ],
+   [
+    "scanner parts",
+    270
+   ],
+   [
+    "tailstock",
+    95
+   ],
+   [
+    "coolant pump",
+    45
+   ],
+   [
+    "mist filter",
+    60
+   ]
+  ],
+  "Basic lathe, own bed": [
+   [
+    "open bed",
+    232
+   ],
+   [
+    "hood, chip drawer, guard lock",
+    187
+   ],
+   [
+    "saddle, metal covers",
+    108
+   ],
+   [
+    "rails",
+    54
+   ],
+   [
+    "screws",
+    75
+   ],
+   [
+    "750 W servo",
+    118
+   ],
+   [
+    "belt",
+    35
+   ],
+   [
+    "shaft and housing",
+    140
+   ],
+   [
+    "bearings",
+    93
+   ],
+   [
+    "chuck",
+    48
+   ],
+   [
+    "index sensor",
+    3
+   ],
+   [
+    "closed-loop steppers",
+    114
+   ],
+   [
+    "48 V supply",
+    20
+   ],
+   [
+    "step board",
+    20
+   ],
+   [
+    "computer",
+    78
+   ],
+   [
+    "wiring and safety",
+    80
+   ],
+   [
+    "tool plate",
+    25
+   ],
+   [
+    "starter tools",
+    110
+   ]
+  ],
+  "Converted hobby lathe": [
+   [
+    "guard and brackets",
+    100
+   ],
+   [
+    "ball screws",
+    155
+   ],
+   [
+    "ready-made manual lathe",
+    419
+   ],
+   [
+    "encoder",
+    18
+   ],
+   [
+    "closed-loop steppers",
+    114
+   ],
+   [
+    "48 V supply",
+    20
+   ],
+   [
+    "step board",
+    20
+   ],
+   [
+    "computer",
+    78
+   ],
+   [
+    "wiring and safety",
+    80
+   ],
+   [
+    "starter tools",
+    110
+   ]
+  ]
+ },
+ "cut_750w": {
+  "C45 steel D20: depth mm": 0.63,
+  "C45 steel D40: depth mm": 0.6,
+  "C45 steel D100: depth mm": 0.24,
+  "cast iron GJL-250 D20: depth mm": 0.91,
+  "cast iron GJL-250 D40: depth mm": 0.73,
+  "cast iron GJL-250 D100: depth mm": 0.29,
+  "aluminium 6082 D20: depth mm": 0.98,
+  "aluminium 6082 D40: depth mm": 0.49,
+  "aluminium 6082 D100: depth mm": 0.39,
+  "hardened 100Cr6 D40: torque used, share": 0.59,
+  "drill D10 in C45: feed mm per turn": 0.11,
+  "push of an axis, N": 1357,
+  "push needed for that drill, N": 692
+ },
+ "stiffness": {
+  "finished turret": {
+   "k_xx": 7.75,
+   "k_yy": 6.43,
+   "k_zz": 6.53,
+   "b_lim": 1.66,
+   "hard_finish_um": [
+    17.98,
+    -8.18,
+    -1.38
+   ]
+  },
+  "tool plate, plain screws": {
+   "k_xx": 8.11,
+   "k_yy": 7.6,
+   "k_zz": 8.48,
+   "b_lim": 1.42,
+   "hard_finish_um": [
+    17.51,
+    -6.78,
+    -0.02
+   ]
+  }
+ }
+}

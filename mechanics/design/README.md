@@ -169,7 +169,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 4125 per machine at 100 pieces, without assembly, testing, freight and VAT. No quotes yet.
+`python3 -m design.machine_cost`: about EUR 4040 per machine at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. Cheaper versions of the whole machine, down to EUR 1114: [cost-options.md](../docs/cost-options.md).
 
 ## Look
 

@@ -1,0 +1,50 @@
+# Cheaper versions of the whole machine: prices and performance inputs that differ from components.yaml.
+# EUR without VAT at 100 pieces unless noted. read = on the seller's page on the date given, calculated, assumed = our placeholder.
+version: "0.1.0"
+date: "2026-12-23"
+usd_to_eur_landed: {v: 1.0, tag: "assumed, as for the spindle kit in components.yaml: exchange rate, freight and duty together"}
+vat: 0.19                 # UStG sec. 12 (1)
+price_model: {assembly_h: 4.0, assembly_eur_per_h: 40.0, margin_of_net_price: 0.30, tag: "all assumed; margin covers warranty, support, freight to the buyer, returns and profit"}
+prices:
+  servo_750: {eur: 118, tag: read, note: "A6-EC750H2A1-M17, USD 118.12 at quantity, 131.53 for one", src: "https://www.omc-stepperonline.com/ac-servo-motor"}
+  axis_steppers_2x3nm: {eur: 114, tag: read, note: "closed loop kit 1-CL57T-S30A, motor, driver, cables: USD 56.82 at 100, 64.34 for one", src: "https://www.omc-stepperonline.com/ts-series-3-0-nm-424-92oz-in-1-axis-closed-loop-stepper-cnc-kit-nema-23-motor-driver-w-2m-cable-1-cl57t-s30a"}
+  rails_z: {eur: 29, tag: "assumed; read EUR 35 with VAT for 2 HGR20 and 4 HGH20CA, class C, preload ZA, but the page shows one price for 200 to 1500 mm, so the price at 500 mm is not certain", src: "https://www.ebay.de/itm/313477310619"}
+  rails_x: {eur: 25, tag: "assumed from the size 20 set"}
+  screws: {eur: 75, tag: "assumed, as components.yaml; single SFU1605 sets with supports read at USD 130 to 150, so this needs a quote"}
+  board: {eur: 20, tag: "assumed: Raspberry Pi Pico with Ethernet as step generator, plus inputs and outputs; thread synchronisation not confirmed"}
+  computer: {eur: 78, tag: read, note: "Raspberry Pi 5 2 GB, USD 77.50 since 2026-10-01", src: "https://hwbusters.com/?p=117898"}
+  psu_48v: {eur: 20, tag: assumed}
+  wiring: {eur: 80, tag: "assumed: contactor, stop button, mains filter, cables"}
+  index_sensor: {eur: 3, tag: "assumed: one Hall sensor; the spindle servo's own encoder counts between the marks"}
+  spindle_shaft_housing: {eur: 140, tag: "assumed, as components.yaml"}
+  turret_parts: {eur: 240, tag: "assumed, added up part by part below"}
+  tool_plate: {eur: 25, tag: "assumed: steel block with 12 mm slots and two 20 mm bores"}
+  tools_starter: {eur: 110, tag: "read: 7 holders and boring bar EUR 84, parting holder 22.90, both with VAT, thread holder USD 24.80; sum rounded", src: "https://www.paulimot.de/en-gb/detail/af4292773f7c496d84fa8b9f2aa4a647"}
+  scanner_parts: {eur: 270, tag: "calculated from IntuiSCAN docs/bom/tls2_bom.csv: without VAT, single-order freight, plug supply, second spindle encoder and the calibration standards, which stay in the factory"}
+  hood: {eur: 0, tag: "calculated from design/enclosure.py: lid, chip drawer, window, hinge and guard lock only"}
+  base_lathe: {eur: 419, tag: read, note: "SIEG C2, 250 W, EUR 499 with VAT, single B-stock machine, not available when read", src: "https://www.paulimot.de/en-gb/detail/06ffd0e6fa294b65aef6d922dd4784ed"}
+  conversion_screws: {eur: 155, tag: assumed}
+  conversion_brackets: {eur: 40, tag: assumed}
+  conversion_guard: {eur: 60, tag: assumed}
+  conversion_encoder: {eur: 18, tag: "read: 600 P/R encoder EUR 20.89 with VAT (IntuiSCAN BOM RL02)"}
+turret_build:             # EUR each, all assumed except the motor
+  motor: 9
+  driver: 10
+  worm_pair: 25
+  belt_pulleys: 6
+  disc_8_stations: 45
+  housing: 40
+  grooved_ring_and_rollers: 28
+  shaft_and_nut: 20
+  sensors: 8
+  bearings_spring_pins_seals: 12
+  overhead_1_18: 37
+drive_750:                # only what differs from spindle_drive in components.yaml
+  {rated_nm: 2.39, rated_rpm: 3000, ratio: 2.0, spindle_rpm: 3000, tag: "torque and rated speed read; 6000 rpm top speed taken from the 1.5 kW motor of the series (assumed)"}
+stepper: {hold_nm: 3.0, usable: 0.4, lead_mm: 5.0, efficiency: 0.9, tag: "holding torque read; usable share at speed assumed, the page gives no curve"}
+tool_plate_stiffness:     # bolted block instead of the turret's lifting seat, assumed
+  {turret_lock_radial: {k: 1000}, turret_lock_tilt: {k: 1.8e+6}, turret_lock_spin: {k: 1.8e+6}, screw_axial_x: {k: 60}, screw_axial_z: {k: 50}}
+market:                   # what the buyer can get instead, retail
+  - {what: "Duroxen CNC lathe, campaign", usd: 799, src: "https://all3dp.com/de/4/desktop-cnc-drehmaschinen-kosten-tausende-dieses-kickstarter-modell-gibt-es-fuer-700-e/"}
+  - {what: "Duroxen CNC lathe, announced shop price", usd: 1299, src: "same page: 750 W, 100 mm chuck, open-loop steppers, 45 kg, no turret, no coolant"}
+  - {what: "Used Gildemeister CT 60, 1992, 6.5 t", eur_net: 3000, src: "https://www.machineseeker.ie/gildemeister-ct+60/i-21702033"}
