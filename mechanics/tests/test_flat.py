@@ -34,10 +34,44 @@ def test_no_opening_in_a_bend(parts):
         assert all(not (q[:, 0].min() < x + half and q[:, 0].max() > x - half) for q in list(F.rings(p["shape"]))[1:])
 
 
-def test_files_in_a_second_program(parts, tmp_path):
+@pytest.fixture(scope="module")
+def covers():
+    return {p["name"]: p for p in F.cover_parts()}
+
+
+def test_weight_of_the_covers(covers):
+    # Reference: conservation of mass: a blank weighs what its folded solid weighs. The solids have sharp corners, so up to 5 % less
+    from design import enclosure as E
+    s = {q[0]: F.solid(q[1]).volume() for q in E.scene("cut") if q[0] in ("lid", "tank", "chip_drawer", "tub_front", "tub_plinth", "motor_box_spindle", "bay_control", "bay_power", "end_cover")}
+    blank = {n: p["shape"].area * p["t"] for n, p in covers.items()}
+    blank["tank"] += blank["tank_weir"]
+    blank["motor_box_spindle"] = sum(blank[f"motor_box_{q}"] for q in ("lower", "upper", "end"))
+    for n, v in s.items():
+        assert 0.95 * v < blank[n] < 1.005 * v, n
+
+
+def test_no_slot_in_a_fold_of_the_drawer(covers):
+    # Reference: shop rule for sheet metal, holes at least 2 x thickness clear of the bend (common rule of thumb, no standard found)
+    p = covers["chip_drawer"]
+    from shapely.geometry import LineString, Polygon
+    slots = [Polygon(q) for q in list(F.rings(p["shape"]))[1:]]
+    assert len(slots) >= 60
+    assert min(q.distance(LineString(f)) for q in slots for f in p["folds"]) >= F.arc(90, 1.5, 1.5) / 2 + 2 * 1.5
+
+
+def test_tray_and_strip_by_hand():
+    # Reference: DIN 6935 for r = t = 2 mm, 90 deg: arc = pi/2 x (2 + 0.65) = 4.163 mm, outside legs less 4 mm each at the bend. Clause unverified.
+    g, f = F.tray(100.0, 50.0, (20.0, 20.0, 20.0, 20.0), 2)
+    x0, y0, x1, y1 = g.bounds
+    assert (x1 - x0, y1 - y0) == pytest.approx((92 + 2 * (4.163 + 16), 42 + 2 * (4.163 + 16)), abs=0.01) and len(f) == 4
+    g, _ = F.strips([(30.0, (0, 10)), (20.0, (0, 10))], 2)
+    assert g.bounds[2] == pytest.approx(26 + 4.163 + 16, abs=0.01)
+
+
+def test_files_in_a_second_program(parts, covers, tmp_path):
     # Reference: ezdxf reads the file on its own; its areas must be those of the pattern
     ezdxf = pytest.importorskip("ezdxf")
-    for p in parts.values():
+    for p in [*parts.values(), *covers.values()]:
         f = tmp_path / "a.dxf"
         f.write_text(F.dxf(p))
         areas = []

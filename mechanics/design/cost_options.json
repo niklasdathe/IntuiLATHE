@@ -1,14 +1,14 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3418,
-  "Basic lathe, own bed": 1662,
+  "Full machine now": 3385,
+  "Basic lathe, own bed": 1655,
   "Converted hobby lathe": 1200
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6080.0,
-  "Basic lathe, own bed": 3100.0,
+  "Full machine now": 6030.0,
+  "Basic lathe, own bed": 3080.0,
   "Converted hobby lathe": 2310.0
  },
  "parts_for_price": {
@@ -19,11 +19,11 @@
  },
  "add_ons": {
   "turret": 324,
-  "scanner": 392,
+  "scanner": 375,
   "tailstock": 125,
-  "coolant with tank": 82
+  "coolant with tank": 79
  },
- "basic_without_computer_and_tools": 1474,
+ "basic_without_computer_and_tools": 1467,
  "tools_side_by_side": {
   "D20": 3,
   "D40": 2,
@@ -40,16 +40,16 @@
    "coolant, tailstock, rest": 200
   },
   "Full machine now": {
-   "body and enclosure": 990,
+   "body and enclosure": 974,
    "slides and screws": 394,
    "spindle and motor": 584,
    "axis motors and control": 436,
    "turret and tools": 459,
-   "scanner": 380,
+   "scanner": 363,
    "coolant, tailstock, rest": 175
   },
   "Basic lathe, own bed": {
-   "body and enclosure": 454,
+   "body and enclosure": 447,
    "slides and screws": 253,
    "spindle and motor": 422,
    "axis motors and control": 398,
@@ -101,15 +101,15 @@
   "Full machine now": [
    [
     "lid, tub, modules, controls",
-    573
+    562
    ],
    [
     "body: sheet, plates, headstock",
-    417
+    412
    ],
    [
     "scanner",
-    380
+    363
    ],
    [
     "turret 8",
@@ -195,7 +195,7 @@
    ],
    [
     "hood, chip drawer, guard lock",
-    222
+    215
    ],
    [
     "saddle, metal covers",
@@ -324,21 +324,21 @@
  },
  "stiffness": {
   "finished turret": {
-   "k_xx": 7.75,
-   "k_yy": 6.43,
-   "k_zz": 6.53,
-   "b_lim": 1.66,
+   "k_xx": 6.91,
+   "k_yy": 5.44,
+   "k_zz": 6.42,
+   "b_lim": 1.35,
    "hard_finish_um": [
-    17.98,
-    -8.18,
-    -1.38
+    20.89,
+    -12.33,
+    -3.03
    ]
   },
   "tool plate, plain screws": {
    "k_xx": 8.11,
    "k_yy": 7.6,
    "k_zz": 8.48,
-   "b_lim": 1.42,
+   "b_lim": 1.14,
    "hard_finish_um": [
     17.51,
     -6.78,
