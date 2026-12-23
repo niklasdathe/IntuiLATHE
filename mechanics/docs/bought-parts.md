@@ -8,7 +8,7 @@ Every part is drawn to the sizes its maker prints. The sizes stand once, in [`pa
 | Part | Model | Main sizes, mm | Source |
 |---|---|---|---|
 | Motor, X and Z | StepperOnline A6M60-400H2A1-M17, 400 W, 1.27 Nm, IP67 | frame 60, 88 long, shaft 14 x 30 | [drawing A3559](https://files.omc-stepperonline.com/A6M60-400H2A1-M17_Full_Datasheet.pdf) |
-| Z screw and nut | SFU2005, 574.5 long, ends for BK15 and BF15 | nut 58 x 51, 44 over the flats | Sorotec data sheet, 14.05.2024 |
+| Z screw and nut | SFU2005, 577.5 long, ends for BK15 and BF15 | nut 58 x 51, 44 over the flats | Sorotec data sheet, 14.05.2024 |
 | X screw and nut | SFU1605, 317 long, ends for BK12 and BF12 | nut 48 x 50, 40 over the flats | the same |
 | Z screw bearings | HIWIN BK15 and BF15 | centre 28, 70 wide, 27 and 20 long | HIWIN support unit tables |
 | X screw bearings | HIWIN BK12; 6000ZZ in our own 11 mm plate | centre 25, 60 wide; 10 x 26 x 8 | HIWIN; ISO 15 |
@@ -19,6 +19,18 @@ Every part is drawn to the sizes its maker prints. The sizes stand once, in [`pa
 
 What the data sheets corrected: the far end of the Z screw needs a BF15, not a BF12; the coupling end of the screw is 10 mm thick, not 12; the motor is 88 long,
 not 100, but coupling and motor stand 18 mm further out; the X motor had no bracket and no belt in the price.
+
+## Screw holes
+
+[`design/holes.py`](../design/holes.py) derives every hole in bed and saddle from the parts above: 26 threads in the bed (rails M5, bearing blocks and Z motor M6),
+36 holes in the saddle. Solids, cutting files and tests use the same list; `tests/test_holes.py` puts a pin through each one. What that showed:
+
+- Two screws of the Z carriages stood on the edge of the saddle. It is now 8 mm wider there.
+- A bent foot hid the two lower screws of the Z motor. It now has a 15 mm plate that stands on the bed. The X motor bracket is 4 mm thick, so its bend ends below the screws.
+- The block of the Z nut was too narrow for the nut's screws. It is wider and takes four of the six.
+- At the end of the travel a carriage came within 0.25 mm of BF15. The bearing block now sits 3 mm further out.
+
+Not done yet: the screws of the X nut and of its block under the turret foot, headstock, tailstock seat and covers.
 
 **Not read in a data sheet**
 

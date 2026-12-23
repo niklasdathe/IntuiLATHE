@@ -3,107 +3,107 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.4248,
-  "k_yy": 4.5834,
-  "k_zz": 5.7047,
-  "c_xx_structure": 0.0458,
-  "b_lim": 1.16,
-  "f1": 34.8004,
-  "f1_cut": 139.33,
-  "mass_structure": 58.5752,
+  "k_xx": 6.4121,
+  "k_yy": 4.6192,
+  "k_zz": 5.9304,
+  "c_xx_structure": 0.0473,
+  "b_lim": 1.0296,
+  "f1": 33.9247,
+  "f1_cut": 135.9388,
+  "mass_structure": 58.2712,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
   "cost_100": 412.1939,
   "cost_1000": 388.519,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 248.9439
+  "delta_eur": 266.5149
  },
  "flexibility_um_per_N": [
   [
-   0.15565,
-   -0.00308,
-   -0.04804
+   0.15596,
+   -0.00262,
+   -0.04612
   ],
   [
-   -0.00308,
-   0.21818,
-   -0.0207
+   -0.00262,
+   0.21649,
+   -0.02337
   ],
   [
-   -0.04804,
-   -0.0207,
-   0.17529
+   -0.04612,
+   -0.02337,
+   0.16862
   ]
  ],
  "modes_hz": [
-  34.8,
-  53.4,
-  75.8,
-  125.4,
-  139.3,
-  158.9,
-  185.1,
-  245.1,
-  257.7,
-  276.8,
-  319.4,
-  366.1
+  33.9,
+  52.2,
+  74.6,
+  113.4,
+  135.9,
+  156.5,
+  172.6,
+  200.2,
+  253.5,
+  269.1,
+  305.4,
+  361.4
  ],
  "c_xx_owners": {
-  "bed": 0.03315,
+  "bed": 0.0348,
   "chuck": 0.03169,
   "tool holder": 0.01696,
   "x screw": 0.01538,
-  "spindle": 0.01328,
-  "spindle bearings": 0.00948,
-  "saddle": 0.00611,
+  "spindle": 0.01411,
+  "spindle bearings": 0.00873,
+  "saddle": 0.00642,
   "turret coupling": 0.00571,
-  "x blocks": 0.005,
-  "headstock epoxy": 0.00495,
-  "turret housing": 0.00423,
+  "x blocks": 0.00501,
+  "headstock epoxy": 0.00451,
+  "turret housing": 0.00317,
   "z blocks": 0.00307,
   "work": 0.00218,
-  "headstock": 0.00162,
   "rail seats": 0.00155,
-  "turret disc": 0.00124,
+  "headstock": 0.00137,
+  "turret disc": 0.00123,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.085,
-  "turning": 1.16
+  "facing": 1.953,
+  "turning": 1.03
  },
  "displacement_um": {
   "hard_finish": [
-   22.41,
-   -14.62,
-   -0.76
+   22.48,
+   -14.52,
+   -0.5
   ],
   "hard_finish_hi": [
-   44.18,
-   -28.56,
-   -1.39
+   44.34,
+   -28.38,
+   -0.89
   ],
   "steel_day": [
-   20.83,
-   -70.47,
-   24.75
+   21.04,
+   -70.28,
+   24.88
   ],
   "steel_rough": [
-   23.8,
-   -80.6,
-   28.31
+   24.04,
+   -80.38,
+   28.46
   ],
   "steel_peak": [
-   62.93,
-   -189.21,
-   65.89
+   63.52,
+   -188.71,
+   66.26
   ],
   "drill_d10": [
-   -137.81,
-   -59.37,
-   502.92
+   -132.31,
+   -67.04,
+   483.78
   ]
  },
  "cost_100": {
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.4248,
+   "value": 6.4121,
    "evidence": "calculated"
   },
   {
@@ -132,7 +132,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 4.5834,
+   "value": 4.6192,
    "evidence": "calculated"
   },
   {
@@ -140,7 +140,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.7047,
+   "value": 5.9304,
    "evidence": "calculated"
   },
   {
@@ -148,7 +148,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0458,
+   "value": 0.0473,
    "evidence": "calculated"
   },
   {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.16,
+   "value": 1.0296,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 139.33,
+   "value": 135.9388,
    "evidence": "calculated"
   },
   {
@@ -172,7 +172,7 @@
    "name": "Empty shipped mass of the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 58.5752,
+   "value": 58.2712,
    "evidence": "calculated"
   },
   {
@@ -258,10 +258,10 @@
   {
    "id": "R18",
    "name": "Tailstock",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "manual quill; reclamping not shown",
-   "evidence": "open"
+   "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial",
+   "evidence": "sketch"
   },
   {
    "id": "R19",
@@ -314,7 +314,6 @@
  ],
  "mandatory_open": [
   "R13",
-  "R16",
-  "R18"
+  "R16"
  ]
 }

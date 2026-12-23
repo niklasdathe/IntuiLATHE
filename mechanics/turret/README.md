@@ -47,10 +47,11 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | Clamp force | 8000 N | needed: 2859 N rough turning, 6841 N at the measured 1.5 mm peak cut (1.17 times) |
 | Drive | NEMA 17, 0.59 Nm, 128:1 | needs 0.35 Nm; 10000 N possible at friction 0.12, 8300 N at 0.16 |
 | Tool change | 7.0 s next tool, 9.9 s seven on | ramps not counted, always turns the same way |
-| Stiffness at the tool, X / Y / Z | 36 / 12 / 13 N/um | with the outside tool T1; 89 / 36 / 23 without the tool itself. The rim of the disc backs the shank out to radius 72 |
+| Stiffness at the tool, X / Y / Z | 37 / 12 / 15 N/um | with the outside tool T1; 99 / 39 / 28 without the tool itself. The rim of the disc backs the shank out to radius 72 |
 | Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
-| Mass | 7.9 kg with tools | disc steel, housing aluminium |
+| Mass | 8.0 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
+| Path of the forces | closed | 34 pairs of parts meet within 0.3 mm when pushed along their load (`play`) |
 | Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more, the 11 swap parts by 1.6 mm, the 9 test cuts that [set the tools](../docs/tool-setting.md) by 4.6 mm | chuck, work and tailstock (`reach`) |
 | Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
 
@@ -67,7 +68,7 @@ Sizes marked unverified there come from memory of the standard. Data sheets were
 | Belt and pulleys | HTD 195-3M-09, 15 teeth with flanges, 48 teeth without. There is no stock wheel with 45 teeth, and 48 give 7 % more clamp force |
 | Worm | KHK SW1.5-R1, pinned on a plain 8 mm bar |
 | Worm bearings | 2 x 608-2Z. The thrust is 600 N while clamping, 0.44 of the static rating. If the motor stalls it is 1000 N, 0.73 of it, above the usual advice of 0.5 for pure axial load |
-| Wheel | size of KHK BG1.5-40R1, face 12 mm, on our own bronze hub |
+| Wheel | size of KHK BG1.5-40R1, face 12 mm, pressed on our own bronze hub against a flange that carries the clamp force into the thrust bearing |
 | Bearings of the wheel | 61808-2RS, AXK 4060 between two AS 4060 |
 | Rings | DIN 472 68 x 2.5 and 30 x 1.2 |
 | Ball plungers | 2 x GN 615-M8-KS, 36 to 62 N |
@@ -76,8 +77,8 @@ The stall happens at most once per power-up. The bench test (issue 56) has to sh
 
 ## Cost
 
-EUR 355 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
-minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 311 or 429. The first drawing would have cost EUR 540.
+EUR 358 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
+minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 313 or 432. The first drawing would have cost EUR 542.
 
 ![Cost part by part](cost.png)
 
@@ -102,5 +103,5 @@ The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`pa
 
 ## Run
 
-In `mechanics/`: `python -m turret.calc`, `python -m turret.solidfe` (stiffness), `python -m turret.model fit mass render`,
+In `mechanics/`: `python -m turret.calc`, `python -m turret.solidfe` (stiffness), `python -m turret.model fit play mass render`,
 `python -m turret.reach`, `python -m turret.cables`. All but `calc` need SolidCraft's `solidcraft-cli`; the cables need 0.69 or later. `fit` and `reach` also need manifold3d.

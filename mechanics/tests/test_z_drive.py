@@ -8,7 +8,7 @@ from design import enclosure as E
 from design import flat as F
 
 M = C.M
-FIXED = ("z_motor", "z_bracket", "z_coupling", "z_guard", "z_fixed", "ramp", "motor_chute")
+FIXED = ("z_motor", "z_motor_plate", "z_coupling", "z_guard", "z_fixed", "ramp", "motor_chute")
 
 
 def test_screw_stiffness():

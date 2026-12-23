@@ -16,6 +16,7 @@ import numpy as np
 from intuilathe.params import load
 
 from . import model as M
+from . import setter as TS
 
 CH = load("components")["chuck"]
 JAW = CH["l"] + CH["jaws"]                     # front of the jaws
@@ -67,15 +68,16 @@ def setting():
     ]
 
 
-CUP = {"od": 26.0, "bore": 18.0, "deep": 10.0, "stem": 12.0, "body": 40.0, "front": 60.0}      # own design, not built
 
 
 def setter():
     """The tool setter in the chuck (docs/tool-setting.md): a cup on a touch switch. Outside tools and drills touch its
     outside, bars its bore, and all of them the rim at its front. Each tool where it touches."""
-    f, j, c = JAW + CUP["front"], "tool setter", CUP
-    ro, ri = c["od"] / 2, c["bore"] / 2
-    cup = [(JAW - 15, f - 25, c["body"], 0), (f - 25, f - c["deep"] - 2, c["stem"], 0), (f - c["deep"] - 2, f - c["deep"], c["od"], 0), (f - c["deep"], f, c["od"], c["bore"])]
+    f, j = JAW + TS.C["front"], "tool setter"
+    ro, ri = TS.C["outside"] / 2, TS.C["bore"] / 2
+    back = f - TS.FREE - TS.W["body_l"]
+    cup = [(back - TS.W["shank_l"], back, TS.W["shank_d"], 0), (back, f - TS.FREE, TS.W["body_d"], 0), (f - TS.FREE, f - TS.LENGTH, TS.W["seat_d"], 0)]
+    cup += [(f + a, f + b, d, i) for a, b, d, i in reversed(TS.rings())]
     out = []
     for t, name in ((1, "turning tool"), (3, "blade"), (4, "thread tool")):
         side = M.toolset.tool(t).get("edge_x", 0.0)        # the flank of the thread tooth touches the rim, its tip stands further out
@@ -102,9 +104,15 @@ def surroundings(m3, work, extra):
         c = cyl(m3, a, b, od)
         w += c - m3.Manifold.cylinder(b - a + 2, bore / 2, quality=180).translate((0, 0, a - 1)) if bore else c
     out = {"chuck": chuck, "work": w}
-    if extra == "tail":                        # quill and head as in methods/machine.py, centre in the work
-        f = work[-1][1]
-        out["tailstock"] = cyl(m3, f + CENTRE_OUT, f + CENTRE_OUT + 127, 35) + m3.Manifold.cube((114, 36, 100)).translate((-78, -26, f + CENTRE_OUT + 23))
+    if extra == "tail":                        # the bodies of tailstock/model.py, centre in the work
+        from tailstock import model as K
+        from .meshfit import meshes
+        outside = ("ts_plate", "ts_jaw", "ts_levers", "ts_rail", "ts_quill", "ts_cup", "ts_grip", "ts_thrust_ring")
+        q = [p for p in K.scene(work[-1][1] + CENTRE_OUT + K.P["quill"]["work_out"], K.P["quill"]["work_out"]) if p[0].startswith(outside)]
+        solid, t = meshes(q, 0.1), m3.Manifold()
+        for n, _, A, _ in q:
+            t += solid[n] if A is None else solid[n].transform(np.asarray(A))
+        out["tailstock"] = t
     return out
 
 

@@ -1,10 +1,10 @@
 {
- "total_100": 3411,
+ "total_100": 3454,
  "double_counted": 394,
  "lines": [
   [
    "lid, tub, modules, controls",
-   582,
+   585,
    "calculated"
   ],
   [
@@ -13,18 +13,18 @@
    "calculated"
   ],
   [
-   "scanner",
-   363,
+   "turret 8",
+   358,
    "assumed"
   ],
   [
-   "turret 8",
-   355,
+   "scanner",
+   326,
    "assumed"
   ],
   [
    "saddle, covers, bridge, other slide parts",
-   249,
+   267,
    "calculated"
   ],
   [
@@ -36,6 +36,11 @@
    "axis servos 2x400",
    200,
    "read"
+  ],
+  [
+   "tailstock quill centre",
+   151,
+   "assumed"
   ],
   [
    "spindle shaft housing",
@@ -55,11 +60,6 @@
   [
    "cabinet wiring safety",
    110,
-   "assumed"
-  ],
-  [
-   "tailstock quill centre",
-   95,
    "assumed"
   ],
   [

@@ -14,7 +14,7 @@ def changes():
     return sorted(out, key=lambda c: c[2] - c[1])
 
 
-NAMES = {"turret 8": "Turret", "tool holders and inserts": "Tools", "lid, tub, modules, controls": "Cover, controls, touch screen", "z scale 1um": "Z scale", "scanner": "Scanner",
+NAMES = {"tailstock quill centre": "Tailstock", "turret 8": "Turret", "tool holders and inserts": "Tools", "lid, tub, modules, controls": "Cover, controls, touch screen", "z scale 1um": "Z scale", "scanner": "Scanner",
          "rails z 20 600 4blocks": "Z rails", "saddle, covers, bridge, other slide parts": "Slide parts", "collet er40 flange": "Collet chuck", "mist filter fan": "Mist filter",
          "rails x 15 300 4blocks": "X rails", "spindle encoder": "Spindle encoder", "spindle bearings": "Spindle bearings", "controller drives psu": "Controller, computer",
          "body: sheet, plates, headstock": "Body"}

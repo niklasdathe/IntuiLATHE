@@ -179,6 +179,36 @@
    ]
   ]
  },
+ "tailstock_near": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_disc",
+    "xblock00"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock10"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    4.0,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    4.0,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ]
+  ]
+ },
  "swing": {
   "overlaps_mm3": [],
   "least_gaps_mm": [
