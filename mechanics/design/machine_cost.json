@@ -1,10 +1,10 @@
 {
- "total_100": 3418,
+ "total_100": 3385,
  "double_counted": 394,
  "lines": [
   [
    "lid, tub, modules, controls",
-   578,
+   562,
    "calculated"
   ],
   [
@@ -14,7 +14,7 @@
   ],
   [
    "scanner",
-   380,
+   363,
    "assumed"
   ],
   [
