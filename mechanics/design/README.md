@@ -36,7 +36,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 24.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
-| Two bays in the back wall | spindle drive; axis drives, controller, power supply | flat doors on rubber |
+| Two bays in the back wall | spindle drive; axis drives, controller, power supply, [signals and 5 V for the scanner](../docs/scanner-signals.md) | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
 The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
@@ -204,17 +204,31 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3435 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3458 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+
+## Why X keeps its belt
+
+![X motor beside the screw and in line with it](x_motor_in_line.png)
+
+In line with the screw, the motor would stick 58 mm through the roof and 35 mm out of the back (calculated from the model), at every slide position, and stand in the way of the cable chain. The housing would need about 41 mm more depth and 63 mm more
+height and no longer fit a pallet of 800 x 600 mm. A coupling would save about EUR 7 (assumed prices).
 
 ## Flat patterns for quotes
 
 ![Flat patterns](flat/flat.png)
 
-`python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
-of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL. The small
-sheets that guide coolant and the 24.5 mm deep left cover are not in it.
+`python3 -m design.flat` writes a DXF file per sheet part to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL.
 
 ![Covers, tub, motor box and trays](flat/covers.png)
+![Coolant guides, covers of the drives, left cover](flat/guides.png)
+
+The left cover is a face with a rim rolled around it, both welded. How the covers are held, and their holes, are not in the files yet (issue 130).
+
+![Headstock with its flanges, turret foot with the X nut](screws.png)
+
+The side plates of the headstock have flanges to both end plates and to the bed. Eight screws M5 from inside hold the box together and four hold it on the bed while the glue cures; the glue carries the load, as in the stiffness model. The X nut sits
+with two screws M5 on its block (cutting presses its flange onto the block), and the block with four M4 under the turret foot.
 
 What unfolding the parts showed:
 

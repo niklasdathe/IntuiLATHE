@@ -176,6 +176,22 @@ def parts():
     p = dict(name="z_motor_plate", t=15, shape=section(solid(s["z_motor_plate"]), (0, 0, C.Z_PLATE[0] + 2), X, Y), folds=[], bends=[])
     split_drill(p)
     out.append(p)
+    # Headstock: two end plates, and two side plates with flanges to them and to the bed
+    head = solid(s["headstock"])
+    for n, z in (("rear", C.M.HS_Z[0] + C.M.HS_T / 2 - 4), ("front", C.M.HS_Z[1] - C.M.HS_T / 2 + 4)):
+        p = dict(name=f"headstock_{n}", t=int(C.M.HS_T), shape=section(head, (0, 0, z), X, Y), folds=[], bends=[])
+        split_drill(p, 9.5)
+        low = dict(shape=section(head, (0, 0, z - 12 if n == "rear" else z + 12), X, Y))      # holes that come from the outside
+        split_drill(low, 9.5)
+        out.append(dict(p, drill=sorted({tuple(round(v, 2) for v in q) for q in p["drill"] + low["drill"]})))
+    a, b, y0, y1 = C.M.HS_Z[0] + C.M.HS_T / 2, C.M.HS_Z[1] - C.M.HS_T / 2, C.M.Y_FACE, C.M.HS_TOP - 5
+    t = int(C.M.HS_TS)
+    g, f = flanged(box(a, y0, b, y1), t, [((a, y0), (a, y1)), ((b, y0), (b, y1)), ((a, y0), (b, y0))])
+    back = 2 * (RADIUS[t] + t) - arc(90, RADIUS[t], t) - (C.M.HS_X + C.M.HS_TS / 2 - C.holes.HEAD_X)         # from the edge of the side plate to a hole in the flat flange, inwards
+    at = [(z, y) for z in (a + back, b - back) for y in C.holes.HEAD_Y] + [(z, y0 + back) for z in C.holes.HEAD_Z]
+    for q in at:
+        g = g.difference(Point(q).buffer(C.holes.PASS["M5"] / 2, 24))
+    out.append(dict(name="headstock_side", t=t, n=2, shape=g, folds=f, bends=[90] * len(f)))
     corners = [drop(p) for p in (Q.A, Q.B, Q.C, Q.D)]
     sides = list(zip(corners, corners[1:] + corners[:1]))
     for z in S.ribs:
@@ -253,7 +269,7 @@ def split_drill(p, d=12.0):
 
 
 def cover_parts():
-    """Lid, tub, motor box, trays and flat covers; the small guides for coolant and the left cover are missing."""
+    """Lid, tub, motor box, trays and flat covers."""
     T, t2, Z, tub = E.T, int(C.BOX_T), E.Z, E.TUB
     s = {q[0]: q[1] for q in E.scene("cut")}
     out = []
@@ -300,6 +316,139 @@ def cover_parts():
         d = solid(s[f"bay_door_{n}"]).bounding_box()
         add(f"bay_door_{n}", T, box(0, 0, d[5] - d[2], u1 - u0 + 18))
     add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
+    return out
+
+
+def leg(base, p, q, poly, phi, t):
+    """Adds a leg to a flat blank, folded by phi degrees at the edge p-q of the outside of the base, which lies on the left of p-q.
+    poly = outside shape of the leg, in (distance along the edge from p, distance from the edge). Returns (shape, bend line)."""
+    r, p, q = RADIUS[t], np.array(p, float), np.array(q, float)
+    e = (q - p) / np.linalg.norm(q - p)
+    w, b, a = np.array([e[1], -e[0]]), (r + t) * math.tan(math.radians(phi) / 2), arc(phi, r, t)
+    at = lambda s, d: tuple(p + e * s + w * d)
+    leg_ = Polygon(poly).intersection(box(-1e4, b, 1e4, 1e4))
+    s0, _, s1, _ = leg_.bounds
+    n = np.linalg.norm(q - p)
+    s0, s1 = max(s0, 0.0), min(s1, n)
+    base = base.difference(Polygon([at(-1, -b), at(n + 1, -b), at(n + 1, 1e3), at(-1, 1e3)]))
+    flat = Polygon([at(x, y - 2 * b + a) for x, y in leg_.exterior.coords])
+    bend = Polygon([at(s0, -b - 1e-3), at(s1, -b - 1e-3), at(s1, a - b + 1e-3), at(s0, a - b + 1e-3)])
+    return unary_union([base, bend, flat]), (at(s0, a / 2 - b), at(s1, a / 2 - b))
+
+
+def guide_parts():
+    """Sheets that lead coolant and chips, the covers over the drives, and the left cover."""
+    T, Z, M = E.T, E.Z, C.M
+    s = {q[0]: q[1] for q in E.scene("cut")}
+    X, Y, out = (1.0, 0, 0), (0, 1.0, 0), []
+    add = lambda name, t, g, f=(), bends=None, n=1: out.append(dict(name=name, t=t, n=n, shape=g, folds=list(f), bends=[90] * len(f) if bends is None else bends))
+    zspan = lambda n: (lambda b: (b[2], b[5]))(solid(s[n]).bounding_box())
+
+    def along(name, path, t):
+        """Sheet of the same section over its whole length along the spindle."""
+        z = zspan(name)
+        g, lines = unfold(solid(s[name]), path, z, t)
+        add(name, t, g, [((x, z[0]), (x, z[1])) for x, _ in lines], [round(a) for _, a in lines])
+
+    # Left cover: face, rim rolled around it with the bright edge folded in on its straight sides, both welded
+    zl = Z[0] - E.TW - E.GAP
+    a, b = zl - E.CAP_L, zl
+    add("left_cover_face", T, section(solid(s["drive_cover"]), (0, 0, a + T / 2), X, Y))
+    line = [(E.HF + E.TOE + T, 29.0 + T / 2), (E.HF + T / 2, 29.0 + T / 2)]
+    o = E.profile(T / 2)                                      # starts at the front below, goes along the floor, up the back, over the roof
+    i = next(k for k in range(len(o)) if o[k][0] > E.HF + E.TOE)
+    k = next(k for k in range(len(o) - 1, 0, -1) if o[k][1] > 40.0)
+    line = [*line, *o[k:i - 1:-1], (E.HF + E.TOE, o[i][1])]
+    run = np.hypot(*np.diff(np.array(line), axis=0).T)
+    pos = np.concatenate([[0.0], np.cumsum(run)])
+    rim, folds, hem = box(0, 0, pos[-1], E.CAP_L - T), [], E.HEM + T
+    for x0, x1 in zip(pos[1:], pos[2:]):
+        if x1 - x0 > 60:
+            rim_, f = leg(box(x0, 0, x1, E.CAP_L - T), (x1, E.CAP_L - T), (x0, E.CAP_L - T), [(0, 0), (x1 - x0, 0), (x1 - x0 - hem, hem), (hem, hem)], 90, T)
+            rim = rim.difference(box(x0, E.CAP_L - T - 2 * RADIUS[T], x1, 1e3)).union(rim_)
+            folds.append(f)
+    x = run[0]
+    add("left_cover_rim", T, rim, [((x, 0), (x, E.CAP_L - T)), *folds])
+    # Ramp over the bed: water runs down it to the left, past the motor
+    lo, up = E.RAMP_UP
+    z0, z1 = zspan("ramp")
+    x0, _, _, x1, _, _ = solid(s["ramp"]).bounding_box()
+    l, h, th = z1 - z0, up - lo, math.atan2(up - lo, z1 - z0)
+    L, notch = math.hypot(l, h), (C.Z_FLANGE - 10 - z0) / math.cos(th)
+    drop = lambda v, y: (v - y * math.sin(th), y * math.cos(th))       # the foot of a plumb line of length y from the sheet, seen along it
+    m = lo + h * notch / L
+    g, f0 = leg(box(0, 0, L, x1 - x0), (notch, 0), (L, 0), [(0, 0), (L - notch, 0), drop(L - notch, up), drop(0, m)], 90, T)
+    g = g.difference(box(-1, -100, notch, 11.0))
+    g, f1 = leg(g.intersection(box(-1, -100, L, 1e3)), (L, 4.0), (L, x1 - x0), [(0, 0), (x1 - x0 - 4, 0), (x1 - x0 - 4, up), (0, up)], 90 + math.degrees(th), T)
+    add("ramp", T, g, [f0, f1], [90, round(90 + math.degrees(th))])
+    # Three-cornered sheet between motor and headstock, flat
+    xa, xb, za, zb, y = E.HS, C.Z_GUARD["x"][0] - 1, Z[0], M.HS_Z[1], 20.0
+    p = [np.array(v, float) for v in ((xa, 0, zb), (xa, y, za), (xb, 0, za))]
+    u, v = p[1] - p[0], p[2] - p[0]
+    n = np.linalg.norm(u)
+    c = float(u @ v) / n
+    add("motor_chute", T, Polygon([(0, 0), (n, 0), (c, math.sqrt(v @ v - c * c))]))
+    # Upstands on the bed, glued by their feet
+    G = E.GUTTER
+    (ga, gb), (g0, g1) = G["z"], G["x"]
+    l, lean = math.hypot(gb - ga, g1 - g0), math.atan2(g1 - g0, gb - ga)
+    g, f = leg(box(0, 0, l, G["up"]), (0, 0), (l, 0), [(0, 0), (l, 0), (l, G["foot"]), (0, G["foot"])], 90, T)
+    grow = arc(90, RADIUS[T], T) - 2 * (RADIUS[T] + T)          # the foot lies this much closer to the edge in the flat blank than its outside size
+    for z in E.SAND_Z:
+        dz, dx = z - ga, E.SAND_X - g0
+        w, d = dz * math.cos(lean) + dx * math.sin(lean), dx * math.cos(lean) - dz * math.sin(lean)
+        g = g.difference(Point(w, -(d + grow)).buffer(G["plug_d"] / 2, 32))
+    add("gutter", T, g, [f])
+    x, y = C.FENCE_X, M.Y_FACE
+    along("fence", [(x - C.FENCE_FOOT, y + T / 2), (x + T / 2, y + T / 2), (x + T / 2, y + C.FENCE_H)], T)
+    # Chute into the drawer, and the drip edges on both side walls
+    (ha, ua), (hb, ub) = E.CHUTE
+    z, slope = zspan("chute"), math.dist((ha, ua), (hb, ub))
+    turn = 180 - math.degrees(math.acos((ua - ub) / slope))            # from the slope into the leg on the front of the bed
+    l = z[1] - z[0]
+    g, f = leg(box(0, 0, l, slope), (0, 0), (l, 0), [(0, 0), (l, 0), (l, 14.0), (0, 14.0)], turn, T)
+    add("chute", T, g, [f], [round(turn)])
+    up, lip = E.DRIP
+    l = hb - 0.2 - (E.TUB["h"][0] + T + 1.0)
+    g, f = leg(box(0, 0, l, up), (0, 0), (l, 0), [(0, 0), (l, 0), (l, lip * math.sqrt(2)), (0, lip * math.sqrt(2))], 45, T)
+    add("drip_edge", T, g, [f], [45], n=2)
+    # Covers over the drives
+    (x0, x1), y1, (za, zb) = C.Z_GUARD["x"], C.Z_GUARD["y"] - M.Y_FACE, C.Z_GUARD["z"]
+    g, f = tray(zb - za, x1 - x0, (0, y1, y1, y1), T)
+    grow = arc(90, RADIUS[T], T) - 2 * (RADIUS[T] + T)
+    hole = Point(zb - za + grow + (C.Z_GUARD["y"] - C.ZS_Y), M.ZS_X - x0).buffer(11, 32)
+    add("z_guard", T, g.difference(hole), f)
+    A, H, top, t = C.APRON, C.HOOD, M.Y_SAD, 2
+    path = [(A["x"][0] + 1, top - A["lip"]), (A["x"][0] + 1, top - 1), (H["x"][0] + 1, top - 1), (H["x"][0] + 1, H["y"] - 1), (H["x"][1] - 1, H["y"] - 1), (H["x"][1] - 1, top - 1), (A["x"][1], top - 1)]
+    m = solid(s["apron"]) + solid(s["apron_lip"])
+    z = zspan("apron")
+    g, lines = unfold(m, path, z, t)
+    add("apron", t, g, [((x, z[0]), (x, z[1])) for x, _ in lines], [round(a) for _, a in lines])
+    add("apron_end", t, box(0, 0, H["x"][1] - H["x"][0] - 2 * t, H["y"] - top))
+    # Collar around the spindle at the left wall, its roof over the pit, the pocket for the scanner's receiver
+    z = zspan("spindle_collar")
+    room = Polygon(E.collar()).buffer(-T / 2)
+    add("spindle_collar", T, box(0, 0, room.exterior.length, z[1] - z[0]))
+    roof = np.array(E.collar_roof(), float)
+    path = [(roof[0] + roof[-1]) / 2, (roof[1] + roof[4]) / 2, (roof[2] + roof[3]) / 2]
+    n0, n1 = math.dist(path[0], path[1]), math.dist(path[1], path[2])
+    turn = math.degrees(math.acos(np.dot(path[1] - path[0], path[2] - path[1]) / n0 / n1))
+    k = T / 2 * math.tan(math.radians(turn) / 2)
+    w = z[1] - z[0]
+    g, f = leg(box(0, 0, w, n0 + k), (0, 0), (w, 0), [(0, 0), (w, 0), (w, n1 + k), (0, n1 + k)], turn, T)
+    add("collar_roof", T, g, [f], [round(turn)])
+    (x0, x1), (y0, y1), z = E.POCKET["x"], E.POCKET["y"], E.POCKET["z"]
+    add("scan_pocket", T, *tray(x1 - x0, y1 - y0, [Z[0] - E.TW - z + T] * 4, T))
+    # Rolled rail of the hinge: 13 mm of roof, a quarter turn, 6 mm of back. The rest is flat
+    l = Z[1] - Z[0]
+    add("hinge_rail", T, box(0, 0, 13 + math.pi / 2 * (E.R - T / 2) + 6, l))
+    add("back_strip", T, box(0, 0, E.TOP - E.R - 6 - 330.0, l))
+    flat = lambda n, t, axis: (lambda b, o: add(n, t, section(solid(s[n]), [(b[k] + b[k + 3]) / 2 for k in range(3)], *o)))(solid(s[n]).bounding_box(), axis)
+    level, upright = ((0, 0, 1.0), X), ((0, 0, 1.0), Y)
+    for n, t, axis in (("chain_arm", 3, level), ("x_motor_plate", 2, upright), ("x_lip", 2, level), ("x_lip_up", 2, level)):
+        flat(n, t, axis)
+    b = solid(s["head_lid0"]).bounding_box()
+    add("head_lid", 2, box(0, 0, b[5] - b[2], b[3] - b[0]), n=2)
     return out
 
 
@@ -397,8 +546,8 @@ def figure(ps, file="flat.png"):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    body, covers = parts(), cover_parts()
-    ps = body + covers
+    body, covers, guides = parts(), cover_parts(), guide_parts()
+    ps = body + covers + guides
     for p in ps:
         (OUT / f"{p['name']}_{p['t']}mm.dxf").write_text(dxf(p))
     t = table(ps)
@@ -407,6 +556,7 @@ def main():
         print(r)
     figure(body)
     figure(covers, "covers.png")
+    figure(guides, "guides.png")
 
 
 if __name__ == "__main__":
