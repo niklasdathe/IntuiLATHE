@@ -19,7 +19,7 @@ def pose(k, xt):
     a, b = CB["start"][k], CB["end"][k]
     cmds = [{"command": "solid.box", "params": {"length": 96, "width": 96, "height": 82, "center": [ax, 0, 87], "operation": "new", "body_name": "housing"}},
             {"command": "route.create", "params": {"name": "c", "od": CB["od"], "cut_length": CB["len"], "anchors": [
-                {"occurrence": 0, "point": [ax + a[0], a[1], a[2]], "direction": [0, -1, 0]}, {"occurrence": 0, "point": b, "direction": [0, -1, 0]}]}},
+                {"occurrence": 0, "point": [ax + a[0], a[1], a[2]], "direction": [1, 0, 0]}, {"occurrence": 0, "point": b, "direction": [-1, 0, 0]}]}},
             {"command": "route.check", "params": {"route": "c", "radius": CB["bend"], "current_pose": True}}]
     r = run_script(cmds, str(OUT / f"cable_{k}_{xt:g}.json"), results=True)
     shape = (r["results"] if isinstance(r, dict) else r)[-1]

@@ -20,7 +20,7 @@ CH = load("components")["chuck"]
 JAW = CH["l"] + CH["jaws"]                     # front of the jaws
 OUTER_JAW_R = 62.0                             # jaws holding D100 from outside reach over the chuck (assumed)
 CHUCK_BORE = 22.0                              # through hole of a D100 chuck (assumed)
-CENTRE_OUT = 20.0                              # the centre stands this far out of the quill; the lathe model has 13, where T1 touches the quill
+CENTRE_OUT = load("components")["tailstock"]["centre_out"]      # work face to quill; at 13 T1 touches the quill (issue 39)
 LONGER = {"bore 30 through": 4.0}               # the bar is set 36 mm out instead of 32: at 32 the head of T1 meets the rim
 FAR = 40.0                                     # gaps above this are not looked for
 

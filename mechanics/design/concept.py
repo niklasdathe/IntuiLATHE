@@ -6,22 +6,29 @@ turret pad covers the X rails.
 """
 from __future__ import annotations
 
+import json
 import math
 
 import numpy as np
 from shapely.geometry import Point, Polygon, box
 
 from intuilathe import shell
+from intuilathe.params import ROOT
+from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=159.0, X_BACK=65.0,
                     ZS_H=28.0, XS_H=25.0,            # room for nuts and support units
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
-                    ZR_Z=(25.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(325.0, 425.0), TS_TOOL=270.0, WORK_L=200.0, Z_END=17.0,
+                    ZR_Z=(25.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(327.0, 427.0), TS_TOOL=284.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
+                    WORK_L=200.0, Z_END=17.0,
                     BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 300 mm 161, pair 250.
 M.PARTS["stiffness"].update({"screw_axial_x": {"k": 65}, "screw_axial_z": {"k": 65}})
+# The finished turret (issue 38): seat, disc and housing from solid elements, masses from the CAD volumes, shank 12 x 12 free over 30 mm
+M.PARTS["turret"].update({"flex": json.loads((ROOT / "turret" / "stiffness.json").read_text())["matrices"], "holder": [12, 12, 30],
+                          "mass_kg": json.loads((ROOT / "turret" / "mass.json").read_text())})
 Q = machine.load(methods.__file__, "design_methods", MACHINE=M, BENCH_SUM=-403.0)
 
 NAME = "Bent sheet, version 3"
@@ -169,7 +176,7 @@ FOLD = 8.0                                    # open to closed length of the bel
 ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
 
 COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wide, 270 open, assumed", 28.0),
-          ("X bellows 124 wide, 107 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
+          ("X bellows 124 wide, 102 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
 
 
 def shoulder_cost():
@@ -186,8 +193,9 @@ def delta_cost_eur():
 
 
 X_TIP = (-27.0, 65.0)                         # boring at the axis, X bellows closed
-BAR_L = 90.0                                  # longest drill or boring bar in front of the disc
+BAR_L = 90.0                                  # holder_max.bar_out in params/turret.yaml: longest drill or boring bar in front of the disc
 SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
+SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
 # Mounting parts. Heights from HIWIN support units (BK12 25, BK15 28, BF12 25), nuts from the Sorotec sheet (SFU1605, SFU2005)
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
@@ -207,7 +215,7 @@ def bellows_room():
 
 def x_bellows_room():
     """The same for the bellows between the upper X blocks and the X motor."""
-    b = M.PARTS["turret"]["tip_r"] + M.XB_X[1] + 28
+    b = M.PARTS["turret"]["tip_r"] + M.XB_X[1] + M.BLOCK_15 / 2
     return MOTOR_X - X_TIP[0] - b, MOTOR_X - X_TIP[1] - b
 
 
@@ -229,18 +237,21 @@ def folds(name, lo, hi, axis, n):
     return (name, P, None, "cover")
 
 
-def swing(parts, z0):
-    """The eight tools replaced by the rings they sweep in one turn of the disc."""
-    t = M.PARTS["turret"]
-    ax = X_TIP[1] + t["tip_r"]
-    od = M.Part("swept_turning", kind="bought", color="#e0b400", opacity=0.5)
-    r = math.hypot(t["tip_r"], 6)                                    # outer corner of the 12 mm shank
-    od.cyl([ax, 0, z0], [0, 0, 1], 2 * r, 9)
-    od.cyl([ax, 0, z0 - 1], [0, 0, 1], t["disc_d"] - 4, 11, op="cut")
-    ba = M.Part("swept_bars", kind="bought", color="#e0b400", opacity=0.5)
-    ba.cyl([ax, 0, z0 + 8 - BAR_L], [0, 0, 1], 2 * t["bar_r"] + 16, BAR_L + 1)
-    ba.cyl([ax, 0, z0 + 7 - BAR_L], [0, 0, 1], 2 * t["bar_r"] - 16, BAR_L + 3, op="cut")
-    return [p for p in parts if not p[0].startswith("tool_")] + [(q.name, q, None, "turret") for q in (od, ba)]
+# Which tool of the standard set stands at the work, by position; none = as it is after a scan
+AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "chuck": 1}
+
+
+def turret(pose, xa, z0, lifted=False):
+    """The finished turret (turret/) in the machine frame. Its part names get the prefix turret_, tools stay tool_1 to tool_8."""
+    from turret import model as T
+    steps = T.STATIONS.index(AT_WORK[pose]) if pose in AT_WORK else 0
+    parts = T.scene("lifted" if lifted else "clamped", steps, at=(xa, 0, z0), x_tip=xa - T.P["tip_r"])
+    return [(n if n.startswith(("turret_", "tool_")) else f"turret_{n}", p, A, "turret") for n, p, A, _ in parts]
+
+
+def block_screws(xa, z0):
+    """(x, z) of the 16 M4 screws of the X blocks: threads 26 mm apart both ways (HGH15CA, HIWIN HG table 3.6)."""
+    return [(xa + dx + a, z0 + dz + b) for dx in M.XB_X for dz in M.XB_Z for a in (-13, 13) for b in (-13, 13)]
 
 
 def z_loop(grow=0.0):
@@ -297,7 +308,7 @@ def mounts(z0, xa):
         P.box([a - 0.5, XS_Y + (20 if q > 0 else -25), zc - 25], [a + 11, XS_Y + (25 if q > 0 else -20), zc + 25], op="cut")
     P.cyl([a - 41, XS_Y, zc], ex, 16.2, 53, op="cut")
     P = add("x_nut_block", "#6f93b8", "cross", "machined")
-    P.box([a - 40, M.Y_SAD + 4, zc - 24], [a, M.Y_XB, zc + 24]), P.cyl([a - 41, XS_Y, zc], ex, 28.2, 42, op="cut")
+    P.box([a - 40, M.Y_SAD + 4, zc - 23], [a, M.Y_XB, zc + 23]), P.cyl([a - 41, XS_Y, zc], ex, 28.2, 42, op="cut")
     P = add("x_belt", "#1b1e21", "motors")                         # pulleys and belt as one body
     ym, zm = M.Y_SAD + 41.0, z0 + X_MOTOR_DZ
     P.cyl([271, XS_Y, zc], ex, 34, 14), P.cyl([271, ym, zm], ex, 34, 14)
@@ -335,9 +346,10 @@ REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "
 
 
 def scene(pose):
-    if pose in SWING:
-        return swing(scene(SWING[pose][0]), SWING[pose][1])
-    parts = _MC.scene(pose)
+    """Swing positions: the disc lifted at the place where it turns; design/fit.py turns it."""
+    lifted = pose in SWING
+    pose = SWING[pose][0] if lifted else pose
+    parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0}[pose]
     xt = {"cut": 20.0, "bore": -27.0, "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
@@ -357,6 +369,11 @@ def scene(pose):
     for q in parts:                                                                             # cross plates make way for the thread bars
         if q[0] == "turret_foot":
             q[1].box([xa + M.FT_X[0] - 1, M.Y_XB - 1, z0 + M.XS_DZ - 15], [xa + M.FT_X[1] + 1, M.Y_SAD + 40, z0 + M.XS_DZ + 15], op="cut")
+            for x, z in block_screws(xa, z0):                                          # sunk, so turret and lips lie flat on the pad
+                q[1].cyl([x, M.Y_XB - 1, z], [0, 1, 0], 4.5, 30, op="cut"), q[1].cyl([x, M.Y_XB + 12, z], [0, 1, 0], 7.4, 20, op="cut")
+            from turret.model import FOOT_BOLTS
+            for x, z in FOOT_BOLTS:
+                q[1].cyl([xa + x, M.Y_XB + 1.5, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret
         if q[0].startswith("rib"):
             for x in M.ZR_X:
                 q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, 516.5], [M.ZS_X + 39, M.Y_FACE, 548.5], op="cut") if x == M.ZR_X[0] else None
@@ -364,20 +381,29 @@ def scene(pose):
     foot = B("scan_foot", (180, top, z0 + a), (215, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 0.3), 2, 8)
-    xb = folds("x_bellows", (xa + M.XB_X[1] + 28, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
+    xb = folds("x_bellows", (xa + M.XB_X[1] + M.BLOCK_15 / 2, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
     lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + M.HS_T / 2), (b, M.HS_TOP, M.HS_Z[1] - M.HS_T / 2), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
     p = xa + M.FT_X[0]
     roof = B("x_lip", (p - ROOF, ROOF_Y, z0 + M.FT_DZ[0]), (p, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
-    up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + 28, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
-    plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, ROOF_Y + 5, z0 + 162), "#55606b")
+    up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + M.BLOCK_15 / 2, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
+    plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, SHELF_Y, z0 + 162), "#55606b")
     plate[1].cyl([MOTOR_X - 1, XS_Y, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
+    from turret.model import CB, P as TP
+    shelf = B("cable_shelf", (CB["end"][0][0] - 14, SHELF_Y, z0 + 132), (MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159), "#55606b")     # the two moving cables of the turret roll over it
+    shelf[1].box([MOTOR_X + 2, SHELF_Y - 11, z0 + 132], [MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159])       # folded down behind the motor plate
+    clamp = B("cable_clamp", (CB["end"][0][0] - 12, SHELF_Y + 1.5, z0 + 132), (CB["end"][0][0], SHELF_Y + 13, z0 + 155), "#23272a", 1, "saddle")
+    for _, y, z in CB["end"]:
+        clamp[1].cyl([CB["end"][0][0] - 13, y, z0 + z], [1, 0, 0], TP["cables"]["od"] + 0.1, 14, op="cut")
+    screws = M.Part("x_block_screws", kind="bought", color="#23272a")
+    for x, z in block_screws(xa, z0):
+        screws.cyl([x, M.Y_XB, z], [0, 1, 0], 4, 13), screws.cyl([x, M.Y_XB + 12.05, z], [0, 1, 0], 7, 4)
     foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1], [194.1, top + 6, z0 - M.BEAM_D - 69.9], op="cut")  # slot for the post
-    return parts + mounts(z0, xa) + [up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
+    return parts + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
 FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor"), ("z_belt", "z_screw")]
 CLAIMS = {
-    "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}", "evidence": "sketch"},
+    "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g} planned, X motor meets the wall at 337", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
     "R12": {"ok": True, "value": "beam 125 mm ahead of the tool, arms back beside the headstock", "evidence": "sketch"},
     "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 20 to 100 ml stay behind the covers; splash not checked", "evidence": "open"},

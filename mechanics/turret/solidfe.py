@@ -107,7 +107,9 @@ def turret(h=(9.0, 10.0)):
     Fc = np.linalg.inv(calc.lock_stiffness())
     tool = np.array([-P["tip_r"], 0, 0.0])
     bar = np.array([-P["disc"]["bore_r"], 0, P["disc"]["z"][0] - 32.0])
-    out = {}
+    # for the lathe model: flexibility matrices with the points they belong to, turret frame, mm/N and rad/(N mm)
+    out = {"matrices": {n: {"at": p.tolist(), "F": [[float(f"{v:.4g}") for v in r] for r in (F + F.T) / 2]} for n, F, p in
+                        (("disc", Fd, SLOT), ("coupling", Fc, np.array([0, 0, face])), ("housing", Fh, SPIGOT))}}
     for name, tip, F1, p1 in (("outside tool", tool, Fd, SLOT), ("boring bar 32 mm out", bar, Fb, BORE)):
         parts = {}
         for part, F, p in (("disc", F1, p1), ("coupling", Fc, np.array([0, 0, face])), ("housing", Fh, SPIGOT)):
@@ -163,5 +165,5 @@ def housing_flex(h, tag=""):
 
 if __name__ == "__main__":
     res = turret()
-    print(json.dumps(res, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if k != "matrices"}, indent=1))
     (Path(__file__).parent / "stiffness.json").write_text(json.dumps(res, indent=1) + "\n")

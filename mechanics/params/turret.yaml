@@ -31,11 +31,11 @@ motor: {name: "NEMA 17, 42 x 42 x 48 mm, 0.59 Nm, 2 A", hold_nm: 0.59, usable: 0
 detent: {n: 2, f: 60.0, ramp_deg: 45.0, tag: "M8 ball plungers, 60 N each, assumed"}
 sensor:                           # one board behind the shaft: 8 linear Hall sensors, a magnet on the driver
   magnet: {d: 8.0, l: 3.0, br: 1.28, gap: 3.0, tag: "NdFeB N42, remanence from grade tables"}
-cables:                           # moving, hand over to the lathe at a clamp on the saddle
+cables:                           # moving: a U lying in the X-Y plane that rolls over a shelf of the lathe's X motor plate (issue 64)
   od: 6.0
   bend: 30.0
-  len: 190.0                      # free length between gland and clamp
+  len: 160.0                      # free length between gland and clamp
   tag: "read: igus chainflex CF9.05.04, 4 x 0.5 mm2, at most 6.0 mm, 5 x d moving; the same type for motor and sensor board"
-  start: [[59.0, 40.0, 128.0], [59.0, 40.0, 143.0]]       # motor, sensor; turret frame
-  end: [[235.0, -90.0, 165.0], [235.0, -90.0, 181.0]]     # x from the spindle axis, y, z from the tool plane
+  start: [[80.5, 35.0, 136.0], [80.5, 35.0, 151.0]]       # motor, sensor; turret frame; they leave along +x
+  end: [[184.0, -38.0, 136.0], [184.0, -38.0, 151.0]]     # x from the spindle axis, y, z from the tool plane; they arrive along -x
   tip_x: [-27.0, 65.0]            # X travel of the tool tip

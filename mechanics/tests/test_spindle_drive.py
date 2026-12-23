@@ -32,3 +32,18 @@ def test_depth_uses_the_whole_torque():
 def test_cooling_air():
     # Reference: Q = rho V cp dT: 1 m3/h of air (1.2 kg, 1005 J/(kg K)) warmed by 10 K carries 3.35 W
     assert S.air_flow(3.35, 10.0) == pytest.approx(1.0, rel=0.001)
+
+
+def test_force_limit():
+    # Reference: F = 2 M / d by hand: 2 x 6.13 / 0.040 = 306.5 N, 2 x 6.13 / 0.100 = 122.6 N
+    assert S.force_limit(40) == pytest.approx(306.5, abs=1) and S.force_limit(100) == pytest.approx(122.6, abs=0.5)
+    from intuilathe.params import load
+    q = load("jobs")["load_cases"]
+    assert q["steel_day"]["Fc"] <= S.force_limit(40) < q["steel_rough"]["Fc"]
+
+
+def test_run_up_at_constant_torque():
+    # Reference: Newton: t = J omega / M below the corner speed
+    j = sum(S.inertia().values())
+    assert S.inertia()["motor rotor through the belt"] == pytest.approx(2.51e-4 * 2.25)          # data sheet, belt 30 : 45
+    assert S.run_up(2000) == pytest.approx(j * 2000 * math.pi / 30 / float(S.torque(2000)), rel=0.01)
