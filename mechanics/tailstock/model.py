@@ -404,7 +404,9 @@ def sizes():
     a.set_xlim(-155, 85), a.set_ylim(-185, 60)
     f0, f1 = P["travel"]["front"]
     box_ = lambda ax, z0, z1, y0, y1, c, **k: draw(ax, [(z0, y0), (z1, y0), (z1, y1), (z0, y1)], c, **k)
-    box_(b, 0, 62, -50, 50, "#c4c9cd"), box_(b, 62, 84, -50, 50, "#9aa3ad")
+    c = load("components")["chuck"]
+    j = c["l"] + c["jaws"]
+    box_(b, 0, c["l"], -50, 50, "#c4c9cd"), box_(b, c["l"], j, -50, 50, "#9aa3ad")
     box_(b, *P["rail"]["z"], RAIL_TOP - 20, RAIL_TOP, BRIGHT), box_(b, -20, 564, Y_FACE - 5, Y_FACE, "#cfcdc2")
     for z in P["pads"]["z"]:
         box_(b, z - 13, z + 13, Y_FACE, Y_FACE + 5, STEEL)
@@ -412,11 +414,11 @@ def sizes():
         box_(b, z - 1.5, z + 1.5, -200, Y_FACE - 5, "#c96a2b")
     for z in (109.0, 274.0, 530.0):
         box_(b, z - 1.5, z + 1.5, -200, Y_FACE - 5, "#8b7765")
-    for f, e, al, name in ((f0, P["quill"]["work_out"], 0.35, "nearest"), (327.0, P["quill"]["work_out"], 0.8, "200 mm shaft"), (f1, P["quill"]["out"][0], 0.35, "parked")):
+    for f, e, al, name in ((f0, P["quill"]["work_out"], 0.35, "nearest"), (j + 243.0, P["quill"]["work_out"], 0.8, "200 mm shaft"), (f1, P["quill"]["out"][0], 0.35, "parked")):
         box_(b, f, f + LENGTH, RAIL_TOP, 34, GREEN, alpha=al), box_(b, f + 84, f + 97, -28, 28, DARK, alpha=al), box_(b, f - e, f, -17.5, 17.5, "#e3e6e8", alpha=al + 0.2)
         draw(b, [(f - e, -8), (f - e - 10, -8), (f - e - 24, 0), (f - e - 10, 8), (f - e, 8)], "#e0c060", alpha=al + 0.2)
         b.text(f + LENGTH / 2, 42, name, ha="center", color=INK, fontsize=10)
-    box_(b, 69, 284, -20, 20, "#d6a24a", alpha=0.6, zorder=0)
+    box_(b, j - 15, j + 200, -20, 20, "#d6a24a", alpha=0.6, zorder=0)
     lab(b, "three extra cross plates", (360, -185), (380, -215)), lab(b, "", (195, -185), (380, -215)), lab(b, "", (445, -185), (430, -210))
     b.annotate("", (f0, 62), (f1, 62), arrowprops=dict(arrowstyle="<->", color=INK)), b.text((f0 + f1) / 2, 66, f"travel {f1 - f0:.0f} mm", ha="center", color=INK)
     b.set_title("Along the spindle", color=INK, loc="left", fontsize=11)

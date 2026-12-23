@@ -54,7 +54,7 @@ def test_screws_of_the_bed(solids):
 
 def test_screws_of_the_saddle(solids):
     # Reference: the same; carriages HGH20CA have threads M5 x 6 (HIWIN HG table)
-    z0 = 124.0
+    z0 = M.Z0
     hs = H.saddle(C)
     assert len(hs) == 36
     for h in hs:

@@ -1,16 +1,16 @@
 {
  "machine_mm": [
-  791.0,
+  793.5,
   566.6,
   633.0
  ],
- "machine_kg": 180,
- "packed_kg": 194,
+ "machine_kg": 182,
+ "packed_kg": 196,
  "packed_height_mm": 780,
- "room_per_end_after_hood_mm": 1.5,
+ "room_per_end_after_hood_mm": 0.2,
  "room_per_side_after_hood_mm": 13.7,
- "cg_above_floor_mm": 409,
+ "cg_above_floor_mm": 407,
  "cg_off_centre_mm": 70,
  "tips_sideways_at_g": 0.56,
- "tips_at_deg": 29.3
+ "tips_at_deg": 29.4
 }

@@ -21,13 +21,14 @@ from methods import machine, methods
 from design import bought, holes, scan_head
 from design import spindle as SP
 
+JAWS = machine.JAWS                            # front of the chuck jaws
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=146.0, X_BACK=65.0, X_BORE=-35.0,
                     SAD_X=(-24.0, 250.0),            # 8 mm more than the carriages need, for their screws
                     ZS_H=31.0, XS_H=25.0,            # room for the frame of the Z motor, nuts and support units
-                    Z_SUPPORT=(9.5, -15.5, 34.5), Z_MOTOR_Z=-118.0,          # fixed bearing and motor of Z at the headstock end
+                    Z_SUPPORT=(3.5, -21.5, 28.5), Z_MOTOR_Z=-124.0,          # fixed bearing and motor of Z at the headstock end
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
-                    ZR_Z=(25.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(327.0, 427.0), TS_TOOL=284.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
-                    WORK_L=200.0, Z_END=17.0,
+                    ZR_Z=(19.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(JAWS + 243.0, JAWS + 343.0), TS_TOOL=JAWS + 200.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
+                    WORK_L=200.0, Z_MIN=77.0, Z_END=17.0,
                     BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 195 mm 248
@@ -193,14 +194,14 @@ class Glued(Q.Machine):
 _MC = Glued()
 build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _MC.cost
 
-Z_RANGE = (82.0, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
+Z_RANGE = (M.Z_MIN, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
 APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 HOOD = {"x": (110.0, 182.0), "y": M.Y_SAD + 11.0, "z": M.SAD_DZ[0]}             # the apron steps up over Z motor, coupling and bearing, all the way to the saddle
 Z_SHIM = 3.0                                  # under BK15 and BF15 (centre height 28), so the axis clears the frame of the motor
-Z_FLANGE = -74.0                              # front face of the Z motor
+Z_FLANGE = -80.0                              # front face of the Z motor
 Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider at the foot for two screws
-Z_BRACKET = (-80.0, -52.0)                    # thread bar below it
-Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 24.5)}
+Z_BRACKET = (-86.0, -58.0)                    # thread bar below it
+Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 18.5)}
 FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
 BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
@@ -235,7 +236,7 @@ MOTOR_X = 241.0                               # inner face of the plate behind t
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
 X_MOTOR_DY = 41.0                             # axis of the X motor above the saddle
 X_MOTOR_DZ = M.XS_DZ + math.sqrt(bought.belt_centres() ** 2 - (X_MOTOR_DY - M.XS_H) ** 2)      # beside the slide, belt 1:1; its length sets the distance
-Z_NEAR, Z_FAR, X_BK = 23.0, 527.0, 244.0       # ends of BK15, BF15 and BK12 where the screw comes from
+Z_NEAR, Z_FAR, X_BK = 17.0, 527.0, 244.0       # ends of BK15, BF15 and BK12 where the screw comes from
 NUT_BLOCK = {"half": 42.0, "screw": 37.0}      # half width under the saddle and place of its two screws
 ARM_T = 3.0                                   # sheet that carries the cable chain, between saddle and bracket
 X_BRACKET = 252.0                             # foot of its bracket, beside the bellows
@@ -401,7 +402,7 @@ def mounts(z0, xa):
     for i, x in enumerate(M.ZR_X):
         P = add(f"rail_bar{i}", "#4d555c", "structure", "machined")
         P.box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]]), holes.drill(P, [h for h in bed if h.why == "Z rail" and h.x == x], y - t, y)
-    for i, (a, b) in enumerate((Z_BRACKET, (-4, 23), (Z_FAR - 3, Z_FAR + 24))):
+    for i, (a, b) in enumerate((Z_BRACKET, (Z_NEAR - 27, Z_NEAR), (Z_FAR - 3, Z_FAR + 24))):
         P = add(f"screw_pad{i}", "#4d555c", "structure", "machined")
         P.box([zs - 38, y - t, a], [zs + 38, y - 0.3, b]), holes.drill(P, [h for h in bed if a < h.z < b and h.why != "Z rail"], y - t, y)
     # shoulders below the rails, so the weight of the slides rests against them
@@ -428,7 +429,7 @@ def scene(pose):
     lifted = pose in SWING
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "tailstock_near": M.TS_NEAR + M.TS_TOOL - M.TS_WORK[0], "chuck": 86.0}[pose]
+    z0 = M.plane(pose)
     xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
@@ -487,18 +488,18 @@ def scene(pose):
     return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
-FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{q}", "scan_beam") for q in ("", "_cup", "_rollers", "_cage")], ("chuck_studs", "scan_beam"), ("chuck_jaws", "work"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw"), ("ts_centre", "work")]
+FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{q}", "scan_beam") for q in ("", "_cup", "_rollers", "_cage")], ("chuck_studs", "scan_beam"), ("chuck_nuts", "scan_beam"), ("chuck_jaws", "work"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw"), ("ts_centre", "work")]
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
-    "R12": {"ok": False, "value": f"beam 125 mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}; the end of a 200 mm shaft stands at 284", "evidence": "sketch"},
+    "R12": {"ok": False, "value": f"beam 125 mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}; the end of a 200 mm shaft stands at {JAWS + 200:g}", "evidence": "sketch"},
     "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},
     "R17": {"ok": True, "value": "rails from one clamping; spindle and quill cast on a bar, can be recast", "evidence": "sketch"},
     "R18": {"ok": True, "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial", "evidence": "sketch"},
-    "R20": {"ok": True, "value": "791 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet", "evidence": "sketch"},
+    "R20": {"ok": True, "value": "794 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet", "evidence": "sketch"},
     "R21": {"ok": True, "value": "ships assembled and wired; at home: swing out the screen, fill sand and coolant", "evidence": "sketch"},
     "R22": {"ok": True, "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed", "evidence": "sketch"},
     "R23": {"ok": True, "value": "15.6 inch on a two-link arm at the right rear corner", "evidence": "sketch"},

@@ -34,7 +34,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 |---|---|---|
 | Lid | window, handle | hinged at the back, opens the whole top |
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
-| Left cover, 22 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
+| Left cover, 24.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
 | Two bays in the back wall | spindle drive; axis drives, controller, power supply | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
@@ -49,7 +49,7 @@ through a conduit in the sand.
 
 | | first version 3 | compact | ready to go | with the finished turret |
 |---|---|---|---|---|
-| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 791 x 518 |
+| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 794 x 518 |
 | In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
 | To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 |
 | Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) |
@@ -204,7 +204,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3449 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3435 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Flat patterns for quotes
 
@@ -212,7 +212,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 `python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
 of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL. The small
-sheets that guide coolant and the 22 mm deep left cover are not in it.
+sheets that guide coolant and the 24.5 mm deep left cover are not in it.
 
 ![Covers, tub, motor box and trays](flat/covers.png)
 

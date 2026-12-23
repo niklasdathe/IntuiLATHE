@@ -1,13 +1,13 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3449,
+  "Full machine now": 3435,
   "Basic lathe, own bed": 1672,
   "Converted hobby lathe": 1200
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6130.0,
+  "Full machine now": 6110.0,
   "Basic lathe, own bed": 3110.0,
   "Converted hobby lathe": 2310.0
  },
@@ -19,7 +19,7 @@
  },
  "add_ons": {
   "turret": 328,
-  "scanner": 338,
+  "scanner": 324,
   "tailstock": 181,
   "coolant with tank": 79
  },
@@ -45,7 +45,7 @@
    "spindle and motor": 584,
    "axis motors and control": 436,
    "turret and tools": 463,
-   "scanner": 326,
+   "scanner": 312,
    "coolant, tailstock, rest": 231
   },
   "Basic lathe, own bed": {
@@ -113,7 +113,7 @@
    ],
    [
     "scanner",
-    326
+    312
    ],
    [
     "saddle, covers, bridge, other slide parts",
@@ -324,25 +324,25 @@
  },
  "stiffness": {
   "finished turret": {
-   "k_xx": 6.91,
-   "k_yy": 5.44,
-   "k_zz": 6.42,
-   "b_lim": 1.37,
+   "k_xx": 7.12,
+   "k_yy": 5.55,
+   "k_zz": 6.43,
+   "b_lim": 1.38,
    "hard_finish_um": [
-    20.89,
-    -12.33,
-    -3.03
+    20.23,
+    -12.07,
+    -3.01
    ]
   },
   "tool plate, plain screws": {
-   "k_xx": 8.11,
-   "k_yy": 7.6,
+   "k_xx": 8.41,
+   "k_yy": 7.82,
    "k_zz": 8.48,
-   "b_lim": 1.16,
+   "b_lim": 1.17,
    "hard_finish_um": [
-    17.51,
-    -6.78,
-    -0.02
+    16.85,
+    -6.53,
+    0.0
    ]
   }
  }

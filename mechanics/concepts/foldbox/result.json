@@ -3,13 +3,13 @@
  "name": "foldbox",
  "summary": "Closed bent-sheet box, stitch welded, seats replicated in filled epoxy against one master; sand filled.",
  "metrics": {
-  "k_xx": 4.8578,
-  "k_yy": 3.5631,
-  "k_zz": 5.0976,
-  "c_xx_structure": 0.0816,
-  "b_lim": 0.5189,
-  "f1": 42.1347,
-  "f1_cut": 152.6024,
+  "k_xx": 5.0711,
+  "k_yy": 3.6991,
+  "k_zz": 5.1056,
+  "c_xx_structure": 0.0776,
+  "b_lim": 0.5441,
+  "f1": 42.1224,
+  "f1_cut": 152.7712,
   "mass_structure": 27.23,
   "cost_1": 1838.7697,
   "cost_10": 481.1037,
@@ -21,90 +21,90 @@
  },
  "flexibility_um_per_N": [
   [
-   0.20586,
-   0.03704,
-   -0.04931
+   0.1972,
+   0.03689,
+   -0.04881
   ],
   [
-   0.03704,
-   0.28066,
-   0.01165
+   0.03689,
+   0.27034,
+   0.01315
   ],
   [
-   -0.04931,
-   0.01165,
-   0.19617
+   -0.04881,
+   0.01315,
+   0.19586
   ]
  ],
  "modes_hz": [
   42.1,
   44.5,
   92.4,
-  106.9,
-  152.6,
-  175.7,
-  184.6,
-  252.8,
-  278.0,
-  327.0,
-  369.3,
-  444.0
+  107.9,
+  152.8,
+  176.3,
+  185.4,
+  253.8,
+  279.5,
+  328.4,
+  370.7,
+  447.2
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
-  "spindle": 0.03078,
-  "cradle joint": 0.02244,
+  "spindle": 0.02711,
+  "cradle joint": 0.02056,
   "screw x": 0.01667,
   "Z blocks + seat": 0.01549,
-  "headstock foot": 0.01481,
-  "pedestal": 0.01415,
-  "spindle bearings": 0.01155,
+  "headstock foot": 0.0141,
+  "pedestal": 0.01315,
   "saddle": 0.01088,
-  "X blocks": 0.01087,
-  "box": 0.00987,
+  "X blocks": 0.01088,
+  "spindle bearings": 0.01058,
+  "box": 0.0095,
   "cross slide plate": 0.0094,
   "turret": 0.0034,
   "work": 0.00218,
   "tool holder": 0.00075,
-  "feet": 0.00066,
-  "rigid": 0.00022,
+  "feet": 0.00062,
+  "rigid": 0.0002,
   "cartridge": 5e-05,
-  "screw z": 0.0
+  "screw z": -0.0
  },
  "b_lim": {
-  "facing": 1.137,
-  "turning": 0.519
+  "facing": 1.283,
+  "turning": 0.544
  },
  "displacement_um": {
   "hard_finish": [
-   27.51,
-   -11.42,
-   -2.33
+   26.22,
+   -10.76,
+   -2.36
   ],
   "hard_finish_hi": [
-   54.32,
-   -22.15,
-   -4.43
+   51.77,
+   -20.85,
+   -4.48
   ],
   "steel_day": [
-   17.15,
-   -77.62,
-   17.82
+   15.75,
+   -74.26,
+   17.4
   ],
   "steel_rough": [
-   19.58,
-   -88.78,
-   20.39
+   17.99,
+   -84.94,
+   19.91
   ],
   "steel_peak": [
-   55.5,
-   -206.05,
-   47.49
+   51.35,
+   -197.03,
+   46.4
   ],
   "drill_d10": [
-   -141.46,
-   33.43,
-   562.82
+   -140.03,
+   37.72,
+   561.93
   ]
  },
  "cost_100": {
@@ -126,7 +126,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 4.8578,
+   "value": 5.0711,
    "evidence": "calculated"
   },
   {
@@ -134,7 +134,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 3.5631,
+   "value": 3.6991,
    "evidence": "calculated"
   },
   {
@@ -142,7 +142,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.0976,
+   "value": 5.1056,
    "evidence": "calculated"
   },
   {
@@ -150,7 +150,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0816,
+   "value": 0.0776,
    "evidence": "calculated"
   },
   {
@@ -158,7 +158,7 @@
    "name": "Chatter-free roughing depth",
    "status": "fail",
    "mandatory": true,
-   "value": 0.5189,
+   "value": 0.5441,
    "evidence": "calculated"
   },
   {
@@ -166,7 +166,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 152.6024,
+   "value": 152.7712,
    "evidence": "calculated"
   },
   {
