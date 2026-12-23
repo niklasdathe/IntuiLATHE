@@ -85,7 +85,7 @@ Bed 31 %, tool shank 17 %, seat 13 %, housing 9 % and disc 5 % of the flex in Z.
 ![On a half pallet](photo_packed.png)
 
 `python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), screwed to it through the feet, assembled and wired. The arm with the screen
-folds onto the roof. About 195 kg packed and 780 mm high (estimate from the CAD volumes). It tips at 0.56 g sideways, without straps. At each end only 4.5 mm are left, so
+folds onto the roof. About 193 kg packed and 780 mm high (estimate from the CAD volumes). It tips at 0.56 g sideways, without straps. At each end only 4.5 mm are left, so
 the ends get film and one layer of cardboard, no foam; whether carriers and drops allow that is open. At home: swing out the screen, fill sand and coolant.
 
 ## Seal
