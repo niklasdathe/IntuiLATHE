@@ -16,7 +16,7 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_de
                                "cable_chain", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
-CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((0.45, -2.75, 1.45), (0.09, 0.02, 0.37), 50), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
+CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
 def export(view):
@@ -48,6 +48,32 @@ FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7
           ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("ts_", "#64745a"),
           ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("turret_drive", "#c9cbc6"), ("power_supply", "#b4babf"), ("controller", "#4a5a48"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
 GLOSS = ("display_bezel", "display_glass", "lid_balls", "tub_balls", "wheel_knob", "stop_button")
+
+
+def show_screen(bpy):
+    """IntuiGUI on the touch screen: design/screen.png is the upper 1280 x 720 of docs/images/machine-page-ready.png of the IntuiGUI repository."""
+    glass = next((o for o in bpy.context.scene.objects if o.name.startswith("display_glass")), None)
+    if glass is None:
+        return
+    import numpy as np
+    p = np.array([tuple(glass.matrix_world @ v.co) for v in glass.data.vertices])
+    mid = (p.max(0) + p.min(0)) / 2
+    right, up, n = np.linalg.svd(p - p.mean(0), full_matrices=False)[2]   # long side, short side, thickness of the glass
+    right, up, n = right * np.sign(right[0]), up * np.sign(up[2]), n * -np.sign(n[1])
+    w, h, d = (np.abs((p - mid) @ a).max() for a in (right, up, n))
+    mesh = bpy.data.meshes.new("screen")
+    mesh.from_pydata([tuple(mid + right * w * i + up * h * j + n * (d + 0.0002)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [], [(0, 1, 2, 3)])
+    for loop, uv in zip(mesh.uv_layers.new().data, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        loop.uv = uv
+    m = bpy.data.materials.new("screen")
+    m.use_nodes = True
+    b, t = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(ROOT / "design" / "screen.png"))
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.01, 0.01, 0.01, 1), 0.15
+    b.inputs["Emission Strength"].default_value = 0.75
+    m.node_tree.links.new(t.outputs["Color"], b.inputs["Emission Color"])
+    mesh.materials.append(m)
+    bpy.context.collection.objects.link(bpy.data.objects.new("screen", mesh))
 
 
 def picture(view, samples=96, scale=100):
@@ -103,6 +129,7 @@ def picture(view, samples=96, scale=100):
         m, _ = material(text, color, Roughness=0.4)
         c.materials.append(m)
         bpy.context.collection.objects.link(o)
+    show_screen(bpy)
     z0 = info["bench"] / 1000
     if view in ("closed", "open", "packed"):
         (h0, v0), (h1, v1) = info["plate"]["foot"], info["plate"]["head"]
