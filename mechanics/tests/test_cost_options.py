@@ -37,3 +37,8 @@ def test_all_materials_can_be_cut():
     assert c["hardened 100Cr6 D40: torque used, share"] == pytest.approx(2.42 / 4.09, abs=0.01)
     assert c["push of an axis, N"] > c["push needed for that drill, N"]
     assert min(v for k, v in c.items() if "depth" in k) > 0.2
+
+
+def test_tools_in_a_row():
+    # No outside reference: geometry worked by hand. D20: 92 - 15 - 10 - 5 = 62 mm left, 25 mm per neighbour -> 1 + 2; D100: 22 left, 65 each -> 1
+    assert [K.tools_side_by_side(d) for d in (20, 40, 100)] == [3, 2, 1]

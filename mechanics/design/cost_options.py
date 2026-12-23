@@ -125,10 +125,11 @@ def can_cut():
     return out
 
 
-def tools_side_by_side(d, travel=92.0, half_tool=6.0, gap=9.0, retract=5.0):
+def tools_side_by_side(d, travel=92.0, half_tool=6.0, gap=9.0, retract=5.0, past_axis=15.0):
     """How many tools fit in a row on the plate for work of diameter d without a hand change, mm.
-    Neighbours must clear the work radius while one tool cuts at the axis; travel as design/concept.py X_TIP; room estimate, no CAD check."""
-    return 1 + max(0, int((travel - d / 2 - retract) // (d / 2 + half_tool + gap)))
+    Neighbours must clear the work radius while one tool cuts at the axis; travel as design/concept.py X_TIP, of which
+    15 mm past the axis stay free, because tool setting needs them for boring bars. A room estimate, no CAD check."""
+    return 1 + max(0, int((travel - past_axis - d / 2 - retract) // (d / 2 + half_tool + gap)))
 
 
 def basic_stiffness():
