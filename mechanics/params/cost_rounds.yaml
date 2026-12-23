@@ -1,0 +1,44 @@
+# The full machine before each round of cost cutting, EUR in parts at 100 pieces without VAT, as design/machine_cost.py gave it then.
+# why: what changed in the round. Lines not named here did not change.
+first_design:
+  date: "2026-12-22"
+  total: 4040
+  groups: {"body and enclosure": 1104, "slides and screws": 547, "spindle and motor": 624, "axis motors and control": 440, "turret and tools": 680, "scanner": 445, "coolant, tailstock, rest": 200}
+  lines:
+    "lid, tub, modules, controls": 687
+    "scanner": 445
+    "turret 8": 420
+    "body: sheet, plates, headstock": 417
+    "saddle, covers, bridge, other slide parts": 277
+    "tool holders and inserts": 260
+    "spindle servo 1k5": 240
+    "axis servos 2x400": 200
+    "spindle shaft housing": 140
+    "controller drives psu": 130
+    "cabinet wiring safety": 110
+    "tailstock quill centre": 95
+    "rails z 20 600 4blocks": 75
+    "screws supports": 75
+    "z scale 1um": 70
+    "spindle bearings": 68
+    "mist filter fan": 60
+    "collet er40 flange": 58
+    "rails x 15 300 4blocks": 50
+    "chuck 100": 48
+    "coolant pump tank filter": 45
+    "spindle belt drive": 35
+    "spindle encoder": 35
+round_1:                  # line of the first design -> [line now, what changed]
+  "turret 8": ["turret 8", "cheaper build, counted part by part"]
+  "tool holders and inserts": ["starter tools", "starter set at a read price, drills extra"]
+  "lid, tub, modules, controls": ["lid, tub, modules, controls", "touch screen from a portable monitor"]
+  "z scale 1um": [null, "Z from the motor, the scanner needs no scale"]
+  "scanner": ["scanner", "counted part by part"]
+  "rails z 20 600 4blocks": ["rails z 20 500 4blocks", "read price, right length"]
+  "saddle, covers, bridge, other slide parts": ["saddle, covers, bridge, other slide parts", "preload and bearings no longer counted twice"]
+  "collet er40 flange": ["collet er32 flange", "ER32 instead of ER40"]
+  "mist filter fan": ["mist filter fan", "simple fan and filter"]
+  "rails x 15 300 4blocks": ["rails x 15 300 4blocks", "read price"]
+  "spindle encoder": ["spindle encoder", "read price, Hall sensor as index"]
+  "spindle bearings": ["spindle bearings", "read price of the size drawn"]
+  "controller drives psu": ["controller drives psu", "computer added, turret driver moved to the turret"]

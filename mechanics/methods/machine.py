@@ -217,8 +217,8 @@ def mill_face(c: Cost, minutes=10.0, holes=8.0, setup=40.0):
 
 
 DELTA = [("saddle and turret pad, batch 100", slide_cost().total(100)), ("scanner bridge, flat laser-cut 4 mm and post, assumed", 12.0), ("tailstock riser and sole, assumed", 30.0),
-         ("medium preload (ZA) on 8 blocks, assumed", 30.0), ("SFU2005 screws and angular-contact end bearings, assumed", 45.0),
-         ("32012 X bearings and D60 shaft, assumed", 25.0), ("Z rails 500 not 600, X rails 262 not 300, shorter screws, assumed", -15.0)]
+         ("SFU2005 screws and angular-contact end bearings, assumed", 45.0),
+         ("D60 instead of D50 shaft, assumed", 12.0)]
 
 GREY, BLUE, GREEN, STEEL_, ORANGE = "#6b7785", "#4f6d8a", "#557a55", "#b8bec5", "#c96a2b"
 

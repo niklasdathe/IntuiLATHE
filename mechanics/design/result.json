@@ -8,7 +8,7 @@
   "k_zz": 6.0324,
   "c_xx_structure": 0.0454,
   "b_lim": 0.987,
-  "f1": 35.0612,
+  "f1": 35.0608,
   "f1_cut": 134.9678,
   "mass_structure": 58.7571,
   "cost_1": 1506.641,
@@ -17,7 +17,7 @@
   "cost_1000": 393.0825,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 276.9439
+  "delta_eur": 248.9439
  },
  "flexibility_um_per_N": [
   [
@@ -68,7 +68,7 @@
   "turret disc": 0.00142,
   "tool holder": 0.00102,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 3.017,
@@ -84,6 +84,11 @@
    38.31,
    -20.1,
    0.51
+  ],
+  "steel_day": [
+   15.4,
+   -57.51,
+   22.58
   ],
   "steel_rough": [
    17.59,
@@ -191,7 +196,7 @@
    "name": "Turning envelope",
    "status": "pass",
    "mandatory": true,
-   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 82 to 352",
+   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 82 to 352 planned, X motor meets the wall at 337",
    "evidence": "sketch"
   },
   {

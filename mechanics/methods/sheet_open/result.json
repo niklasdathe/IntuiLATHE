@@ -17,7 +17,7 @@
   "cost_1000": 191.4288,
   "sides": 1.0,
   "setups": 3.0,
-  "delta_eur": 185.9813
+  "delta_eur": 157.9813
  },
  "flexibility_um_per_N": [
   [
@@ -66,7 +66,7 @@
   "rail seats": 0.00169,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 1.79,
@@ -82,6 +82,11 @@
    72.87,
    -27.22,
    30.62
+  ],
+  "steel_day": [
+   40.09,
+   -87.28,
+   52.96
   ],
   "steel_rough": [
    45.81,
@@ -264,6 +269,38 @@
    "mandatory": false,
    "value": 1.0,
    "evidence": "calculated"
+  },
+  {
+   "id": "R20",
+   "name": "Packs on a half pallet",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R21",
+   "name": "Ready to go",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R22",
+   "name": "Sealed enclosure",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R23",
+   "name": "Large touch screen",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
   }
  ],
  "mandatory_fail": [
@@ -282,7 +319,11 @@
   "R14",
   "R16",
   "R17",
-  "R18"
+  "R18",
+  "R20",
+  "R21",
+  "R22",
+  "R23"
  ],
  "bed_share": 0.09377,
  "head_share": 0.02358,

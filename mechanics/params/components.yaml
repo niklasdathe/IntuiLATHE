@@ -33,23 +33,22 @@ scanner:     # envelope of IntuiSCAN v3, v3 numbers from the scanner thread (Int
   master_beam_z: -8    # beam plane relative to the nose flange face when reading the D96 x 8 master land in front of it (to be placed by the concept)
 bought_eur:  # excl. VAT, common to all concepts
   chuck_100: {eur: 48, tag: read}
-  collet_er40_flange: {eur: 58, tag: read}
-  spindle_bearings: {eur: 68, tag: read}
+  collet_er32_flange: {eur: 30, tag: "read, Paulimot ER32 flange D100, register 72, PCD 84, EUR 35.50 with VAT for one; holds up to 20 mm, thicker bars go in the chuck; was ER40 at 58"}
+  spindle_bearings: {eur: 66, tag: "read, 2 x SKF 32012-X at EUR 33.10 for 50 and more (123bearing), without VAT; was 68 for 32010 X with 25 on top for the larger size"}
   spindle_shaft_housing: {eur: 140, tag: assumed}
   spindle_servo_1k5: {eur: 240, tag: "kit A6-RS1500H2A1-M17, chosen by the owner; read USD 240.59 at 100 pieces (269.53 for one), freight, duty and exchange rate assumed; was 390 assumed"}
   spindle_belt_drive: {eur: 35, tag: assumed}
   axis_servos_2x400: {eur: 200, tag: read}
-  rails_z_20_600_4blocks: {eur: 75, tag: assumed}
-  rails_x_15_300_4blocks: {eur: 50, tag: assumed}
+  rails_z_20_500_4blocks: {eur: 35, tag: "read, USD 34.78 to 37 for 2 HGR20 500 mm and 4 HGH20CA (ebay.com 402754263172 and 363232962247), but the pages show one price for all lengths; preload ZA read only on a German offer at the same price; was 75 assumed for 600 mm"}
+  rails_x_15_300_4blocks: {eur: 35, tag: "read on the same pages for HGR15 300 mm; was 50 assumed"}
   screws_supports: {eur: 75, tag: assumed}
-  turret_8: {eur: 420, tag: "assumed, no price found"}
-  tool_holders_and_inserts: {eur: 260, tag: assumed}
+  turret_8: {eur: 349, tag: "part by part in turret/cost.py (PR 87), cheaper build, with driver and 18 % overhead, without 45 min of assembly; a fifth read, the rest on assumed machining minutes, 305 to 422; was 420 as one guess"}
+  starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 95, tag: "assumed; live centre EUR 15.50 read"}
-  z_scale_1um: {eur: 70, tag: assumed}
-  spindle_encoder: {eur: 35, tag: assumed}
-  scanner: {eur: 445, tag: "IntuiSCAN TLS-2 lathe BOM (predicted), without VAT; was 530 with VAT (issue 77)"}
+  spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), belt 1:1 and one Hall sensor as index mark assumed; was 35"}
+  scanner: {eur: 380, tag: "part by part from the IntuiSCAN project, about half read and half assumed, with head metal and machining, without spindle encoder; was 445"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}
   coolant_pump_tank_filter: {eur: 85, tag: assumed}
-  mist_filter_fan: {eur: 60, tag: assumed}
+  mist_filter_fan: {eur: 35, tag: "120 mm high-pressure fan read at EUR 19.99 with VAT (alveo3d.com), H13 filter 10 and housing 8 assumed; was 60"}
