@@ -9,6 +9,7 @@ machine with a 100 mm chuck, an 8-station turret, a tailstock, flood coolant and
 
 - [`mechanics/`](mechanics/README.md): requirements, jobs, scoring, concepts and the chosen design
 - [`mechanics/docs/concepts.md`](mechanics/docs/concepts.md): four concepts compared, and why the single plate won
+- [`mechanics/docs/tool-setting.md`](mechanics/docs/tool-setting.md): how tools are set, options and prices compared; test cuts without added parts chosen
 - [`mechanics/docs/construction-methods.md`](mechanics/docs/construction-methods.md): nine ways to build the bed compared; one bent sheet chosen
 - [`mechanics/design/README.md`](mechanics/design/README.md): the current design: body, modules, coolant, look, simulation
 
