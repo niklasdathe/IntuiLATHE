@@ -73,8 +73,8 @@ side for work of 20 mm, two for 40 mm, one for 100 mm; this is a room estimate w
 ## Tool setting
 
 It adds no parts in any version: every tool takes a light cut on a scrap bar, the cut is measured by the scanner or by hand with a caliper or micrometer, and the
-offsets are calculated. Not tried on metal yet. It needs a spindle that can run in reverse and X travel to 15 mm past the axis for boring bars. The own bed keeps both
-(servo, 27 mm); on a converted lathe both must be checked first. A touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
+offsets are calculated. Not tried on metal yet. It needs no spindle reversal, and no more X travel than drilling does. The ways to do it are compared in
+[tool-setting.md](tool-setting.md); a touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
 
 ## From EUR 1539 to about 1000
 

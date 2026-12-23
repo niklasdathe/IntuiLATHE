@@ -1,6 +1,6 @@
-"""Do the standard tools reach every cut of params/jobs.yaml without anything else touching? python3 -m turret.reach
+"""Do the standard tools reach every cut of params/jobs.yaml without anything else touching? python3 -m turret.reach [render]
 
-For each cut the active tool stands at its deepest point. Reported: smallest gap between everything on the turret and the
+The test cuts that set the tools are checked too. For each cut the active tool stands at its deepest point. Reported: smallest gap between everything on the turret and the
 chuck, the work and the tailstock, and how far the X slide travels. The chuck jaws are taken as the ring they sweep.
 Frame: spindle axis, nose at z 0, as in the lathe model.
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +45,25 @@ def cuts():
         ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
-        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),
+        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting()
+
+
+def setting():
+    """Test cuts that set the seven tools on a scrap bar D22, 60 mm out of the jaws (docs/tool-setting.md): the deepest
+    point of each, as IntuiCAM's tool_setting plans them for this set. Distances from the front of the bar."""
+    f, j = JAW + 60.0, "set tools"
+    grip, body = (JAW - 15, f - 36.2, 22, 0), 19.4
+    cone = [(f - 19.2, f - 17, 14.7, 0), (f - 17, f - 14, 13.6, 0)]
+    noses = [grip, (f - 36.2, f - 11, body, 0), (f - 11, f - 5.5, 8.16, 0), (f - 5.5, f, 4.92, 0)]
+    def cut(a, b):                             # the bar with a stretch turned to where the tool stands
+        return [grip, (f - 36.2, a, body, 0), (a, b, 18.2, 0), (b, f - 11, body, 0)] + noses[2:]
+    bored = [grip, (f - 36.2, f - 21, body, 0), (f - 21, f - 19.2, body, 10.2)] + [(a, b, d, 10.2) for a, b, d, _ in cone]
+    return [
+        (j, "turn the bar", 1, 9.7, f - 36.2, noses, ""), (j, "groove", 3, 9.15, f - 25.7, cut(f - 25.75, f - 20.6), ""), (j, "shallow thread cut", 4, 9.15, f - 31.7, cut(f - 32.1, f - 28.2), ""),
+        (j, "centre drill", 5, 0, f - 5.5, noses, ""), (j, "drill 10.2 for the bars", 6, 0, f - 21.9, noses, ""),
+        (j, "turn the cone", 1, 7.4, f - 19.2, bored, ""),
+        (j, "bore into the cone", 7, 5.65, f - 14.2, bored, ""), (j, "face the cone from inside", 7, 6.6, f - 12, bored[:-1] + [(f - 14, f - 12, 13.0, 10.2)], ""),
+        (j, "thread tooth into the cone", 8, 6.35, f - 16, bored[:-1] + [(f - 14, f - 13, 13.0, 11.3)], ""),
     ]
 
 
@@ -114,7 +133,31 @@ def swing():
     return round(float(r), 2), round(float(M.D["z"][0] - z), 1)
 
 
-if __name__ == "__main__":
+def picture(name, k, folder):
+    """Render of one of the cuts with the work cut open: chuck, work and the turret's front at the tool's deepest point."""
+    from intuilathe.sclib import Part
+    from intuilathe.scene import spindle_parts
+    _, cut, t, x, z, work, _ = next(q for q in cuts() if q[1] == k)
+    r, zt = M.tip(t)
+    at = (x + r, 0, z - zt)
+    turn = M.compose(M.mat(None, at), M.mat(M.rotz(-45.0 * M.STATIONS.index(t))))
+    parts = [(n, p, M.compose(turn, A), "") for n, p, A in M.standard_tools()]
+    parts += [(n, p, M.compose(turn, T), "") for n, p, T, g in M.scene() if n.startswith(("turret_disc", "wedge", "set_"))]
+    w = Part("work", kind="bought", color="#d6a24a")
+    for a, b, d, _ in work:
+        w.cyl([0, 0, a], [0, 0, 1], d, b - a)
+    for a, b, _, bore in work:
+        if bore:
+            w.cyl([0, 0, a], [0, 0, 1], bore, b - a + 0.01, op="cut")
+    w.prism([0, 0, JAW], [1, 0, 0], [0, 1, 0], [(-40, 0), (40, 0), (40, 40), (-40, 40)], 200, op="cut")
+    parts += [q for q in spindle_parts() if q[0] == "chuck"] + [("work", w, None, "")]
+    return M.picture(name, parts, dict(target=[JAW + 55, 25, 0], yaw=0.3, pitch=0.8, distance=150, fov=0), 0.0, 1500, 1000, folder)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["render"]:
+    for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone")):
+        print(picture(name, k, Path(__file__).parents[1] / "docs/figures"))
+elif __name__ == "__main__":
     rows, (r, out) = check(), swing()
     for q in rows:
         print(f"{q['job']} {q['cut']:36s} {q['tool']}  slide {q['x_tip_slide']:6.1f}  z {q['z_plane']:6.1f}  gap {q['gap_mm']:5.1f} {'/'.join(q['between']):34s} inside work {q['in_work_mm3']}")
