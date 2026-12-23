@@ -27,7 +27,7 @@ A cheap version, drills included. Proposal: calculated and drawn, nothing built,
 |---|---|
 | ![Drill beside the cup of the tool setter](figures/tool_setter_drill.png) | ![Boring bar in the cup of the tool setter](figures/tool_setter_bar.png) |
 
-Drawn cut open. A touch switch is clamped in the chuck, with a turned steel cup (outside D26, bore D18) instead of its ball.
+Drawn cut open. A touch switch is clamped in the chuck, with a turned aluminium cup (outside D26, bore D18) instead of its ball.
 
 - **X:** outside tools and drills touch the outside of the cup, bars its bore. **Z:** all of them touch its front rim.
 - **It finds the spindle axis by itself.** Each X is touched twice, with the spindle turned by 180 degrees in between. A cup that sits `e` beside
@@ -42,12 +42,40 @@ Drawn cut open. A touch switch is clamped in the chuck, with a turned steel cup 
 | Part | Cost | |
 |---|---|---|
 | Wired touch probe, +-X, +-Y, +Z, below 0.01 mm, called waterproof | about EUR 15 with VAT | [read](https://roehl-trading.com/shop/universal-3d-taster-kantentaster-messtaster-hohe-praezision-cnc-mach3-grbl/?lang=en), shipping extra; accuracy is the seller's |
-| Cup and shank, turned on the lathe | EUR 2 | assumed, material |
+| Cup, turned on the lathe, and a set screw M2.5 x 10 | EUR 2 | assumed, material |
 | Cable, plug, socket | EUR 8 | assumed |
 | **Sum** | **about EUR 25** | an industrial arm: see the table above |
 
-Open: thread and size of the seller's stylus, how strongly the switch pushes back on small drills, and that the spindle must not start with the cable
-plugged in. The plug needs a contact that blocks it.
+### The switch
+
+| Switch | Price | Stylus thread | Repeats | Contact | |
+|---|---|---|---|---|---|
+| **V6 type, [Roehl Trading](https://roehl-trading.com/shop/universal-3d-taster-kantentaster-messtaster-hohe-praezision-cnc-mach3-grbl/?lang=en)** | from EUR 14.99 with VAT | M2.5 (assumed, see below) | below 0.01 mm | normally open | **chosen** |
+| V6 type, [diycnc.ca](https://diycnc.ca/product/anti-roll-3d-touch-probe-edge-finder-latest-version-6/) | CAD 7.29 to 88.89 by variant | M2.5 | below 0.01 mm | open or closed | from Canada |
+| [NymoLabs NB-3DTP](https://www.nymolabs.com/products/nb-3dtp-no-nymolabs-3d-touch-probe) | USD 119 | not looked up | | normally open | gives its forces: 0.5 to 0.82 N in X and Y |
+| [amastone 3D finder](https://amastone.com/shop/touch-probe-3d-measuring-sensor-3d-finder/) | EUR 341 without VAT | not given | 0.001 mm | normally closed | too expensive |
+
+All read on 2026-12-23, accuracies are the sellers'. The cheap one gives no sizes. They are taken from
+[SainSmart's page](https://docs.sainsmart.com/article/du6ppwkz8j-3d-touch-probe) of what looks like the same probe: body D31.5 x 32, shank D6.35 x 15, stylus M2.5.
+**Measure the switch before turning the cup.** With another thread only the tapped hole changes.
+
+A normally open switch does not show a broken wire. So the switch is pressed by hand once before every setting, and the control has to see it.
+
+### The cup
+
+| Drawing | On the switch, cut open |
+|---|---|
+| ![Drawing of the cup with its sizes](../turret/setter/cup.png) | ![Cup on the switch, a quarter cut away](../turret/setter/assembly.png) |
+
+[Drawing (PDF)](../turret/setter/cup.pdf), [solid (STEP)](../turret/setter/cup.step). Sizes: `params/tool_setter.yaml`, files: `python -m turret.setter files`.
+
+- **Aluminium, because it hangs from the switch.** It weighs 9 g. The switch trips at 7.5 times that load (calculated, with the smallest force
+  read for the NymoLabs switch). In steel it would be 2.7 times.
+- **The switch gives way a little before it trips** (`P`, not known, the same for every tool). Outside tools then read `R - P`, bars
+  `R + P`. So set one tool on the cup, turn a bar with it and measure the bar. The difference is `P`. Take `2 P` off the outside diameter and add it to the bore in IntuiCAM.
+  This works for both because outside tools and bars push the switch in the same two directions, once each, when the chuck is turned half round.
+
+Open: how strongly the switch pushes back on small drills, and that the spindle must not start with the cable plugged in. The plug needs a contact that blocks it.
 
 A swing-in arm on the headstock would measure tools while a part stays clamped. It would use the same switch, but needs a seat it
 comes back to within 0.01 mm, a cover against chips, and a place between chuck and scanner. Worth it later, if tools are changed in the middle of a series.

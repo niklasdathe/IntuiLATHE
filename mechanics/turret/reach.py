@@ -16,6 +16,7 @@ import numpy as np
 from intuilathe.params import load
 
 from . import model as M
+from . import setter as TS
 
 CH = load("components")["chuck"]
 JAW = CH["l"] + CH["jaws"]                     # front of the jaws
@@ -67,15 +68,16 @@ def setting():
     ]
 
 
-CUP = {"od": 26.0, "bore": 18.0, "deep": 10.0, "stem": 12.0, "body": 40.0, "front": 60.0}      # own design, not built
 
 
 def setter():
     """The tool setter in the chuck (docs/tool-setting.md): a cup on a touch switch. Outside tools and drills touch its
     outside, bars its bore, and all of them the rim at its front. Each tool where it touches."""
-    f, j, c = JAW + CUP["front"], "tool setter", CUP
-    ro, ri = c["od"] / 2, c["bore"] / 2
-    cup = [(JAW - 15, f - 25, c["body"], 0), (f - 25, f - c["deep"] - 2, c["stem"], 0), (f - c["deep"] - 2, f - c["deep"], c["od"], 0), (f - c["deep"], f, c["od"], c["bore"])]
+    f, j = JAW + TS.C["front"], "tool setter"
+    ro, ri = TS.C["outside"] / 2, TS.C["bore"] / 2
+    back = f - TS.FREE - TS.W["body_l"]
+    cup = [(back - TS.W["shank_l"], back, TS.W["shank_d"], 0), (back, f - TS.FREE, TS.W["body_d"], 0), (f - TS.FREE, f - TS.LENGTH, TS.W["seat_d"], 0)]
+    cup += [(f + a, f + b, d, i) for a, b, d, i in reversed(TS.rings())]
     out = []
     for t, name in ((1, "turning tool"), (3, "blade"), (4, "thread tool")):
         side = M.toolset.tool(t).get("edge_x", 0.0)        # the flank of the thread tooth touches the rim, its tip stands further out
