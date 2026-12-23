@@ -31,9 +31,16 @@ def torque_nm(fc: float, d: float) -> float:
 
 
 def drill_thrust(kc11: float, mc: float, d: float, fn: float, point_deg: float = 118.0) -> float:
-    """Drilling feed force, N (Sandvik formula: 0.5 kc D/2 fn sin(kr), h = fn/2 sin(kr))."""
+    """Feed force of the two main edges only, N (Sandvik formula: 0.5 kc D/2 fn sin(kr), h = fn/2 sin(kr)). Without the chisel
+    edge, so a common twist drill needs about three times as much: use drill_thrust_c45 to size an axis."""
     s = math.sin(math.radians(point_deg / 2))
     return 0.5 * kc11 * (fn / 2 * s) ** (-mc) * d / 2 * fn * s
+
+
+def drill_thrust_c45(fn: float) -> float:
+    """Thrust of a sharp 10 mm HSS twist drill with chisel edge in C45, N: 2400 at 0.12 mm per turn, growing with fn^0.8
+    (drilling formula of Machinery's Handbook, worked out in IntuiCAM issue 488, within 20 % of Dubbel)."""
+    return 2400.0 * (fn / 0.12) ** 0.8
 
 
 def tlusty_depth(kf_n_mm2: float, re_min_mm_per_n: float) -> float:
