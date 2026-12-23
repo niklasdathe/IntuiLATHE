@@ -105,13 +105,28 @@ def test_committed_reach_check_is_clear():
 
 def test_the_tool_setter_is_touched_where_it_measures():
     # Reference: closed form. The tip stands on the cup's wall for X; two parallel round bars touch when their axes are r1 + r2 apart
-    from turret.reach import CUP, setter
+    from turret.reach import setter
+    from turret.setter import C
     at = {c[1]: c[3] for c in setter()}
-    assert at["turning tool, X"] == CUP["od"] / 2 and at["boring bar, X"] == CUP["bore"] / 2
-    assert at["drill 10.2, X"] == pytest.approx(CUP["od"] / 2 + 5.1)
+    assert at["turning tool, X"] == C["outside"] / 2 and at["boring bar, X"] == C["bore"] / 2
+    assert at["drill 10.2, X"] == pytest.approx(C["outside"] / 2 + 5.1)
     # every bar of the set goes into the cup (smallest bores: makers' pages, params/tools.yaml)
     spec = M.toolset.spec()
-    assert max(q["min_bore"] for q in [*spec["tools"], *spec["swaps"]] if "min_bore" in q) < CUP["bore"]
+    assert max(q["min_bore"] for q in [*spec["tools"], *spec["swaps"]] if "min_bore" in q) < C["bore"]
+
+
+def test_the_cup_of_the_tool_setter():
+    from turret import setter as T
+    # Reference: closed form, Pappus: volume = area of the half section x path of its centroid, 2 pi A r. Density of 7075-T6: 2.81 g/cm3 (ASM data sheet)
+    ro, ri, rs, d, b, h = 13.0, 9.0, 4.0, 7.0, 2.0, 4.0
+    vol = 2 * math.pi * ((ro - ri) * d * (ro + ri) / 2 + ro * b * ro / 2 + rs * h * rs / 2)
+    m, arm = T.mass()
+    assert m == pytest.approx(vol * 2.81e-3)
+    assert T.FREE - T.LENGTH < arm < T.FREE
+    # Own margin, no outside reference: the cup's own weight must stay well below what trips the switch
+    assert T.load_on_switch() > 5
+    # The screw holds the cup by at least 1.5 d of thread (Reference: common rule for steel screws in aluminium), and fits the depth of the stylus' thread
+    assert T.C["tapped"] >= 1.5 * 2.5 and T.SCREW - T.C["tapped"] <= T.W["thread_l"]
 
 
 def test_lathe_model_carries_the_calculated_turret():

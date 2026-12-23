@@ -1,0 +1,31 @@
+# Tool setter for the chuck: a bought touch switch with a turned cup instead of its ball (issue 107). Nothing is built. mm, N, g.
+version: "0.1.0"
+switch:
+  name: "3D touch probe V6, wired, normally open"
+  src: "https://roehl-trading.com/shop/universal-3d-taster-kantentaster-messtaster-hohe-praezision-cnc-mach3-grbl/?lang=en"
+  eur: 14.99            # with VAT, read 2026-12-23 as the lowest price of the page's variants; shipping extra
+  tag: "read: repeats below 0.01 mm at 50 to 200 mm/min, +-X +-Y +Z, overtravel +-4 and 2 mm, 5 to 24 V, NPN normally open, 2 m cable"
+  # The seller gives no sizes. These are read for the SainSmart probe, taken to be the same V6 design: assumed until one is measured
+  size_src: "https://docs.sainsmart.com/article/du6ppwkz8j-3d-touch-probe"
+  body_d: 31.5
+  body_l: 32.0
+  shank_d: 6.35
+  shank_l: 15.0
+  ball_out: 19.0        # ball in front of the body
+  stylus_l: 16.7        # whole stylus with its thread
+  thread: M2.5
+  thread_l: 4.5
+  seat_d: 5.0
+  force_xy: [0.5, 0.82] # read for the NymoLabs NB-3DTP, https://www.nymolabs.com/products/nb-3dtp-no-nymolabs-3d-touch-probe; assumed here, at the ball
+cup:
+  outside: 26.0
+  bore: 18.0            # bars with a smallest bore of 16 go in
+  depth: 7.0            # inside threading bars go 5.6 deep
+  bottom: 2.0
+  stem_d: 8.0
+  stem_l: 4.0
+  tapped: 6.0           # M2.5 goes right through stem and bottom; a set screw M2.5 x 10 ISO 4026 is glued in and stands out 4
+  front: 55.0           # rim in front of the jaws: the shank is clamped 11.8 mm deep
+  chamfer: 0.1          # edges broken, so that the flanks of threading tools meet a known edge
+  material: "aluminium 7075-T6 (EN AW-7075)"
+  density: 2.81e-3      # g/mm3
