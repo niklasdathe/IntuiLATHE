@@ -199,6 +199,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Open
 
+- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is held at the scanner foot only, so its free end needs a second screw point.
 - The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 125 mm ahead of it, so the last 74 mm of a 200 mm shaft cannot be scanned (R12).
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.

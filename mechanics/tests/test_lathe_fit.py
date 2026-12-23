@@ -103,3 +103,35 @@ def test_x_bellows_folds_as_far_as_assumed():
     # Reference: none for the ratio of 8 (assumed); the lengths follow from the travel
     long, short = C.x_bellows_room()
     assert long - short == pytest.approx(C.X_TIP[1] - C.X_TIP[0]) and long / short < C.FOLD
+
+
+def test_scanner_head_is_turned_not_mirrored():
+    # Reference: IntuiLATHE issue 80, corners of the electronics box in the scanner's own frame (from the CAD of IntuiSCAN): X 196.8 to 227.2,
+    # Y -35.5 to 30, Z -90.9 to 24.5. A rigid body can only be turned, so the matrix scanner -> machine must have determinant +1
+    A = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]])
+    assert round(np.linalg.det(A)) == 1
+    c = np.array([[196.8, -35.5, -90.9], [227.2, 30.0, 24.5]]) @ A.T
+    box = np.array(load("scanner_head")["boxes"]["scan_box"])
+    assert box[:, :2] == pytest.approx(np.sort(c, axis=0)[:, :2])
+    assert box[:, 2] == pytest.approx(np.sort(c, axis=0)[:, 2], abs=5.5)       # envelope: the lid's screws stand out 5.4 mm at one end
+    rx, tx = (np.mean(load("scanner_head")["boxes"][k], axis=0)[0] for k in ("scan_rx", "scan_tx"))
+    assert rx > 0 > tx                                                        # receiver on the side of the scanner post
+    assert all(E.POCKET["x"][0] < q[0] < E.POCKET["x"][1] for q in load("scanner_head")["boxes"]["scan_rx"])
+
+
+def test_rounded_corner_is_an_arc_of_the_given_radius():
+    # Reference: geometry: a 90 degree corner rounded with r touches both legs r before the corner; its points lie r from the centre
+    from design.scan_head import room, rounded
+    path = [[(0, 0, 0), 0], [(100, 0, 0), 30], [(100, 80, 0), 0]]
+    q = rounded(path)[1:-1]
+    assert np.hypot(*(q[:, :2] - (70, 30)).T) == pytest.approx(np.full(len(q), 30.0))
+    assert q[0] == pytest.approx((70, 0, 0)) and q[-1] == pytest.approx((100, 30, 0))
+    assert room(path) == pytest.approx([70, 50])
+
+
+def test_scanner_cables_have_room_for_their_bends():
+    # No outside reference: 5 x d is the design value of IntuiSCAN and of the turret's cables; no maker's figure for these cables was read
+    from design.scan_head import room
+    for n, c in load("scanner_head")["cables"].items():
+        assert min(room(c["path"])) >= -0.01, n
+        assert all(r >= 4.98 * c["d"] for _, r in c["path"][1:-1]), n
