@@ -129,3 +129,13 @@ def test_library_plan_holds_the_insert_behind_the_edges():
         assert hi - lo == pytest.approx(12) and s == pytest.approx(64, abs=0.45)
     assert Polygon(pts).contains(Point(4, -4))
     assert tool(7)["f"] == lib[7]["body"]["f"]
+
+
+def test_library_puts_every_tool_in_its_station():
+    # Reference: params/tools.yaml `stations` (order round the disc) and each swap part's place `t`
+    lib = library()
+    place = {a["tool"]: a["pocket"] for a in lib["stations"]}
+    assert set(place) == {t["number"] for t in lib["tools"]}
+    assert [place[t] for t in (3, 7, 1, 5, 6, 4, 8)] == [1, 2, 3, 4, 6, 7, 8]
+    for q in load("tools")["swaps"]:
+        assert place[q["num"]] == place[q["t"]]
