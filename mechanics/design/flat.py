@@ -34,7 +34,7 @@ def arc(phi, r, t):
     return math.radians(phi) * (r + t / 2 * k_factor(r, t))
 
 
-def solid(part):
+def solid(part, quality=72):
     """The body as a manifold, from the box, cylinder and extrusion steps of the model."""
     import manifold3d as m3
     out, sketch, pts = None, None, None
@@ -54,7 +54,12 @@ def solid(part):
             a = np.array(p["axis"], float)
             x = np.cross(a, [0, 0, 1.0] if abs(a[2]) < 0.9 else [1.0, 0, 0])
             x /= np.linalg.norm(x)
-            s = m3.Manifold.cylinder(p["height"], p["diameter"] / 2, quality=72).transform(np.column_stack([x, np.cross(a, x), a, p["base"]]))
+            s = m3.Manifold.cylinder(p["height"], p["diameter"] / 2, quality=quality).transform(np.column_stack([x, np.cross(a, x), a, p["base"]]))
+        elif name == "solid.cone":
+            a = np.array(p["axis"], float)
+            x = np.cross(a, [0, 0, 1.0] if abs(a[2]) < 0.9 else [1.0, 0, 0])
+            x /= np.linalg.norm(x)
+            s = m3.Manifold.cylinder(p["height"], p["diameter"] / 2, p["top_diameter"] / 2, quality=quality).transform(np.column_stack([x, np.cross(a, x), a, p["base"]]))
         elif name == "solid.extrude":
             x, y, o = frame(sketch)
             q = pts if Polygon(pts).exterior.is_ccw else pts[::-1]
