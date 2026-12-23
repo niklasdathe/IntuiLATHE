@@ -31,7 +31,7 @@ CHAIN_H = E.CHAIN["h"][0]                                     # behind this line
 def run(pose):
     OUT.mkdir(exist_ok=True)
     o = str(OUT / f"flow_{pose}.obj")
-    parts = [(*q[:3], "headstock") if q[0] == "spindle_shaft" else q for q in E.scene(pose if pose != "under" else "cut", hide=DROP + (("apron", "apron_lip", "scan_foot") if pose == "under" else ()))]     # closes the bore of the cartridge
+    parts = [(*q[:3], "headstock") if q[0] == "spindle_shaft" else q for q in E.scene(pose if pose != "under" else "cut", hide=DROP + (("apron", "apron_lip", "scan_foot", "z_guard") if pose == "under" else ()))]     # closes the bore of the cartridge
     run_script(scene_cmds(parts, 45.0, SKIP), str(OUT / f"flow_{pose}.json"), outs=[o], extra=("--chord", "0.2", "--flat-faces", "compact"))
     H, x0, y0 = drain.height_map(*drain.read_obj(o), STEP)
     z = x0 + (np.arange(H.shape[0]) + 0.5) * STEP

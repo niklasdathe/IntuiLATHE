@@ -7,9 +7,9 @@
    900.8,
    756.0
   ],
-  "kg": 23.82,
-  "cut_m": 5.3,
-  "openings": 8,
+  "kg": 23.85,
+  "cut_m": 5.41,
+  "openings": 15,
   "bends_deg": [
    45,
    135
@@ -99,13 +99,61 @@
    472.5,
    289.6
   ],
-  "kg": 1.66,
-  "cut_m": 2.02,
-  "openings": 4,
+  "kg": 1.8,
+  "cut_m": 1.69,
+  "openings": 3,
   "bends_deg": [
    90,
    90,
    90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z195",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "bends_deg": [
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z360",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "bends_deg": [
+   90,
+   90
+  ]
+ },
+ {
+  "name": "tailstock_plate_z445",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   232.0,
+   230.4
+  ],
+  "kg": 0.73,
+  "cut_m": 1.09,
+  "openings": 2,
+  "bends_deg": [
    90,
    90
   ]
@@ -134,9 +182,9 @@
    703.8,
    537.0
   ],
-  "kg": 4.48,
-  "cut_m": 3.25,
-  "openings": 4,
+  "kg": 4.46,
+  "cut_m": 3.35,
+  "openings": 5,
   "bends_deg": []
  },
  {
@@ -147,9 +195,9 @@
    703.8,
    537.0
   ],
-  "kg": 5.08,
-  "cut_m": 2.29,
-  "openings": 2,
+  "kg": 5.2,
+  "cut_m": 2.0,
+  "openings": 1,
   "bends_deg": []
  },
  {

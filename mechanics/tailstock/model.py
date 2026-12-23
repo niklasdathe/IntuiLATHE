@@ -24,6 +24,7 @@ Y_FACE = -151.0                               # bed face, as design/concept.py (
 K = math.sqrt(0.5)
 DOWN = np.array([-K, -K, 0.0])                # straight down in the installed machine
 RAIL_TOP = Y_FACE + P["rail"]["gap"] + P["rail"]["h"]
+S6, S8, S5 = (P["bought"][k] for k in ("rail_screw", "tie_screw", "thrust_screw"))
 LENGTH = sum(P["body"]["plates"])
 GREEN, STEEL, DARK, BRASS, BRIGHT = "#557a55", "#8d959c", "#23272a", "#c7a04a", "#c4c9cd"
 
@@ -42,6 +43,35 @@ def ring_poly(p, g, z0, z1):
     p.prism([0, 0, z0], [1, 0, 0], [0, 1, 0], [tuple(c) for c in list(g.exterior.coords)[:-1]], z1 - z0)
 
 
+def spin(p, pts, z=0.0, op="join"):
+    """Body of revolution about the spindle axis from its half section [(radius, z), ...]."""
+    p.revolve([0, 0, z], [1, 0, 0], [0, 0, 1], [("line", [*pts, pts[0]])], [0, 0, 0], [0, 0, 1], op=op)
+
+
+def hex_socket(p, top, inward, af, depth):
+    """Hexagon socket cut from `top` in the direction `inward`."""
+    w = np.array(inward, float)
+    u = np.cross(w, [0, 0, 1.0]) if abs(w[2]) < 0.9 else np.array([1.0, 0, 0])
+    u /= np.linalg.norm(u)
+    p.hexagon(list(np.array(top, float) - w * 0.01), list(u), list(np.cross(w, u)), af, depth + 0.01)
+
+
+def socket_screw(p, seat, d, axis, l, size):
+    """Cap screw ISO 4762: `seat` under the head, `axis` from there towards the thread."""
+    a, h = np.array(axis, float), size
+    p.cyl(seat, list(a), d, l), p.cyl(list(np.array(seat, float) - a * h["k"]), list(a), h["head"], h["k"])
+    hex_socket(p, np.array(seat, float) - a * h["k"], a, h["af"], h["t"])
+
+
+def spring_at(p, De, Di, t, height, base, axis, up):
+    """One disc spring DIN EN 16983 pressed to `height`, a cone standing on `base` along `axis`."""
+    w, o, c = np.array(axis, float), np.array(base, float), height - t
+    u = np.array([1.0, 0, 0]) if abs(w[2]) > 0.9 else np.array([0, 0, 1.0])
+    a, b = (0.0, c) if up else (c, 0.0)                          # height of the outer and of the inner edge
+    q = [(De / 2, a), (De / 2, a + t), (Di / 2, b + t), (Di / 2, b)]
+    p.revolve(list(o), list(u), list(w), [("line", [*q, q[0]])], list(o), list(w))
+
+
 def rail_section():
     """Dovetail: a land, a flank of 45 deg, a neck."""
     (a, b), t, l, f, h = P["rail"]["x"], RAIL_TOP, P["rail"]["land"], P["rail"]["flank"], P["rail"]["h"]
@@ -58,8 +88,9 @@ def rail():
     for z in P["pads"]["z"]:
         l = P["pads"]["l"] / 2
         pads.box([P["pads"]["x"][0], Y_FACE, z - l], [P["pads"]["x"][1], Y_FACE + g, z + l])
+        pads.cyl([x, Y_FACE - 1, z], [0, 1, 0], 6.6, g + 2, op="cut")
         q.cyl([x, RAIL_TOP - 8, z], [0, 1, 0], 11, 9, op="cut"), q.cyl([x, Y_FACE, z], [0, 1, 0], 6.6, 30, op="cut")
-        screws.cyl([x, RAIL_TOP - 8, z], [0, 1, 0], 10, 6), screws.cyl([x, Y_FACE + g + 0.1, z], [0, 1, 0], 6, 14)
+        socket_screw(screws, [x, RAIL_TOP - 8, z], 5.95, [0, -1, 0], S6["l"], S6)
     stops = part("ts_stops", DARK, "bought")
     (a, b) = P["travel"]["front"]
     for z in (a - 4.0, b + LENGTH + 4.0):                       # beside the line of the rail screws
@@ -69,7 +100,15 @@ def rail():
     y = Y_FACE - 5.0 - 0.3
     for z0, z1 in P["bar"]["z"]:
         bars.box([xa, y - t, z0], [xb, y, z1])
+        for z in P["pads"]["z"]:
+            if z0 < z < z1:
+                bars.cyl([x, y - t - 1, z], [0, 1, 0], S6["d"], t + 2, op="cut")
     return [(q.name, q, None, "tailstock") for q in (q, pads, screws, stops, bars)]
+
+
+def bed_holes():
+    """(x, z) of the screws of the rail, through the bed sheet."""
+    return [(sum(P["rail"]["x"]) / 2, z) for z in P["pads"]["z"]]
 
 
 def outline(r):
@@ -100,12 +139,13 @@ def body():
         for a in bolt_angles():
             q.cyl([*bolt_at(a), z - 1], [0, 0, 1], 5, t + 2, op="cut") if last else None
         for x, y in TIES:                                       # three screws hold the stack while the glue sets
-            q.cyl([x, y, z - 1], [0, 0, 1], 8.0, t + 2, op="cut")
+            q.cyl([x, y, z - 1], [0, 0, 1], S8["d"] if i == 0 else 9.0, t + 2, op="cut")
+            q.cyl([x, y, LENGTH - S8["k"] - 0.8], [0, 0, 1], 14.0, 20, op="cut") if last else None
         out.append(q)
         z += t
     ties = part("ts_ties", DARK, "bought")
     for x, y in TIES:
-        ties.cyl([x, y, 0.5], [0, 0, 1], 7.9, LENGTH - 1)
+        socket_screw(ties, [x, y, LENGTH - S8["k"] - 0.8], S8["d"] - 0.05, [0, 0, -1], S8["l"], S8)
     return [*out, ties]
 
 
@@ -131,9 +171,15 @@ def jaw():
     lev = part("ts_levers", DARK, "bought")
     for z in J["bolt_z"]:
         q.cyl([x0 - 1, J["bolt_y"], z], [1, 0, 0], 9.0, 20, op="cut")
-        lev.cyl([x0 - 26, J["bolt_y"], z], [1, 0, 0], 18, 26), lev.cyl([x0 - 1, J["bolt_y"], z], [1, 0, 0], J["bolt_d"] - 0.05, 32)
-        d = np.array([-0.35, 1.0, 0.0]) / math.hypot(0.35, 1.0)      # the arm stands out towards the operator
-        lev.cyl([x0 - 18, J["bolt_y"], z], d, 9, J["lever"]), lev.sphere(list(np.array([x0 - 18, J["bolt_y"], z]) + d * J["lever"]), 7)
+        V, d = P["bought"]["lever"], np.array([0.0, 1.0, 0.0])       # out = away from the jaw, d = along the arm
+        at = lambda h, l=0.0: [x0 - h, J["bolt_y"] + l, z]
+        lev.cyl(at(0), [1, 0, 0], J["bolt_d"] - 0.05, V["stud"]), lev.cyl(at(V["bush_h"]), [1, 0, 0], V["bush_d"], V["bush_h"])
+        lev.cyl(at(V["hub_h"]), [1, 0, 0], V["hub_d"], V["hub_h"] - V["bush_h"])
+        r1, r0, h0 = V["end_d"] / 2, V["hub_d"] / 2 - 2.0, V["hub_h"] - V["hub_d"] / 2
+        p0, p1 = np.array(at(h0)), np.array(at(V["top"] - r1, J["lever"] - r1))
+        n = float(np.linalg.norm(p1 - p0))
+        w = (p1 - p0) / n
+        lev.revolve(list(p0), [0, 0, 1], list(w), [("line", [(0, n + r1), (0, 0), (r0, 0), (r1, n)]), ("arc", (r1, n), (r1 * K, n + r1 * K), (0, n + r1))], list(p0), list(w))
     return [q, lev]
 
 
@@ -145,20 +191,43 @@ def fixed_small():
     t.prism([0, 0, -1], [K, -K, 0], [K, K, 0], [(-L["slot"] / 2, -30), (L["slot"] / 2, -30), (L["slot"] / 2, 0), (-L["slot"] / 2, 0)], LENGTH + 2, op="cut")
     r = part("ts_resin", "#b9a27c")
     tube(r, 0, LENGTH, P["body"]["bore"] - 0.04, L["od"] + 0.04)
-    plugs, springs, grubs = part("ts_plugs", BRASS), part("ts_seat_springs", "#7d868e", "bought"), part("ts_seat_screws", DARK, "bought")
+    plugs, springs, grubs = part("ts_plugs", BRASS), part("ts_seat_springs", "#7d868e", "bought"), part("ts_seat_screws", DARK)
     up, d = -DOWN, P["quill"]["d"] / 2
     key, kd, *_ = P["quill"]["key"]
     for i, z in enumerate(s["z"]):
         for q in (t, r):
             q.cyl([*(up[:2] * 10), z], up, s["plug_d"] + 0.1, 25, op="cut")
         plugs.cyl([*(up[:2] * (d - 1.5)), z], up, s["plug_d"], 6.0)
-        springs.cyl([*(up[:2] * (d + 4.5)), z], up, s["disc"][0] - 0.1, 3.8)
+        De, Di, t_, _ = s["disc"]
+        for j in range(s["discs"]):                             # drawn under load
+            spring_at(springs, De, Di, t_, s["drawn"] - 0.01, up * (d + 4.52 + j * s["drawn"]) + [0, 0, z], up, j % 2)
         grubs.cyl([*(up[:2] * (d + 8.4)), z], up, s["screw_d"] - 0.05, P["body"]["head_r"] - d - 8.4 - 0.2)
+        hex_socket(grubs, up * (P["body"]["head_r"] - 0.2) + [0, 0, z], DOWN, 8.0, 4.0)
     tube(plugs, -1, LENGTH + 1, P["quill"]["d"], op="cut")
     zk = s["z"][1]                                              # the rear plug carries the key
     w = key / 2 - 0.05
     plugs.prism(list(up * (d - kd + 0.2) + [0, 0, zk - 3]), [0, 0, 1], [K, -K, 0], [(0, -w), (6, -w), (6, w), (0, w)], kd + 1.0)
     return [t, r, plugs, springs, grubs]
+
+
+def bearing(rings, balls, cage, z, load_up):
+    """One 7001: two rings with their raceways, balls, cage. load_up: the outer ring takes a push towards +z."""
+    B, w = P["bearing"], P["bearing"]["B"]
+    rm, rg, m = (B["d"] + B["D"]) / 4, B["groove"] * B["ball_d"], w / 2
+    def race(r_low, r_high, out):
+        """Groove from the shoulder at r_low (small z) to the one at r_high, as points."""
+        a, b = (math.asin((abs(r - rm)) / rg) for r in (r_low, r_high))
+        t = np.linspace(-(math.pi / 2 - a), math.pi / 2 - b, 13)
+        return [(rm + (1 if out else -1) * rg * math.cos(q), m + rg * math.sin(q)) for q in t]
+    inner = [(B["d"] / 2, 0), (B["d1"] / 2, 0), *race(B["d1"] / 2, B["d1"] / 2, False), (B["d1"] / 2, w), (B["d"] / 2, w)]
+    outer = [(B["D"] / 2 - 0.01, 0), (B["D2"] / 2, 0), *race(B["D2"] / 2, B["D1"] / 2, True), (B["D1"] / 2, w), (B["D"] / 2 - 0.01, w)]
+    cg = [(rm - 0.9, 1.0), (rm + 0.9, 1.0), (rm + 0.9, w - 1.0), (rm - 0.9, w - 1.0)]
+    turn = (lambda pts: pts) if load_up else (lambda pts: [(r, w - q) for r, q in pts])
+    spin(rings, turn(inner), z), spin(rings, turn(outer), z), spin(cage, cg, z)
+    for i in range(B["balls"]):
+        a = 2 * math.pi * i / B["balls"]
+        c = [rm * math.cos(a), rm * math.sin(a), z + m]
+        cage.sphere(c, B["ball_d"] / 2 + 0.1, op="cut"), balls.sphere(c, B["ball_d"] / 2)
 
 
 def quill(e):
@@ -171,22 +240,37 @@ def quill(e):
         tube(q, f + a, f + b, d, op="cut")
     w, k, a, b = Q["key"]
     q.prism(list(-DOWN * (Q["d"] / 2 - k)), [0, 0, 1], [K, -K, 0], [(f + a, -w / 2), (f + b, -w / 2), (f + b, w / 2), (f + a, w / 2)], 5, op="cut")     # keyway, up
+    R = P["bought"]["snap_ring"]
+    zr = f + B["front"] - R["groove_w"]
+    tube(q, zr, zr + R["groove_w"], R["groove_d"], op="cut")
     c = part("ts_centre", "#e0c060")
     h = C["nose_d"] / 2 / math.tan(math.radians(C["angle"] / 2))
     tip = f - C["out"] - C["tip"]
     c.cyl([0, 0, tip + h], [0, 0, 1], C["nose_d"], f + 1 - tip - h), c.cone([0, 0, tip], [0, 0, 1], 0.2, C["nose_d"], h)
     c.cyl([0, 0, f + 0.5], [0, 0, 1], C["collar_d"], B["front"] - 0.5), c.cyl([0, 0, f + 1], [0, 0, 1], C["shaft_d"] - 0.02, 35)
     b1, b2 = f + B["front"], f + B["front"] + B["B"] + B["spacer"]
-    br = part("ts_bearings", "#8e8f60", "bought")
-    br.cyl([0, 0, b1], [0, 0, 1], B["D"] - 0.02, b2 + B["B"] - b1)          # both bearings and their spacers, drawn as one body
-    br.cyl([0, 0, f], [0, 0, 1], B["d"], 60, op="cut")
-    n = part("ts_centre_nut", DARK, "bought")
-    tube(n, b2 + B["B"], b2 + B["B"] + 6, 18, C["shaft_d"])
-    s = part("ts_seal", DARK, "bought")                        # snap ring DIN 472 with a rubber lip on the collar
-    tube(s, f + 1, f + B["front"] - 0.1, B["D"] - 0.02, C["collar_d"] + 0.1)
+    br, balls, cage = part("ts_bearings", "#aab0b5", "bought"), part("ts_balls", "#dfe3e6", "bought"), part("ts_cages", "#b98a4a", "bought")
+    bearing(br, balls, cage, b1, load_up=True), bearing(br, balls, cage, b2, load_up=False)
+    sp = part("ts_spacers", STEEL)
+    tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["d1"], B["d"]), tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["D"] - 0.02, B["D1"])
+    n, N = part("ts_centre_nut", DARK, "bought"), P["bought"]["centre_nut"]
+    n.hexagon([0, 0, b2 + B["B"] + 0.01], [1, 0, 0], [0, 1, 0], N["af"], N["m"], op="join")
+    n.cyl([0, 0, b2 + B["B"] - 1], [0, 0, 1], C["shaft_d"], 10, op="cut")
+    s = part("ts_seal", DARK)                                  # rubber disc behind the snap ring, its lip on the collar
+    tube(s, f + 0.9, zr - 0.05, B["D"] - 0.02, C["collar_d"] + 0.1)
+    ring = part("ts_snap_ring", DARK, "bought")
+    ro, z0, t = R["groove_d"] / 2, zr + 0.05, R["s"]
+    tube(ring, z0, z0 + t, 2 * ro - 0.05, 2 * (ro - R["b"]))
+    g, w = math.radians(R["gap_deg"] / 2), 2 * R["a"] * 0.55
+    ring.prism([0, 0, z0 - 1], [1, 0, 0], [0, 1, 0], [(0, 0), (20 * math.cos(g), -20 * math.sin(g)), (20 * math.cos(g), 20 * math.sin(g))], t + 2, op="cut")
+    for k in (-1, 1):                                           # two lugs with the holes for the pliers
+        a = k * (g + w / 2 / ro)
+        u, v = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        ring.prism([0, 0, z0], list(u), list(v), [(ro - R["a"], -w / 2), (ro - 0.6, -w / 2), (ro - 0.6, w / 2), (ro - R["a"], w / 2)], t)
+        ring.cyl(list(u * (ro - R["a"] / 2 - 0.2) + [0, 0, z0 - 1]), [0, 0, 1], R["hole"], t + 2, op="cut")
     nut = part("ts_screw_nut", BRASS)
     tube(nut, f + Q["l"] - Q["nut"][1], f + Q["l"], Q["nut"][0] - 0.02, P["knob"]["screw"][0])
-    return [q, c, br, n, s, nut]
+    return [q, c, br, balls, cage, sp, n, s, ring, nut]
 
 
 def knob():
@@ -210,9 +294,11 @@ def knob():
     for a in bolt_angles():
         x, y = bolt_at(a)
         ring.cyl([x, y, r0 - 1], [0, 0, 1], 5.5, 10, op="cut")
-        bolts.cyl([x, y, L - 9], [0, 0, 1], 4.98, h - L + 9.5), bolts.cyl([x, y, h + 0.02], [0, 0, 1], 8.5, 2.75)
-        spr.cyl([x, y, r0 + N["ring_t"] + 0.01], [0, 0, 1], T["disc"][0] - 0.5, T["discs"] * T["disc"][3] - 0.02)
-        spr.cyl([x, y, r0], [0, 0, 1], T["disc"][1], 20, op="cut")
+        bolts.cyl([x, y, h + 0.02 - S5["l"]], [0, 0, 1], S5["d"] - 0.02, S5["l"]), bolts.cone([x, y, h + 0.02], [0, 0, 1], S5["head"], S5["head"] * 0.55, S5["k"])
+        hex_socket(bolts, [x, y, h + 0.02 + S5["k"]], [0, 0, -1], S5["af"], S5["t"])
+        De, Di, t, l0 = T["disc"]
+        for j in range(T["discs"]):                             # drawn without load
+            spring_at(spr, De, Di, t, l0 - 0.01, [x, y, r0 + N["ring_t"] + 0.01 + j * l0], [0, 0, 1], j % 2)
     grip = part("ts_grip", DARK)
     grip.cyl([0, 0, N["end_z"] - N["grip_l"] + 0.02], [0, 0, 1], N["grip_d"], N["grip_l"] - 0.02)
     for i in range(10):
@@ -264,7 +350,7 @@ def cut_open(parts, y=0.0):
     return out
 
 
-KEEP = ("ts_centre", "ts_bearings", "ts_cup", "ts_levers", "ts_plugs", "ts_seat_screws", "ts_seat_springs", "ts_thrust_bolts", "ts_centre_nut")
+KEEP = ("ts_centre", "ts_cup", "ts_levers", "ts_plugs", "ts_seat_screws", "ts_seat_springs", "ts_thrust_bolts", "ts_centre_nut")
 
 
 def picture(name, parts, cam, w=1600, h=1000, slant=45.0):
@@ -277,7 +363,7 @@ def picture(name, parts, cam, w=1600, h=1000, slant=45.0):
 
 def apart(parts):
     """Pulls the bodies apart along the spindle, the jaw towards the operator."""
-    dz = {"ts_centre": -190, "ts_seal": -165, "ts_bearings": -140, "ts_centre_nut": -115, "ts_quill": -80, "ts_plate1": 0, "ts_plate2": 25, "ts_plate3": 50, "ts_plate4": 75,
+    dz = {"ts_centre": -190, "ts_seal": -165, "ts_bearings": -140, "ts_centre_nut": -98, "ts_spacers": -118, "ts_cages": -140, "ts_balls": -140, "ts_snap_ring": -172, "ts_quill": -80, "ts_plate1": 0, "ts_plate2": 25, "ts_plate3": 50, "ts_plate4": 75,
           "ts_ties": 130, "ts_sleeve": 150, "ts_resin": 150, "ts_screw_nut": 160, "ts_washer1": 195, "ts_cup": 210, "ts_washer2": 225, "ts_thrust_ring": 240, "ts_thrust_springs": 255,
           "ts_thrust_bolts": 275, "ts_grip": 300}
     up = {"ts_plugs": 45, "ts_seat_springs": 60, "ts_seat_screws": 78}

@@ -7,9 +7,9 @@
   "k_yy": 7.3117,
   "k_zz": 8.6119,
   "c_xx_structure": 0.0507,
-  "b_lim": 1.2916,
-  "f1": 36.6237,
-  "f1_cut": 155.6456,
+  "b_lim": 0.9059,
+  "f1": 36.6688,
+  "f1_cut": 156.119,
   "mass_structure": 27.0956,
   "cost_1": 5194.4263,
   "cost_10": 856.8604,
@@ -37,18 +37,18 @@
   ]
  ],
  "modes_hz": [
-  36.6,
-  61.7,
-  86.4,
-  110.5,
-  155.6,
-  171.2,
-  207.1,
-  243.7,
-  293.1,
-  303.3,
-  347.8,
-  360.4
+  36.7,
+  62.1,
+  86.5,
+  110.7,
+  156.1,
+  188.5,
+  224.4,
+  293.0,
+  300.5,
+  336.9,
+  382.2,
+  418.3
  ],
  "c_xx_owners": {
   "bed": 0.03848,
@@ -66,11 +66,11 @@
   "rail seats": 0.00129,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.747,
-  "turning": 1.292
+  "facing": 2.046,
+  "turning": 0.906
  },
  "displacement_um": {
   "hard_finish": [
@@ -155,7 +155,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.2916,
+   "value": 0.9059,
    "evidence": "calculated"
   },
   {
@@ -163,7 +163,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 155.6456,
+   "value": 156.119,
    "evidence": "calculated"
   },
   {

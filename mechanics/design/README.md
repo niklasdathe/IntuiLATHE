@@ -35,12 +35,13 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Lid | window, handle | hinged at the back, opens the whole top |
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 22 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
-| Right plate, 1.5 mm | closes the box of the Z motor and its belt | screws |
+| Right plate, 1.5 mm | closes the end | screws |
 | Two bays in the back wall | spindle drive; axis drives, controller, power supply | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
-Both motors sit in closed 2 mm boxes inside the bed, glued into the cross plates. The flange of the spindle motor stands 22 mm inside the left wall, so only its
-shaft and the belt lie outside. The Z belt runs inside the right wall through a slot at the end of the bed face; a sheet duct keeps the sand out of it. The bays lie
+The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
+shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
+small guard, the apron steps up over all of it. Coolant from the back runs behind the motor and then forward between motor and headstock. The bays lie
 between the cross plates, so none of them is cut. Bars pass through the left cover and the spindle (bore 27). Cables run in a chain in the dry upper corner and
 through a conduit in the sand.
 
