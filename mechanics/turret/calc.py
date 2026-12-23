@@ -15,6 +15,7 @@ from scipy.optimize import brentq
 from intuilathe.params import ROOT, load
 
 P = load("turret")
+B = load("turret_parts")
 C = P["coupling"]
 E_STEEL, NU = 206e3, 0.3
 SAFETY = 1.5
@@ -161,9 +162,28 @@ def tighten_once():
     return {"turns": turns, "s": turns / m["clamp_rpm"] * 60, "worst_n": drive(P["friction"]["range"][0])["clamp_n"] / m["usable"]}
 
 
-def detent_nm():
-    d = P["detent"]
-    return d["n"] * d["f"] * math.tan(math.radians(d["ramp_deg"])) * P["shaft"]["d"] / 2 * 1e-3
+def detent_nm(travel=None):
+    """Torque of the ball plungers on the shaft, Nm: in a station, or with the balls pushed back by `travel`."""
+    d, q = P["detent"], B["plunger"]
+    f = q["preload"] + (q["max"] - q["preload"]) * (d["press"] if travel is None else travel) / q["stroke"]
+    return d["n"] * f * math.tan(math.radians(d["ramp_deg"])) * P["shaft"]["d"] / 2 * 1e-3
+
+
+def worm_thrust():
+    """Axial force of the worm on one bearing 608, N: while clamping, and at the most the motor gives when it stalls (lowest friction does not matter: the
+    wheel's torque sets it). Share of the static rating C0; bearing makers advise at most 0.5 for pure axial load."""
+    d2, m = P["worm"]["m"] * P["worm"]["z2"] * 1e-3, P["motor"]
+    q = drive()
+    f = [2 * q["need_nm"] / d2, 2 * q["wheel_nm"] / m["usable"] / d2]
+    return {"clamping_N": f[0], "stall_N": f[1], "share_of_C0": [x / B["worm_bearings"]["C0"] for x in f]}
+
+
+def belt_length():
+    """Length of the belt around both pulleys at the drawn distance, mm."""
+    g = P["belt"]
+    c, (r, q) = math.hypot(g["dy"], g["dz"]), (g["pitch"] * z / 2 / math.pi for z in (g["z2"], g["z1"]))
+    a = math.asin((r - q) / c)
+    return 2 * c * math.cos(a) + r * (math.pi + 2 * a) + q * (math.pi - 2 * a)
 
 
 def seal():
@@ -200,8 +220,9 @@ def summary():
         "k_radial_N_um": round(K[0, 0] / 1e3), "k_axial_N_um": round(K[2, 2] / 1e3), "k_tilt_Nm_rad": round(K[3, 3] / 1e3), "k_spin_Nm_rad": round(K[5, 5] / 1e3),
         "seat_depth_mm": round(seat_depth(), 2), "spring_travel_mm": round(spring_travel(), 2), "wheel_turn_deg": round((P["lift"] + spring_travel()) / P["shaft"]["thread"]["p"] * 360),
         "drive": {k: round(v, 3) for k, v in d.items()}, "clamp_range_N": [round(drive(hi)["clamp_n"]), round(drive(lo)["clamp_n"])],
-        "loosen_Nm": round(screw_torque(P["clamp_n"], P["friction"]["thread"], False), 2), "detent_Nm": round(detent_nm(), 2), "tighten_once": {k: round(v, 1) for k, v in tighten_once().items()},
+        "loosen_Nm": round(screw_torque(P["clamp_n"], P["friction"]["thread"], False), 2), "detent_Nm": [round(detent_nm(), 2), round(detent_nm(B["plunger"]["stroke"] - .2), 2)], "tighten_once": {k: round(v, 1) for k, v in tighten_once().items()},
         "seal": {k: [round(x, 2) for x in v] if isinstance(v, list) else round(v, 3) for k, v in seal().items()},
+        "worm_thrust": {k: [round(x, 2) for x in v] if isinstance(v, list) else round(v) for k, v in worm_thrust().items()}, "belt_mm": round(belt_length(), 2),
         "hall_mT": {"locked": round(hall_mt(P["sensor"]["magnet"]["gap"])), "lifted": round(hall_mt(P["sensor"]["magnet"]["gap"] + P["lift"]))},
         "seconds": {n: round(times(n), 1) for n in (1, 4, 7)},
     }

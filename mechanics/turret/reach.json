@@ -90,7 +90,7 @@
    "tool": "T3",
    "x_axis": 97.9,
    "x_tip_slide": 7.9,
-   "z_plane": 79.7,
+   "z_plane": 79.8,
    "gap_mm": 6.9,
    "between": [
     "turret_disc",
@@ -146,7 +146,7 @@
    "tool": "T3",
    "x_axis": 100.5,
    "x_tip_slide": 10.5,
-   "z_plane": 87.7,
+   "z_plane": 87.8,
    "gap_mm": 15.0,
    "between": [
     "turret_disc",
@@ -189,7 +189,7 @@
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
    "z_plane": 138.9,
-   "gap_mm": 14.6,
+   "gap_mm": 12.4,
    "between": [
     "tool_6_insert",
     "chuck"
@@ -398,7 +398,7 @@
    "tool": "T3",
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
-   "z_plane": 124.7,
+   "z_plane": 124.8,
    "gap_mm": 20.4,
    "between": [
     "turret_disc",
@@ -412,7 +412,7 @@
    "tool": "T3",
    "x_axis": 101.0,
    "x_tip_slide": 11.0,
-   "z_plane": 127.7,
+   "z_plane": 127.8,
    "gap_mm": 20.7,
    "between": [
     "turret_disc",
@@ -762,6 +762,5 @@
   }
  ],
  "swing_radius": 90.49,
- "longest": 83.4,
- "note": "z_plane shifted by -9.5 mm for the real chuck (issue 115): cuts are placed from the front of its jaws. Gaps are from the run with the 84 mm chuck."
+ "longest": 83.4
 }

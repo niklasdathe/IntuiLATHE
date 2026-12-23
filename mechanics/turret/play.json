@@ -1,0 +1,104 @@
+[
+[
+"shaft", "turret_disc", 0.02
+],
+[
+"turret_disc", "roller_ring", 0.02
+],
+[
+"roller_ring", "roller_1", 0.02
+],
+[
+"roller_1", "groove_ring", 0.05
+],
+[
+"groove_ring", "turret_body", 0.02
+],
+[
+"bush", "turret_body", 0.02
+],
+[
+"groove_ring_bolts", "groove_ring", 0.02
+],
+[
+"disc_spring", "turret_body", 0.02
+],
+[
+"thrust_washer_1", "disc_spring", 0.3
+],
+[
+"thrust_bearing", "thrust_washer_1", 0.05
+],
+[
+"thrust_washer_2", "thrust_bearing", 0.05
+],
+[
+"worm_wheel", "thrust_washer_2", 0.02
+],
+[
+"worm_wheel", "wheel_spacer", 0.02
+],
+[
+"wheel_spacer", "bearing_61808", 0.02
+],
+[
+"bearing_61808", "bearing_seat", 0.02
+],
+[
+"bearing_seat", "snap_ring", 0.2
+],
+[
+"snap_ring", "turret_body", 0.2
+],
+[
+"worm", "worm_washer_1", 0.02
+],
+[
+"worm_washer_1", "worm_bearing_1", 0.02
+],
+[
+"worm_bearing_1", "turret_body", 0.02
+],
+[
+"worm", "worm_washer_2", 0.02
+],
+[
+"worm_washer_2", "worm_bearing_2", 0.02
+],
+[
+"worm_bearing_2", "worm_carrier", 0.02
+],
+[
+"worm_carrier", "worm_ring", 0.1
+],
+[
+"worm_ring", "turret_body", 0.1
+],
+[
+"turret_motor", "motor_plate", 0.05
+],
+[
+"motor_screws", "motor_plate", 0.05
+],
+[
+"motor_plate", "turret_body", 0.05
+],
+[
+"plate_screws", "motor_plate", 0.1
+],
+[
+"foot_bolts", "turret_body", 0.1
+],
+[
+"station_board", "turret_body", 0.05
+],
+[
+"cover_spacer_1", "station_board", 0.05
+],
+[
+"rear_cover", "cover_spacer_1", 0.05
+],
+[
+"turret_cover", "turret_body", 0.05
+]
+]

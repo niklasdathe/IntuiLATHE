@@ -135,7 +135,7 @@ def cad(body, tag=""):
     if body == "housing":                                               # the bolted ring, without its grooves and as if of aluminium (safe side)
         from intuilathe.params import load
         R = load("turret")["coupling"]["ring"]
-        p.cyl([0, 0, 36], [0, 0, 1], R["od"], R["z1"] - 36)
+        p.cyl([0, 0, 36], [0, 0, 1], R["od"] + .4, R["z1"] - 36 + .3)      # a little into the housing, so that both become one body
         p.cyl([0, 0, 35], [0, 0, 1], R["id"], R["z1"] - 35, op="cut")
     f = OUT / f"fe_{body}{tag}.step"
     run_script(emit(p, p.name), str(f.with_suffix(".json")), outs=[str(f)])

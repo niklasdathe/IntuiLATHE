@@ -16,8 +16,8 @@ HERE = Path(__file__).parent
 BUILDS = ("as_drawn", "cheaper")
 STEEL, ALU, BRONZE = 7.85e-6, 2.70e-6, 8.8e-6            # kg/mm3
 GROUPS = {"disc": ("turret_disc", "wedges"), "housing and covers": ("turret_body", "rear_cover", "bearing_seat", "turret_cover", "motor_plate", "snap_ring_and_spacers"),
-          "seat: rings, rollers": ("roller_ring", "groove_ring", "rollers_3x"), "worm and wheel": ("worm", "worm_wheel", "wheel_hub", "worm_and_wheel"),
-          "shaft, detent, spring, bearings": ("shaft", "dog", "ball_plungers_2x", "disc_spring", "bearing_61808", "thrust_bearing_axk4060", "thrust_washers_2x", "bearings_626_2x", "bronze_bush"),
+          "seat: rings, rollers": ("roller_ring", "groove_ring", "rollers_3x"), "worm and wheel": ("worm", "worm_shaft_parts", "worm_carrier", "worm_wheel", "wheel_hub", "worm_and_wheel"),
+          "shaft, detent, spring, bearings": ("shaft", "shaft_and_dog_fixings", "dog", "ball_plungers_2x", "disc_spring", "bearing_61808", "thrust_bearing_axk4060", "thrust_washers_2x", "bearings_608_2x", "bronze_bush"),
           "motor, driver, belt": ("motor", "driver", "timing_belt", "pulleys"), "sensors, cables, screws": ("station_board", "cables_and_glands", "screws", "seal_and_grease"),
           "programs, purchasing": ("one-time", "overhead")}
 
