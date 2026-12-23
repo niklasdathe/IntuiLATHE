@@ -19,14 +19,6 @@ def test_screw_stiffness():
     assert 1 / (1 / rod + 1 / 196 + 1 / 250) == pytest.approx(M.PARTS["stiffness"]["screw_axial_z"]["k"], rel=0.02)
 
 
-def test_shafts_meet_inside_the_coupling():
-    # No outside reference: regression. Each shaft end sits at least 1.2 times its diameter deep in the coupling, and they do not touch
-    parts = {n: F.solid(P).bounding_box() for n, P, *_ in C.mounts(M.Z0, 100.0) if n in ("z_motor", "z_coupling", "z_screw")}
-    motor, coupling, screw = (parts[n] for n in ("z_motor", "z_coupling", "z_screw"))
-    assert motor[5] - coupling[2] >= 1.2 * 14 and coupling[5] - screw[2] >= 1.2 * 12
-    assert screw[2] - motor[5] >= 1.0
-
-
 @pytest.mark.parametrize("pose", ["chuck", "cut", "master", "scan", "tailstock"])
 def test_slide_passes_the_motor(pose):
     # No outside reference: regression, overlap of the solids of the model

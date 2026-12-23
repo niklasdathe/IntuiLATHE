@@ -7,9 +7,9 @@
   "k_yy": 4.5834,
   "k_zz": 5.7047,
   "c_xx_structure": 0.0458,
-  "b_lim": 1.0248,
-  "f1": 34.1961,
-  "f1_cut": 140.0353,
+  "b_lim": 1.0206,
+  "f1": 34.1955,
+  "f1_cut": 136.5227,
   "mass_structure": 58.5752,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
@@ -40,18 +40,18 @@
   34.2,
   52.6,
   75.0,
-  114.0,
-  140.0,
+  113.9,
+  136.5,
   157.0,
-  175.7,
-  201.1,
-  257.3,
-  272.1,
+  173.3,
+  200.9,
+  254.8,
+  271.5,
   306.8,
-  367.5
+  362.4
  ],
  "c_xx_owners": {
-  "bed": 0.03315,
+  "bed": 0.03314,
   "chuck": 0.03169,
   "tool holder": 0.01696,
   "x screw": 0.01538,
@@ -68,11 +68,11 @@
   "rail seats": 0.00155,
   "turret disc": 0.00124,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.304,
-  "turning": 1.025
+  "facing": 1.997,
+  "turning": 1.021
  },
  "displacement_um": {
   "hard_finish": [
@@ -96,12 +96,12 @@
    28.31
   ],
   "steel_peak": [
-   62.93,
+   62.92,
    -189.21,
-   65.89
+   65.88
   ],
   "drill_d10": [
-   -137.81,
+   -137.82,
    -59.37,
    502.91
   ]
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.0248,
+   "value": 1.0206,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 140.0353,
+   "value": 136.5227,
    "evidence": "calculated"
   },
   {
