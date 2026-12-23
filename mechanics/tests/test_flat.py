@@ -48,3 +48,17 @@ def test_files_in_a_second_program(parts, tmp_path):
                 q = [v.dxf.location for v in e.vertices]
                 areas.append(abs(sum(a.x * b.y - b.x * a.y for a, b in zip(q, q[1:] + q[:1]))) / 2)
         assert 2 * max(areas) - sum(areas) == pytest.approx(p["shape"].area, rel=1e-3)
+
+
+def test_openings_of_the_cross_plates_clear_the_folds(parts):
+    # No outside reference: regression for issue 95. An opening must stay outside the bend itself, half its length from the bend line.
+    from shapely.geometry import LineString, Polygon
+    for n, p in parts.items():
+        if n.startswith("cross_plate"):
+            for q in list(F.rings(p["shape"]))[1:]:
+                assert min(Polygon(q).distance(LineString(f)) for f in p["folds"]) > F.arc(90, 3, 3) / 2, n
+
+
+def test_flanges_of_the_cross_plates_clear_the_bays():
+    # Reference: the flange of 20 mm on one side of each plate (issue 95)
+    assert all(F.bay_strip(z, (0, 0), (1, 1)) is None for z in F.C.S.ribs)

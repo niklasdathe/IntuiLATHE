@@ -220,14 +220,14 @@ def drive():
     P.cyl([mx, my, f - 3], [0, 0, 1], 95, 5), P.cyl([mx, my, f - 45], [0, 0, 1], 24, 44)
     P.cyl([mx + 48, my, f + 76], [1, 0, 0], 32, 47)
     F = M.Part("motor_plate", kind="machined", color=METAL)          # carries the motor inside its box, on four lugs glued to the box; an idler tightens the belt
-    F.prism([0, 0, f - 8], [1, 0, 0], [0, 1, 0], [(mx + p * 55.5, my + q * 55.5) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 7.95), F.cyl([mx, my, f - 9], [0, 0, 1], 95.1, 10, op="cut")
+    F.prism([0, 0, f - 8], [1, 0, 0], [0, 1, 0], [(mx - 55.5, my - 42.5), (mx - 42.5, my - 55.5), (mx + 55.5, my - 55.5), (mx + 55.5, my + 55.5), (mx - 55.5, my + 55.5)], 7.95), F.cyl([mx, my, f - 9], [0, 0, 1], 95.1, 10, op="cut")
     out.append(("motor_plate", F, None, "drive"))
     out.append(("spindle_motor", P, None, "drive"))
     return out
 
 
 # electronics in the bays: (bay, h, u, z). A6-1500RS 182 high, 170 deep, 80 wide (maker's page and model), upright, 50 mm in front of it for plugs; the rest assumed
-BOXES = {"spindle_drive": ("power", (248.0, 328.0), (114.0, 296.0), (290.0, 460.0)), "axis_drive_x": ("control", (248.0, 318.0), (146.0, 294.0), (118.0, 164.0)),
+BOXES = {"spindle_drive": ("power", (248.0, 328.0), (114.0, 296.0), (309.0, 479.0)), "axis_drive_x": ("control", (248.0, 318.0), (146.0, 294.0), (118.0, 164.0)),
          "axis_drive_z": ("control", (248.0, 318.0), (146.0, 294.0), (170.0, 216.0)), "turret_drive": ("control", (248.0, 308.0), (214.0, 294.0), (222.0, 264.0)),
          "power_supply": ("control", (248.0, 298.0), (116.0, 142.0), (118.0, 216.0)), "controller": ("control", (248.0, 300.0), (116.0, 206.0), (222.0, 264.0))}
 BAY_H = 246.0                                 # floor of the bays, from the front
