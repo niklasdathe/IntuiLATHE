@@ -30,11 +30,11 @@ def test_sand_filling_keeps_the_rails_within_the_makers_tolerance():
 
 
 def test_screws_find_enough_thread_and_nuts_enough_room():
-    # Reference: HIWIN manual p. 25 (thread at least 2 d); HIWIN support units: BK15 centre 28, height 48, BK12 centre 25, height 43;
+    # Reference: HIWIN manual p. 25 (thread at least 2 d); HIWIN support units: BK15 centre 28, height 48, BF12 and BK12 centre 25, height 43;
     # Sorotec sheet: SFU2005 flange 44 across the flats, SFU1605 40.
     assert C.S.t + C.RAIL_BAR[1] - 1.0 >= 2 * 5.0                                           # 1 mm milled off the face
     assert C.M.T_SADDLE >= 2 * 4.0
-    assert C.ZS_Y - C.M.Y_FACE == 28 and C.XS_Y - C.M.Y_SAD == 25
+    assert C.ZS_Y - C.M.Y_FACE == 28 + C.Z_SHIM[0] == 25 + C.Z_SHIM[1] and C.XS_Y - C.M.Y_SAD == 25
     assert C.ZS_Y - 22 > C.M.Y_FACE and C.ZS_Y + 22 <= C.M.Y_SAD
     assert C.XS_Y - 20 > C.M.Y_SAD and C.XS_Y + 20 < C.ROOF_Y
     for z0, z1, pitch, lo, hi in ((*C.M.ZR_Z, 60, 7, 53), (*C.M.XR_X, 60, 6, 54)):          # rail ends, HGR20R and HGR15R

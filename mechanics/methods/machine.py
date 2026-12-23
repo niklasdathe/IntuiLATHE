@@ -61,7 +61,11 @@ TS_WORK, TS_TOOL = (287.0, 387.0), 230.0      # tailstock and tool plane with th
 WORK_L = 160.0
 X_BORE = -27.0                               # inner end of the X travel, tip of an outside tool
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
+Z_SUPPORT = None                      # screw bearing on the bed: (its middle, patch from, to); None = at the far end
+Z_MOTOR_Z = None                      # middle of the Z motor
 globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
+Z_SUPPORT = Z_SUPPORT or (517 + Z_END, 490 + Z_END, 540 + Z_END)
+Z_MOTOR_Z = 590 + Z_END if Z_MOTOR_Z is None else Z_MOTOR_Z
 FACE_BREAKS = sorted({FACE_X[0], -HS_X, HS_X, *(x + d for x in ZR_X for d in (-10, 10)), ZS_X - 25, ZS_X + 25, FACE_X[1]})
 
 STRUCTURE_GROUPS = {"bed", "headstock epoxy", "rail seats", "saddle"}       # "bed" is bed plus headstock plates
@@ -107,7 +111,8 @@ def patches():
     for i, x in enumerate(ZR_X):
         for j, dz in enumerate(ZB_DZ):
             p[f"seat{i}{j}"] = ((x, Y_FACE, Z0 + dz), on(((x - 10, x + 10),), Z0 + dz - 40, Z0 + dz + 40))
-    p["z_bearing"] = ((ZS_X, Y_FACE, 517 + Z_END), on(((ZS_X - 25, ZS_X + 25),), 490 + Z_END, 540 + Z_END))
+    p["z_bearing"] = ((ZS_X, Y_FACE, Z_SUPPORT[0]), on(((ZS_X - 25, ZS_X + 25),), *Z_SUPPORT[1:]))
+    p["ts_seat"] = ((-53, Y_FACE, sum(TS_Z) / 2), on(((-85, -26),), *TS_Z))
     return p
 
 
@@ -170,8 +175,8 @@ def model(bed: Bed, z_from_jaws=40.0):
     tip = add_turret(m, "cs", tuple(pt))
     m.mass(far, 2.0, at=(XR_X[1] + 40, Y_XB - 10, z0 + XS_DZ))                    # X motor
     m.mass(f"s{xs[0]:g}_{zs[0]:g}", params("components")["scanner"]["mass"] + 1.0, at=(40, 60, z0 - BEAM_D - 60))     # scanner and bridge
-    m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + 20, 590 + Z_END))                         # Z motor
-    m.mass("z_bearing", 4.0, at=(0, -70, 440))                                    # tailstock
+    m.mass("z_bearing", 2.0, at=(ZS_X, Y_FACE + ZS_H, Z_MOTOR_Z))                         # Z motor
+    m.mass("ts_seat", 4.0, at=(-30, -70, sum(TS_Z) / 2))                          # tailstock, parked
     return m, tip, work, pt
 
 
