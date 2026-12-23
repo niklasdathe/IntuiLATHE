@@ -118,6 +118,22 @@ def panels_with_boxes():
     return out, part
 
 
+def head_flanges(P):
+    """Flanges of the two side plates of the headstock, inside the box: at both end plates and at the bed, with their screws."""
+    (za, zb), t, o, top = (M.HS_Z[0] + M.HS_T / 2, M.HS_Z[1] - M.HS_T / 2), M.HS_TS, M.HS_X + M.HS_TS / 2, M.HS_TOP - 5
+    for s in (-1, 1):
+        x0, x1 = sorted((s * o, s * (o - FLANGE)))
+        for z in ((za, za + t), (zb - t, zb)):
+            P.box([x0, M.Y_FACE + 8, z[0]], [x1, top - 5, z[1]])
+        P.box([x0, M.Y_FACE, za + 8], [x1, M.Y_FACE + t, zb - 8])
+        for h in holes.bed(sys.modules[__name__]):
+            if h.why == "headstock" and h.x * s > 0:
+                P.cyl([h.x, M.Y_FACE - 1, h.z], [0, 1, 0], holes.PASS[h.thread], t + 2, op="cut")
+    for x, y in holes.headstock_ends():
+        for z, a in ((za, 1), (zb, -1)):
+            P.cyl([x, y, z - a * 12], [0, 0, a], holes.CORE["M5"], 13, op="cut"), P.cyl([x, y, z], [0, 0, a], holes.PASS["M5"], t + 1, op="cut")
+
+
 def head_with_hole():
     """Plates of the headstock and the plate each belongs to; the rear end plate has a square opening for the encoder, as wide as its round hole, and is laid out in strips around it."""
     head = M.headstock()
@@ -177,6 +193,8 @@ class Glued(Q.Machine):
         c.bends("motor box and bays", 20)
         c.op("bed", "blast or grind the bond areas, wipe", "assembly", 10, 8, status="awaiting trial")
         c.op("bed", "glue and rivet, face down on a flat plate; cure over night", "assembly", 15, 30, status="awaiting trial")
+        c.bends("headstock", 4)                                          # flanges at the end plates; those at the bed are in the shared list
+        c.op("headstock", "drill and tap 8 threads M5, minutes assumed", "saw_drill", 5, 5.0, status="awaiting trial")
         c.op("headstock", "glue and screw the four plates", "assembly", 5, 8, status="awaiting trial")
         c.mat("glue", "epoxy_structural", 0.9)
         c.bought.append(("60 rivets, 16 screws", 6.0, "assumed"))
@@ -366,6 +384,11 @@ def mounts(z0, xa):
     bought.nut(add("x_nut", "#c7b26a", "screws"), [a + 10, XS_Y, zc], (-1, 0, 0), up, q)
     P = add("x_nut_block", "#6f93b8", "cross", "machined")
     P.box([a - 40, M.Y_SAD + 4, zc - 23], [a, M.Y_XB, zc + 23]), P.cyl([a - 41, XS_Y, zc], ex, 28.2, 42, op="cut")
+    r = q["bolt_circle"] / math.sqrt(8)
+    for s in (-1, 1):                                              # the lower two of the six screws of the nut; cutting presses the flange onto the block
+        P.cyl([a - 15, XS_Y - r, zc + s * r], ex, holes.CORE["M5"], 16, op="cut")
+    for h in holes.nut_foot(sys.modules[__name__], xa):
+        P.cyl([h.x, M.Y_XB - 12, z0 + h.z], up, holes.CORE["M4"], 13, op="cut")
     m, g = bought.B["motor"], bought.B["belt"]
     ym, zm, hub = M.Y_SAD + X_MOTOR_DY, z0 + X_MOTOR_DZ, sho + q["seat_l"] + 0.5       # the pulleys begin behind the thread of the lock nut
     P = add("x_screw_pulley", "#8e959c", "motors")
@@ -454,12 +477,14 @@ def scene(pose):
             q[1].box([xa + M.FT_X[0] - 1, M.Y_XB - 1, z0 + M.XS_DZ - 15], [xa + M.FT_X[1] + 1, M.Y_SAD + 40, z0 + M.XS_DZ + 15], op="cut")
             for x, z in block_screws(xa, z0):                                          # sunk, so turret and lips lie flat on the pad
                 q[1].cyl([x, M.Y_XB - 1, z], [0, 1, 0], 4.5, 30, op="cut"), q[1].cyl([x, M.Y_XB + 12, z], [0, 1, 0], 7.4, 20, op="cut")
+            holes.drill(q[1], holes.nut_foot(sys.modules[__name__], xa), M.Y_XB, M.Y_XB + M.T_FOOT, z0)
             from turret.model import FOOT_BOLTS
             for x, z in FOOT_BOLTS:
                 q[1].cyl([xa + x, M.Y_XB + 1.5, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret
         if q[0] == "bed_sheet":
             holes.drill(q[1], holes.bed(sys.modules[__name__]), M.Y_FACE - S.t, M.Y_FACE)
         if q[0] == "headstock":
+            head_flanges(q[1])
             SP.cut_headstock(q[1], (M.HS_Z[0] - M.HS_T / 2, M.HS_Z[0] + M.HS_T / 2))
         if q[0].startswith("rib"):
             for x in M.ZR_X:
