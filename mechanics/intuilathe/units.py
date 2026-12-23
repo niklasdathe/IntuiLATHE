@@ -78,8 +78,8 @@ def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=10
 
 
 def _add_finished_turret(m: Model, slide: str, contact, t):
-    """The turret of turret/: disc, seat and housing in series, each with its calculated 6x6 flexibility, and the tool shank
-    in front of the disc as a beam. t: `flex` as `matrices` in turret/stiffness.json, `mass_kg` as printed by turret.model mass."""
+    """The turret of turret/: disc, seat and housing in series, each with its calculated 6x6 flexibility, and the tool, as a
+    flexibility too where `flex` has a "holder", else its shank in front of the disc as a beam. t: `flex` as `matrices` in turret/stiffness.json, `mass_kg` as printed by turret.model mass."""
     x0, y0, z0 = contact
     o = np.array([x0 + t["tip_r"], 0.0, z0])                    # origin of the turret frame: index axis, tool plane
     kg = t["mass_kg"]
@@ -94,7 +94,10 @@ def _add_finished_turret(m: Model, slide: str, contact, t):
         q = t["flex"][part]
         m.joint(a, b, q["F"], o + q["at"], group=f"turret {part}")
     m.node("tip", contact)
-    m.beam("tool", "tip", rect(t["holder"][0], t["holder"][1]), group="tool holder", ref=(0, 1, 0))
+    if "holder" in t["flex"]:
+        m.joint("tip", "tool", t["flex"]["holder"]["F"], o + t["flex"]["holder"]["at"], group="tool holder")
+    else:
+        m.beam("tool", "tip", rect(t["holder"][0], t["holder"][1]), group="tool holder", ref=(0, 1, 0))
     return "tip"
 
 

@@ -73,14 +73,16 @@ def stiffness(x, el, E, nu):
 
 
 def flexibility(x, el, held, loaded, at, E, nu):
-    """6x6: mean motion of the `loaded` nodes about point `at` per unit force and moment there, `held` nodes fixed."""
+    """6x6: mean motion of the `loaded` nodes about point `at` per unit force and moment there. held: nodes that are fixed, or an (n, 3) mask
+    of single directions."""
+    held = np.repeat(held[:, None], 3, 1) if held.ndim == 1 else held
     n = np.flatnonzero(loaded)
     R = np.zeros((3 * len(n), 6))
     for i, p in enumerate(x[n] - at):
         R[3 * i:3 * i + 3] = np.hstack([np.eye(3), [[0, p[2], -p[1]], [-p[2], 0, p[0]], [p[1], -p[0], 0]]])
     W = np.zeros((3 * len(x), 6))
     W[(n[:, None] * 3 + np.arange(3)).ravel()] = R @ np.linalg.inv(R.T @ R)
-    free = np.flatnonzero(~np.repeat(held, 3))
+    free = np.flatnonzero(~held.ravel())
     K = stiffness(x, el, E, nu)[free][:, free]
     u = splu(K, permc_spec="MMD_AT_PLUS_A", options={"SymmetricMode": True}).solve(W[free])
     return W[free].T @ u
@@ -94,27 +96,29 @@ def shift(p):
     return T
 
 
-def turret(h=(9.0, 10.0)):
+def turret(h=(9.0, 10.0, 3.0)):
     from concurrent.futures import ProcessPoolExecutor
 
     from intuilathe.params import load
     from . import calc
     P = load("turret")
     face = P["coupling"]["face_z"]
-    with ProcessPoolExecutor(2) as ex:
-        a, b = ex.submit(disc_flex, h[0]), ex.submit(housing_flex, h[1])
-        (Fd, Fb), Fh = a.result(), b.result()
+    with ProcessPoolExecutor(3) as ex:
+        a, b, c = ex.submit(disc_flex, h[0]), ex.submit(housing_flex, h[1]), ex.submit(holder_flex, h[2])
+        (Fd, Fb), Fh, Ft = a.result(), b.result(), c.result()
     Fc = np.linalg.inv(calc.lock_stiffness())
     tool = np.array([-P["tip_r"], 0, 0.0])
     bar = np.array([-P["disc"]["bore_r"], 0, P["disc"]["z"][0] - 32.0])
     # for the lathe model: flexibility matrices with the points they belong to, turret frame, mm/N and rad/(N mm)
     out = {"matrices": {n: {"at": p.tolist(), "F": [[float(f"{v:.4g}") for v in r] for r in (F + F.T) / 2]} for n, F, p in
-                        (("disc", Fd, SLOT), ("coupling", Fc, np.array([0, 0, face])), ("housing", Fh, SPIGOT))}}
+                        (("holder", Ft, tool), ("disc", Fd, SLOT), ("coupling", Fc, np.array([0, 0, face])), ("housing", Fh, SPIGOT))}}
     for name, tip, F1, p1 in (("outside tool", tool, Fd, SLOT), ("boring bar 32 mm out", bar, Fb, BORE)):
         parts = {}
         for part, F, p in (("disc", F1, p1), ("coupling", Fc, np.array([0, 0, face])), ("housing", Fh, SPIGOT)):
             T = shift(tip - p)
             parts[part] = np.diag(T @ F @ T.T)[:3] * 1e3               # um/N
+        if name == "outside tool":
+            parts["holder"] = np.diag(Ft)[:3] * 1e3
         total = sum(parts.values())
         out[name] = {"k_N_um": [round(1 / c, 0) for c in total], "um_per_kN": {k: [round(1e3 * c, 2) for c in v] for k, v in parts.items()}}
     return out
@@ -153,6 +157,32 @@ def disc_flex(h):
     R = np.array([[math.cos(q), -math.sin(q), 0], [math.sin(q), math.cos(q), 0], [0, 0, 1]])
     Q = np.block([[R, np.zeros((3, 3))], [np.zeros((3, 3)), R]])
     return F1, Q @ F2 @ Q.T
+
+
+RIM = 72.0                                                              # the slot floor backs the shank out to here
+
+
+def holder_flex(h, t=1, rim=RIM):
+    """An outside tool in its slot: wedge face held, shank against the wall and on the floor of the slot, load on the insert's end of the head.
+    The insert itself, and the contact between shank and slot, are taken as stiff."""
+    from intuilathe.scene import OUT
+    from intuilathe.sclib import emit, run_script
+    from intuilathe.params import load
+    from tools import model as tools
+    from . import model
+    P, p = load("turret"), dict(tools.tool_parts(t))["Holder"]
+    S, D = P["slot"], P["disc"]
+    f = OUT / f"fe_holder_{t}.step"
+    run_script(emit(p, p.name), str(f.with_suffix(".json")), outs=[str(f)])
+    x, el = tet_mesh(f, h)
+    A = np.asarray(model.tool_place(t, 0))
+    x = x @ A[:, :3].T + A[:, 3]
+    r, fix = -x[:, 0], np.zeros((len(x), 3), bool)
+    fix[(r < D["flat_r"]) & (abs(x[:, 1] - S["h"]) < .02), 1] = True
+    fix[(r < rim) & (abs(x[:, 2] - S["floor_z"]) < .02), 2] = True
+    fix[(r > S["wedge_r"][0]) & (r < S["wedge_r"][1]) & (abs(x[:, 1]) < .02)] = True
+    tip = np.array([-P["tip_r"], 0, 0.0])
+    return flexibility(x, el, fix, np.linalg.norm(x - tip, axis=1) < 8.0, tip, *STEEL)
 
 
 def housing_flex(h, tag=""):
