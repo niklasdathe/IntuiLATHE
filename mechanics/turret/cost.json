@@ -1,27 +1,27 @@
 {
  "as_drawn": {
   "total_eur": {
-   "1": 2875.5,
-   "10": 813.4,
-   "100": 537.7,
-   "1000": 490.5
+   "1": 2883.0,
+   "10": 816.2,
+   "100": 539.8,
+   "1000": 492.5
   },
   "by_group_100": {
    "disc": 55.9,
    "housing and covers": 76.0,
    "seat: rings, rollers": 33.7,
-   "worm and wheel": 169.4,
-   "shaft, detent, spring, bearings": 41.6,
+   "worm and wheel": 171.7,
+   "shaft, detent, spring, bearings": 41.1,
    "motor, driver, belt": 48.1,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 94.0
+   "programs, purchasing": 94.3
   },
   "by_part_100": {
    "worm_wheel": 124.0,
-   "overhead": 82.0,
+   "overhead": 82.3,
    "turret_disc": 51.0,
    "turret_body": 41.2,
-   "worm": 33.2,
+   "worm": 31.6,
    "groove_ring": 19.9,
    "driver": 17.4,
    "rear_cover": 15.7,
@@ -44,38 +44,40 @@
    "thrust_bearing_axk4060": 3.0,
    "bronze_bush": 3.0,
    "disc_spring": 2.5,
+   "worm_carrier": 2.4,
    "thrust_washers_2x": 2.0,
    "seal_and_grease": 2.0,
    "motor_plate": 1.9,
-   "bearings_626_2x": 1.5,
+   "worm_shaft_parts": 1.5,
+   "bearings_608_2x": 1.0,
    "rollers_3x": 0.9
   },
-  "machining_min": 167,
-  "read_share": 0.35,
+  "machining_min": 168,
+  "read_share": 0.34,
   "total_100_if_minutes_x0.7_x1.5": [
-   489,
-   620
+   490,
+   622
   ]
  },
  "cheaper": {
   "total_eur": {
-   "1": 2537.4,
-   "10": 585.2,
-   "100": 353.2,
-   "1000": 319.6
+   "1": 2544.8,
+   "10": 588.0,
+   "100": 355.3,
+   "1000": 321.6
   },
   "by_group_100": {
    "disc": 55.9,
    "housing and covers": 65.2,
    "seat: rings, rollers": 28.8,
-   "worm and wheel": 33.1,
-   "shaft, detent, spring, bearings": 41.6,
+   "worm and wheel": 35.4,
+   "shaft, detent, spring, bearings": 41.1,
    "motor, driver, belt": 43.8,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 65.9
+   "programs, purchasing": 66.2
   },
   "by_part_100": {
-   "overhead": 53.9,
+   "overhead": 54.2,
    "turret_disc": 51.0,
    "turret_body": 41.6,
    "groove_ring": 19.2,
@@ -98,22 +100,24 @@
    "bearing_61808": 3.7,
    "rear_cover": 3.7,
    "dog": 3.5,
-   "worm": 3.2,
    "thrust_bearing_axk4060": 3.0,
    "bronze_bush": 3.0,
    "disc_spring": 2.5,
+   "worm_carrier": 2.4,
    "thrust_washers_2x": 2.0,
    "seal_and_grease": 2.0,
    "motor_plate": 1.9,
-   "bearings_626_2x": 1.5,
+   "worm": 1.6,
+   "worm_shaft_parts": 1.5,
+   "bearings_608_2x": 1.0,
    "rollers_3x": 0.9,
    "snap_ring_and_spacers": 0.9
   },
-  "machining_min": 140.5,
+  "machining_min": 141.5,
   "read_share": 0.21,
   "total_100_if_minutes_x0.7_x1.5": [
-   309,
-   427
+   311,
+   429
   ]
  },
  "assembly_eur_not_included": 30.0

@@ -22,6 +22,7 @@ from tools import model as toolset
 from . import calc
 
 P = load("turret")
+B = load("turret_parts")                       # exact types and sizes of the bought parts
 D, SL, C, SH, W, BT, HM, CB, OR = (P[k] for k in ("disc", "slot", "coupling", "shaft", "worm", "belt", "holder_max", "cables", "seal"))
 HERE = Path(__file__).parent
 ZX = (0, 0, 1)
@@ -30,15 +31,17 @@ STEEL, ALU, DARK, BRONZE, BLACK, GREEN, CREAM, RED, BLUE = ("#b8bec5", "#d9dde0"
 BOX = 48.0                                     # half width of the housing
 Z_H, Z_R, Z_FOOT = 46.0, 114.0, 130.0          # housing front, rear face of the bored part, end of the mounting rails
 FOOT_BOLTS = [(x, z) for x in (-40.0, 40.0) for z in (60.0, 122.0)]
-WHEEL = {"z": (71.0, 98.0), "od": 64.5, "hub": 40.0}
+WHEEL = {"z": (71.0, 98.0), "od": B["worm_wheel"]["od"], "hub": 40.0}
 Y_W = W["a"]                                   # worm axis above the index axis
 Y_M, Z_M = Y_W + BT["dy"], W["z"] + BT["dz"]   # motor axis
-MOTOR_X = (-12.0, 36.0)
-PULLEY_X = (-36.0, -26.0)
+MOTOR_X = (-22.0, -22.0 + B["motor"]["length"])
+BELT_X = -40.7                                 # middle of the belt
+WORM_X = -17.0                                 # left end of the worm's thread; hub to the right
+WORM_END = 35.0                                # open end of the worm housing
 BORE = 68.0                                    # housing bore around the wheel
-COVER = {"x": (-49.52, 41.0), "y": (48.0, 94.0), "z": (52.0, 143.0), "t": 1.5, "skirt": (14.0, 114.0), "lip": (48.0, 69.0)}      # covers the holes above the front foot bolts, the right one with a lip; the skirt closes the belt pocket
+COVER = {"x": (-49.52, 41.0), "y": (48.0, 94.0), "z": (52.0, 144.0), "t": 1.5, "skirt": (14.0, 114.0), "lip": (48.0, 69.0)}      # covers the holes above the front foot bolts, the right one with a lip; the skirt closes the belt pocket
 WIRE_BOX = {"x": (49.0, 68.5), "y": (22.0, 65.0), "z": (126.0, 160.0)}      # beside the housing, behind its rear face; glands in its +x wall
-DOG_DEG, PIN_R = 24.0, 17.4
+DOG_DEG, PIN_R, DOG_R = 24.0, 17.4, 25.0      # the dog passes inside the lugs of the snap ring
 
 
 def part(name, color, kind="machined", opacity=1.0):
@@ -168,12 +171,17 @@ def shaft():
     s.cyl([0, 0, 100], ZX, 16, SH["end_z"] - 100)
     a, b = DETENT_Z
     for k in range(8):                                     # flutes for the ball plungers, long enough for the lift
-        c = polar(SH["d"] / 2 + 1.2, 45 * k)
-        s.cyl([c[0], c[1], a - 3], ZX, 6, b - a + P["lift"] + 6, op="cut")
+        d = SH["d"] / 2 + 1 - FLUTE_R
+        s.prism(polar(FLUTE_R, 45 * k, a - 3), polar(1, 45 * k), polar(1, 45 * k + 90), [(0, 0), (d, d), (d, -d)], b - a + P["lift"] + 6, op="cut")
     return s
 
 
 DETENT_Z = (56.4, 58.4)
+PLATE_T = 1.5                                  # sheet of the motor plate
+PLATE_SCREWS = ((-16.0, 102.5), (-16.0, 110.0), (20.0, 102.5), (20.0, 110.0))
+PLUNGER_R = SH["d"] / 2 + .2                   # front face of the ball plungers
+BALL_R = PLUNGER_R - B["plunger"]["stroke"] + B["plunger"]["ball"] / 2 + P["detent"]["press"]      # centre of the ball in a flute, pushed back by `press`
+FLUTE_R = BALL_R - B["plunger"]["ball"] / math.sqrt(2)                                             # bottom of the 90 deg flute it lies in
 
 
 def dog():
@@ -181,7 +189,7 @@ def dog():
     d = part("dog", DARK)
     ring(d, 101.2, 107.2, 28, 16)
     a = math.radians(DOG_DEG / 2)
-    pts = [(12 * math.cos(q), 12 * math.sin(q)) for q in (-a, a)] + [(27 * math.cos(q), 27 * math.sin(q)) for q in (a, -a)]
+    pts = [(12 * math.cos(q), 12 * math.sin(q)) for q in (-a, a)] + [(DOG_R * math.cos(q), DOG_R * math.sin(q)) for q in (a, -a)]
     d.prism([0, 0, 101.2], [1, 0, 0], [0, 1, 0], pts, 6)
     m = part("magnet", RED, "bought")
     m.cyl(polar(20, 0, 107.2), ZX, 8, 3)
@@ -194,11 +202,12 @@ def wheel():
     z0, z1 = WHEEL["z"]
     zc = W["z"]
     w.cyl([0, 0, z0], ZX, WHEEL["hub"], z1 - z0)
-    w.cyl([0, 0, zc - 8], ZX, WHEEL["od"], 16)
+    face = B["worm_wheel"]["face"]
+    w.cyl([0, 0, zc - face / 2], ZX, WHEEL["od"], face)
     n, r = W["z2"], WHEEL["od"] / 2
     for k in range(n):                                     # tooth spaces, straight; the real wheel is hobbed
         c = polar(r - 1.2, 360 / n * (k + .5))
-        w.cyl([c[0], c[1], zc - 9], ZX, 2.6, 18, op="cut")
+        w.cyl([c[0], c[1], zc - face / 2 - 1], ZX, 2.6, face + 2, op="cut")
     w.cyl([0, 0, z0 - 1], ZX, SH["thread"]["d"] + 0.05, z1 - z0 + 2, op="cut")
     w.cyl([0, 0, 66.6], ZX, WHEEL["hub"], 5)                    # carries the thrust bearing
     w.cyl([0, 0, 65], ZX, SH["d"] + 1, 5.2, op="cut")
@@ -216,11 +225,14 @@ def bearings():
     z = 61.6
     a.revolve([0, 0, 0], [1, 0, 0], [0, 0, 1], [("line", [(S_["di"] / 2 + 2.6, z + h - 3), (S_["de"] / 2, z), (S_["de"] / 2, z + 3), (S_["di"] / 2 + 2.6, z + h), (S_["di"] / 2 + 2.6, z + h - 3)])], [0, 0, 0], [0, 0, 1])
     out.append(a)
-    t = part("thrust_bearing", DARK, "bought")
-    ring(t, z + h + .02, 70.98, 60, 40.02)
-    out.append(t)
+    T = B["thrust"]
+    z = 71 - T["cage"] - 2 * T["washer"] + .01                                             # the spring sits 0.01 deeper than drawn
+    for name, a_, b_ in (("thrust_washer_1", 0, T["washer"]), ("thrust_bearing", T["washer"], T["washer"] + T["cage"]), ("thrust_washer_2", T["washer"] + T["cage"], T["cage"] + 2 * T["washer"])):
+        ring(t := part(name, DARK if name == "thrust_bearing" else STEEL, "bought"), z + a_ + .005, z + b_ - .015, T["D"], T["d"] + .02)
+        out.append(t)
+    Q = B["bearing"]
     b = part("bearing_61808", DARK, "bought")
-    ring(b, 91, 98, 52, 40.02)
+    ring(b, 91, 91 + Q["B"], Q["D"], Q["d"] + .02)
     out.append(b)
     return out
 
@@ -265,14 +277,20 @@ def housing(opacity=1.0):
     b, zf = BOX, Z_FOOT
     h.box([-b, -b, Z_H], [b, b, Z_R])
     h.box([-b, -b, Z_R - 1], [b, -b + 16, zf])                                         # mounting rails behind
-    h.box([-24, b - 1, 66], [29, Y_W + 19, 98])                                         # worm housing
+    h.box([POCKET_X, b - 1, 64], [WORM_END, Y_W + 19, 98.6])                              # worm housing
+    h.box([26.5, b - 1, 63.5], [WORM_END, Y_W + 19, 101])                                 # its open end, thicker around the groove of the ring
     h.cyl([0, 0, Z_H - 1], ZX, C["ring"]["od"], 9, op="cut")                            # spigot of the grooved ring
     h.cyl([0, 0, Z_H], ZX, SH["d"] + 0.4, 40, op="cut")
     h.cyl([0, 0, 61.6], ZX, BORE, 60, op="cut")
-    h.cyl([0, 0, 98.22], ZX, BORE + SNAP_D + .1, SNAP_D + .06, op="cut")                 # groove of the snap ring
-    h.cyl([-22, Y_W, W["z"]], [1, 0, 0], 30, 41, op="cut")                              # worm
-    h.box([-48.5, 18, 58.8], [-24, 70, 116], op="cut")                                 # belt pulley
-    h.cyl([-31, Y_W, W["z"]], [1, 0, 0], 19.02, 70, op="cut")                           # its bearings 626
+    h.cyl([0, 0, SNAP_Z], ZX, B["ring_housing"]["groove"], B["ring_housing"]["m"], op="cut")
+    q, g, ex, at = B["worm_bearings"], B["ring_worm"], [1, 0, 0], lambda x: [x, Y_W, W["z"]]
+    xb = worm_x()
+    h.cyl(at(WORM_X - B["worm_washers"]["B"]), ex, g["bore"], 60, op="cut")                 # worm; goes in from the open end
+    h.cyl(at(xb["left"]), ex, q["D"] + .02, 60, op="cut")                                 # seat of the left bearing
+    h.cyl(at(POCKET_X - 1), ex, 17, 20, op="cut")
+    h.cyl(at(xb["ring"]), ex, g["groove"], g["m"], op="cut")
+    h.box([-48.5, 25, 57], [POCKET_X, 70, 116], op="cut")                                # belt pulley with its hub
+    h.box([-48.5, 17, 57], [-33.4, 70, 116], op="cut")                                    # the belt around it
     for x, z in FOOT_BOLTS:
         h.cyl([x, -b - 1, z], [0, 1, 0], 9, 2 * b + 20, op="cut")
         h.cyl([x, -b + 14, z], [0, 1, 0], 14, 2 * b, op="cut")
@@ -283,10 +301,24 @@ def housing(opacity=1.0):
     for q in REAR_BOLTS:
         h.hole(polar(*q, Z_R), [0, 0, -1], 4.2, 12)
     h.cyl([44, 20, Z_R - 14], [0, 0, 1], 5, 20, op="cut")
+    for x, z in PLATE_SCREWS:
+        h.hole([x, b, z], [0, -1, 0], 3.0, 8)
+        h.cone([x, b - .4, z], [0, 1, 0], 3.2, 4.2, .45, op="cut")
     return h
 
 
-SNAP_D, REAR_T = 2.5, 1.5                       # wire of the round snap ring for a 68 mm bore; sheet of the rear cover
+POCKET_X = -28.5                               # floor of the belt pocket
+SNAP_Z, REAR_T = 98.2, 1.5                     # groove of the snap ring; sheet of the rear cover
+
+
+def worm_x():
+    """x of the parts on the worm shaft, one against the other from the left bearing on."""
+    a, w, q = B["worm"], B["worm_washers"]["B"], B["worm_bearings"]["B"]
+    hub = WORM_X + a["face"] + a["hub"][1]
+    return {"left": WORM_X - w - q, "washer_1": WORM_X - w, "hub": WORM_X + a["face"], "washer_2": hub, "right": hub + w, "ring": hub + w + q + CARRIER_LIP}
+
+
+CARRIER_LIP = 1.5
 REAR_BOLTS = ((46.0, 45), (46.0, 135), (46.0, 225), (46.0, 315))
 
 
@@ -297,14 +329,14 @@ def fixed_small():
         b.cyl(polar(24, q, C["face_z"] + 1), ZX, 8.5, 5), b.cyl(polar(24, q, C["face_z"] + 5.5), ZX, 4.1, 21)
     out.append(b)
     b = part("bush", BRONZE, "bought")
-    ring(b, 34, 52, C["ring"]["id"] - .02, SH["d"] + .02)
+    ring(b, 33, 33 + B["bush"]["B"], C["ring"]["id"] - .02, SH["d"] + .02)
     out.append(b)
     for k, s in enumerate((-1, 1)):
         d = part(f"ball_plunger_{k + 1}", DARK, "bought")
-        r = SH["d"] / 2
-        d.cyl([s * (r + 1.2), 0, 57.4], [s, 0, 0], 7.9, 20)
-        d.sphere([s * (r + 1.2), 0, 57.4], 2.95)
-        d.cyl([s * (r + 19), 0, 57.4], [s, 0, 0], 4, 5, op="cut")
+        q = B["plunger"]
+        d.cyl([s * PLUNGER_R, 0, 57.4], [s, 0, 0], q["d"] - .1, q["length"])
+        d.sphere([s * BALL_R, 0, 57.4], q["ball"] / 2)
+        d.cyl([s * (PLUNGER_R + q["length"] - 4), 0, 57.4], [s, 0, 0], 4, 5, op="cut")
         out.append(d)
     b = part("foot_bolts", BLACK, "bought")
     for x, z in FOOT_BOLTS:
@@ -317,6 +349,7 @@ def fixed_small():
     c.box([-BOX, y0, za], [BOX, y1, zb])
     c.box([-BOX + t, y0 + t, za - 1], [BOX - t, y1 - t, zb - t], op="cut")
     c.cyl([10, 22, 119.5], [0, 1, 0], 7, 40, op="cut")                                    # wires of the station board go up into the motor cover
+    c.box([-BOX - 1, BOX - 4, za - 1], [-33, BOX + 1, za + 7], op="cut")                    # the belt passes this corner, inside the motor cover
     for q in REAR_BOLTS[:2]:
         c.cyl(polar(*q, Z_R + 5), ZX, 4.5, 20, op="cut")
     for x, z in FOOT_BOLTS:
@@ -330,8 +363,13 @@ def fixed_small():
     ring(n, 91, 98.2, BORE - .05, 52.02)
     n.box([-40, 30.5, 90], [40, 40, 99], op="cut")                                          # clear of the worm
     out.append(n)
-    w = part("snap_ring", DARK, "bought")                                                   # round wire, no lugs: the dog passes inside it
-    ring(w, 98.25, 98.25 + SNAP_D, BORE + SNAP_D, BORE - SNAP_D)
+    q = B["ring_housing"]
+    w = part("snap_ring", DARK, "bought")                                                   # its lugs leave a circle of `clear`; the dog passes inside
+    ring(w, SNAP_Z + .1, SNAP_Z + .1 + q["s"], q["groove"] - .1, q["groove"] - 2 * q["b"])
+    for k in (-1, 1):
+        w.box(*np.sort([[k * 4.0, -q["groove"] / 2 + q["b"] + .5, SNAP_Z + .1], [k * 11.0, -math.sqrt((q["clear"] / 2 + .3) ** 2 - 16), SNAP_Z + .1 + q["s"]]], axis=0).tolist())
+    w.cyl([0, 0, SNAP_Z - 1], ZX, q["clear"] + .1, 5, op="cut")
+    w.box([-4, -40, SNAP_Z - 1], [4, -20, SNAP_Z + 4], op="cut")
     out.append(w)
     p = part("station_board", "#1f6b3a", "bought")
     ring(p, 114.5, 116.1, 56, 24)
@@ -341,45 +379,98 @@ def fixed_small():
     return out
 
 
+def pulley(name, q, y, z, x0, bore):
+    """HTD 3M pulley: toothed rim from x0 on, hub towards +x, flanges at both ends of the rim if the type has them."""
+    ex = (1, 0, 0)
+    g = part(name, ALU, "bought")
+    fl = 1.0 if "flange" in q else 0.0
+    end = x0 - fl + q["length"] - q.get("cut_hub", 0.0)
+    g.cyl([x0, y, z], ex, q["od"], q["rim"])
+    n = q["teeth"]
+    for k in range(n):
+        c = 2 * math.pi * k / n
+        g.cyl([x0 - 1, y + math.cos(c) * q["od"] / 2, z + math.sin(c) * q["od"] / 2], ex, 1.8, q["rim"] + 2, op="cut")
+    g.cyl([x0 + q["rim"] - .01, y, z], ex, q["hub"], end - x0 - q["rim"] + .01)
+    if fl:
+        g.cyl([x0 - fl, y, z], ex, q["flange"], fl), g.cyl([x0 + q["rim"], y, z], ex, q["flange"], fl)
+    g.cyl([x0 - 3, y, z], ex, bore + .02, 40, op="cut")
+    return g
+
+
 def worm_and_motor():
     ex = (1, 0, 0)
     zc = W["z"]
     out = []
-    w = part("worm", STEEL)
-    w.cyl([-18, Y_W, zc], ex, W["d1"] + 3, 36)
-    w.cyl([-40, Y_W, zc], ex, 6, 65)
+    at = lambda x: [x, Y_W, zc]
+    X, A, q = worm_x(), B["worm"], B["worm_bearings"]
+    w = part("worm", STEEL, "bought")
+    w.cyl(at(WORM_X), ex, A["od"], A["face"]), w.cyl(at(X["hub"] - .01), ex, A["hub"][0], A["hub"][1])
+    w.cyl(at(WORM_X - 1), ex, A["bore"] + .02, 60, op="cut")
+    w.cyl([X["hub"] + 5, Y_W - 15, zc], [0, 1, 0], 3, 30, op="cut")
     out.append(w)
-    for k, x in enumerate((-22.0, 19.0)):
+    w = part("worm_shaft", STEEL)                                                         # ground bar 8 h6, cut to length, one cross hole
+    w.cyl(at(BELT_X - 6.5), ex, A["bore"], X["right"] + q["B"] - BELT_X + 6.5)
+    w.cyl([X["hub"] + 5, Y_W - 15, zc], [0, 1, 0], 3, 30, op="cut")
+    out.append(w)
+    w = part("worm_pin", DARK, "bought")                                                  # 3 x 20
+    w.cyl([X["hub"] + 5, Y_W - 9.7, zc], [0, 1, 0], 2.98, 19.4)
+    out.append(w)
+    for k, x in enumerate((X["left"], X["right"])):
         b = part(f"worm_bearing_{k + 1}", DARK, "bought")
-        b.cyl([x, Y_W, zc], ex, 19, 6 if k else 4), b.cyl([x - 1, Y_W, zc], ex, 6.02, 8, op="cut")
+        b.cyl(at(x), ex, q["D"], q["B"]), b.cyl(at(x - 1), ex, q["d"] + .02, 12, op="cut")
         out.append(b)
-    a, b_ = PULLEY_X
-    dia = lambda z: BT["pitch"] * z / math.pi - 0.76                                      # outside of an HTD 3M pulley
-    for name, z, y, x, bore, col in (("pulley_worm", BT["z2"], Y_W, zc, 6.02, ALU), ("pulley_motor", BT["z1"], Y_M, Z_M, 5.02, STEEL)):
-        g = part(name, col)
-        g.cyl([a, y, x], ex, dia(z), b_ - a)
-        for k in range(z):
-            q = 2 * math.pi * k / z
-            g.cyl([a - 1, y + math.cos(q) * dia(z) / 2, x + math.sin(q) * dia(z) / 2], ex, 1.8, b_ - a + 2, op="cut")
-        g.cyl([a - 1, y, x], ex, bore, 20, op="cut")
-        out.append(g)
-    b = part("timing_belt", BLACK, "bought")
-    r1, r2 = dia(BT["z1"]) / 2 + .02, dia(BT["z2"]) / 2 + .02
-    A, B = np.array([Y_M, Z_M]), np.array([Y_W, zc])
-    loop = lambda o: belt_loop(A, r1 + o, B, r2 + o)
-    b.prism([a + .5, 0, 0], [0, 1, 0], [0, 0, 1], loop(1.7), BT["b"])
-    b.prism([a - .5, 0, 0], [0, 1, 0], [0, 0, 1], loop(0.0), BT["b"] + 2, op="cut")
+        v = B["worm_washers"]
+        b = part(f"worm_washer_{k + 1}", STEEL, "bought")
+        b.cyl(at(X[f"washer_{k + 1}"]), ex, v["D"], v["B"]), b.cyl(at(x - 20), ex, v["d"] + .02, 40, op="cut")
+        out.append(b)
+    g = B["ring_worm"]
+    b = part("worm_carrier", ALU)                                                         # holds the right bearing; the worm goes in through its hole
+    b.cyl(at(X["right"] + .5), ex, g["bore"] - .02, q["B"] + CARRIER_LIP - .5)
+    b.cyl(at(X["right"] - 1), ex, q["D"] + .02, q["B"] + 1, op="cut"), b.cyl(at(X["right"]), ex, 17, 20, op="cut")
     out.append(b)
-    m = part("turret_motor", BLACK, "bought")
+    b = part("worm_ring", DARK, "bought")
+    b.cyl(at(X["ring"] + .05), ex, g["groove"] - .1, g["s"]), b.cyl(at(X["ring"] - 1), ex, 24.5, 5, op="cut")
+    out.append(b)
+    big, small = B["pulley_worm"], B["pulley_motor"]
+    a = BELT_X - BT["b"] / 2
+    out.append(pulley("pulley_worm", big, Y_W, zc, BELT_X - big["rim"] / 2, A["bore"]))
+    out.append(pulley("pulley_motor", small, Y_M, Z_M, BELT_X - small["rim"] / 2, B["motor"]["shaft"][0]))
+    dia = lambda z: BT["pitch"] * z / math.pi - 0.76                                      # outside of an HTD 3M pulley
+    b = part("timing_belt", BLACK, "bought")
+    r1, r2 = dia(BT["z1"]) / 2 + .04, dia(BT["z2"]) / 2 + .04
+    m_, w_ = np.array([Y_M, Z_M]), np.array([Y_W, zc])
+    loop = lambda o: belt_loop(m_, r1 + o, w_, r2 + o)
+    b.prism([a, 0, 0], [0, 1, 0], [0, 0, 1], loop(1.7), BT["b"])
+    b.prism([a - 1, 0, 0], [0, 1, 0], [0, 0, 1], loop(0.0), BT["b"] + 2, op="cut")
+    out.append(b)
+    q = B["motor"]
     x0, x1 = MOTOR_X
-    m.box([x0, Y_M - 21, Z_M - 21], [x1, Y_M + 21, Z_M + 21])
-    m.cyl([x0 - 2, Y_M, Z_M], ex, 22, 3), m.cyl([x0 - 24, Y_M, Z_M], ex, 5, 25)
+    r_, h_ = q["frame"] / 2, q["holes"] / 2
+    m = part("turret_motor", BLACK, "bought")
+    m.box([x0, Y_M - r_, Z_M - r_], [x1, Y_M + r_, Z_M + r_])
+    m.cyl([x0 - q["pilot"][1], Y_M, Z_M], ex, q["pilot"][0], q["pilot"][1] + 1), m.cyl([x0 - q["shaft"][1], Y_M, Z_M], ex, q["shaft"][0], q["shaft"][1] + 1)
+    m.box([x0 - q["shaft"][1] - 1, Y_M + q["flat"][0] - q["shaft"][0] / 2, Z_M - 4], [x0 - q["shaft"][1] + q["flat"][1], Y_M + 5, Z_M + 4], op="cut")
+    holes = [(Y_M + i * h_, Z_M + k * h_) for i in (-1, 1) for k in (-1, 1)]
+    for y, z in holes:
+        m.cyl([x0 - 1, y, z], ex, 3.02, 5.5, op="cut")
     out.append(m)
-    q = part("motor_plate", STEEL)                          # folded 3 mm sheet, slotted to tension the belt
-    q.box([x0 - 3.05, BOX + 1.85, Z_M - 21], [x0 - .05, Y_M + 21, Z_M + 21])
-    q.box([x0 - 3.05, BOX + .02, Z_M - 21], [x1, BOX + 1.9, Z_R - 1])
-    q.cyl([x0 - 5, Y_M, Z_M], ex, 22.4, 10, op="cut")
-    out.append(q)
+    t = PLATE_T                                                                           # folded sheet; its slots along z tension the belt
+    c = part("motor_plate", STEEL, "sheet")
+    c.box([x0 - .02 - t, BOX + .02, Z_M - r_], [x0 - .02, Y_M + r_, Z_M + r_])
+    c.box([x0 - .02 - t, BOX + .02, Z_M - r_], [x1, BOX + .02 + t, Z_R - 1])
+    c.box([x0 - 3, BOX - 1, Z_R - 1], [x0 + 1, BOX + 2, Z_M + 30], op="cut")                 # over the floor of the cover
+    for s in (-1, 0, 1):
+        c.cyl([x0 - 5, Y_M, Z_M + s], ex, 22.4, 10, op="cut")
+        for y, z in holes:
+            c.cyl([x0 - 5, y, z + s], ex, 3.4, 10, op="cut")
+    b = part("motor_screws", BLACK, "bought")                                              # 4 x M3 x 5
+    for y, z in holes:
+        b.cyl([x0 - .04 - t - 3, y, z], ex, 5.5, 3), b.cyl([x0 - .05 - t, y, z], ex, 2.98, 5)
+    d = part("plate_screws", BLACK, "bought")                                              # 4 x M3 x 8 countersunk, under the motor
+    for x, z in PLATE_SCREWS:
+        c.cone([x, BOX - .4, z], [0, 1, 0], 3.2, 7.1, 1.95, op="cut")
+        d.cyl([x, BOX - 6.6, z], [0, 1, 0], 2.9, 6.5), d.cone([x, BOX - .2, z], [0, 1, 0], 2.9, 6.0, 1.6)
+    out += [c, b, d]
     return out
 
 
@@ -513,7 +604,7 @@ def scene(phase="locked", steps=1, opacity=1.0, at=(0, 0, 0), x_tip=CB["tip_x"][
     return ([(p.name, p, T, "turning") for p in turning] + [(n, p, compose(T, A), "turning") for n, p, A in standard_tools()] + [(p.name, p, Wm, "wheel") for p in wheels] + [(p.name, p, o, "fixed") for p in fixed])
 
 
-WHOLE = ("shaft", "worm", "turret_motor", "pulley", "timing", "roller_1", "ball_", "cable", "tool", "insert", "wedge", "set_", "foot_", "dog", "magnet", "sleeve")
+WHOLE = ("shaft", "worm", "motor_", "plate_", "turret_motor", "pulley", "timing", "roller_1", "ball_", "cable", "tool", "insert", "wedge", "set_", "foot_", "dog", "magnet", "sleeve")
 
 
 def cut_open(parts):
@@ -522,7 +613,7 @@ def cut_open(parts):
     for n, p, M, g in parts:
         if n.startswith(("tool_1", "tool_2", "set_screw_2", "wedge_1", "wedge_screw_1", "turret_cover", "roller_2", "roller_3", "cover_spacer")):
             continue
-        if not n.startswith(WHOLE):
+        if n == "worm_wheel" or not n.startswith(WHOLE):
             R = np.asarray(M)[:, :3].T
             p.prism([0, 0, -20], list(R @ [1, 0, 0]), list(R @ [0, 1, 0]), [(-120, -120), (-.01, -120), (-.01, 120), (-120, 120)], 300, op="cut")
         out.append((n, p, M, g))
@@ -541,7 +632,7 @@ def apart(parts):
         if n.startswith(("cable", "turret_cover")):
             continue
         dz = next((d for k, d in APART if n.startswith(k)), 75)
-        dy = 95 if n.startswith(("worm_b", "pulley", "timing", "turret_motor", "motor_plate")) or n == "worm" else 0
+        dy = 95 if n == "worm" or n.startswith(("worm_bearing", "worm_washer", "worm_shaft", "worm_pin", "worm_carrier", "worm_ring", "pulley", "timing", "turret_motor", "motor_", "plate_")) else 0
         out.append((n, p, compose(mat(None, (0, dy, dz)), M), g))
     return out
 
@@ -549,6 +640,7 @@ def apart(parts):
 CAMS = {"front": dict(target=[40, 0, 0], yaw=0.75, pitch=0.3, distance=330, fov=0),
         "back": dict(target=[80, 0, 0], yaw=-0.9, pitch=0.3, distance=380, fov=0),
         "cut": dict(target=[52, 0, 12], yaw=0.3, pitch=0.2, distance=290, fov=0),
+        "drive": dict(target=[82, 0, 42], yaw=-1.5708, pitch=0.0, distance=105, fov=0),
         "apart": dict(target=[60, 0, 30], yaw=0.5, pitch=0.35, distance=800, fov=0)}
 
 
@@ -560,6 +652,19 @@ def picture(name, parts, cam, slant=45.0, w=1600, h=1100, folder=HERE):
     return snapshot(str(f), str(folder / f"{name}.png"), w, h, camera=CAMS[cam] if isinstance(cam, str) else cam)
 
 
+def drive_cut():
+    """The worm shaft cut open along its axis, seen from behind: everything with z above the axis taken away."""
+    out = []
+    for n, p, M, g in scene():
+        if n.startswith(("cable", "tool", "insert", "sleeve", "wedge", "set_", "foot_", "disc", "shaft", "dog", "magnet", "turret_motor", "motor_", "plate_", "pulley_motor", "station", "rear", "cover_s", "snap", "bearing", "ball")):
+            continue
+        if not n.startswith(("turret_disc", "roller", "ring_bolts", "groove", "o_ring", "bush", "thrust", "worm_shaft", "worm_pin")):
+            R = np.asarray(M)[:, :3].T
+            p.prism(list(R @ [0, 0, W["z"]]), list(R @ [1, 0, 0]), list(R @ [0, 1, 0]), [(-150, -150), (150, -150), (150, 150), (-150, 150)], 100, op="cut")
+        out.append((n, p, M, g))
+    return out
+
+
 INSIDE = ("turret_body", "turret_cover", "rear_cover", "cover_spacer", "cable", "foot_")
 
 
@@ -567,6 +672,7 @@ def pictures(only=()):
     jobs = {"turret": lambda: picture("turret", scene(), "front"), "turret_back": lambda: picture("turret_back", scene(), "back"),
             "inside": lambda: picture("inside", [q for q in scene() if not q[0].startswith(INSIDE)], "front"),
             "section": lambda: picture("section", cut_open(scene()), "cut", 0.0), "section_lifted": lambda: picture("section_lifted", cut_open(scene("lifted")), "cut", 0.0),
+            "drive": lambda: picture("drive", drive_cut(), "drive", 0.0),
             "apart": lambda: picture("apart", apart(scene()), "apart", 0.0, 2200, 1000)}
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda k: jobs[k](), only or jobs))
@@ -591,7 +697,7 @@ def masses():
     vol = {n: s.volume() for n, s in meshes(parts).items()}
     out = {"disc side": 0.0, "body side": 0.0, "tools": 0.0}
     for n, _, _, g in parts:
-        rho = 2.70 if n in ("turret_body", "pulley_worm", "pulley_motor") or n.startswith("cover_spacer") else 8.8 if n in ("worm_wheel", "bush") else \
+        rho = 2.70 if n in ("turret_body", "pulley_worm", "pulley_motor", "worm_carrier") or n.startswith("cover_spacer") else 8.8 if n in ("worm_wheel", "bush") else \
             1.5 if n.startswith(("cable", "timing", "station_board")) else 7.85
         kg = P["motor"]["mass"] if n == "turret_motor" else vol[n] * rho * 1e-6
         out["tools" if n.startswith("tool_") else "disc side" if g == "turning" else "body side"] += kg

@@ -6,15 +6,16 @@ usd: 1.0                  # EUR per USD landed, as in cost_options.yaml: exchang
 gbp: 1.15                 # EUR per GBP, assumed
 bought:                   # the same in both builds
   motor: {eur: 9.62, tag: "read: StepperOnline 17HS19-2004S1, USD 9.62"}
-  timing_belt: {eur: 5.67, tag: "read: EUR 6.75 with VAT for one, HTD 3M closed belt 10 mm wide, 189 mm in the size list", src: "https://www.ebay.com/itm/386383137767"}
-  pulleys: {eur: 15.46, tag: "read: USD 7.73 each for one, HTD 3M 10 mm, 15 and 45 teeth in the list, one price for all", src: "https://www.ebay.com/itm/227139262400"}
+  timing_belt: {eur: 5.67, tag: "read: EUR 6.75 with VAT for one, HTD 3M closed belt 10 mm wide, one price for the whole size list; ours is 195 mm long and 9 wide", src: "https://www.ebay.com/itm/386383137767"}
+  pulleys: {eur: 15.46, tag: "read: USD 7.73 each for one, HTD 3M 10 mm, one price for all sizes; 15 and 48 teeth assumed the same", src: "https://www.ebay.com/itm/227139262400"}
   bearing_61808: {eur: 3.74, tag: "read: 2 pieces EUR 7.48 without VAT", src: "https://www.ebay.de/itm/374303527909"}
   thrust_bearing_axk4060: {eur: 3.02, tag: "read: GBP 2.63 without VAT, cage only", src: "https://www.simplybearings.co.uk/products/axk4060-eu"}
   thrust_washers_2x: {eur: 2.0, tag: assumed}
-  bearings_626_2x: {eur: 1.5, tag: assumed}
+  bearings_608_2x: {eur: 1.0, tag: assumed}
+  worm_shaft_parts: {eur: 1.5, tag: "assumed: 78 mm of ground bar 8 h6, 2 washers 8 x 12 x 1, pin 3 x 20, ring DIN 472 30 x 1.2"}
   disc_spring: {eur: 2.5, tag: "assumed, DIN 2093 63 x 31 x 3.5"}
   rollers_3x: {eur: 0.9, tag: "assumed, DIN 6325 8 m6 x 10"}
-  ball_plungers_2x: {eur: 7.2, tag: "read: EUR 4.28 with VAT for one, M8", src: "https://www.ebay.de/itm/274313720329"}
+  ball_plungers_2x: {eur: 7.2, tag: "read: EUR 4.28 with VAT for one, M8; GN 615-M8-KS assumed the same", src: "https://www.ebay.de/itm/274313720329"}
   bronze_bush: {eur: 3.0, tag: assumed}
   station_board: {eur: 6.0, tag: "assumed: board, 8 Hall sensors, plug, magnet"}
   cables_and_glands: {eur: 7.0, tag: "assumed: 2 x 1.5 m chainflex CF9, 2 glands M12"}
@@ -28,7 +29,7 @@ builds:
   cheaper:
     driver: {eur: 13.02, tag: "read: DM542TE, GBP 11.32 in quantity, 24 to 50 V, 1.0 to 4.2 A", src: "https://www.stepperonline.co.uk/stepper-motor-driver"}
     worm_and_wheel: {eur: 17.65, tag: "read: USD 17.65, module 1.5 set, one price for 20 to 60 teeth, C45, listing ended; strength and centre distance not stated, so a trial part is needed", src: "https://www.ebay.de/itm/296450883487"}
-    snap_ring_and_spacers: {eur: 0.9, tag: "assumed: round wire snap ring for 68 mm bore, 2 spacers"}
+    snap_ring_and_spacers: {eur: 0.9, tag: "assumed: ring DIN 472 68 x 2.5, 2 spacers"}
 # minutes on the machine for one part, handling included, and for setting up a batch; all assumed, no quote yet
 work:                     # part: [[what, process, setup_min, run_min], ...]
   both:
@@ -38,7 +39,8 @@ work:                     # part: [[what, process, setup_min, run_min], ...]
     wedges: [[4 wedges from drawn bar, mill_small, 30, 6]]
     turret_body: [["front: spigot, bores, threads", mill_small, 40, 12], ["back, rails", mill_small, 25, 5], ["foot, bolt holes", mill_small, 25, 5], ["sides: worm, belt pocket, ball plungers", mill_small, 40, 10]]
     wheel_hub: [["bronze hub with thread Tr24 x 5, pressed into the wheel", mill_small, 35, 8]]
-    worm: [[turn the journals to 6 mm, mill_small, 25, 4]]
+    worm: [["cross hole through hub and shaft", mill_small, 10, 2]]
+    worm_carrier: [["turn, from bar", mill_small, 20, 3]]
   as_drawn:
     roller_ring: [["turn both sides, from bar", mill_small, 30, 7], ["3 roller seats, 6 countersinks", mill_small, 30, 7]]
     groove_ring: [["turn both sides, from bar", mill_small, 35, 9], ["24 V grooves, 4 screw holes, groove of the O-ring", mill_small, 30, 11]]
