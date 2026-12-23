@@ -204,17 +204,26 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3435 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3425 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+
+## Why X keeps its belt
+
+![X motor beside the screw and in line with it](x_motor_in_line.png)
+
+In line with the screw, the motor would stick 58 mm through the roof and 35 mm out of the back (calculated from the model), at every slide position, and stand in the way of the cable chain. The housing would need about 41 mm more depth and 63 mm more
+height and no longer fit a pallet of 800 x 600 mm. A coupling would save about EUR 7 (assumed prices).
 
 ## Flat patterns for quotes
 
 ![Flat patterns](flat/flat.png)
 
-`python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
-of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL. The small
-sheets that guide coolant and the 24.5 mm deep left cover are not in it.
+`python3 -m design.flat` writes a DXF file per sheet part to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL.
 
 ![Covers, tub, motor box and trays](flat/covers.png)
+![Coolant guides, covers of the drives, left cover](flat/guides.png)
+
+The left cover is a face with a rim rolled around it, both welded. Screws of the headstock, the X nut and the covers are not in the files yet.
 
 What unfolding the parts showed:
 

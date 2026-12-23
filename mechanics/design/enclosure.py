@@ -192,18 +192,27 @@ def tub():
 HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
 
 
+def collar():
+    """Outside of the ring around the spindle and, below it, around belt and front of the encoder."""
+    room = Point(0, 0).buffer(57.0, 24).union(box(-51.8, SP.G["encoder_at"]["plate_y"][0] - 13.8, 51.8, 0))
+    return list(room.exterior.coords)[:-1]
+
+
+def collar_roof():
+    """Section of the sheet that roofs the pit behind the headstock: from its side wall tangent to the ring."""
+    x = M.HS_X + M.HS_TS / 2
+    return [(55.3, 13.7), (x, -60.0), (x, M.Y_FACE), (x - T, M.Y_FACE), (x - T, -60.4), (53.7, 13.7)]
+
+
 def drive():
     """Left end, dry and only 28 mm deep: belt of the spindle, bar tube. The motor sits in its box in the bed, the electronics in the bays at the back."""
     z0 = Z[0] - TW
     zh = M.HS_Z[0] - M.HS_T / 2 - 0.2
     # Dry room between side wall and headstock: around the spindle, and below it around belt and front of the encoder
-    e, t = SP.G["encoder_at"], 1.8
-    room = Point(0, 0).buffer(57.0, 24).union(box(-51.8, e["plate_y"][0] - 13.8, 51.8, 0))
     P = M.Part("spindle_collar", kind="machined", color=INNER)
-    P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], list(room.exterior.coords)[:-1], zh - Z[0])
-    x = M.HS_X + M.HS_TS / 2                                         # and roofs the pit behind the headstock: from its side wall tangent to the ring
-    P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], [(55.3, 13.7), (x, -60.0), (x, M.Y_FACE), (x - T, M.Y_FACE), (x - T, -60.4), (53.7, 13.7)], zh - Z[0])
-    P.prism([0, 0, Z[0] - 1], [1, 0, 0], [0, 1, 0], list(room.buffer(-t).exterior.coords)[:-1], 60, op="cut")
+    P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], collar(), zh - Z[0])
+    P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], collar_roof(), zh - Z[0])
+    P.prism([0, 0, Z[0] - 1], [1, 0, 0], [0, 1, 0], list(Polygon(collar()).buffer(-T).exterior.coords)[:-1], 60, op="cut")
     out = [("spindle_collar", P, None, "enclosure")]
     h, u, _ = CONDUIT
     return out + SP.tail() + SP.motor(z0 + concept.FLANGE_IN) + SP.encoder((z0, Z[0]), xy(h, u))
@@ -319,6 +328,12 @@ def _end_plate(z):
     return body("end_cover", GREEN, [(profile(), (z, z + CAP_R))], [(quad((HF - 1, HF + TOE), (BOT - 1, 29.0)), (z - 1, z + CAP_R + 1))])
 
 
+
+GUTTER = {"z": (-158.0, Z[1]), "x": (251.0, 260.0), "up": 22.0, "foot": 10.0, "plug_d": 30.0}      # upstand that leans downhill to the left, foot uphill, cut out around the sand plugs
+RAMP_UP = (0.5, 27.0)                         # height of the ramp over the bed at its two ends
+DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reach and drop of the lip
+
+
 def scene(pose, open_deg=0.0, hide=(), folded=False):
     from . import display
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
@@ -351,24 +366,33 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P.cyl([*xy(ho, uo), Z[0] - TW - 1], [0, 0, 1], dc - 4, Z[1] - Z[0] + 2 * TW + 2, op="cut")
     strip.append(("conduit", P, None, "enclosure"))
     P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 9 mm downhill to the left
-    P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(-158, 251), (Z[1], 260), (Z[1], 261.5), (-158, 252.5)], 22)
+    (ga, gb), (g0, g1) = GUTTER["z"], GUTTER["x"]
+    P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(ga, g0), (gb, g1), (gb, g1 + T), (ga, g0 + T)], GUTTER["up"])
+    P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(ga, g0), (gb, g1), (gb, g1 + GUTTER["foot"]), (ga, g0 + GUTTER["foot"])], T)      # foot, glued to the bed
+    for z in SAND_Z:
+        P.cyl([SAND_X, M.Y_FACE - 1, z], [0, 1, 0], GUTTER["plug_d"], T + 1.5, op="cut")
     strip.append(("gutter", P, None, "cover"))
     # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
     P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 92.0          # just behind the motor
     x0, front = concept.Z_GUARD["x"][1] + 2.5, concept.Z_NEAR + 1.0
-    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (front, M.Y_FACE), (front, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
+    rise, y0, y1 = (RAMP_UP[1] - RAMP_UP[0]) / (front - out), M.Y_FACE + RAMP_UP[0], M.Y_FACE + RAMP_UP[1]
+    drop = T * math.hypot(1, rise)                                # one sheet: top, leg at the bearing, leg along the motor
+    P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (front, M.Y_FACE), (front, y1), (out, y0)], 250 - x0)
+    P.prism([251, 0, 0], [0, 0, 1], [0, 1, 0], [(out - 1, M.Y_FACE - 5), (front - T, M.Y_FACE - 5), (front - T, y1 - T * rise - drop), (out - 1, y0 - rise - drop)], 251 - x0 - T, op="cut")
     P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     strip.append(("ramp", P, None, "cover"))
     P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
     (xa, xb), (za, zb), up = (HS, concept.Z_GUARD["x"][0] - 1), (Z[0], M.HS_Z[1]), 20.0
-    P.prism([0, M.Y_FACE + 0.02, 0], [0, 0, 1], [1, 0, 0], [(za, xa), (zb, xa), (za, xb)], up)
+    P.prism([0, M.Y_FACE + 0.02, 0], [0, 0, 1], [1, 0, 0], [(za, xa), (zb, xa), (za, xb)], up)      # flat sheet, sealed along its three edges
     e, d = np.array([0, up, za - zb]), np.array([xb - xa, 0, za - zb])                      # two edges of the sheet from its front end
     e, d = e / np.linalg.norm(e), d / np.linalg.norm(d)
     n = np.cross(e, d) if np.cross(e, d)[1] > 0 else np.cross(d, e)
+    n = n / np.linalg.norm(n)
     d = np.cross(n, e)
     P.prism([xa, M.Y_FACE + 0.02, zb], [*e], [*d], [(-300, -300), (300, -300), (300, 300), (-300, 300)], 60, op="cut")
+    P.prism([*(np.array([xa, M.Y_FACE + 0.02, zb]) - n * (T + 60))], [*e], [*d], [(-300, -300), (300, -300), (300, 300), (-300, 300)], 60, op="cut")
     strip.append(("motor_chute", P, None, "cover"))
-    strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB), (330.0, TOP - R - 6)), Z)]))
+    strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB - 1.3 + T), (330.0, TOP - R - 6)), Z)]))
     strip.append(body("hinge_rail", GREEN, [(rounded(quad((HB - R - 13, HB), (TOP - R - 6, TOP)), [0, 0, R, 0]), Z)],
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
     strip.append(body("cable_chain", "#1b1e21", [(quad(CHAIN["h"], CHAIN["u"]), (30.0, Z[1] - 4))], group="motors"))
@@ -382,7 +406,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     for i, (zw, s) in enumerate(((Z[0], 1), (Z[1], -1))):
         P = M.Part(f"drip{i}", kind="machined", color=METAL)
         top, h0, h1 = DRAWER_U[1] + 2, TUB["h"][0] + T + 1.0, hb - 0.2          # the tip clears the end walls of the drawer (u 98)
-        pts = [(zw, top), (zw + s * 9, top - 9), (zw + s * 9, top - 11), (zw, top - 2)]
+        q, c = T / math.sqrt(2), T * math.tan(math.radians(22.5))                  # leg on the wall, then a bend of 45 degrees
+        pts = [(zw, top), (zw + s * DRIP[1], top - DRIP[1]), (zw + s * (DRIP[1] + q), top - DRIP[1] + q), (zw + s * T, top + c), (zw + s * T, top + DRIP[0]), (zw, top + DRIP[0])]
         P.prism([*xy(h1, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], pts, h1 - h0)      # extruded towards the front
         strip.append((P.name, P, None, "cover"))
     feet = []
@@ -433,15 +458,15 @@ def cost():
     c.laser("chip drawer", "S235_sheet", T, (L + .1) * 0.33, 12.0, 90)
     c.bends("chip drawer", 6)
     c.laser("end covers, bay doors", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
-    c.bends("end covers", 6)
-    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", T, 0.31, 10.5, 46, parts=8)
-    c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
+    c.bends("end covers", 12)
+    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
+    c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", 11)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
     c.bends("bracket of the X motor", 1)
     c.laser("plate of the Z motor", "S355_plate", 15, 0.0055, 0.5, 5)
     c.op("plate of the Z motor", "drill 6 holes, tap 4, minutes assumed", "saw_drill", 5, 3.0)
-    c.laser("guard and chute of the Z drive", "S235_sheet", T, 0.026, 1.0, 5, parts=2)
-    c.bends("guard and chute of the Z drive", 5)
+    c.laser("guard of the Z drive", "S235_sheet", T, 0.018, 0.7, 2)
+    c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),

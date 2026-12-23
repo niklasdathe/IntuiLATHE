@@ -46,7 +46,7 @@ bought_eur:  # excl. VAT, common to all concepts
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 151, tag: "part by part in tailstock/cost.py: 181 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
   spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
-  scanner: {eur: 312, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; IntuiSCAN PR 174, EUR 168 of it assumed; was 326, 363, first 445"}
+  scanner: {eur: 301, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; IntuiSCAN PR 180, EUR 158 of it assumed; a cable rated for cable chains may add 55 to 80 (IntuiSCAN 178); was 312, 326, 363, first 445"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}

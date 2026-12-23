@@ -68,7 +68,7 @@
   "headstock": 0.00125,
   "turret disc": 0.00124,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 2.272,
