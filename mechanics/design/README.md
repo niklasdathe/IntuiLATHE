@@ -126,7 +126,7 @@ Bearings and chuck are outlines. Not designed yet: how the chuck bolts to the sh
 ![Where it drains](flow.png)
 
 Everything that falls inside runs into the chip drawer, drips through its slots into the settling tank, over a weir through a filter to the pump. At
-5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal). 50 to 120 ml stay behind covers; most of the purple
+5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal). 80 to 160 ml stay behind covers; most of the purple
 wedge on the left picture is under the apron, where a ramp leads the water past the headstock (right picture).
 
 ## Sand

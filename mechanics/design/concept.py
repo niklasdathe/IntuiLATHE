@@ -417,7 +417,7 @@ CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
     "R12": {"ok": False, "value": f"beam 125 mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}; the end of a 200 mm shaft stands at 284", "evidence": "sketch"},
-    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 20 to 100 ml stay behind the covers; splash not checked", "evidence": "open"},
+    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},
