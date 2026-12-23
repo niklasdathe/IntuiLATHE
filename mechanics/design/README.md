@@ -171,6 +171,21 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 `python3 -m design.machine_cost`: about EUR 3418 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
+## Flat patterns for quotes
+
+![Flat patterns](flat/flat.png)
+
+`python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, rail holes are drilled after milling. Lid, tub,
+motor boxes and bays are not in it yet.
+
+What unfolding the parts showed:
+
+- The sand openings ran 4 mm into the bend at the back. They are now 24 mm wide instead of 36 and stand 10 mm clear of it.
+- The side walls are larger than the bed, so they can not have flanges. Eight loose angles hold them.
+- The cross plate at z 274 has no room for its flange beside the bays (12 mm between them), so 200 mm of its joint to the back wall are missing. The stiffness model still counts it.
+- The opening for the spindle motor in the cross plate at z -138 reaches the fold of its front flange.
+
 ## Look
 
 An homage to German machine tools of the 1950s to 1970s: reseda green (RAL 6011, the machine paint of DIN 1844 according to a secondary source, unverified), cream inside,

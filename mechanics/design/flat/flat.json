@@ -1,0 +1,215 @@
+[
+ {
+  "name": "bed",
+  "thickness_mm": 5,
+  "pieces": 1,
+  "blank_mm": [
+   900.8,
+   756.0
+  ],
+  "kg": 23.68,
+  "cut_m": 5.34,
+  "openings": 8,
+  "bends_deg": [
+   45,
+   135
+  ]
+ },
+ {
+  "name": "cross_plate_z-138",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   472.5,
+   289.6
+  ],
+  "kg": 1.49,
+  "cut_m": 2.24,
+  "openings": 3,
+  "bends_deg": [
+   90,
+   90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "cross_plate_z-20",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   472.5,
+   289.6
+  ],
+  "kg": 1.91,
+  "cut_m": 1.63,
+  "openings": 3,
+  "bends_deg": [
+   90,
+   90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "cross_plate_z109",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   472.5,
+   289.6
+  ],
+  "kg": 1.85,
+  "cut_m": 1.7,
+  "openings": 3,
+  "bends_deg": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "cross_plate_z274",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   472.5,
+   289.6
+  ],
+  "kg": 1.78,
+  "cut_m": 1.73,
+  "openings": 3,
+  "bends_deg": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "cross_plate_z530",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   472.5,
+   289.6
+  ],
+  "kg": 1.66,
+  "cut_m": 2.02,
+  "openings": 4,
+  "bends_deg": [
+   90,
+   90,
+   90,
+   90,
+   90
+  ]
+ },
+ {
+  "name": "floor",
+  "thickness_mm": 2,
+  "pieces": 1,
+  "blank_mm": [
+   311.2,
+   756.0
+  ],
+  "kg": 3.6,
+  "cut_m": 2.37,
+  "openings": 0,
+  "bends_deg": [
+   90,
+   90
+  ]
+ },
+ {
+  "name": "wall_left",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   703.8,
+   537.0
+  ],
+  "kg": 4.48,
+  "cut_m": 3.26,
+  "openings": 4,
+  "bends_deg": []
+ },
+ {
+  "name": "wall_right",
+  "thickness_mm": 3,
+  "pieces": 1,
+  "blank_mm": [
+   703.8,
+   537.0
+  ],
+  "kg": 5.08,
+  "cut_m": 2.29,
+  "openings": 2,
+  "bends_deg": []
+ },
+ {
+  "name": "glue_angle_face",
+  "thickness_mm": 3,
+  "pieces": 2,
+  "blank_mm": [
+   352.0,
+   34.2
+  ],
+  "kg": 0.28,
+  "cut_m": 0.77,
+  "openings": 0,
+  "bends_deg": [
+   90
+  ]
+ },
+ {
+  "name": "glue_angle_back",
+  "thickness_mm": 3,
+  "pieces": 2,
+  "blank_mm": [
+   352.3,
+   34.2
+  ],
+  "kg": 0.28,
+  "cut_m": 0.77,
+  "openings": 0,
+  "bends_deg": [
+   90
+  ]
+ },
+ {
+  "name": "glue_angle_floor",
+  "thickness_mm": 3,
+  "pieces": 2,
+  "blank_mm": [
+   234.3,
+   34.2
+  ],
+  "kg": 0.19,
+  "cut_m": 0.54,
+  "openings": 0,
+  "bends_deg": [
+   90
+  ]
+ },
+ {
+  "name": "glue_angle_front",
+  "thickness_mm": 3,
+  "pieces": 2,
+  "blank_mm": [
+   68.1,
+   34.2
+  ],
+  "kg": 0.05,
+  "cut_m": 0.2,
+  "openings": 0,
+  "bends_deg": [
+   90
+  ]
+ }
+]

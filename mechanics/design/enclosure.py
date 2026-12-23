@@ -39,7 +39,7 @@ LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (47.7, 71.6)                         # 30 and 45 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
 CHAIN = {"h": (299.0, 324.0), "u": (416.0, 488.0)}                              # cable chain, 25 wide, bend radius 28
-SAND_X, SAND_D, SAND_Z = 285.0, 36.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)
+SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # beside the fold at the back: 10 mm (2 x thickness) from hole to bend
 CONDUIT = (305.0, 200.0, 32.0)                # h, u, diameter: cables from end to end through the sand
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
@@ -366,7 +366,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     for i, z in enumerate(SAND_Z):
         P = M.Part(f"sand_plug{i}", kind="bought", color=BLACK)
         P.cyl([SAND_X, M.Y_FACE - 5.9, z], [0, 1, 0], SAND_D - 0.2, 6)
-        P.cyl([SAND_X, M.Y_FACE + 0.05, z], [0, 1, 0], SAND_D + 10, 3)
+        P.cyl([SAND_X, M.Y_FACE + 0.05, z], [0, 1, 0], SAND_D + 4, 3)
         strip.append((P.name, P, None, "enclosure"))
     P = M.Part("conduit", kind="bought", color="#7d868e")
     b = concept.BAY                                             # three pieces: left end, between the bays, right end
