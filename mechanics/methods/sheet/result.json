@@ -66,10 +66,10 @@
   "rail seats": 0.00133,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.911,
+  "facing": 1.912,
   "turning": 1.719
  },
  "displacement_um": {

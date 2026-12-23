@@ -31,8 +31,8 @@ jobs:
     material: {name: "EN-GJL-250", kc11: 1100, mc: 0.28, tag: "assumed typical K group; verify"}
     stock: {d: 100, l: 30}
     workholding: 100 mm chuck, outside jaws
-    operations: [face, rough, bore D30]
-    note: "Motor torque limits D100 to about ap 0.48 at f 0.15 (design/spindle_drive.py)."
+    operations: [drill D10.2 through, face down to D10, rough, bore D30]   # this order: facing to the centre would put the boring bar into the jaws (turret/reach.py)
+    note: "Motor torque limits D100 to about ap 0.48 at f 0.15 (design/spindle_drive.py). The boring bar stands 36 mm out instead of 32."
     tolerance: IT8
     repeat: 10
 # Load cases at the tool tip (N on the tool: Fc tangential, Ff feed, Fp radial, away from the work)

@@ -26,7 +26,7 @@ M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0),
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 300 mm 161, pair 250.
 M.PARTS["stiffness"].update({"screw_axial_x": {"k": 65}, "screw_axial_z": {"k": 65}})
-# The finished turret (issue 38): seat, disc and housing from solid elements, masses from the CAD volumes, shank 12 x 12 free over 30 mm
+# The finished turret (issue 38): seat, disc and housing from solid elements, masses from the CAD volumes, the tool as T1
 M.PARTS["turret"].update({"flex": json.loads((ROOT / "turret" / "stiffness.json").read_text())["matrices"], "holder": [12, 12, 30],
                           "mass_kg": json.loads((ROOT / "turret" / "mass.json").read_text())})
 Q = machine.load(methods.__file__, "design_methods", MACHINE=M, BENCH_SUM=-403.0)

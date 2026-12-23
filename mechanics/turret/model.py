@@ -75,7 +75,7 @@ def disc():
     f, zf = D["flat_r"], SL["floor_z"]
     for i in range(0, 8, 2):
         u, v = station_axes(i)
-        d.prism(list(u * f - v * 60 + [0, 0, z0 - 1]), list(u), list(v), [(0, 0), (30, 0), (30, 120), (0, 120)], z1 - z0 + 2, op="cut")
+        d.prism(list(u * f - v * 60 + [0, 0, z0 - 1]), list(u), list(v), [(0, 0), (30, 0), (30, 120), (0, 120)], zf - z0 + 1, op="cut")     # only in front of the slot floor: behind it the rim backs the shank out to radius 72
         d.prism([0, 0, z0 - 1], list(u), list(v), [(SL["r_in"], -SL["h"]), (f + 1, -SL["h"]), (f + 1, 0), (SL["r_in"], 0)], zf - z0 + 1, op="cut")
         a, b = SL["wedge_r"]
         d.prism([0, 0, z0 - 1], list(u), list(v), [(a - .5, -1), (b + .5, -1), (b + .5, wedge_far(z0)), (a - .5, wedge_far(z0))], 13, op="cut")

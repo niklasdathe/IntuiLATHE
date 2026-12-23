@@ -152,6 +152,15 @@ def times(steps):
     return lift + turn + (P["lift"] + 0.4 * s) / p / fast + slow
 
 
+def tighten_once():
+    """After every power-up the screw is tightened once at clamping speed, because the sensors see `seated`, not `clamped` (issue 72).
+    From fully relaxed that takes `turns` of the motor and `s` seconds. A disc that is clamped already only stalls the motor: `worst_n` is the
+    clamp force if it then gave its whole holding torque at the lowest friction."""
+    m = P["motor"]
+    turns = spring_travel() / P["shaft"]["thread"]["p"] * drive()["ratio"]
+    return {"turns": turns, "s": turns / m["clamp_rpm"] * 60, "worst_n": drive(P["friction"]["range"][0])["clamp_n"] / m["usable"]}
+
+
 def detent_nm():
     d = P["detent"]
     return d["n"] * d["f"] * math.tan(math.radians(d["ramp_deg"])) * P["shaft"]["d"] / 2 * 1e-3
@@ -177,7 +186,7 @@ def summary():
         "k_radial_N_um": round(K[0, 0] / 1e3), "k_axial_N_um": round(K[2, 2] / 1e3), "k_tilt_Nm_rad": round(K[3, 3] / 1e3), "k_spin_Nm_rad": round(K[5, 5] / 1e3),
         "seat_depth_mm": round(seat_depth(), 2), "spring_travel_mm": round(spring_travel(), 2), "wheel_turn_deg": round((P["lift"] + spring_travel()) / P["shaft"]["thread"]["p"] * 360),
         "drive": {k: round(v, 3) for k, v in d.items()}, "clamp_range_N": [round(drive(hi)["clamp_n"]), round(drive(lo)["clamp_n"])],
-        "loosen_Nm": round(screw_torque(P["clamp_n"], P["friction"]["thread"], False), 2), "detent_Nm": round(detent_nm(), 2),
+        "loosen_Nm": round(screw_torque(P["clamp_n"], P["friction"]["thread"], False), 2), "detent_Nm": round(detent_nm(), 2), "tighten_once": {k: round(v, 1) for k, v in tighten_once().items()},
         "hall_mT": {"locked": round(hall_mt(P["sensor"]["magnet"]["gap"])), "lifted": round(hall_mt(P["sensor"]["magnet"]["gap"] + P["lift"]))},
         "seconds": {n: round(times(n), 1) for n in (1, 4, 7)},
     }

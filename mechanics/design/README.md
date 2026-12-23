@@ -78,6 +78,7 @@ in two of them with the ring that disc and tools sweep in a full turn while lift
 ![Pad on the X blocks with ears](../../docs/images/issues/x_block_screws.png)
 
 With the calculated flex of seat, disc and housing and 30 mm of free 12 x 12 shank, stiffness along Z falls to 6.0 N/µm and **misses the target of 8**.
+Later the plain shank was replaced by the calculated flex of the real tool T1, which is 2.6 times softer along Z than assumed. The disc now keeps its rim behind the tools and holds the shank 12 mm further out, which makes up for it: 6.4 / 4.6 / 5.9 N/µm.
 Bed 31 %, tool shank 17 %, seat 13 %, housing 9 % and disc 5 % of the flex in Z. The nine beds in construction-methods.md keep the assumed turret, so their comparison stays valid.
 
 ## Shipping
