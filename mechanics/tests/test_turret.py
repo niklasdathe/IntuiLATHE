@@ -103,6 +103,17 @@ def test_committed_reach_check_is_clear():
     assert [c["cut"] for c in r["cuts"]] == [c[1] for c in cuts()]
 
 
+def test_the_tool_setter_is_touched_where_it_measures():
+    # Reference: closed form. The tip stands on the cup's wall for X; two parallel round bars touch when their axes are r1 + r2 apart
+    from turret.reach import CUP, setter
+    at = {c[1]: c[3] for c in setter()}
+    assert at["turning tool, X"] == CUP["od"] / 2 and at["boring bar, X"] == CUP["bore"] / 2
+    assert at["drill 10.2, X"] == pytest.approx(CUP["od"] / 2 + 5.1)
+    # every bar of the set goes into the cup (smallest bores: makers' pages, params/tools.yaml)
+    spec = M.toolset.spec()
+    assert max(q["min_bore"] for q in [*spec["tools"], *spec["swaps"]] if "min_bore" in q) < CUP["bore"]
+
+
 def test_lathe_model_carries_the_calculated_turret():
     # Reference: flexibilities in series add; the numbers per part are those of turret/stiffness.json (solid elements and Palmgren).
     # Without a calculated holder the shank in front of the disc adds F L^3 / 3 E I + 1.2 F L / G A, 12 x 12 x 30 mm (beam theory)

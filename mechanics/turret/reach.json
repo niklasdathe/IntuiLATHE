@@ -363,6 +363,202 @@
     "chuck"
    ],
    "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "turning tool, X",
+   "tool": "T1",
+   "x_axis": 103.0,
+   "x_tip_slide": 13.0,
+   "z_plane": 141.0,
+   "gap_mm": 21.4,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "turning tool, Z",
+   "tool": "T1",
+   "x_axis": 101.0,
+   "x_tip_slide": 11.0,
+   "z_plane": 144.0,
+   "gap_mm": 21.9,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "blade, X",
+   "tool": "T3",
+   "x_axis": 103.0,
+   "x_tip_slide": 13.0,
+   "z_plane": 139.2,
+   "gap_mm": 20.4,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "blade, Z",
+   "tool": "T3",
+   "x_axis": 101.0,
+   "x_tip_slide": 11.0,
+   "z_plane": 142.2,
+   "gap_mm": 20.7,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "thread tool, X",
+   "tool": "T4",
+   "x_axis": 103.0,
+   "x_tip_slide": 13.0,
+   "z_plane": 141.0,
+   "gap_mm": 19.2,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "thread tool, Z",
+   "tool": "T4",
+   "x_axis": 101.0,
+   "x_tip_slide": 11.0,
+   "z_plane": 145.7,
+   "gap_mm": 17.6,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "centre drill, X",
+   "tool": "T5",
+   "x_axis": 75.0,
+   "x_tip_slide": -15.0,
+   "z_plane": 153.0,
+   "gap_mm": 17.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "centre drill, Z",
+   "tool": "T5",
+   "x_axis": 69.0,
+   "x_tip_slide": -21.0,
+   "z_plane": 161.0,
+   "gap_mm": 25.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "drill 10.2, X",
+   "tool": "T6",
+   "x_axis": 76.1,
+   "x_tip_slide": -13.9,
+   "z_plane": 211.4,
+   "gap_mm": 40.0,
+   "between": [
+    "",
+    ""
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "drill 10.2, Z",
+   "tool": "T6",
+   "x_axis": 69.0,
+   "x_tip_slide": -21.0,
+   "z_plane": 219.4,
+   "gap_mm": 40.0,
+   "between": [
+    "",
+    ""
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "boring bar, X",
+   "tool": "T7",
+   "x_axis": 62.0,
+   "x_tip_slide": -28.0,
+   "z_plane": 168.0,
+   "gap_mm": 32.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "boring bar, Z",
+   "tool": "T7",
+   "x_axis": 64.0,
+   "x_tip_slide": -26.0,
+   "z_plane": 173.0,
+   "gap_mm": 37.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "inside thread bar, X",
+   "tool": "T8",
+   "x_axis": 63.4,
+   "x_tip_slide": -26.6,
+   "z_plane": 165.0,
+   "gap_mm": 28.7,
+   "between": [
+    "tool_1",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "tool setter",
+   "cut": "inside thread bar, Z",
+   "tool": "T8",
+   "x_axis": 65.4,
+   "x_tip_slide": -24.6,
+   "z_plane": 170.0,
+   "gap_mm": 33.4,
+   "between": [
+    "tool_1",
+    "work"
+   ],
+   "in_work_mm3": 0.0
   }
  ],
  "swing_radius": 90.49,
