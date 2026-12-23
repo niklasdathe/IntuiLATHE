@@ -36,7 +36,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 24.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
-| Two bays in the back wall | spindle drive; axis drives, controller, power supply | flat doors on rubber |
+| Two bays in the back wall | spindle drive; axis drives, controller, power supply, [signals and 5 V for the scanner](../docs/scanner-signals.md) | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
 The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
