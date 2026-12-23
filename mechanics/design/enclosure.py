@@ -450,7 +450,7 @@ def cost():
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking", 35.0, "assumed"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("touch screen 15.6 inch, USD 166.99 with case for one (Waveshare, read)", 150.0, "exchange rate, duty and discount assumed"),
+                 ("cable chain, conduit", 16.0, "assumed"), ("Z belt and pulleys", 10.0, "assumed"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]

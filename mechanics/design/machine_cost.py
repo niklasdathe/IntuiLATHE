@@ -15,7 +15,7 @@ from . import enclosure as E
 # bought line -> (share that is left, why)
 ADJUST = {"enclosure_window_door": (0.0, "drawn and priced as lid, tub and modules"),
           "coolant_pump_tank_filter": (45.0, "tank and filter basket are priced with the tub; pump and hoses left (assumed)"),
-          "controller_drives_psu": (130.0, "drives come with the motor kits; controller, turret driver, 24 V supply left (assumed)"),
+          "controller_drives_psu": (126.0, "drives come with the motor kits; Raspberry Pi 5 2 GB 78 (read), step and input board 20, 24 V supply 20, card and cooler 8 (assumed)"),
           "cabinet_wiring_safety": (110.0, "no cabinet, the left module holds it; wiring, contactor, mains filter left (assumed)")}
 SOFT = "assumed"
 

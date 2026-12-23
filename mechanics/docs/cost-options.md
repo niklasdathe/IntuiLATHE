@@ -1,20 +1,21 @@
 # How cheap can the lathe get? (2026-12-23)
 
 Goal of the owner: close to EUR 1,000 for the full machine, EUR 2,000 at most, still able to turn every material in
-[`jobs.yaml`](../params/jobs.yaml). This page compares four versions. Many prices are **assumed**, no quotes exist, nothing is built.
-Inputs: [`params/cost_options.yaml`](../params/cost_options.yaml). Run: `python3 -m design.cost_options`.
+[`jobs.yaml`](../params/jobs.yaml). On 2026-12-23 he chose to **keep the parts of the full machine, touch
+screen included, and push down the cost of each**. This page tracks that and keeps two smaller lathes for comparison. Many prices are **assumed**, no quotes exist,
+nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost_options.yaml`](../params/cost_options.yaml), [`cost_rounds.yaml`](../params/cost_rounds.yaml).
 
 ![Four versions](../design/cost_options.png)
 
-| | As designed | Same machine, cheaper parts | Basic lathe, own bed | Converted hobby lathe |
+| | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | 2782 | 1539 | 1114 |
-| Price with VAT this leads to, EUR | 7140 | 5000 | 2890 | 2170 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3449** | 1626 | 1200 |
+| Price with VAT this leads to, EUR | 7140 | **6140** | 3040 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
-| Touch screen | built in | own tablet or monitor | own tablet or monitor | own tablet or monitor |
-| Spindle motor | 1.5 kW | 750 W | 750 W | 250 W |
+| Touch screen | built in | built in | own tablet or monitor | own tablet or monitor |
+| Spindle motor | 1.5 kW | 1.5 kW | 750 W | 250 W |
 
 A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT are counted here (all but the VAT assumed). Backwards:
 
@@ -22,22 +23,44 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 |---|---|---|---|---|
 | Parts may cost, EUR | 428 | 722 | 1016 | 1311 |
 
-## What the savings are
+## Round 1: EUR 591 less
 
-From the design to the same machine with cheaper parts (EUR 1258):
+`python3 -m design.cost_rounds`
 
-- no built-in screen and arm: 242. The operator page would have to run on the user's own tablet or monitor.
-- scanner at the cost of its parts: 175. The list of 445 contains single-order freight, a second spindle encoder and calibration standards
-  that can stay in the factory. (It used to stand at 530, with VAT, while all other lines are without; corrected.)
-- the turret added up part by part: 180 (240 instead of 420, still assumed)
-- starter tools instead of the price kept for a set: 150. The [full standard set](../tools/README.md) costs EUR 598 in shops.
-- 750 W spindle motor: 122. Collet chuck as an extra: 58. Closed-loop steppers instead of axis servos: 86. No separate Z scale: 70.
-- rails at a price read in a shop, spindle marks by one Hall sensor, and other control parts make up the rest.
+![Round 1](../design/cost_rounds.png)
 
-From there to the basic lathe (EUR 1243): the open bent-sheet bed of [construction-methods.md](construction-methods.md) with a hood instead of the closed body, a bolted
-tool plate instead of the turret, no scanner, tailstock, coolant or mist filter.
+What changes on the machine:
 
-Each can come back as an extra, in parts: turret 215, scanner 282, tailstock 125, coolant 82.
+- touch screen: a 15.6 inch portable touch monitor (USD 76.99 read, usually about 90) instead of a panel with case for 166.99
+- no Z scale: the scanner takes Z from the motor. The Z error of the screw then shows in measured lengths, hardly in diameters.
+- collet chuck ER32 instead of ER40: bars up to 20 mm in the collet, thicker ones in the jaw chuck
+- fewer tools in the box: seven holders, boring bar, parting and thread holder. Drills and the rest of the [standard set](../tools/README.md) become an extra.
+- a cheaper build of the [turret](../turret/README.md)
+- a plain fan with a filter instead of a ready-made mist filter; whether it holds back the mist has to be tried
+
+The rest is better counting, not a cheaper machine: scanner part by part, rail prices read, preload and bearings no longer counted twice. The computer
+was missing and is now in.
+
+Risks: the rail pages show one price for all lengths, and the preload ZA that the stiffness needs was read on one offer only. A fifth of the turret's sum is read, the rest rests on assumed machining minutes (EUR 305 to 422).
+
+### Tried and left out
+
+| Change | Saves, EUR | Costs |
+|---|---|---|
+| bed 4 instead of 5 mm | 9 | chatter-free depth 0.87 instead of 0.99 mm |
+| headstock 15 mm plates | 4 | 0.83 instead of 0.99 mm |
+| one of the five cross plates less | 8 | chatter-free depth or stiffness along Z falls by 21 to 65 %, depending on the plate |
+| closed-loop steppers instead of the 400 W axis servos | 86 | cannot push a 10 mm drill into steel, see below |
+
+Thinner sheet saves little because 5 kg of it cost about EUR 6.
+
+### What is left
+
+Cover and controls 604, body 417, scanner 380, turret 349, slide parts 249, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
+(both in work), the spindle shaft with housing (140), wiring (110), and the EUR 71 of assembly work in the body.
+
+Extras for the basic lathe, in parts: turret 324, scanner 392, tailstock 125, coolant 82.
 
 ## Does the basic lathe still cut everything?
 
@@ -52,7 +75,8 @@ Yes by motor and stiffness, all **calculated**:
 - Hard finishing of 100Cr6 at D40 takes 59 % of the motor's torque at the upper force bound.
 - A 10 mm drill in steel runs at 0.11 mm per turn instead of 0.15.
 - Roughing takes about 1.5 times as long as with 1.5 kW. The top speed is 3000 rpm instead of 3500.
-- An axis pushes 1357 N; that drill needs 692 N. The usable share of the stepper torque (40 %) is assumed.
+- That drill needs about 2240 N of push, 30 % more when worn. The 400 W axis servos give 1436 N all day and about 4300 N for a short time (peak assumed), so
+  drilling is a short overload. A 3 Nm stepper gives 1357 N and is not enough. An earlier version of this page said 692 N, which left out the chisel edge of the drill.
 
 Stiffness at the tool, N/µm, in the same machine model of `methods/`:
 
@@ -76,10 +100,10 @@ It adds no parts in any version: every tool takes a light cut on a scrap bar, th
 offsets are calculated. Not tried on metal yet. It needs no spindle reversal, and no more X travel than drilling does. The ways to do it are compared in
 [tool-setting.md](tool-setting.md); a touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
 
-## From EUR 1539 to about 1000
+## From EUR 1626 to about 1000
 
-- Computer (78) and starter tools (110) as extras: **1351**.
-- Still too dear by about 330 for a price of EUR 2,000. The large blocks are bed, hood and saddle (527) and the spindle (shaft, housing, bearings: 233).
+- Computer (78) and starter tools (110) as extras: **1438**.
+- Still too dear by about 420 for a price of EUR 2,000. The large blocks are bed, hood and saddle (527) and the spindle (shaft, housing, bearings: 218).
   Both are priced at assumed German or Polish shop rates. Quotes for 100 and 1000 sets decide whether 1000 can be reached.
 
 ## Converted hobby lathe

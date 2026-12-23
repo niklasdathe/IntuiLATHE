@@ -6,13 +6,6 @@ import pytest
 from design import cost_options as K
 
 
-def test_turret_estimate_adds_up():
-    # No outside reference: regression, the total in the price list is the sum of its parts
-    b = K.O["turret_build"]
-    assert sum(b.values()) == K.P["turret_parts"]["eur"]
-    assert b["overhead_1_18"] == pytest.approx(0.18 * (sum(b.values()) - b["overhead_1_18"]), abs=1.0)
-
-
 def test_shop_price_by_hand():
     # Reference: price with VAT = net x 1.19 (UStG sec. 12 (1)); margin as share of the net price, worked by hand:
     # (1016 + 4 x 40) / 0.7 x 1.19 = 1999
@@ -21,8 +14,9 @@ def test_shop_price_by_hand():
 
 
 def test_screw_push():
-    # Reference: F = 2 pi eta T / lead (ball screw makers' formula), 3.0 x 0.4 = 1.2 Nm, lead 5 mm, eta 0.9 -> 1357 N
-    assert K.axis_force() == pytest.approx(1357, abs=1)
+    # Reference: F = 2 pi eta T / lead (ball screw makers' formula), lead 5 mm, eta 0.9: servo 1.27 Nm -> 1436 N, stepper 3.0 x 0.4 = 1.2 Nm -> 1357 N
+    assert K.axis_force() == pytest.approx(1436, abs=1)
+    assert K.axis_force(1.2) == pytest.approx(1357, abs=1)
 
 
 def test_small_motor_never_exceeds_its_power():
@@ -35,10 +29,29 @@ def test_all_materials_can_be_cut():
     # Reference: Kienzle forces, and measured hard turning force 121 N (upper bound, params/jobs.yaml): 121 x 20 mm = 2.42 Nm of 4.09
     c = K.can_cut()
     assert c["hardened 100Cr6 D40: torque used, share"] == pytest.approx(2.42 / 4.09, abs=0.01)
-    assert c["push of an axis, N"] > c["push needed for that drill, N"]
+    # Reference: drilling formula of Machinery's Handbook (IntuiCAM issue 488), D10 HSS in C45 at 0.12 mm: 2.4 kN, and 30 % more when worn
+    need = 1.3 * c["push needed for that drill, N"]
+    assert c["push of an axis for a short time, N"] > need > c["push of a 3 Nm stepper, N"]
     assert min(v for k, v in c.items() if "depth" in k) > 0.2
 
 
 def test_tools_in_a_row():
     # No outside reference: geometry worked by hand. D20: 92 - 15 - 10 - 5 = 62 mm left, 25 mm per neighbour -> 1 + 2; D100: 22 left, 65 each -> 1
     assert [K.tools_side_by_side(d) for d in (20, 40, 100)] == [3, 2, 1]
+
+
+def test_first_round_adds_up():
+    # No outside reference: regression, the changes named in params/cost_rounds.yaml explain the whole difference
+    from design.machine_cost import lines
+    r = K.load("cost_rounds")
+    old, now = r["first_design"]["lines"], {n: e for n, e, _ in lines()}
+    assert sum(old.values()) == pytest.approx(r["first_design"]["total"], abs=5)
+    same = set(old) - set(r["round_1"])
+    assert all(now[n] == pytest.approx(old[n], abs=1) for n in same)
+    assert set(now) == same | {q[0] for q in r["round_1"].values() if q[0]}
+
+
+def test_turret_price_is_the_calculated_one():
+    # No outside reference: regression, the machine uses the price that turret/cost.py adds up
+    from turret.cost import cost
+    assert K.load("components")["bought_eur"]["turret_8"]["eur"] == pytest.approx(cost("cheaper").total(100), abs=1)

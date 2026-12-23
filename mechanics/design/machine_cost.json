@@ -1,21 +1,11 @@
 {
- "total_100": 4040,
- "double_counted": 390,
+ "total_100": 3449,
+ "double_counted": 394,
  "lines": [
   [
    "lid, tub, modules, controls",
-   687,
+   604,
    "calculated"
-  ],
-  [
-   "scanner",
-   445,
-   "assumed"
-  ],
-  [
-   "turret 8",
-   420,
-   "assumed"
   ],
   [
    "body: sheet, plates, headstock",
@@ -23,14 +13,19 @@
    "calculated"
   ],
   [
-   "saddle, covers, bridge, other slide parts",
-   277,
-   "calculated"
+   "scanner",
+   380,
+   "assumed"
   ],
   [
-   "tool holders and inserts",
-   260,
+   "turret 8",
+   349,
    "assumed"
+  ],
+  [
+   "saddle, covers, bridge, other slide parts",
+   249,
+   "calculated"
   ],
   [
    "spindle servo 1k5",
@@ -49,7 +44,12 @@
   ],
   [
    "controller drives psu",
-   130,
+   126,
+   "assumed"
+  ],
+  [
+   "starter tools",
+   110,
    "assumed"
   ],
   [
@@ -63,39 +63,14 @@
    "assumed"
   ],
   [
-   "rails z 20 600 4blocks",
-   75,
-   "assumed"
-  ],
-  [
    "screws supports",
    75,
    "assumed"
   ],
   [
-   "z scale 1um",
-   70,
-   "assumed"
-  ],
-  [
    "spindle bearings",
-   68,
+   66,
    "read"
-  ],
-  [
-   "mist filter fan",
-   60,
-   "assumed"
-  ],
-  [
-   "collet er40 flange",
-   58,
-   "read"
-  ],
-  [
-   "rails x 15 300 4blocks",
-   50,
-   "assumed"
   ],
   [
    "chuck 100",
@@ -113,8 +88,28 @@
    "assumed"
   ],
   [
-   "spindle encoder",
+   "rails z 20 500 4blocks",
    35,
+   "assumed"
+  ],
+  [
+   "rails x 15 300 4blocks",
+   35,
+   "assumed"
+  ],
+  [
+   "mist filter fan",
+   35,
+   "assumed"
+  ],
+  [
+   "collet er32 flange",
+   30,
+   "read"
+  ],
+  [
+   "spindle encoder",
+   25,
    "assumed"
   ]
  ]

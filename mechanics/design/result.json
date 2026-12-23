@@ -17,7 +17,7 @@
   "cost_1000": 393.0825,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 276.9439
+  "delta_eur": 248.9439
  },
  "flexibility_um_per_N": [
   [
@@ -68,7 +68,7 @@
   "turret disc": 0.00142,
   "tool holder": 0.00102,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 3.016,

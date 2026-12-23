@@ -1,4 +1,4 @@
-"""How cheap can the whole machine get? Four versions, priced line by line on the same rates.
+"""How cheap can the whole machine get? The full machine before and after cost cutting and two smaller lathes, on the same rates.
 
 python3 -m design.cost_options  writes design/cost_options.png, cost_options.json
 """
@@ -8,18 +8,17 @@ import json
 import math
 from copy import deepcopy
 
-from intuilathe.forces import drill_thrust, kienzle_fc
+from intuilathe.forces import kienzle_fc
 from intuilathe.params import ROOT, load, using
 
 O = load("cost_options")
 P = O["prices"]
 GROUPS = ("body and enclosure", "slides and screws", "spindle and motor", "axis motors and control", "turret and tools", "scanner", "coolant, tailstock, rest")
 # line of machine_cost.py -> group
-WHERE = {"lid, tub, modules, controls": 0, "body: sheet, plates, headstock": 0, "saddle, covers, bridge, other slide parts": 1, "rails z 20 600 4blocks": 1, "rails x 15 300 4blocks": 1,
-         "screws supports": 1, "z scale 1um": 1, "spindle servo 1k5": 2, "spindle shaft housing": 2, "spindle bearings": 2, "collet er40 flange": 2, "chuck 100": 2, "spindle belt drive": 2,
-         "spindle encoder": 2, "axis servos 2x400": 3, "controller drives psu": 3, "cabinet wiring safety": 3, "turret 8": 4, "tool holders and inserts": 4, "scanner": 5,
+WHERE = {"lid, tub, modules, controls": 0, "body: sheet, plates, headstock": 0, "saddle, covers, bridge, other slide parts": 1, "rails z 20 500 4blocks": 1, "rails x 15 300 4blocks": 1,
+         "screws supports": 1, "spindle servo 1k5": 2, "spindle shaft housing": 2, "spindle bearings": 2, "collet er32 flange": 2, "chuck 100": 2, "spindle belt drive": 2,
+         "spindle encoder": 2, "axis servos 2x400": 3, "controller drives psu": 3, "cabinet wiring safety": 3, "turret 8": 4, "starter tools": 4, "scanner": 5,
          "tailstock quill centre": 6, "mist filter fan": 6, "coolant pump tank filter": 6}
-SCREEN = ("touch screen", "swivel arm")
 HOOD = ("lid", "chip drawer")
 HOOD_BOUGHT = ("6 mm polycarbonate", "hinge", "lid switch", "seals")
 
@@ -54,33 +53,28 @@ def options():
     p = {k: v["eur"] for k, v in P.items()}
     today = [(WHERE[n], n, e) for n, e, _ in lines()]
     delta = dict(C.delta_cost_eur())
-    slides = sum(delta.values())
-    za = next(v for k, v in delta.items() if "preload" in k)
     pick = lambda *w: sum(v for k, v in delta.items() if k.startswith(w))
-    bearings = 68 + pick("32012 X")
     b = load("components")["bought_eur"]
+    bearings = b["spindle_bearings"]["eur"] + pick("D60")
     drive = [(2, "750 W servo", p["servo_750"]), (2, "belt", b["spindle_belt_drive"]["eur"]), (2, "shaft and housing", p["spindle_shaft_housing"]),
              (2, "bearings", bearings), (2, "chuck", b["chuck_100"]["eur"]), (2, "index sensor", p["index_sensor"])]
-    control = [(3, "closed-loop steppers", p["axis_steppers_2x3nm"]), (3, "48 V supply", p["psu_48v"]), (3, "step board", p["board"]),
+    control = [(3, "axis servos", b["axis_servos_2x400"]["eur"]), (3, "24 V supply", p["psu_24v"]), (3, "step board", p["board"]),
                (3, "computer", p["computer"]), (3, "wiring and safety", p["wiring"])]
-    rails = [(1, "rails", p["rails_z"] + p["rails_x"]), (1, "screws", p["screws"])]
-    lean = [(0, "body", C.cost().total(100)), (0, "enclosure without screen", enclosure_cost(drop=SCREEN)),
-            (1, "saddle, covers, bridge", slides - za - pick("32012 X")), *rails, *drive, *control,
-            (4, "own turret", p["turret_parts"]), (4, "starter tools", p["tools_starter"]), (5, "scanner parts", p["scanner_parts"]),
-            (6, "tailstock", b["tailstock_quill_centre"]["eur"]), (6, "coolant pump", 45), (6, "mist filter", b["mist_filter_fan"]["eur"])]
+    rails = [(1, "rails", b["rails_z_20_500_4blocks"]["eur"] + b["rails_x_15_300_4blocks"]["eur"]), (1, "screws", p["screws"])]
     core = [(0, "open bed", open_bed_cost()), (0, "hood, chip drawer, guard lock", enclosure_cost(HOOD, HOOD_BOUGHT)),
             (1, "saddle, metal covers", pick("saddle and turret pad", "apron", "fence", "X rail seats")), *rails, *drive, *control,
             (4, "tool plate", p["tool_plate"]), (4, "starter tools", p["tools_starter"])]
     conv = [(0, "guard and brackets", p["conversion_guard"] + p["conversion_brackets"]), (1, "ball screws", p["conversion_screws"]),
             (2, "ready-made manual lathe", p["base_lathe"]), (2, "encoder", p["conversion_encoder"]), *control,
             (4, "starter tools", p["tools_starter"])]
-    return {"As designed": today, "Same machine, cheaper parts": lean, "Basic lathe, own bed": core, "Converted hobby lathe": conv}
+    first = load("cost_rounds")["first_design"]["groups"]
+    return {"Full machine, first design": [(GROUPS.index(g), g, e) for g, e in first.items()], "Full machine now": today, "Basic lathe, own bed": core, "Converted hobby lathe": conv}
 
 
 def add_ons():
     """What the basic lathe can grow by, EUR in parts."""
     b = load("components")["bought_eur"]
-    return {"turret": P["turret_parts"]["eur"] - P["tool_plate"]["eur"], "scanner": P["scanner_parts"]["eur"] + 12, "tailstock": b["tailstock_quill_centre"]["eur"] + 30,
+    return {"turret": b["turret_8"]["eur"] - P["tool_plate"]["eur"], "scanner": b["scanner"]["eur"] + 12, "tailstock": b["tailstock_quill_centre"]["eur"] + 30,
             "coolant with tank": round(enclosure_cost(HOOD + ("tank",), HOOD_BOUGHT + ("filter basket",)) - enclosure_cost(HOOD, HOOD_BOUGHT)) + 45}
 
 
@@ -101,14 +95,20 @@ def torque_750(rpm):
     return s["efficiency"] * s["seal_derating"] * d["ratio"] * d["rated_nm"] * min(1.0, d["rated_rpm"] / max(rpm * d["ratio"], 1.0))
 
 
-def axis_force():
-    """Push of one stepper through its screw, N."""
-    s = O["stepper"]
-    return 2 * math.pi * s["hold_nm"] * s["usable"] * s["efficiency"] / (s["lead_mm"] / 1000)
+def axis_force(nm=None):
+    """Push of one axis through its screw, N: at the rated torque of the servo, or at nm."""
+    s = O["axis_servo"]
+    return 2 * math.pi * (nm or s["rated_nm"]) * s["efficiency"] / (s["lead_mm"] / 1000)
+
+
+def drill_push(f):
+    """Thrust of a sharp 10 mm HSS drill in C45 at f mm per turn, N, chisel edge included."""
+    t = O["drill_thrust_c45"]
+    return t["n"] * (f / t["feed_mm"]) ** t["feed_exponent"]
 
 
 def can_cut():
-    """What the 750 W motor and the steppers do in each material of params/jobs.yaml."""
+    """What the 750 W motor and the axis motors do in each material of params/jobs.yaml."""
     from .spindle_drive import JOBS, drill_torque
     top = O["drive_750"]["spindle_rpm"]
     out = {}
@@ -120,8 +120,11 @@ def can_cut():
     out["hardened 100Cr6 D40: torque used, share"] = round(hard["Fc"] * 40 / 2000 / torque_750(1000 * 120 / (math.pi * 40)), 2)
     f = next(q / 1000 for q in range(200, 20, -5) if drill_torque(1500, 0.22, 10, q / 1000) <= torque_750(700))
     out["drill D10 in C45: feed mm per turn"] = f
-    out["push of an axis, N"] = round(axis_force())
-    out["push needed for that drill, N"] = round(drill_thrust(1500, 0.22, 10, f))
+    s, st = O["axis_servo"], O["stepper"]
+    out["push of an axis all day, N"] = round(axis_force())
+    out["push of an axis for a short time, N"] = round(s["peak"] * axis_force())
+    out["push of a 3 Nm stepper, N"] = round(axis_force(st["hold_nm"] * st["usable"]))
+    out["push needed for that drill, N"] = round(drill_push(f), -1)
     return out
 
 
