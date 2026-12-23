@@ -166,6 +166,20 @@ def detent_nm():
     return d["n"] * d["f"] * math.tan(math.radians(d["ramp_deg"])) * P["shaft"]["d"] / 2 * 1e-3
 
 
+def seal():
+    """O-ring behind the disc: squeeze, line load (Lindley 1967), and what its friction takes from clamp force and turning. mu greased, dry."""
+    s = P["seal"]
+    bore = 2 * P["disc"]["neck_r"][0]
+    c = 1 - s["gland"] / s["cs"]
+    a = s["shore_a"]
+    e = 0.0981 * (56 + 7.62336 * a) / (0.137505 * (254 - 2.54 * a))        # MPa from Shore A, Gent 1958
+    n = e * s["cs"] * (1.25 * c ** 1.5 + 50 * c ** 6)                     # N per mm of ring
+    pull = [mu * n * math.pi * bore for mu in s["mu"]]
+    lifted = P["disc"]["neck_z"] - P["lift"]
+    return {"squeeze": c, "stretch": (bore - 2 * s["gland"]) / s["id"] - 1, "line_N_mm": n, "pull_N": pull, "turn_Nm": [f * bore / 2e3 for f in pull],
+            "cover_lifted_mm": lifted - s["groove"][1], "labyrinth_mm": [P["disc"]["neck_z"] - P["coupling"]["face_z"], lifted - P["coupling"]["face_z"]]}
+
+
 def hall_mt(gap):
     """Field on the axis of a cylinder magnet at a distance from its face, mT."""
     m = P["sensor"]["magnet"]
@@ -187,6 +201,7 @@ def summary():
         "seat_depth_mm": round(seat_depth(), 2), "spring_travel_mm": round(spring_travel(), 2), "wheel_turn_deg": round((P["lift"] + spring_travel()) / P["shaft"]["thread"]["p"] * 360),
         "drive": {k: round(v, 3) for k, v in d.items()}, "clamp_range_N": [round(drive(hi)["clamp_n"]), round(drive(lo)["clamp_n"])],
         "loosen_Nm": round(screw_torque(P["clamp_n"], P["friction"]["thread"], False), 2), "detent_Nm": round(detent_nm(), 2), "tighten_once": {k: round(v, 1) for k, v in tighten_once().items()},
+        "seal": {k: [round(x, 2) for x in v] if isinstance(v, list) else round(v, 3) for k, v in seal().items()},
         "hall_mT": {"locked": round(hall_mt(P["sensor"]["magnet"]["gap"])), "lifted": round(hall_mt(P["sensor"]["magnet"]["gap"] + P["lift"]))},
         "seconds": {n: round(times(n), 1) for n in (1, 4, 7)},
     }

@@ -7,9 +7,9 @@
   "k_yy": 4.5961,
   "k_zz": 5.7279,
   "c_xx_structure": 0.0456,
-  "b_lim": 1.194,
-  "f1": 34.8472,
-  "f1_cut": 143.6101,
+  "b_lim": 1.1991,
+  "f1": 34.8229,
+  "f1_cut": 143.5374,
   "mass_structure": 58.5752,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
@@ -33,22 +33,22 @@
   [
    -0.04808,
    -0.02009,
-   0.17458
+   0.17459
   ]
  ],
  "modes_hz": [
   34.8,
   53.5,
-  75.9,
+  75.8,
   125.7,
-  143.6,
-  159.5,
+  143.5,
+  159.4,
   186.8,
   246.8,
   260.1,
-  278.3,
-  320.6,
-  372.2
+  278.1,
+  320.5,
+  371.7
  ],
  "c_xx_owners": {
   "bed": 0.03299,
@@ -68,11 +68,11 @@
   "rail seats": 0.00155,
   "turret disc": 0.00124,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.157,
-  "turning": 1.194
+  "facing": 2.163,
+  "turning": 1.199
  },
  "displacement_um": {
   "hard_finish": [
@@ -103,7 +103,7 @@
   "drill_d10": [
    -137.94,
    -57.63,
-   500.88
+   500.89
   ]
  },
  "cost_100": {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.194,
+   "value": 1.1991,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 143.6101,
+   "value": 143.5374,
    "evidence": "calculated"
   },
   {
@@ -220,7 +220,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 20 to 100 ml stay behind the covers; splash not checked",
+   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked",
    "evidence": "open"
   },
   {

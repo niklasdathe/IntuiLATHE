@@ -18,7 +18,7 @@ STEEL, ALU, BRONZE = 7.85e-6, 2.70e-6, 8.8e-6            # kg/mm3
 GROUPS = {"disc": ("turret_disc", "wedges"), "housing and covers": ("turret_body", "rear_cover", "bearing_seat", "turret_cover", "motor_plate", "snap_ring_and_spacers"),
           "seat: rings, rollers": ("roller_ring", "groove_ring", "rollers_3x"), "worm and wheel": ("worm", "worm_wheel", "wheel_hub", "worm_and_wheel"),
           "shaft, detent, spring, bearings": ("shaft", "dog", "ball_plungers_2x", "disc_spring", "bearing_61808", "thrust_bearing_axk4060", "thrust_washers_2x", "bearings_626_2x", "bronze_bush"),
-          "motor, driver, belt": ("motor", "driver", "timing_belt", "pulleys"), "sensors, cables, screws": ("station_board", "cables_and_glands", "screws"),
+          "motor, driver, belt": ("motor", "driver", "timing_belt", "pulleys"), "sensors, cables, screws": ("station_board", "cables_and_glands", "screws", "seal_and_grease"),
           "programs, purchasing": ("one-time", "overhead")}
 
 
@@ -57,7 +57,7 @@ def cost(build="cheaper"):
             cut = math.pi * (R["od"] + R["id"] + holes * 5.5) * 1e-3
             c.laser(part, "S355_plate", t, (R["od"] + 8) ** 2 * 1e-6, cut, holes + 2)
         c.laser("rear_cover", "S235_sheet", 2, 0.017, 0.8, 9), c.bends("rear_cover", 4)
-    c.laser("turret_cover", "S235_sheet", 2, 0.09, 2.0, 6), c.bends("turret_cover", 6), c.weld("turret_cover", 0.15, 2.0)
+    c.laser("turret_cover", "S235_sheet", 2, 0.11, 2.3, 6), c.bends("turret_cover", 6), c.weld("turret_cover", 0.15, 2.0)
     c.laser("motor_plate", "S235_sheet", 3, 0.011, 0.5, 6), c.bends("motor_plate", 1)
     c.coat_m2 = 0.18
     for part, steps in [*Q["work"]["both"].items(), *Q["work"][build].items()]:
