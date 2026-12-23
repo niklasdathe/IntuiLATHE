@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 
 import numpy as np
 from shapely.geometry import Polygon, box
@@ -17,9 +18,10 @@ from intuilathe.params import ROOT
 from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
-from design import bought, scan_head
+from design import bought, holes, scan_head
 
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=146.0, X_BACK=65.0, X_BORE=-35.0,
+                    SAD_X=(-24.0, 250.0),            # 8 mm more than the carriages need, for their screws
                     ZS_H=31.0, XS_H=25.0,            # room for the frame of the Z motor, nuts and support units
                     Z_SUPPORT=(9.5, -15.5, 34.5), Z_MOTOR_Z=-118.0,          # fixed bearing and motor of Z at the headstock end
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
@@ -177,8 +179,9 @@ APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.
 HOOD = {"x": (110.0, 182.0), "y": M.Y_SAD + 11.0, "z": M.SAD_DZ[0]}             # the apron steps up over Z motor, coupling and bearing, all the way to the saddle
 Z_SHIM = 3.0                                  # under BK15 and BF15 (centre height 28), so the axis clears the frame of the motor
 Z_FLANGE = -74.0                              # front face of the Z motor
-Z_BRACKET = (-68.0, -40.0)                    # foot of its bracket and the thread bar below, clear of the cross plate at -20
-Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_FLANGE + 6.1, 24.5)}
+Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider at the foot for two screws
+Z_BRACKET = (-80.0, -52.0)                    # thread bar below it
+Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 24.5)}
 FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
 BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
@@ -192,6 +195,9 @@ def shoulder_cost():
     """X rail seats and shoulder on the saddle, milled in one clamping; minutes assumed."""
     c = M.Cost()
     c.mat("saddle shoulder", "cold_drawn_flat", 0.08)
+    n = holes.saddle(sys.modules[__name__])
+    c.op("saddle", f"drill {len(n)} holes, sink {sum(h.sink is not None for h in n)}; 0.4 min each, assumed", "saw_drill", 10, 0.4 * len(n))
+    c.op("saddle", "groove for the Z screw, 23 x 12.5 x 245, minutes assumed", "mill_small", 0, 6.0)
     c.op("saddle", "glue the shoulder strip, mill two X rail seats and the shoulder edge", "mill_small", 30, 12.0, "+Y", "Z block faces", "4 toe clamps",
          "D40 face mill, D16 end mill", "0.015")
     return c
@@ -210,6 +216,8 @@ MOTOR_X = 241.0                               # inner face of the plate behind t
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
 X_MOTOR_DY = 41.0                             # axis of the X motor above the saddle
 X_MOTOR_DZ = M.XS_DZ + math.sqrt(bought.belt_centres() ** 2 - (X_MOTOR_DY - M.XS_H) ** 2)      # beside the slide, belt 1:1; its length sets the distance
+Z_NEAR, Z_FAR, X_BK = 23.0, 527.0, 244.0       # ends of BK15, BF15 and BK12 where the screw comes from
+NUT_BLOCK = {"half": 42.0, "screw": 37.0}      # half width under the saddle and place of its two screws
 ARM_T = 3.0                                   # sheet that carries the cable chain, between saddle and bracket
 X_BRACKET = 252.0                             # foot of its bracket, beside the bellows
 X_FLANGE = 274.0                              # front face of the X motor
@@ -281,27 +289,40 @@ def mounts(z0, xa):
     zx, zs = (0, 0, 1), M.ZS_X
     # Z: motor, coupling and BK15 on a 3 mm shim beside the headstock, so the loaded part of the screw is short; BF15 on the same shim at the far end
     q, bk, up = bought.B["screws"]["z"], bought.B["supports"]["BK15"], (0, 1, 0)
-    dn, face, shim = (0, 0, -1), 23.0, M.Y_FACE + Z_SHIM                 # headstock end of the bearing block looks towards the motor
+    dn, face, shim = (0, 0, -1), Z_NEAR, M.Y_FACE + Z_SHIM                 # headstock end of the bearing block looks towards the motor
     sho = face + bk["stack"] - bk["l"]                             # shoulder of the screw against the sleeve
-    far = 524.0 + (20.0 - bought.B["bearings"]["6002ZZ"][2]) / 2      # against the ball bearing of BF15
+    far = Z_FAR + (20.0 - bought.B["bearings"]["6002ZZ"][2]) / 2      # against the ball bearing of BF15
     P = add("z_screw", "#d0d0d0", "screws")
     bought.screw(P, [zs, ZS_Y, sho], dn, up, q, far - sho)
-    bought.support(add("z_float", "#7d868e", "screws"), [zs, shim, 524], zx, up, "BF15")
+    bought.support(add("z_float", "#7d868e", "screws"), [zs, shim, Z_FAR], zx, up, "BF15")
     bought.support(add("z_fixed", "#7d868e", "screws"), [zs, shim, face], dn, up, "BK15")
     bought.lock_nut(add("z_lock_nut", "#555c63", "screws"), [zs, ZS_Y, sho], dn, up, q, bk["stack"])
-    for i, (lo, hi) in enumerate(((face - bk["l"], face), (524, 544))):
+    for i, (lo, hi) in enumerate(((face - bk["l"], face), (Z_FAR, Z_FAR + 20))):
         add(f"z_shim{i}", "#8d959c", "screws", "machined").box([zs - 35, M.Y_FACE, lo], [zs + 35, shim, hi])
     f = z0 + 80
     bought.nut(add("z_nut", "#c7b26a", "screws"), [zs, ZS_Y, f - 10], zx, up, q)
     P = add("z_nut_block", M.BLUE, "saddle", "machined")
-    P.box([zs - 29, M.Y_FACE + 6, f], [zs + 35, M.Y_ZB, f + 14]), P.box([zs - 20.5, M.Y_ZB - 1, f], [zs + 20.5, M.Y_SAD, f + 14])
+    w = NUT_BLOCK["half"]
+    P.box([zs - w, M.Y_FACE + 6, f], [zs + w, M.Y_ZB, f + 14]), P.box([zs - 30, M.Y_ZB - 1, f], [zs + 30, M.Y_SAD, f + 14])
     P.cyl([zs, ZS_Y, f - 1], zx, 36.2, 16, op="cut")
+    r = q["bolt_circle"] / math.sqrt(8)
+    for i, j in ((-1, -1), (1, -1), (-1, 1), (1, 1)):              # four of the six screws of the nut; the middle two would leave the block
+        P.cyl([zs + i * r, ZS_Y + j * r, f - 1], zx, holes.CORE["M6"], 16, op="cut")
+    for s in (-1, 1):
+        P.cyl([zs + s * NUT_BLOCK["screw"], M.Y_ZB - 16, z0 + 87.0], up, holes.CORE["M5"], 17, op="cut")
     # Z motor: IP67 (read), so it needs no box. Its plugs look to the front rail's side, away from the headstock
     fz, half = Z_FLANGE, bought.B["motor"]["frame"] / 2
     bought.motor(add("z_motor", "#222222", "motors"), [zs, ZS_Y, fz], zx, (1, 0, 0))
-    P = add("z_bracket", "#8d959c", "motors", "machined")          # 6 mm sheet with one bend, feet screwed to the thread bar
-    P.box([zs - half, M.Y_FACE, fz + 0.1], [zs + half, ZS_Y + half, fz + 6]), P.box([zs - half, M.Y_FACE, fz + 5], [zs + half, M.Y_FACE + 6, Z_BRACKET[1]])
-    P.cyl([zs, ZS_Y, fz - 1], zx, 50, 9, op="cut")
+    # its plate: 15 mm steel standing on the bed. A bent foot would hide the two lower screws of the motor, which stand 6 mm over the bed
+    P, (za, zb) = add("z_motor_plate", "#8d959c", "motors", "machined"), Z_PLATE
+    P.box([zs - half, M.Y_FACE, za], [zs + half, ZS_Y + half, zb]), P.box([zs - WING, M.Y_FACE, za], [zs + WING, M.Y_FACE + 20, zb])
+    P.cyl([zs, ZS_Y, za - 1], zx, 50, zb - za + 2, op="cut")
+    r = bought.B["motor"]["hole_circle"] / math.sqrt(8)
+    for i, j in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        P.cyl([zs + i * r, ZS_Y + j * r, za - 1], zx, holes.CORE["M5"], zb - za + 2, op="cut")
+    for h in holes.bed(sys.modules[__name__]):
+        if h.why == "Z motor plate":
+            P.cyl([h.x, M.Y_FACE - 1, h.z], up, holes.PASS["M6"], 40, op="cut")
     end = sho - q["seat_l"] - q["drive_l"]                         # the end of the screw stands 1 mm inside the spider
     bought.coupling(add("z_coupling", "#b8bec5", "motors"), [zs, ZS_Y, end + 1 + bought.B["coupling"]["hub"]], dn, up, (q["drive_d"], bought.B["motor"]["shaft_d"]))
     P = add("z_guard", "#d08a3c", "cover", "machined")             # 1 mm sheet over coupling and bearing, screwed to the bed
@@ -310,14 +331,16 @@ def mounts(z0, xa):
     P.cyl([zs, ZS_Y, gb - 2], zx, 22, 4, op="cut")
     # X: ball bearing in a plate at the lower end, BK12 behind the rails, belt to the motor beside the slide
     zc, ex, q, bk = z0 + M.XS_DZ, (1, 0, 0), bought.B["screws"]["x"], bought.B["supports"]["BK12"]
-    sho, far = 244.0 - (bk["stack"] - bk["l"]), -13.0
+    sho, far = X_BK - (bk["stack"] - bk["l"]), -13.0
     bought.screw(add("x_screw", "#d0d0d0", "screws"), [sho, XS_Y, zc], ex, up, q, sho - far)
     d, D, w = bought.B["bearings"]["6000ZZ"]
     P = add("x_float", "#7d868e", "screws", "machined")
     P.box([-24, M.Y_SAD, zc - 22], [far, M.Y_SAD + 43, zc + 22]), P.cyl([-25, XS_Y, zc], ex, D - 4, 13, op="cut"), P.cyl([far - w, XS_Y, zc], ex, D, w + 1, op="cut")
+    for s in (-1, 1):
+        P.cyl([-18.5, M.Y_SAD - 1, zc + s * 16.0], up, holes.CORE["M5"], 13, op="cut")
     P = add("x_float_bearing", "#8e8f60", "screws")
     P.cyl([far - w, XS_Y, zc], ex, D, w), P.cyl([far - w - 1, XS_Y, zc], ex, d, w + 2, op="cut")
-    bought.support(add("x_fixed", "#7d868e", "screws"), [244, M.Y_SAD, zc], ex, up, "BK12")
+    bought.support(add("x_fixed", "#7d868e", "screws"), [X_BK, M.Y_SAD, zc], ex, up, "BK12")
     bought.lock_nut(add("x_lock_nut", "#555c63", "screws"), [sho, XS_Y, zc], ex, up, q, bk["stack"])
     a = xa + M.FT_X[1]                                             # nut flange on the uphill end of the block under the turret foot
     bought.nut(add("x_nut", "#c7b26a", "screws"), [a + 10, XS_Y, zc], (-1, 0, 0), up, q)
@@ -333,9 +356,16 @@ def mounts(z0, xa):
     bought.belt_loop(add("x_belt", "#1b1e21", "motors"), [mid, XS_Y, zc], [mid, ym, zm], ex)
     bought.motor(add("x_motor", "#222222", "motors"), [X_FLANGE, ym, zm], ex, up)
     y = M.Y_SAD + ARM_T + 0.1
-    P = add("x_motor_bracket", "#8d959c", "motors", "machined")    # 6 mm sheet with one bend; slots along the slide tighten the belt
-    P.box([X_FLANGE + 0.1, y, zm - half], [X_FLANGE + 6, ym + half, zm + half]), P.box([X_BRACKET, y, zm - half], [X_FLANGE + 1, y + 6, zm + half])
+    P = add("x_motor_bracket", "#8d959c", "motors", "machined")    # 4 mm sheet with one bend, so its radius ends below the lower screws of the motor; slots along the slide tighten the belt
+    P.box([X_FLANGE + 0.1, y, zm - half], [X_FLANGE + 4, ym + half, zm + half]), P.box([X_BRACKET, y, zm - half], [X_FLANGE + 1, y + 4, zm + half])
     P.cyl([X_FLANGE - 1, ym, zm], ex, 50, 9, op="cut")
+    for i, j in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        P.cyl([X_FLANGE - 1, ym + i * r, zm + j * r], ex, 5.5, 9, op="cut")
+    for s in (-1, 1):                                              # slots, 4 mm to either side
+        x, z = X_BRACKET + 9.0, zm + s * 20.0
+        P.box([x - 3.3, y - 1, z - 4], [x + 3.3, y + 7, z + 4], op="cut")
+        for e in (-4, 4):
+            P.cyl([x, y - 1, z + e], up, 6.6, 8, op="cut")
     # guides
     for i, x in enumerate(M.ZR_X):
         bought.rail(add(f"zrail{i}", M.STEEL_, "rails"), [x, M.Y_FACE, M.ZR_Z[0]], zx, up, bought.B["guides"]["20"], M.ZR_Z[1] - M.ZR_Z[0])
@@ -358,11 +388,14 @@ def mounts(z0, xa):
     N = add("bearing_nut", "#555c63", "spindle")
     N.cyl([0, 0, -160.5], zx, 80, 11), N.cyl([0, 0, -161], zx, 60, 12, op="cut")
     w, t = RAIL_BAR
+    bed = holes.bed(sys.modules[__name__])
     y = M.Y_FACE - S.t
     for i, x in enumerate(M.ZR_X):
-        add(f"rail_bar{i}", "#4d555c", "structure", "machined").box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]])
-    for i, (a, b) in enumerate((Z_BRACKET, (-4, 23), (521, 548))):
-        add(f"screw_pad{i}", "#4d555c", "structure", "machined").box([zs - 38, y - t, a], [zs + 38, y - 0.3, b])
+        P = add(f"rail_bar{i}", "#4d555c", "structure", "machined")
+        P.box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]]), holes.drill(P, [h for h in bed if h.why == "Z rail" and h.x == x], y - t, y)
+    for i, (a, b) in enumerate((Z_BRACKET, (-4, 23), (Z_FAR - 3, Z_FAR + 24))):
+        P = add(f"screw_pad{i}", "#4d555c", "structure", "machined")
+        P.box([zs - 38, y - t, a], [zs + 38, y - 0.3, b]), holes.drill(P, [h for h in bed if a < h.z < b and h.why != "Z rail"], y - t, y)
     # shoulders below the rails, so the weight of the slides rests against them
     x = M.ZR_X[0] - 10
     add("z_shoulder", "#e0c060", "rails", "machined").box([x - SHOULDER["w"], M.Y_FACE, M.ZR_Z[0]], [x, M.Y_FACE + SHOULDER["z"], M.ZR_Z[1]])
@@ -395,10 +428,11 @@ def scene(pose):
     sd.box([M.SAD_X[0], M.Y_ZB, z0 + M.SAD_DZ[0]], [M.SAD_X[1], M.Y_SAD, z0 + M.SAD_DZ[1]])
     sd.box([M.SAD_X[1] - 1, M.Y_ZB, z0 + 62], [270, M.Y_SAD, z0 + M.SAD_DZ[1]])               # X bearing and motor
     sd.box([X_BRACKET, M.Y_ZB, z0 + M.SAD_DZ[1] - 1], [270, M.Y_SAD, z0 + X_MOTOR_DZ + 30])      # ear under the bracket of the X motor
-    sd.box([M.ZS_X - 38, M.Y_ZB - 1, z0 + M.SAD_DZ[1] - 24], [M.ZS_X + 38, M.Y_SAD + 1, z0 + M.SAD_DZ[1] + 1], op="cut")     # passes over the end bearing of the screw
+    sd.box([M.ZS_X - 38, M.Y_ZB - 1, z0 + M.SAD_DZ[1] - 4], [M.ZS_X + 38, M.Y_SAD + 1, z0 + M.SAD_DZ[1] + 1], op="cut")     # passes over the end bearing of the screw
     sd.box([M.ZS_X - 21, M.Y_ZB - 1, z0 + 66], [M.ZS_X + 21, M.Y_SAD + 1, z0 + 130], op="cut")                 # window for the Z nut
-    sd.box([M.ZS_X - 30, M.Y_ZB - 1, z0 + 66], [M.ZS_X + 30, M.Y_SAD + 1, z0 + 80.5], op="cut")   # its flange
+    sd.box([M.ZS_X - 31, M.Y_ZB - 1, z0 + 66], [M.ZS_X + 31, M.Y_SAD + 1, z0 + 94.5], op="cut")   # its flange and block
     sd.box([M.ZS_X - 11.5, M.Y_ZB - 1, z0 + M.SAD_DZ[0] - 1], [M.ZS_X + 11.5, ZS_Y + 11.5, z0 + M.SAD_DZ[1] + 1], op="cut")
+    holes.drill(sd, holes.saddle(sys.modules[__name__]), M.Y_ZB, M.Y_SAD, z0)
     for q in parts:                                                                             # cross plates make way for the thread bars
         if q[0] == "turret_foot":
             q[1].box([xa + M.FT_X[0] - 1, M.Y_XB - 1, z0 + M.XS_DZ - 15], [xa + M.FT_X[1] + 1, M.Y_SAD + 40, z0 + M.XS_DZ + 15], op="cut")
@@ -407,9 +441,11 @@ def scene(pose):
             from turret.model import FOOT_BOLTS
             for x, z in FOOT_BOLTS:
                 q[1].cyl([xa + x, M.Y_XB + 1.5, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret
+        if q[0] == "bed_sheet":
+            holes.drill(q[1], holes.bed(sys.modules[__name__]), M.Y_FACE - S.t, M.Y_FACE)
         if q[0].startswith("rib"):
             for x in M.ZR_X:
-                q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, 520.5], [M.ZS_X + 39, M.Y_FACE, 548.5], op="cut") if x == M.ZR_X[0] else None
+                q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, Z_FAR - 3.5], [M.ZS_X + 39, M.Y_FACE, Z_FAR + 24.5], op="cut") if x == M.ZR_X[0] else None
                 q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
     foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")

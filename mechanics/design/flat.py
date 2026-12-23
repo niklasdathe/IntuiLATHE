@@ -1,7 +1,7 @@
 """Flat patterns of the sheet parts of body and covers, for asking shops for a price. python3 -m design.flat  writes design/flat/*.dxf, flat.json, flat.png
 
 The parts are cut open from the same solids as the pictures, so holes and openings follow the design. For quotes only, not for making parts:
-inner bend radius, bend allowance and glue flanges are not tried yet, rail holes are drilled after milling and do not appear.
+inner bend radius, bend allowance and glue flanges are not tried yet. Holes that are drilled after milling stand on their own layer, DRILL.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from . import concept as C
 from . import enclosure as E
 
 OUT = ROOT / "design" / "flat"
-RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
+RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 4: 4.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
 FLANGE, RELIEF, LEAST, CORNER = C.FLANGE, 5.0, 45.0, 7.0   # glue flange outside length; its ends stand back; shorter edges get none; radius of the corner relief (assumed)
 DENSITY = 7850e-9                             # kg/mm3
 
@@ -156,6 +156,21 @@ def parts():
     path = [drop(p) for p in S.path]
     bed, lines = unfold(solid(s["bed_sheet"]), path, zs, int(S.t))
     out = [dict(name="bed", t=int(S.t), shape=bed, folds=[((x, zs[0]), (x, zs[1])) for x, _ in lines], bends=[round(a) for _, a in lines])]
+    split_drill(out[0])
+    # Saddle: outline and window are cut, holes drilled, the groove for the screw milled. Plate and bracket of the axis motors
+    y, body = C.M.Y_SAD, solid(s["saddle"])
+    p = dict(name="saddle", t=int(C.M.T_SADDLE), shape=section(body, (0, y - 1, 0), (0, 0, 1.0), X), folds=[], bends=[])
+    split_drill(p)
+    low = dict(shape=section(body, (0, C.M.Y_ZB + 8, 0), (0, 0, 1.0), X))
+    split_drill(low)
+    out.append(dict(p, drill=low["drill"]))
+    m = solid(s["x_motor_bracket"]).transform(np.array([[-1.0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]))
+    x0, y0, z0, x1, y1, z1 = m.bounding_box()
+    g, lines = unfold(m, [(x1, y0 + 2), (x0 + 2, y0 + 2), (x0 + 2, y1)], (z0, z1), 4)
+    out.append(dict(name="x_motor_bracket", t=4, shape=g, folds=[((x, z0), (x, z1)) for x, _ in lines], bends=[90]))
+    p = dict(name="z_motor_plate", t=15, shape=section(solid(s["z_motor_plate"]), (0, 0, C.Z_PLATE[0] + 2), X, Y), folds=[], bends=[])
+    split_drill(p)
+    out.append(p)
     corners = [drop(p) for p in (Q.A, Q.B, Q.C, Q.D)]
     sides = list(zip(corners, corners[1:] + corners[:1]))
     for z in S.ribs:
@@ -213,6 +228,19 @@ def strips(widths, t):
             folds.append(((at + a / 2, lo), (at + a / 2, hi)))
             at += a
     return unary_union(out), folds
+
+
+def split_drill(p, d=12.0):
+    """Moves round holes up to d mm from the outline to p['drill'], [(x, y, diameter)]."""
+    q = max(getattr(p["shape"], "geoms", [p["shape"]]), key=lambda g: g.area)
+    keep, p["drill"] = [], []
+    for h in (np.array(i.coords)[:-1] for g in getattr(p["shape"], "geoms", [p["shape"]]) for i in g.interiors):
+        c = circle(h)
+        if c and 2 * c[1] < d:
+            p["drill"].append((float(c[0][0]), float(c[0][1]), round(2 * c[1], 1)))
+        else:
+            keep.append(h)
+    p["shape"] = Polygon(q.exterior, keep)
 
 
 def cover_parts():
@@ -284,9 +312,9 @@ def circle(q):
 
 
 def dxf(p):
-    """DXF R12 text in mm: layer CUT, layer BEND."""
-    o = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "0", "ENDSEC", "0", "SECTION", "2", "TABLES", "0", "TABLE", "2", "LAYER", "70", "2"]
-    for n, col in (("CUT", 7), ("BEND", 1)):
+    """DXF R12 text in mm: layer CUT, layer BEND, layer DRILL for holes made after milling."""
+    o = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "0", "ENDSEC", "0", "SECTION", "2", "TABLES", "0", "TABLE", "2", "LAYER", "70", "3"]
+    for n, col in (("CUT", 7), ("BEND", 1), ("DRILL", 5)):
         o += ["0", "LAYER", "2", n, "70", "0", "62", str(col), "6", "CONTINUOUS"]
     o += ["0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"]
     f = lambda v: f"{v:.3f}"
@@ -299,6 +327,8 @@ def dxf(p):
         for x, y in q:
             o += ["0", "VERTEX", "8", "CUT", "10", f(x), "20", f(y), "30", "0"]
         o += ["0", "SEQEND", "8", "CUT"]
+    for x, y, d in p.get("drill", ()):
+        o += ["0", "CIRCLE", "8", "DRILL", "10", f(x), "20", f(y), "30", "0", "40", f(d / 2)]
     for a, b in p["folds"]:
         o += ["0", "LINE", "8", "BEND", "10", f(a[0]), "20", f(a[1]), "30", "0", "11", f(b[0]), "21", f(b[1]), "31", "0"]
     return "\n".join([*o, "0", "ENDSEC", "0", "EOF", ""])
@@ -310,7 +340,7 @@ def table(ps):
         g = p["shape"]
         x0, y0, x1, y1 = g.bounds
         out.append({"name": p["name"], "thickness_mm": p["t"], "pieces": p.get("n", 1), "blank_mm": [round(x1 - x0, 1), round(y1 - y0, 1)], "kg": round(g.area * p["t"] * DENSITY, 2),
-                    "cut_m": round(g.length / 1000, 2), "openings": sum(1 for _ in rings(g)) - 1, "bends_deg": p["bends"]})
+                    "cut_m": round(g.length / 1000, 2), "openings": sum(1 for _ in rings(g)) - 1, "drilled": len(p.get("drill", ())), "bends_deg": p["bends"]})
     return out
 
 
@@ -320,7 +350,7 @@ def figure(ps, file="flat.png"):
     from matplotlib.path import Path
 
     from intuilathe.figures import BG, INK, MUTED
-    fig, ax = plt.subplots(-(-(sum(not p["name"].startswith("glue_angle") for p in ps) + 1) // 3), 3, figsize=(14, 17), facecolor=BG)
+    fig, ax = plt.subplots(-(-(sum(not p["name"].startswith("glue_angle") for p in ps) + 1) // 3), 3, figsize=(14, 20), facecolor=BG)
     for a in ax.flat:
         a.set_axis_off()
     angle = [p["name"].startswith("glue_angle") for p in ps]
@@ -333,6 +363,8 @@ def figure(ps, file="flat.png"):
         a.add_patch(PathPatch(Path(v, c), facecolor="#c9d6de", edgecolor=INK, lw=0.9))
         for s, e in p["folds"]:
             a.plot([s[0], e[0]], [s[1], e[1]], color="#d6452b", lw=1.1, ls=(0, (5, 3)))
+        for x, y, d in p.get("drill", ()):
+            a.add_patch(plt.Circle((x, y), d / 2, facecolor="white", edgecolor="#1f5fbf", lw=0.9))
         x0, y0, x1, y1 = p["shape"].bounds
         m, h = max(x1 - x0, y1 - y0) / 2 * 1.04, ((x0 + x1) / 2, (y0 + y1) / 2)
         a.set_xlim(h[0] - m, h[0] + m), a.set_ylim(h[1] - m, h[1] + m)
@@ -349,7 +381,7 @@ def figure(ps, file="flat.png"):
         a.set_xlim(-10, 420), a.set_ylim(-300, 130)
         a.set_aspect("equal")
         a.set_title("angles that hold the side walls: 3 mm, two of each", color=INK, fontsize=11, loc="left")
-    fig.text(0.01, 0.008, "Flat patterns for quotes, each at its own scale. Red: bend lines. Bend radii and glue flanges are assumed.", color=MUTED)
+    fig.text(0.01, 0.008, "Flat patterns for quotes, each at its own scale. Red: bend lines. Blue: drilled after milling. Bend radii and glue flanges are assumed.", color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     fig.savefig(OUT / file, dpi=110)
 
