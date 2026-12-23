@@ -45,7 +45,7 @@ def cuts():
         ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
-        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting()
+        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting() + setter()
 
 
 def setting():
@@ -65,6 +65,27 @@ def setting():
         (j, "bore into the cone", 7, 5.65, f - 14.2, bored, ""), (j, "face the cone from inside", 7, 6.6, f - 12, bored[:-1] + [(f - 14, f - 12, 13.0, 10.2)], ""),
         (j, "thread tooth into the cone", 8, 6.35, f - 16, bored[:-1] + [(f - 14, f - 13, 13.0, 11.3)], ""),
     ]
+
+
+CUP = {"od": 26.0, "bore": 18.0, "deep": 10.0, "stem": 12.0, "body": 40.0, "front": 60.0}      # own design, not built
+
+
+def setter():
+    """The tool setter in the chuck (docs/tool-setting.md): a cup on a touch switch. Outside tools and drills touch its
+    outside, bars its bore, and all of them the rim at its front. Each tool where it touches."""
+    f, j, c = JAW + CUP["front"], "tool setter", CUP
+    ro, ri = c["od"] / 2, c["bore"] / 2
+    cup = [(JAW - 15, f - 25, c["body"], 0), (f - 25, f - c["deep"] - 2, c["stem"], 0), (f - c["deep"] - 2, f - c["deep"], c["od"], 0), (f - c["deep"], f, c["od"], c["bore"])]
+    out = []
+    for t, name in ((1, "turning tool"), (3, "blade"), (4, "thread tool")):
+        side = M.toolset.tool(t).get("edge_x", 0.0)        # the flank of the thread tooth touches the rim, its tip stands further out
+        out += [(j, f"{name}, X", t, ro, f - 3, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f + side, cup, "")]
+    for t, name in ((5, "centre drill"), (6, "drill 10.2")):
+        q = M.toolset.tool(t)
+        out += [(j, f"{name}, X", t, ro + q.get("d", q.get("d_shank")) / 2, f - 8, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f, cup, "")]
+    for t, name in ((7, "boring bar"), (8, "inside thread bar")):
+        out += [(j, f"{name}, X", t, ri, f - 5, cup, ""), (j, f"{name}, Z", t, (ro + ri) / 2, f, cup, "")]
+    return out
 
 
 def cyl(m3, z0, z1, d, n=180):
@@ -228,7 +249,7 @@ def picture(name, k, folder):
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["render"]:
-    for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone")):
+    for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone"), ("tool_setter_drill", "drill 10.2, X"), ("tool_setter_bar", "boring bar, X")):
         print(picture(name, k, Path(__file__).parents[1] / "docs/figures"))
 elif __name__ == "__main__":
     rows, (r, out) = check(), swing()
