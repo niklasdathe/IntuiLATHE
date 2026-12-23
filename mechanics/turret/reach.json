@@ -237,6 +237,132 @@
     "work"
    ],
    "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "turn the bar",
+   "tool": "T1",
+   "x_axis": 99.7,
+   "x_tip_slide": 9.7,
+   "z_plane": 107.8,
+   "gap_mm": 18.6,
+   "between": [
+    "tool_2",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "groove",
+   "tool": "T3",
+   "x_axis": 99.2,
+   "x_tip_slide": 9.2,
+   "z_plane": 116.5,
+   "gap_mm": 17.5,
+   "between": [
+    "tool_2",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "shallow thread cut",
+   "tool": "T4",
+   "x_axis": 99.2,
+   "x_tip_slide": 9.2,
+   "z_plane": 112.3,
+   "gap_mm": 4.6,
+   "between": [
+    "tool_6",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "centre drill",
+   "tool": "T5",
+   "x_axis": 58.0,
+   "x_tip_slide": -32.0,
+   "z_plane": 155.5,
+   "gap_mm": 20.9,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "drill 10.2 for the bars",
+   "tool": "T6",
+   "x_axis": 58.0,
+   "x_tip_slide": -32.0,
+   "z_plane": 197.5,
+   "gap_mm": 39.6,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "turn the cone",
+   "tool": "T1",
+   "x_axis": 97.4,
+   "x_tip_slide": 7.4,
+   "z_plane": 124.8,
+   "gap_mm": 21.7,
+   "between": [
+    "tool_2",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "bore into the cone",
+   "tool": "T7",
+   "x_axis": 58.6,
+   "x_tip_slide": -31.4,
+   "z_plane": 158.8,
+   "gap_mm": 36.9,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "face the cone from inside",
+   "tool": "T7",
+   "x_axis": 59.6,
+   "x_tip_slide": -30.4,
+   "z_plane": 161.0,
+   "gap_mm": 37.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "set tools",
+   "cut": "thread tooth into the cone",
+   "tool": "T8",
+   "x_axis": 60.8,
+   "x_tip_slide": -29.2,
+   "z_plane": 154.0,
+   "gap_mm": 28.9,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0
   }
  ],
  "swing_radius": 90.49,

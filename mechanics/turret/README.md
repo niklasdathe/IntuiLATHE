@@ -32,7 +32,7 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
 | Mass | 7.2 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
-| Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more | chuck, work and tailstock (`reach`) |
+| Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more, the 9 test cuts that [set the tools](../docs/tool-setting.md) by 4.6 mm | chuck, work and tailstock (`reach`) |
 | Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
 
 ## Limits
