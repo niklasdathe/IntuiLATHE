@@ -1,0 +1,232 @@
+{
+ "cut": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    4.0,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    4.0,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    5.41,
+    "turret_cover",
+    "window_frame"
+   ]
+  ]
+ },
+ "chuck": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    4.0,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    4.0,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    4.14,
+    "tool_3_insert",
+    "chuck"
+   ],
+   [
+    5.41,
+    "turret_cover",
+    "window_frame"
+   ]
+  ]
+ },
+ "bore": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_disc",
+    "xblock00"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock10"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    4.0,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    4.0,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ]
+  ]
+ },
+ "scan": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_body",
+    "cable_shelf"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    3.68,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    3.68,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    4.67,
+    "turret_cover",
+    "lid"
+   ]
+  ]
+ },
+ "master": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_body",
+    "cable_shelf"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    3.68,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    3.68,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    4.67,
+    "turret_cover",
+    "lid"
+   ]
+  ]
+ },
+ "tailstock": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    4.0,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    4.0,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    5.41,
+    "turret_cover",
+    "window_frame"
+   ]
+  ]
+ },
+ "swing": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_body",
+    "cable_shelf"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    3.68,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    3.68,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    4.67,
+    "turret_cover",
+    "lid"
+   ]
+  ]
+ },
+ "swing_master": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    2.0,
+    "turret_body",
+    "cable_shelf"
+   ],
+   [
+    3.0,
+    "turret_body",
+    "x_nut"
+   ],
+   [
+    3.68,
+    "turret_cable_motor",
+    "cable_shelf"
+   ],
+   [
+    3.68,
+    "turret_cable_sensor",
+    "cable_shelf"
+   ],
+   [
+    4.67,
+    "turret_cover",
+    "lid"
+   ]
+  ]
+ }
+}

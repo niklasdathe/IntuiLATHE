@@ -29,18 +29,18 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | Drive | NEMA 17, 0.59 Nm, 120:1 | needs 0.38 Nm; 9400 N possible at friction 0.12, 7800 N at 0.16 |
 | Tool change | 6.5 s next tool, 9.2 s seven on | ramps not counted, always turns the same way |
 | Stiffness at the tool, X / Y / Z | 88 / 34 / 23 N/um | disc, seat and housing; outside tool |
-| Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | the lathe model assumes 400, 800 and 6.4e5 |
+| Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
 | Mass | 7.2 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
 | Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more | chuck, work and tailstock (`reach`) |
-| Moving cables | 31 mm smallest bend | 30 allowed, over the whole X travel |
+| Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
 
 ## Limits
 
 - T3 parts bars up to 28 mm in diameter.
 - The disc of J4 (D100) must be drilled before it is faced: facing to the centre puts the boring bar next to T1 into the outside jaws. Its bore needs T7 set 36 mm out instead of 32.
-- The tailstock centre has to stand 20 mm out of the quill (the lathe model has 13), otherwise T1 meets the quill at the end of a shaft.
-- The bottom corner of T1's head turns at radius 90.5; the lathe leaves 90.2.
+- The tailstock centre has to stand 20 mm out of the quill, otherwise T1 meets the quill at the end of a shaft.
+- The bottom corner of T1's head turns at radius 90.5; the lathe is checked with the swept ring of all tools (`design.fit`).
 - No coolant nozzle yet, and no price quotes.
 
 ## Run

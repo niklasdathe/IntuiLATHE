@@ -22,6 +22,7 @@ chuck: {d: 100, l: 62, jaws: 22, register: 72, pcd: 84, rpm: 3500, mass: 3.2,
         tag: "D, register, PCD, rpm, mass read (Paulimot 4031, Warco); l and jaws assumed"}
 turret: {stations: 8, disc_d: 190, disc_t: 32, body: [110, 110, 120], tip_r: 115, mass: 14.0, holder: [12, 12, 22],
          tag: "assumed 8-station disc, axis parallel to Z, 12 x 12 OD tools and D16 bars"}
+tailstock: {quill_d: 35, centre_out: 20.0, tag: "centre_out: face of the work to the quill; 20 so that T1 clears the quill at the end of a shaft (turret/reach.py); assumed centre"}
 scanner:     # envelope of IntuiSCAN v3, v3 numbers from the scanner thread (IntuiSCAN PR 115; tube faces at 68.5, window glass to 66.5)
   # p = optical axis from the spindle axis, r = scanned radius direction, z = along the spindle from the beam plane
   rx: {p: [66.5, 148], r: [-17, 63], z: [-21, 171.2]}
@@ -46,7 +47,7 @@ bought_eur:  # excl. VAT, common to all concepts
   tailstock_quill_centre: {eur: 95, tag: "assumed; live centre EUR 15.50 read"}
   z_scale_1um: {eur: 70, tag: assumed}
   spindle_encoder: {eur: 35, tag: assumed}
-  scanner: {eur: 530, tag: "IntuiSCAN TLS-2 lathe BOM (predicted)"}
+  scanner: {eur: 445, tag: "IntuiSCAN TLS-2 lathe BOM (predicted), without VAT; was 530 with VAT (issue 77)"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}
