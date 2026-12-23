@@ -46,7 +46,19 @@ def cuts():
         ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
-        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + setting() + setter()
+        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + jaw_threads() + setting() + setter()
+
+
+def jaw_threads():
+    """Outside threads that end 5 mm in front of the jaws, where the drill chuck beside T4 passes them (issue 81): the smallest
+    and two larger ones, each on a turned stub 15 long. The M2 insert of T4 has its tip in the same place as the standard one. Core diameters of ISO 965-1's d3: d - 1.2269 P."""
+    j, z = "thread by the jaws", JAW + 5.0
+    out = []
+    for name, d, P in (("M2", 2.0, 0.4), ("M8", 8.0, 1.25), ("M24", 24.0, 3.0)):
+        core = d - 1.2269 * P
+        bar = [(JAW - 15, z - 1.5 * P - 1, d + 6, 0), (z - 1.5 * P - 1, z + 15, core - 0.02, 0)]
+        out.append((j, f"{name} 5 mm from the jaws", 4, core / 2, z, bar, ""))
+    return out
 
 
 def setting():
@@ -209,13 +221,13 @@ def check_swaps(stick=35.0):
             return what, at, best, hit
         what, at, best, hit = at_stick(stick)
         near = at_stick(0)[2]
-        lo, hi = 0, int(stick) if near[0] < CLEAR else 0          # the gaps along the spindle only grow with the length that stands out
+        lo, hi = 0, int(stick) + (0 if best[0] >= CLEAR else 10) if near[0] < CLEAR else 0          # the gaps along the spindle only grow with the length that stands out
         while hi - lo > 1:
             mid = (lo + hi) // 2
             lo, hi = (lo, mid) if at_stick(mid)[2][0] >= CLEAR else (mid, hi)
         near = at_stick(max(0, hi - 1))[2] if hi else near
         rows.append({"part": q["id"], "tool": f"T{q['t']}", "cut": what, "x_tip_slide": round(at[0] - M.P["tip_r"], 1), "z_plane": round(at[2], 1), "gap_mm": round(best[0], 1),
-                     "between": list(best[1:]), "in_work_mm3": round(hit, 2), "shortest_work_mm": hi if best[0] >= CLEAR else None, "then_limited_by": list(near[1:])})
+                     "between": list(best[1:]), "in_work_mm3": round(hit, 2), "shortest_work_mm": hi, "then_limited_by": list(near[1:])})
     return rows
 
 

@@ -99,7 +99,7 @@ def test_drills_follow_din_1897():
 
 def test_everything_fits_the_turret():
     # Reference: none outside the project; regression test on the turret's interface (tools.yaml holding):
-    # outside tools 64 mm from the tip, bars and chuck 90 mm out of the disc, nut 34 mm
+    # outside tools 64 mm from the tip, bars and chuck 90 mm out of the disc, nut 28 mm
     h = load("tools")["holding"]
     stations = load("tools")["stations"]
     assert len(stations) == 8 and sorted(t for t in stations if t) == sorted(T)
@@ -109,8 +109,15 @@ def test_everything_fits_the_turret():
         assert T[t]["sold_l"] >= h["outside"]["cut_to"] and h["outside"]["cut_to"] - T[t]["head_l"] >= 28
     for q in every_tool():
         assert q.get("out", 0) + (h["chuck"]["nose_l"] if q["kind"] == "drill" else h["sleeve"]["collar_l"]) <= 90
-    assert h["chuck"]["nut_d"] <= 34
-    # no chuck beside a tool that goes to the spindle axis: its nut would reach the lathe chuck
+    # Reference: closed form. At the work a tool's tip stands on the spindle axis (M2: 0.75 mm above it), the bore beside it 45 deg
+    # further on the disc. The jaws sweep the chuck's radius, so a chuck beside T4 must fit into what is left, and nothing
+    # wider than a sleeve may stand beside T1 or T3, which go to the axis.
+    turret, swept = load("turret"), load("components")["chuck"]["d"] / 2
+    def room(x):
+        r, c = turret["disc"]["bore_r"], math.sqrt(0.5)
+        return math.hypot(turret["tip_r"] + x - r * c, r * c) - swept
+    assert h["chuck"]["nut_d"] / 2 < room(0.75) and h["chuck"]["body_d"] / 2 < room(0.75)
+    assert room(-0.4) < h["chuck"]["nut_d"] / 2 and h["sleeve"]["collar_d"] / 2 < room(-0.4)
     for i in (stations.index(1), stations.index(3)):
         assert 6 not in (stations[i - 1], stations[(i + 1) % 8])
     for t in (5, 7, 8):
