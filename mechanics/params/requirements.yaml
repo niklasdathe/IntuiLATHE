@@ -2,7 +2,7 @@
 # check: a key computed by intuilathe/scorecard.py, or "claim" = the concept must supply
 # a statement, a number and an evidence level (calculated | catalogue | sketch | open).
 # All numeric thresholds are PROVISIONAL (set by us; the owner has not fixed them).
-version: "0.4.0"   # 0.4.0: R10 to D40 x 200 as designed, new R20 to R23 from the owner on 2026-12-22 (half pallet, ready to go, sealed, touch screen). 0.3.1: R06 names the real top speed, 3500 instead of 4000 rpm; threshold unchanged (issue 33). 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
+version: "0.4.1"   # 0.4.1: reason of R03 corrected, threshold unchanged (issue 89). 0.4.0: R10 to D40 x 200 as designed, new R20 to R23 from the owner on 2026-12-22 (half pallet, ready to go, sealed, touch screen). 0.3.1: R06 names the real top speed, 3500 instead of 4000 rpm; threshold unchanged (issue 33). 0.3.0: R08 raised from 150 to 235 by the owner's decision of 2026-12-22 (issue 4). 0.2.0: R01-R04 re-derived from an error budget, R06 on modes that move the tool against the work (issue 2)
 date: "2026-12-22"
 requirements:
   - {id: R01, name: Radial stiffness at the tool, check: k_xx, min: 11.5, unit: N/um, mandatory: true, was: 25.0,
@@ -11,7 +11,7 @@ requirements:
   - {id: R02, name: Tangential stiffness at the tool, check: k_yy, min: 8.0, unit: N/um, mandatory: true, was: 15.0,
      why: "Fc 820 N (steel peak) drops the tip 100 um, dD = dy^2/R < 1 um on D25; chatter is judged by R05", verify: "as R01"}
   - {id: R03, name: Axial stiffness at the tool, check: k_zz, min: 8.0, unit: N/um, mandatory: true, was: 15.0,
-     why: "Finishing Ff 30 N moves a shoulder < 4 um; D10 drilling thrust 882 N gives 110 um, harmless on hole depth", verify: "as R01"}
+     why: "Finishing Ff 30 N moves a shoulder < 4 um; D10 drilling thrust 2869 N gives about 480 um: a blind hole ends that much short unless the program adds it, and the drill moves 100 um sideways (was 882 N, 110 um)", verify: "as R01"}
   - {id: R04, name: Radial compliance owned by the structure, check: c_xx_structure, max: 0.030, unit: um/N, mandatory: true, was: 0.012,
      why: "Structure and saddle own at most a third of the 0.087 um/N total (R01)", verify: "Pull test on the bare structure"}
   - {id: R05, name: Chatter-free roughing depth, check: b_lim, min: 0.6, unit: mm, mandatory: true,
