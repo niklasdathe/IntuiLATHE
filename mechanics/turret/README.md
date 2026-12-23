@@ -16,7 +16,7 @@ Everything below is **calculated or checked in the model**. Nothing is built or 
 The seat is three hardened rollers (red) in a ring with 24 V grooves. Six lines of contact fix the disc without play and always in the same place.
 After every power-up the control tightens once (13 motor turns, 2.5 s) before it allows a cut. The sensors see that the disc is seated, but not how hard it is
 clamped, and the power may have failed while the spring was half relaxed. If the disc is clamped already, the motor just stalls; even with its whole holding
-torque and the lowest friction that is 15.7 kN and 1830 MPa in the seat, close to the 1725 MPa of the hardest cut. This needs no extra sensor.
+torque and the lowest friction that is 15.7 kN and 1830 MPa in the seat, less than the 2040 MPa when a 10 mm drill cuts steel. This needs no extra sensor.
 
 Eight Hall sensors behind the shaft see a magnet on the disc side: which station, and seated or lifted.
 

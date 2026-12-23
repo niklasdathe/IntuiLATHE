@@ -25,8 +25,6 @@ drive_750:                # only what differs from spindle_drive in components.y
   {rated_nm: 2.39, rated_rpm: 3000, ratio: 2.0, spindle_rpm: 3000, tag: "torque and rated speed read; 6000 rpm top speed taken from the 1.5 kW motor of the series (assumed)"}
 axis_servo: {rated_nm: 1.27, peak: 3.0, lead_mm: 5.0, efficiency: 0.9, tag: "400 W, rated torque read; peak for short times and screw efficiency assumed"}
 stepper: {hold_nm: 3.0, usable: 0.4, tag: "for comparison: closed loop kit 1-CL57T-S30A, USD 57 per axis; holding torque read, usable share at speed assumed"}
-drill_thrust_c45:         # sharp HSS twist drill with chisel edge, D10; +30 % when worn, clearly less with a split point
-  {feed_mm: 0.12, n: 2400, feed_exponent: 0.8, tag: "calculated in the IntuiCAM project with the drilling formula of Machinery's Handbook, within 20 % of Dubbel (IntuiCAM issue 488)"}
 tool_plate_stiffness:     # bolted block instead of the turret's lifting seat, assumed
   {turret_lock_radial: {k: 1000}, turret_lock_tilt: {k: 1.8e+6}, turret_lock_spin: {k: 1.8e+6}, screw_axial_x: {k: 60}, screw_axial_z: {k: 50}}
 market:                   # what the buyer can get instead, retail

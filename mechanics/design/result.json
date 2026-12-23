@@ -7,8 +7,8 @@
   "k_yy": 4.6091,
   "k_zz": 5.9457,
   "c_xx_structure": 0.0454,
-  "b_lim": 1.0436,
-  "f1": 34.8467,
+  "b_lim": 1.0435,
+  "f1": 34.8469,
   "f1_cut": 134.8611,
   "mass_structure": 58.7571,
   "cost_1": 1506.641,
@@ -22,11 +22,11 @@
  "flexibility_um_per_N": [
   [
    0.15529,
-   -0.00331,
+   -0.0033,
    -0.0495
   ],
   [
-   -0.00331,
+   -0.0033,
    0.21696,
    -0.01669
   ],
@@ -68,7 +68,7 @@
   "rail seats": 0.00156,
   "turret disc": 0.00124,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 2.865,
@@ -101,9 +101,9 @@
    58.85
   ],
   "drill_d10": [
-   -43.66,
-   -14.72,
-   148.34
+   -142.02,
+   -47.89,
+   482.53
   ]
  },
  "cost_100": {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.0436,
+   "value": 1.0435,
    "evidence": "calculated"
   },
   {

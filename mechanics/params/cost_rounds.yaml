@@ -31,7 +31,7 @@ first_design:
 round_1:                  # line of the first design -> [line now, what changed]
   "turret 8": ["turret 8", "cheaper build, counted part by part"]
   "tool holders and inserts": ["starter tools", "starter set at a read price, drills extra"]
-  "lid, tub, modules, controls": ["lid, tub, modules, controls", "touch screen from a portable monitor"]
+  "lid, tub, modules, controls": ["lid, tub, modules, controls", "touch screen from a portable monitor, dearer safety lock"]
   "z scale 1um": [null, "Z from the motor, the scanner needs no scale"]
   "scanner": ["scanner", "counted part by part"]
   "rails z 20 600 4blocks": ["rails z 20 500 4blocks", "read price, right length"]

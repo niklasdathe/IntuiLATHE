@@ -8,7 +8,7 @@ import json
 import math
 from copy import deepcopy
 
-from intuilathe.forces import kienzle_fc
+from intuilathe.forces import drill_thrust_c45, kienzle_fc
 from intuilathe.params import ROOT, load, using
 
 O = load("cost_options")
@@ -101,12 +101,6 @@ def axis_force(nm=None):
     return 2 * math.pi * (nm or s["rated_nm"]) * s["efficiency"] / (s["lead_mm"] / 1000)
 
 
-def drill_push(f):
-    """Thrust of a sharp 10 mm HSS drill in C45 at f mm per turn, N, chisel edge included."""
-    t = O["drill_thrust_c45"]
-    return t["n"] * (f / t["feed_mm"]) ** t["feed_exponent"]
-
-
 def can_cut():
     """What the 750 W motor and the axis motors do in each material of params/jobs.yaml."""
     from .spindle_drive import JOBS, drill_torque
@@ -124,7 +118,7 @@ def can_cut():
     out["push of an axis all day, N"] = round(axis_force())
     out["push of an axis for a short time, N"] = round(s["peak"] * axis_force())
     out["push of a 3 Nm stepper, N"] = round(axis_force(st["hold_nm"] * st["usable"]))
-    out["push needed for that drill, N"] = round(drill_push(f), -1)
+    out["push needed for that drill, N"] = round(drill_thrust_c45(f), -1)
     return out
 
 

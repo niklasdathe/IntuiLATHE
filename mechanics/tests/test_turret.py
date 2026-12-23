@@ -144,5 +144,5 @@ def test_tightening_after_power_up():
     t = T.tighten_once()
     assert t["turns"] == pytest.approx(T.spring_travel() / 5.0 * 40 * 45 / 15)
     q = T.contact_forces((0, 0, 0), (0, 0, 0), t["worst_n"]).max()
-    assert T.line_pressure(q, 10, 4) < max(T.line_pressure(T.contact_forces(f, a, T.P["clamp_n"], k * 45).max(), 10, 4) for f, a in T.cases().values() for k in range(8)) * 1.1
+    assert T.line_pressure(q, 10, 4) < max(T.line_pressure(T.contact_forces(f, a, T.P["clamp_n"], k * 45).max(), 10, 4) for f, a in T.cases().values() for k in range(8))
     assert t["worst_n"] < T.spring_force(T.P["spring"]["l0"] - T.P["spring"]["t"])          # the disc spring is not pressed flat
