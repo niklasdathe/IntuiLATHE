@@ -79,7 +79,7 @@ offsets are calculated. Not tried on metal yet. It needs a spindle that can run 
 ## From EUR 1539 to about 1000
 
 - Computer (78) and starter tools (110) as extras: **1351**.
-- Still too dear by about 330 for a price of EUR 2,000. The large blocks are bed, hood and saddle (525) and the spindle (shaft, housing, bearings: 233).
+- Still too dear by about 330 for a price of EUR 2,000. The large blocks are bed, hood and saddle (527) and the spindle (shaft, housing, bearings: 233).
   Both are priced at assumed German or Polish shop rates. Quotes for 100 and 1000 sets decide whether 1000 can be reached.
 
 ## Converted hobby lathe
