@@ -19,6 +19,7 @@ bought:                   # the same in both builds
   station_board: {eur: 6.0, tag: "assumed: board, 8 Hall sensors, plug, magnet"}
   cables_and_glands: {eur: 7.0, tag: "assumed: 2 x 1.5 m chainflex CF9, 2 glands M12"}
   screws: {eur: 4.0, tag: assumed}
+  seal_and_grease: {eur: 2.0, tag: "assumed: O-ring 84 x 2 NBR 70, a bead of sealant, 20 g grease"}
 builds:
   as_drawn:
     driver: {eur: 17.35, tag: "read: DM542T, USD 17.35 at 100", src: "https://www.omc-stepperonline.com/digital-stepper-driver-1-0-4-2a-20-50vdc-for-nema-17-23-24-stepper-motor-dm542t"}
@@ -40,12 +41,12 @@ work:                     # part: [[what, process, setup_min, run_min], ...]
     worm: [[turn the journals to 6 mm, mill_small, 25, 4]]
   as_drawn:
     roller_ring: [["turn both sides, from bar", mill_small, 30, 7], ["3 roller seats, 6 countersinks", mill_small, 30, 7]]
-    groove_ring: [["turn both sides, from bar", mill_small, 35, 9], ["24 V grooves, 4 screw holes", mill_small, 30, 10]]
+    groove_ring: [["turn both sides, from bar", mill_small, 35, 9], ["24 V grooves, 4 screw holes, groove of the O-ring", mill_small, 30, 11]]
     bearing_seat: [[turn and mill, mill_small, 30, 6]]
     rear_cover: [["mill both sides", mill_small, 45, 14]]
   cheaper:                # laser-cut blanks; bearing held by a snap ring, rear cover from sheet
     roller_ring: [["3 roller seats, 6 countersinks", mill_small, 30, 7]]
-    groove_ring: [["face and locate, one side", mill_small, 25, 4], ["24 V grooves", mill_small, 25, 9]]
+    groove_ring: [["face, locate, groove of the O-ring", mill_small, 25, 5], ["24 V grooves", mill_small, 25, 9]]
     bearing_seat: [[turn and mill, mill_small, 30, 6]]
     turret_body: [[groove of the snap ring, mill_small, 0, 0.5]]
 steel_eur_per_kg: 1.6     # C45 bar, assumed like S355 plate

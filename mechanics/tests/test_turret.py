@@ -146,3 +146,37 @@ def test_tightening_after_power_up():
     q = T.contact_forces((0, 0, 0), (0, 0, 0), t["worst_n"]).max()
     assert T.line_pressure(q, 10, 4) < max(T.line_pressure(T.contact_forces(f, a, T.P["clamp_n"], k * 45).max(), 10, 4) for f, a in T.cases().values() for k in range(8))
     assert t["worst_n"] < T.spring_force(T.P["spring"]["l0"] - T.P["spring"]["t"])          # the disc spring is not pressed flat
+
+
+def test_line_load_of_the_o_ring():
+    # Reference: Lindley, J. Strain Anal. 2 (1967) 190: F / (E d) = 1.25 c^1.5 + 50 c^6 per length; Gent, Rubber Chem. Technol. 31 (1958) 896: 70 Shore A is 5.5 MPa.
+    # Formulas from memory of the papers, not checked against their text
+    q = T.seal()
+    assert q["line_N_mm"] == pytest.approx(5.52 * 2.0 * (1.25 * 0.125 ** 1.5 + 50 * 0.125 ** 6), rel=0.01)
+    assert q["turn_Nm"][0] == pytest.approx(0.2 * q["line_N_mm"] * math.pi * 88.4 * 44.2e-3, rel=1e-6)
+
+
+def test_o_ring_stays_covered_and_costs_little_clamp_force():
+    # Reference: geometry of params/turret.yaml; ERIKS O-ring handbook table 3.D-1: groove 2.65 wide for a 2.0 mm ring; needed clamp from the load cases
+    q, s, c = T.seal(), T.P["seal"], T.P["coupling"]
+    assert s["groove"][1] - s["groove"][0] >= 2.65
+    assert s["groove"][0] > c["face_z"] + c["groove_w"] / 2 * math.tan(math.radians(c["flank_deg"]))          # behind the ends of the V grooves
+    assert q["cover_lifted_mm"] > 1.2                                                                       # the neck's chamfer
+    assert T.P["clamp_n"] - q["pull_N"][1] > max(T.needed_clamp(*v) for v in T.cases().values())
+    assert q["turn_Nm"][0] < T.detent_nm()
+
+
+def test_swap_parts_reach_their_cuts():
+    # No outside reference: regression on the committed result of `python -m turret.reach`
+    from intuilathe.params import load
+    r = {q["part"]: q for q in json.loads((HERE / "reach.json").read_text())["swaps"]}
+    assert set(r) == {q["id"] for q in load("tools")["swaps"]}
+    assert all(q["gap_mm"] >= 1.0 and q["in_work_mm3"] < 0.5 and q["shortest_work_mm"] is not None for q in r.values())
+
+
+def test_core_holes_of_the_swap_cuts():
+    # Reference: ISO 2306 tap drills are the thread's diameter less the pitch: M3 x 0.5, M5 x 0.8, M8 x 1.25 (6.8 rounded), M20 x 2.5; ISO 261 coarse pitches
+    from turret.reach import THREADS
+    for name, pitch in (("m3", 0.5), ("m5", 0.8), ("m8", 1.25), ("m20", 2.5)):
+        _, d, core = THREADS[f"is-thread-{name}"]
+        assert core == pytest.approx(d - pitch, abs=0.051)

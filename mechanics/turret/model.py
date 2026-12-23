@@ -22,7 +22,7 @@ from tools import model as toolset
 from . import calc
 
 P = load("turret")
-D, SL, C, SH, W, BT, HM, CB = (P[k] for k in ("disc", "slot", "coupling", "shaft", "worm", "belt", "holder_max", "cables"))
+D, SL, C, SH, W, BT, HM, CB, OR = (P[k] for k in ("disc", "slot", "coupling", "shaft", "worm", "belt", "holder_max", "cables", "seal"))
 HERE = Path(__file__).parent
 ZX = (0, 0, 1)
 STEEL, ALU, DARK, BRONZE, BLACK, GREEN, CREAM, RED, BLUE = ("#b8bec5", "#d9dde0", "#5b646c", "#c39a4a", "#23272a", "#68825b", "#dcd9cc", "#b3392f", "#3b6ea5")
@@ -36,7 +36,7 @@ Y_M, Z_M = Y_W + BT["dy"], W["z"] + BT["dz"]   # motor axis
 MOTOR_X = (-12.0, 36.0)
 PULLEY_X = (-36.0, -26.0)
 BORE = 68.0                                    # housing bore around the wheel
-COVER = {"x": (-46.0, 41.0), "y": (48.0, 94.0), "z": (58.0, 143.0), "t": 1.5}
+COVER = {"x": (-49.52, 41.0), "y": (48.0, 94.0), "z": (52.0, 143.0), "t": 1.5, "skirt": (14.0, 114.0), "lip": (48.0, 69.0)}      # covers the holes above the front foot bolts, the right one with a lip; the skirt closes the belt pocket
 WIRE_BOX = {"x": (49.0, 68.5), "y": (22.0, 65.0), "z": (126.0, 160.0)}      # beside the housing, behind its rear face; glands in its +x wall
 DOG_DEG, PIN_R = 24.0, 17.4
 
@@ -70,6 +70,7 @@ def disc():
     d.cyl([0, 0, z0], ZX, D["d"], z1 - z0)
     d.cyl([0, 0, z1 - 1], ZX, 2 * D["neck_r"][1], D["neck_z"] - z1 + 1)
     d.cyl([0, 0, D["pocket_z"]], ZX, 2 * D["neck_r"][0], 40, op="cut")           # pocket around the coupling
+    d.cone([0, 0, D["neck_z"] - 1.2], ZX, 2 * D["neck_r"][0], 2 * D["neck_r"][0] + 1.0, 1.21, op="cut")          # leads the neck over the O-ring
     d.cyl([0, 0, z0 - 1], ZX, SH["head_d"] + 0.1, SH["head_z"] + 6 - z0 + 1, op="cut")
     d.cyl([0, 0, z0], ZX, SH["d"] + 0.02, 30, op="cut")
     f, zf = D["flat_r"], SL["floor_z"]
@@ -240,7 +241,23 @@ def groove_ring():
     for q in (22.5, 112.5, 202.5, 292.5):
         r.cyl(polar(24, q, z0 - 1), ZX, 5.5, 40, op="cut")
         r.cyl(polar(24, q, z0 - 1), ZX, 9.5, 7, op="cut")
+    r.revolve([0, 0, 0], [1, 0, 0], [0, 0, 1], [("line", seal_box(1.0))], [0, 0, 0], [0, 0, 1], op="cut")
     return r
+
+
+def seal_box(over=0.0, gap=0.0):
+    """(r, z) outline of the O-ring's groove in the grooved ring, up to the bore of the neck; `over`: past the outside of the ring."""
+    a, b = OR["groove"]
+    r0, r1 = D["neck_r"][0] - OR["gland"], D["neck_r"][0]
+    r1 = C["ring"]["od"] / 2 + over if over else r1
+    return [(r0 + gap, a + gap), (r1 - gap, a + gap), (r1 - gap, b - gap), (r0 + gap, b - gap), (r0 + gap, a + gap)]
+
+
+def seals():
+    """O-ring behind the disc, drawn as the space it fills when squeezed."""
+    o = part("o_ring", BLACK, "bought")
+    o.revolve([0, 0, 0], [1, 0, 0], [0, 0, 1], [("line", seal_box(gap=.02))], [0, 0, 0], [0, 0, 1])
+    return [o]
 
 
 def housing(opacity=1.0):
@@ -303,7 +320,8 @@ def fixed_small():
     for q in REAR_BOLTS[:2]:
         c.cyl(polar(*q, Z_R + 5), ZX, 4.5, 20, op="cut")
     for x, z in FOOT_BOLTS:
-        c.cyl([x, -BOX - 1, z], [0, 1, 0], 15.2, 2 * BOX + 2, op="cut")
+        if z > Z_R:                                                                       # open slots: the cover slides over the bolt heads from behind, after the turret is screwed down
+            c.box([x - 7.6, y0 - 1, za - 1], [x + 7.6, y0 + 7, z + 7.6], op="cut")
     out.append(c)
     for k, q in enumerate(REAR_BOLTS[:2]):
         ring(e := part(f"cover_spacer_{k + 1}", ALU, "bought"), za, zb - t - .02, 7, 4.3, polar(*q)[:2])
@@ -379,6 +397,8 @@ def cover(opacity=1.0):
     (x0, x1), (y0, y1), (z0, z1), t = COVER["x"], COVER["y"], COVER["z"], COVER["t"]
     c.box([x0, y0 + .02, z0], [x1, y1, z1])
     c.box([x0 + t, y0 - 1, z0 + t], [x1 - t, y1 - t, z1 - t], op="cut")
+    c.box([x1 - t, y0 + .02, z0], [COVER["lip"][0], y0 + .02 + t, COVER["lip"][1]])
+    c.box([x0, COVER["skirt"][0], z0], [x0 + t, y0 + 1, COVER["skirt"][1]])                 # beside the belt pocket of the housing
     c.box([x0 + t, y0 + .02, Z_R + 14.2], [x1 - t, y0 + t, z1 - t])                        # floor behind the housing
     (xa, xb), (ya, yb), (za, zb) = WIRE_BOX["x"], WIRE_BOX["y"], WIRE_BOX["z"]
     c.box([xa, ya, za], [xb, yb, zb])
@@ -437,12 +457,14 @@ def tool_place(t, station):
     return mat(R, u * r + np.array([0, 0, z]))
 
 
-def standard_tools():
-    """[(name, part, matrix)] of the whole set; tool_1 .. tool_8 are the holders by station, free stations left out."""
+def standard_tools(swap=None):
+    """[(name, part, matrix)] of the whole set; tool_1 .. tool_8 are the holders by station, free stations left out. swap: id of a swap part, in the place of its tool."""
     out = []
     for k, t in enumerate(STATIONS):
         if t is None:
             continue
+        if swap and toolset.tool(swap)["t"] == t:
+            t = swap
         for n, p in toolset.tool_parts(t):
             out.append((f"tool_{k + 1}" if n in ("Holder", "Drill") else f"tool_{k + 1}_{n.lower()}", p, tool_place(t, k)))
     return out
@@ -475,7 +497,7 @@ def groups(opacity=1.0, x_tip=CB["tip_x"][1]):
         turning += wedge(i)
     for i in (1, 3, 5, 7):
         turning += set_screws(i)
-    fixed = [groove_ring(), housing(opacity), *fixed_small(), *bearings(), *worm_and_motor(), cover(opacity), *cables(x_tip)]
+    fixed = [groove_ring(), housing(opacity), *fixed_small(), *seals(), *bearings(), *worm_and_motor(), cover(opacity), *cables(x_tip)]
     return turning, [wheel()], fixed
 
 
@@ -509,7 +531,7 @@ def cut_open(parts):
 
 # distance along z from the assembled place, for the picture of the parts one behind the other
 APART = [(("tool", "insert", "sleeve"), -230), (("wedge", "set_"), -170), (("shaft",), -330), (("turret_disc",), -105), (("roller_ring", "ring_bolts", "roller_1", "roller_2", "roller_3"), -40),
-         (("groove_ring",), 10), (("bush",), 30), (("ball_",), 75), (("turret_body", "foot_"), 75), (("disc_spring",), 165), (("thrust",), 185), (("worm_wheel",), 215), (("bearing_61808",), 250),
+         (("groove_ring", "o_ring"), 10), (("bush",), 30), (("ball_",), 75), (("turret_body", "foot_"), 75), (("disc_spring",), 165), (("thrust",), 185), (("worm_wheel",), 215), (("bearing_61808",), 250),
          (("bearing_seat", "snap"), 275), (("dog", "magnet"), 300), (("station",), 330), (("rear_cover", "cover_sp"), 345)]
 
 

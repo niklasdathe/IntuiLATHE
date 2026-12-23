@@ -20,6 +20,14 @@ coupling:                         # three rollers in a ring of 24 V grooves: 24 
   moving_z: [24.0, 32.0]
 shaft: {d: 30.0, thread: {d: 24.0, p: 5.0, d2: 21.5, flank_half_deg: 15.0}, head_d: 50.0, head_z: 15.0, end_z: 111.0}
 lift: 2.8
+seal:                             # one O-ring in the grooved ring; the neck of the disc turns and lifts on it (issue 53)
+  cs: 2.0                         # O-ring 84 x 2, NBR 70 Shore A
+  id: 84.0
+  gland: 1.75                     # 12.5 % squeeze. ERIKS gives 1.60 for moving seals under pressure (table 3.D-1); here is splash only, so less squeeze and friction
+  groove: [38.0, 40.7]            # z; 2.65 wide or more (ERIKS); in front of it the 24 V grooves end at 36.6
+  shore_a: 70.0
+  mu: [0.2, 0.5]                  # greased, dry; assumed
+grease: {chamber_fill: 0.33, tag: "EP grease NLGI 2 with solid lubricant for screw and worm, the same thin film on the seat; amount and interval assumed, needs the bench test of issue 56"}
 spring: {de: 63.0, di: 31.0, t: 3.5, l0: 4.9, n: 1, tag: "DIN 2093 size 63 x 31 x 3.5; force from the Almen-Laszlo formula"}
 clamp_n: 8000.0
 friction: {thread: 0.12, range: [0.08, 0.16], thrust: 0.005, tag: "greased steel on bronze, assumed"}
