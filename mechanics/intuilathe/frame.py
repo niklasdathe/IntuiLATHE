@@ -116,6 +116,12 @@ class Model:
         B = np.hstack([B1, -R @ _skew_offset(p - self.nodes[n2])])
         self.elems.append(("spring", group, n1, n2, B.T @ np.diag(k) @ B, None))
 
+    def joint(self, n1: str, n2: str, F, at, group="joint"):
+        """Elastic part between n1 and n2 given by its 6x6 flexibility at point `at` (mm, N, rad), e.g. from solid elements."""
+        p = np.asarray(at, float)
+        B = np.hstack([_skew_offset(p - self.nodes[n1]), -_skew_offset(p - self.nodes[n2])])
+        self.elems.append(("spring", group, n1, n2, B.T @ np.linalg.inv(np.asarray(F, float)) @ B, None))
+
     def rigid(self, n1: str, n2: str, group="rigid"):
         """Very stiff tie (1e8 N/mm); use for offsets inside one solid part."""
         self.spring(n1, n2, [1e8] * 3 + [1e12] * 3, group=group)

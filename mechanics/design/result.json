@@ -3,13 +3,13 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 7.6223,
-  "k_yy": 6.322,
-  "k_zz": 8.3779,
-  "c_xx_structure": 0.0453,
-  "b_lim": 1.1245,
-  "f1": 34.1969,
-  "f1_cut": 134.5532,
+  "k_xx": 7.167,
+  "k_yy": 5.2995,
+  "k_zz": 6.0324,
+  "c_xx_structure": 0.0454,
+  "b_lim": 0.987,
+  "f1": 35.0612,
+  "f1_cut": 134.9678,
   "mass_structure": 58.7571,
   "cost_1": 1506.641,
   "cost_10": 547.4159,
@@ -17,38 +17,38 @@
   "cost_1000": 393.0825,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 271.6031
+  "delta_eur": 276.9439
  },
  "flexibility_um_per_N": [
   [
-   0.13119,
-   0.01173,
-   -0.02421
+   0.13953,
+   0.01143,
+   -0.03611
   ],
   [
-   0.01173,
-   0.15818,
-   -0.01667
+   0.01143,
+   0.1887,
+   -0.01157
   ],
   [
-   -0.02421,
-   -0.01667,
-   0.11936
+   -0.03611,
+   -0.01157,
+   0.16577
   ]
  ],
  "modes_hz": [
-  34.2,
-  52.8,
-  75.1,
-  123.9,
-  134.6,
-  153.1,
-  171.7,
-  233.6,
-  270.0,
-  292.2,
-  329.1,
-  365.1
+  35.1,
+  53.9,
+  76.1,
+  124.6,
+  135.0,
+  154.4,
+  175.9,
+  237.7,
+  274.8,
+  299.9,
+  335.6,
+  366.8
  ],
  "c_xx_owners": {
   "bed": 0.03278,
@@ -56,47 +56,49 @@
   "x screw": 0.01538,
   "spindle": 0.01328,
   "spindle bearings": 0.00948,
-  "saddle": 0.00603,
+  "saddle": 0.00606,
+  "turret coupling": 0.00571,
   "x blocks": 0.005,
   "headstock epoxy": 0.00498,
-  "turret": 0.00333,
+  "turret housing": 0.00423,
   "z blocks": 0.00308,
   "work": 0.00218,
   "headstock": 0.00163,
   "rail seats": 0.00156,
-  "tool holder": 0.00075,
-  "rigid": 6e-05,
+  "turret disc": 0.00142,
+  "tool holder": 0.00102,
+  "rigid": 5e-05,
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.865,
-  "turning": 1.125
+  "facing": 3.017,
+  "turning": 0.987
  },
  "displacement_um": {
   "hard_finish": [
-   18.49,
-   -8.52,
-   0.94
+   19.42,
+   -10.31,
+   0.2
   ],
   "hard_finish_hi": [
-   36.49,
-   -16.62,
-   1.92
+   38.31,
+   -20.1,
+   0.51
   ],
   "steel_rough": [
-   17.9,
-   -55.93,
-   21.88
+   17.59,
+   -65.78,
+   25.84
   ],
   "steel_peak": [
-   48.15,
-   -130.65,
-   51.38
+   47.7,
+   -153.68,
+   60.57
   ],
   "drill_d10": [
-   -21.35,
-   -14.7,
-   105.28
+   -31.85,
+   -10.2,
+   146.21
   ]
  },
  "cost_100": {
@@ -117,7 +119,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 7.6223,
+   "value": 7.167,
    "evidence": "calculated"
   },
   {
@@ -125,15 +127,15 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.322,
+   "value": 5.2995,
    "evidence": "calculated"
   },
   {
    "id": "R03",
    "name": "Axial stiffness at the tool",
-   "status": "pass",
+   "status": "fail",
    "mandatory": true,
-   "value": 8.3779,
+   "value": 6.0324,
    "evidence": "calculated"
   },
   {
@@ -141,7 +143,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0453,
+   "value": 0.0454,
    "evidence": "calculated"
   },
   {
@@ -149,7 +151,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.1245,
+   "value": 0.987,
    "evidence": "calculated"
   },
   {
@@ -157,7 +159,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 134.5532,
+   "value": 134.9678,
    "evidence": "calculated"
   },
   {
@@ -263,11 +265,44 @@
    "mandatory": false,
    "value": 1.0,
    "evidence": "calculated"
+  },
+  {
+   "id": "R20",
+   "name": "Packs on a half pallet",
+   "status": "pass",
+   "mandatory": true,
+   "value": "791 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R21",
+   "name": "Ready to go",
+   "status": "pass",
+   "mandatory": true,
+   "value": "ships assembled and wired; at home: swing out the screen, fill sand and coolant",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R22",
+   "name": "Sealed enclosure",
+   "status": "pass",
+   "mandatory": true,
+   "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed",
+   "evidence": "sketch"
+  },
+  {
+   "id": "R23",
+   "name": "Large touch screen",
+   "status": "pass",
+   "mandatory": true,
+   "value": "15.6 inch on a two-link arm at the right rear corner",
+   "evidence": "sketch"
   }
  ],
  "mandatory_fail": [
   "R01",
   "R02",
+  "R03",
   "R04",
   "R07"
  ],

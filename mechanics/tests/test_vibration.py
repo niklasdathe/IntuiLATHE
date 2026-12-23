@@ -49,3 +49,8 @@ def test_rail_shoulders():
     assert x["center"][2] + x["height"] / 2 == pytest.approx(M.Z0 + M.XB_Z[0] - 7.5)            # touches the 15 mm rail
     assert z["center"][1] - z["width"] / 2 == pytest.approx(M.Y_FACE) and z["width"] <= 3.5
     assert x["center"][1] - x["width"] / 2 == pytest.approx(M.Y_SAD) and x["width"] <= 3.0
+
+
+def test_rotor_mass_from_its_inertia():
+    # Reference: solid cylinder J = m r^2 / 2: 1 kg steel, 70 long -> r^2 = 1 / (7850 pi 0.07), J = r^2 / 2
+    assert V.rotor_kg(1 / (7850 * math.pi * 0.07) / 2, 70.0) == pytest.approx(1.0)

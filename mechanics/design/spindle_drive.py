@@ -48,6 +48,24 @@ def drill_torque(kc11, mc, d, fn, point_deg=118.0):
     return kc11 * h ** -mc * d ** 2 * fn / 8000
 
 
+def force_limit(d, rpm=0.0):
+    """Largest cutting force at diameter d, N."""
+    return float(torque(rpm)) * 2000 / d
+
+
+def inertia():
+    """kg m2 at the spindle: rotor through the belt, chuck and shaft as solid and hollow cylinders, a D40 x 200 steel bar."""
+    c = load("components")["chuck"]
+    hollow = lambda d, b, l: math.pi / 32 * (d ** 4 - b ** 4) * l * 7850e-15
+    return {"motor rotor through the belt": D["inertia_kgm2"] * RATIO ** 2, "chuck": c["mass"] * (c["d"] / 2000) ** 2 / 2, "shaft": hollow(60, 27, 183), "bar D40 x 200": hollow(40, 0, 200)}
+
+
+def run_up(rpm):
+    """s from standstill at the continuous torque, losses not counted."""
+    n = np.linspace(0, rpm, 400)
+    return float(np.trapezoid(sum(inertia().values()) / torque(n), n * math.pi / 30))
+
+
 def motor_heat():
     """W at rated load: copper 3 I^2 R with R per phase (assumed so), plus half of it again for iron and friction (assumed)."""
     return 1.5 * 3 * D["rated_a"] ** 2 * D["resistance"]
@@ -71,6 +89,9 @@ def report():
             "back_emf_top_v": round(back_emf(D["spindle_rpm"]), 1), "belt_pull_shaft_load_n": [round(x) for x in belt_force()],
             "depth_mm_by_motor": rows, "depth_mm_by_chatter_C45": round(limit, 2), "drill_torque_nm": dr,
             "motor_heat_w": round(motor_heat()), "air_m3_h_for_10_K": round(air_flow(motor_heat(), 10.0)),
+            "force_limit_n": {f"D{d}": round(force_limit(d)) for d in (25, 40, 60, 100)},
+            "inertia_kgm2": {k: round(v, 6) for k, v in inertia().items()}, "run_up_s": {str(n): round(run_up(n), 2) for n in (2000, D["spindle_rpm"])},
+            "steel_peak_needs_nm": round(load("jobs")["load_cases"]["steel_peak"]["Fc"] * 40 / 2000, 2),
             "steel_rough_needs_nm": round(load("jobs")["load_cases"]["steel_rough"]["Fc"] * 40 / 2000, 2)}
 
 

@@ -25,6 +25,8 @@ def export(view):
     from intuilathe.sclib import run_script
     OUT.mkdir(exist_ok=True)
     parts = E.scene("cut", **VIEWS[view])
+    if view == "mounts":
+        parts = [p for p in parts if p[3] != "turret"]
     if view == "packed":
         from design import packing
         parts.append(packing.pallet())
