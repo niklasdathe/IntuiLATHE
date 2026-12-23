@@ -22,7 +22,16 @@ RPM = np.arange(200, 3501, 10.0)              # chuck limit 3500, components.yam
 PART_KG = 1.0                                 # D40 x 100 steel
 G_CHUCK = 6.3                                 # balance grade, e x omega in mm/s (ISO 21940-11), at the highest speed
 BAD_GMM = 500.0                               # an off-centre part: 1 kg, 0.5 mm (assumed)
-MOTOR = {"kg": 1.5, "at": (*C.MOTOR_XY, -215.0)}       # rotor of the spindle motor with pulley (assumed), turns faster than the spindle by RATIO
+ROTOR_L, PULLEY_KG = 70.0, 0.3                # length of the magnet rotor and mass of its pulley (assumed)
+
+
+def rotor_kg(inertia, length=ROTOR_L, rho=7850.0):
+    """Mass of a solid steel cylinder with this moment of inertia (kg m2) and length (mm): J = pi/2 rho L r^4."""
+    r2 = math.sqrt(2 * inertia / (math.pi * rho * length * 1e-3))
+    return math.pi * rho * length * 1e-3 * r2
+
+
+MOTOR = {"kg": rotor_kg(load("components")["spindle_drive"]["inertia_kgm2"]) + PULLEY_KG, "at": (*C.MOTOR_XY, -215.0)}       # turns faster than the spindle by RATIO
 RATIO = load("components")["spindle_drive"]["teeth"][1] / load("components")["spindle_drive"]["teeth"][0]
 FP, VARY = 150.0, 0.3                         # hard finishing force on the radius, N, and its variation (requirement R01)
 

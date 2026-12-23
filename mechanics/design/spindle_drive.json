@@ -37,7 +37,7 @@
    "100": 0.59
   }
  },
- "depth_mm_by_chatter_C45": 1.12,
+ "depth_mm_by_chatter_C45": 0.99,
  "drill_torque_nm": {
   "D6 C45 f 0.15": 1.85,
   "D8 C45 f 0.15": 3.29,
@@ -47,5 +47,22 @@
  },
  "motor_heat_w": 140,
  "air_m3_h_for_10_K": 42,
+ "force_limit_n": {
+  "D25": 490,
+  "D40": 307,
+  "D60": 204,
+  "D100": 123
+ },
+ "inertia_kgm2": {
+  "motor rotor through the belt": 0.000565,
+  "chuck": 0.004,
+  "shaft": 0.001753,
+  "bar D40 x 200": 0.000395
+ },
+ "run_up_s": {
+  "2000": 0.23,
+  "3500": 0.47
+ },
+ "steel_peak_needs_nm": 16.4,
  "steel_rough_needs_nm": 7.0
 }

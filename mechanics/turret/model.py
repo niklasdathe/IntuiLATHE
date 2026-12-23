@@ -5,6 +5,7 @@ Turret frame: origin on the index axis in the tool plane, -x to the work, +y out
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -36,7 +37,7 @@ MOTOR_X = (-12.0, 36.0)
 PULLEY_X = (-36.0, -26.0)
 BORE = 68.0                                    # housing bore around the wheel
 COVER = {"x": (-46.0, 41.0), "y": (48.0, 94.0), "z": (58.0, 143.0), "t": 1.5}
-GLAND_Y = 52.0
+WIRE_BOX = {"x": (49.0, 68.5), "y": (22.0, 65.0), "z": (126.0, 160.0)}      # beside the housing, behind its rear face; glands in its +x wall
 DOG_DEG, PIN_R = 24.0, 17.4
 
 
@@ -371,33 +372,33 @@ def cover(opacity=1.0):
     c.box([x0, y0 + .02, z0], [x1, y1, z1])
     c.box([x0 + t, y0 - 1, z0 + t], [x1 - t, y1 - t, z1 - t], op="cut")
     c.box([x0 + t, y0 + .02, Z_R + 14.2], [x1 - t, y0 + t, z1 - t])                        # floor behind the housing
-    (xa, ya), (xb, yb), (za, zb) = (x1 - 1, GLAND_Y), (68.5, 65.0), (118.0, 153.0)         # wiring box beside the housing, glands in its floor
+    (xa, xb), (ya, yb), (za, zb) = WIRE_BOX["x"], WIRE_BOX["y"], WIRE_BOX["z"]
     c.box([xa, ya, za], [xb, yb, zb])
-    c.box([xa - 1, ya + t, za + t], [xb - t, yb - t, z1 - t], op="cut")
+    c.box([x1 - 1, y0 + 2, za], [xa + 1, yb, z1])                                           # neck to the motor cover
+    c.box([x1 - 2 - t, y0 + 2 + t, za + t], [xa + t + 1, yb - t, z1 - t], op="cut")
     c.box([xa + t, ya + t, za + t], [xb - t, yb - t, zb - t], op="cut")
     for q in CB["start"]:
-        c.cyl([q[0], ya - 1, q[2]], [0, 1, 0], 12, 4, op="cut")
+        c.cyl([xb - 3, q[1], q[2]], [1, 0, 0], 12, 4, op="cut")
     return c
 
 
-def cable(name, color, k):
-    """A cable as SolidCraft lays it: fixed length, held along the gland axis at one end and in the clamp at the other."""
+def cable(name, color, k, x_tip):
+    """A cable as SolidCraft lays it: fixed length, held along the gland axis at one end and in the clamp at the other. x_tip: X of the tool tip."""
     c = part(name, color, "bought")
     a, b = CB["start"][k], list(CB["end"][k])
-    b[0] -= CB["tip_x"][1] + P["tip_r"]                     # drawn at the tool-change position
-    hold = [{"occurrence": 0, "point": a, "direction": [0, -1, 0]}, {"occurrence": 0, "point": b, "direction": [0, -1, 0]}]
+    b[0] -= x_tip + P["tip_r"]
+    hold = [{"occurrence": 0, "point": a, "direction": [1, 0, 0]}, {"occurrence": 0, "point": b, "direction": [-1, 0, 0]}]
     c.raw("route.create", {"name": "@BODY@_route", "od": CB["od"], "cut_length": CB["len"], "anchors": hold})
     c.raw("route.body", {"route": "@BODY@_route", "body_name": "@BODY@"})
     return c
 
 
-def cables():
-    out = [cable("cable_motor", "#d8761c", 0), cable("cable_sensor", "#4a7fc1", 1)]
-    for name, (x, _, z) in zip(("cable_gland_motor", "cable_gland_sensor"), CB["start"]):
+def cables(x_tip=CB["tip_x"][1]):
+    out = [cable("cable_motor", "#d8761c", 0, x_tip), cable("cable_sensor", "#4a7fc1", 1, x_tip)]
+    for name, (_, y, z) in zip(("cable_gland_motor", "cable_gland_sensor"), CB["start"]):
         g = part(name, BLACK, "bought")
-        dn = (0, -1, 0)
-        y = GLAND_Y
-        g.cyl([x, y - .02, z], dn, 14.5, 5), g.cyl([x, y - 4.9, z], dn, 13.5, 7), g.cyl([x, y + 5, z], dn, 11.9, 6), g.cyl([x, y + 6, z], dn, 6.2, 40, op="cut")
+        ex, x = (1, 0, 0), WIRE_BOX["x"][1]
+        g.cyl([x + .02, y, z], ex, 14.5, 5), g.cyl([x + 4.9, y, z], ex, 13.5, 7), g.cyl([x - 5, y, z], ex, 11.9, 6), g.cyl([x - 6, y, z], ex, 6.2, 40, op="cut")
         out.append(g)
     return out
 
@@ -460,20 +461,20 @@ def dog_gap():
     return 360 - DOG_DEG - math.degrees(2 * math.asin(2.5 / PIN_R))
 
 
-def groups(opacity=1.0):
+def groups(opacity=1.0, x_tip=CB["tip_x"][1]):
     turning = [disc(), roller_ring(), *rollers(), shaft(), *dog()]
     for i in (0, 2, 4, 6):
         turning += wedge(i)
     for i in (1, 3, 5, 7):
         turning += set_screws(i)
-    fixed = [groove_ring(), housing(opacity), *fixed_small(), *bearings(), *worm_and_motor(), cover(opacity), *cables()]
+    fixed = [groove_ring(), housing(opacity), *fixed_small(), *bearings(), *worm_and_motor(), cover(opacity), *cables(x_tip)]
     return turning, [wheel()], fixed
 
 
-def scene(phase="locked", steps=1, opacity=1.0, at=(0, 0, 0)):
+def scene(phase="locked", steps=1, opacity=1.0, at=(0, 0, 0), x_tip=CB["tip_x"][1]):
     """List of (name, part, matrix, group) for intuilathe.scene."""
     lift, turn, wh = state(phase, steps)
-    turning, wheels, fixed = groups(opacity)
+    turning, wheels, fixed = groups(opacity, x_tip)
     o = mat(None, at)
     # the disc turns so that station 2 follows station 1 at the work: negative about +z
     T = compose(o, mat(rotz(-turn), (0, 0, -lift)))
@@ -522,7 +523,6 @@ CAMS = {"front": dict(target=[40, 0, 0], yaw=0.75, pitch=0.3, distance=330, fov=
 
 
 def picture(name, parts, cam, slant=45.0, w=1600, h=1100, folder=HERE):
-    import json
     from intuilathe.sclib import snapshot
     S.OUT.mkdir(exist_ok=True)
     f = S.OUT / f"turret_{name}.json"
@@ -570,7 +570,9 @@ def masses():
 
 if __name__ == "__main__":
     if "mass" in sys.argv:
-        print(masses())
+        kg = masses()
+        print(kg)
+        (HERE / "mass.json").write_text(json.dumps(kg) + "\n")
     if "fit" in sys.argv:
         for ph, bad in fit().items():
             print(f"{ph:9s} overlaps: {bad or 'none'}")

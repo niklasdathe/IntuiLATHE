@@ -46,17 +46,39 @@ through a conduit in the sand.
 
 ## Size and working volume
 
-| | first version 3 | compact | ready to go |
-|---|---|---|---|
-| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 |
-| In the chuck | D100 x 100 | D100 x 100 | D100 x 100 |
-| To the centre | D40 x 160 | D40 x 200 | D40 x 200 |
-| Travel of the tool plane, mm | 230 | 270 | 270 |
-| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 |
-| Chatter-free depth, mm | 1.65 | 1.15 | 1.1 |
+| | first version 3 | compact | ready to go | with the finished turret |
+|---|---|---|---|---|
+| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 791 x 518 |
+| In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
+| To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 |
+| Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) |
+| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 | 7.2 / 5.3 / 6.0 |
+| Chatter-free depth, mm | 1.65 | 1.15 | 1.1 | 1.0 |
 
 The radial target of 11.5 N/µm is missed. Chuck joint (assumed), screw, spindle, bearings, saddle and X blocks alone give about 12 N/µm, so a stiffer bed
 can not reach it; the chuck joint has to be measured first.
+
+## Finished turret in the lathe
+
+![Turret in the lathe](../../docs/images/issues/turret_in_lathe.png)
+
+The [finished turret](../turret/README.md) replaces the simple disc and box of the earlier model. `python3 -m design.fit` compares every body with every other in eight positions,
+in two of them with the ring that disc and tools sweep in a full turn while lifted 2.8 mm: **no overlaps**. The older column "ready to go" assumed a stiffer turret.
+
+| Found by the check | Changed |
+|---|---|
+| Motor cover of the turret stood 3 mm in the window | front slope of the lid 8.5 mm further out; outer size unchanged; 5.4 mm left to the window frame |
+| Back of the disc touched the front X blocks | front X rail and pad 2 mm back |
+| Outer screws of the X blocks had no plate above them | ears on the turret pad, 16.5 x 17.4 mm, all 16 screws sunk |
+| Moving cables ended inside the X motor | they now roll as a U in front of the motor over a shelf on its plate, 30.5 mm smallest bend |
+| 13 mm between work and quill was too short for T1 | 20 mm |
+| X and Z blocks were drawn 56 and 76 mm long | 61.4 and 77.5 (HIWIN); the X bellows must fold 10 : 1 instead of 8 : 1 |
+
+![Cables over the shelf](../../docs/images/issues/cables_over_shelf.png)
+![Pad on the X blocks with ears](../../docs/images/issues/x_block_screws.png)
+
+With the calculated flex of seat, disc and housing and 30 mm of free 12 x 12 shank, stiffness along Z falls to 6.0 N/µm and **misses the target of 8**.
+Bed 31 %, tool shank 17 %, seat 13 %, housing 9 % and disc 5 % of the flex in Z. The nine beds in construction-methods.md keep the assumed turret, so their comparison stays valid.
 
 ## Shipping
 
@@ -85,7 +107,8 @@ so real values are worse). The post stands behind the hinge, so the open lid cle
 
 Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt 30 : 45, so 6.1 Nm at the spindle up to 2000 rpm and 1.28 kW above, with the 10 % the maker takes off for the oil seal
 (`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used: the maker gives no
-overload time. In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
+overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
+a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
 
 ## Coolant and chips
@@ -130,11 +153,11 @@ The X motor now sits beside the slide and drives by a belt.
 
 | | empty | 60 kg sand (mass only) |
 |---|---|---|
-| Machine rocks on its feet at | 34.0 Hz, 2040 rpm | 30.3 Hz, 1820 rpm |
-| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.36 µm | 0.59 µm |
-| Tool against work, 1 kg part 0.5 mm off centre | 2.0 µm | 2.8 µm |
-| Headstock, same part, mm/s rms | 18 | 13 |
-| Cutting force varying up to 3 times per turn, factor on the static bend | 1.33 | 1.38 |
+| Machine rocks on its feet at | 34.9 Hz, 2090 rpm | 30.9 Hz, 1860 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.32 µm | 0.47 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 1.8 µm | 2.4 µm |
+| Headstock, same part, mm/s rms | 20 | 14 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.29 | 1.32 |
 
 Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
 than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
@@ -146,7 +169,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 4120 per machine at 100 pieces, without assembly, testing, freight and VAT. No quotes yet.
+`python3 -m design.machine_cost`: about EUR 4125 per machine at 100 pieces, without assembly, testing, freight and VAT. No quotes yet.
 
 ## Look
 
@@ -156,12 +179,14 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m intuilathe.scene` with the repaired check (issue 32: it used to pass when it ran out of time): no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places). Least room to the lid 5 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
+`python3 -m design.fit`: no overlaps in eight positions (turning, chucking, boring, scanning, master ring, tailstock, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
 
 ## Open
 
+- The X motor meets the right wall before the bellows are closed: the tool plane reaches z 337, not 352.
+- Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
 - Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
-`python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.enclosure --fit`,
+`python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.fit`,
 `python3 -m design.flow`, `python3 -m design.mounting`, `python3 -m design.photo export closed`

@@ -26,7 +26,7 @@ R2 = math.sqrt(2)
 T, TW = 1.5, 3.0                              # covers; side walls
 Z = M.BED_Z                                   # inside of the side walls
 HF, HB = -181.0, 336.6                        # front and back of the profile
-TOP, SLOPE = 498.0, 425.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed
+TOP, SLOPE = 498.0, 437.0                     # roof; the lid front runs along u = h + SLOPE, parallel to the bed; 12 more than before, for the motor cover of the finished turret
 SILL = 118.0                                  # lower edge of the lid, upper edge of the tub front
 CAP_L, CAP_R, GAP_R = 22.0, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
 PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
@@ -385,7 +385,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
     strip.append(body("cable_chain", "#1b1e21", [(quad(CHAIN["h"], CHAIN["u"]), (30.0, Z[1] - 4))], group="motors"))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
-    P.box([235.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + 3, z0 + 184])
+    P.box([168.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + 3, z0 + 184])
     strip.append(("chain_arm", P, None, "cover"))
     (ha, ua), (hb, ub) = CHUTE
     strip.append(body("chute", METAL, [([(ha, ua), (hb, ub), (hb, ub - T), (ha - T, ua - T - 1), (ha - T, ua - 14), (ha, ua - 14)], (Z[0], Z[1]))]))
@@ -495,9 +495,9 @@ OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filt
 
 
 def check(pose):
-    """Overlaps in one position. Parts outside the machine room can not meet a moving part, so only "cut" looks at them."""
+    """Overlaps in one position, without the turret: that is design/fit.py. Parts outside the machine room can not meet a moving part, so only "cut" looks at them."""
     from intuilathe.scene import interference
-    parts = scene(pose)
+    parts = [p for p in scene(pose) if p[3] != "turret"]
     if pose != "cut":
         parts = [p for p in parts if not p[0].startswith(OUTSIDE) and p[3] != "drive"]
     return pose, interference(parts, concept.SLANT_DEG, f"enc_{pose}", FIT_IGNORE)

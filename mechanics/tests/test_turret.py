@@ -101,3 +101,23 @@ def test_committed_reach_check_is_clear():
     assert [c["cut"] for c in r["cuts"] if c["gap_mm"] < 2.0 or c["in_work_mm3"] > 1.0] == []
     from turret.reach import cuts
     assert [c["cut"] for c in r["cuts"]] == [c[1] for c in cuts()]
+
+
+def test_lathe_model_carries_the_calculated_turret():
+    # Reference: flexibilities in series add; the numbers per part are those of turret/stiffness.json (solid elements and Palmgren).
+    # The shank in front of the disc adds F L^3 / 3 E I + 1.2 F L / G A, 12 x 12 x 30 mm (beam theory)
+    from intuilathe.frame import STEEL, Model
+    from intuilathe.params import using
+    from intuilathe.units import add_turret
+    s = json.loads((HERE / "stiffness.json").read_text())
+    m = Model()
+    m.node("slide", (110, -58, 200))
+    m.fix("slide")
+    t = {"flex": s["matrices"], "tip_r": 90, "holder": [12, 12, 30], "body": [96, 96, 120], "disc_d": 146, "disc_t": 30, "mass_kg": json.loads((HERE / "mass.json").read_text())}
+    with using({"turret": t}):
+        tip = add_turret(m, "slide", (20.0, 0.0, 124.0))
+    f = [float(e @ m.solve(e)) * 1e6 for e in (m.point_vector(tip, (20.0, 0.0, 124.0), d) for d in np.eye(3))]              # um/kN
+    parts = np.sum(list(s["outside tool"]["um_per_kN"].values()), axis=0)
+    E, G, i, a = STEEL["E"], STEEL["G"], 12 ** 4 / 12, 144.0
+    bend = 1e6 * (30 ** 3 / 3 / E / i + 1.2 * 30 / G / a)
+    assert f == pytest.approx(parts + [1e6 * 30 / E / a, bend, bend], rel=0.01)

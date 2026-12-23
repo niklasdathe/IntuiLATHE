@@ -86,6 +86,11 @@
    -21.52,
    -4.66
   ],
+  "steel_day": [
+   19.71,
+   -66.22,
+   16.16
+  ],
   "steel_rough": [
    22.52,
    -75.75,
@@ -266,6 +271,38 @@
    "mandatory": false,
    "value": 1.0,
    "evidence": "calculated"
+  },
+  {
+   "id": "R20",
+   "name": "Packs on a half pallet",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R21",
+   "name": "Ready to go",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R22",
+   "name": "Sealed enclosure",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
+  },
+  {
+   "id": "R23",
+   "name": "Large touch screen",
+   "status": "open",
+   "mandatory": true,
+   "value": "no claim",
+   "evidence": "open"
   }
  ],
  "mandatory_fail": [
@@ -277,6 +314,10 @@
  ],
  "mandatory_open": [
   "R16",
-  "R18"
+  "R18",
+  "R20",
+  "R21",
+  "R22",
+  "R23"
  ]
 }

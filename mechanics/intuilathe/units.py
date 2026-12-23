@@ -60,6 +60,8 @@ def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=10
     t = load("components")["turret"]
     x0, y0, z0 = contact
     ax = x0 + t["tip_r"]
+    if "flex" in t:
+        return _add_finished_turret(m, slide, contact, t)
     m.node("tu_body", (ax, axis_offset[1], z0 + body_z))
     m.node("tu_disc", (ax, axis_offset[1], z0 + 8))
     m.node("tool", (x0 + t["holder"][2], y0, z0))
@@ -70,6 +72,27 @@ def add_turret(m: Model, slide: str, contact, axis_offset=(None, 0.0), body_z=10
     zc = z0 + 8 + math.copysign(t["disc_t"] / 2, body_z)
     m.spring("tu_disc", "tu_body", [kr, kr, 2 * kr, kt, kt, ks], at=(ax, axis_offset[1], zc), group="turret")
     m.rigid("tu_disc", "tool", group="rigid")
+    m.node("tip", contact)
+    m.beam("tool", "tip", rect(t["holder"][0], t["holder"][1]), group="tool holder", ref=(0, 1, 0))
+    return "tip"
+
+
+def _add_finished_turret(m: Model, slide: str, contact, t):
+    """The turret of turret/: disc, seat and housing in series, each with its calculated 6x6 flexibility, and the tool shank
+    in front of the disc as a beam. t: `flex` as `matrices` in turret/stiffness.json, `mass_kg` as printed by turret.model mass."""
+    x0, y0, z0 = contact
+    o = np.array([x0 + t["tip_r"], 0.0, z0])                    # origin of the turret frame: index axis, tool plane
+    kg = t["mass_kg"]
+    m.node("tu_body", o + [0, 0, 90])
+    m.node("tu_ring", o + [0, 0, 40])                           # grooved ring on the housing
+    m.node("tu_disc", o + [0, 0, 23])
+    m.node("tool", (x0 + t["holder"][2], y0, z0))
+    m.rigid(slide, "tu_body")
+    m.mass("tu_body", kg["body side"], size=t["body"])
+    m.mass("tu_disc", kg["disc side"] + kg["tools"], size=(t["disc_d"], t["disc_d"], t["disc_t"]))
+    for part, a, b in (("housing", "tu_ring", "tu_body"), ("coupling", "tu_disc", "tu_ring"), ("disc", "tool", "tu_disc")):
+        q = t["flex"][part]
+        m.joint(a, b, q["F"], o + q["at"], group=f"turret {part}")
     m.node("tip", contact)
     m.beam("tool", "tip", rect(t["holder"][0], t["holder"][1]), group="tool holder", ref=(0, 1, 0))
     return "tip"

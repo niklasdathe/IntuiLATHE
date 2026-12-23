@@ -44,6 +44,8 @@ ZB_DZ = (-15.0, 150.0)
 XB_X, XB_Z = (-45.0, 45.0), (55.0, 141.0)     # X block centres from the turret axis / the tool plane
 SAD_X, SAD_DZ, XR_X = (-24.0, 242.0), (-55.0, 190.0), (-24.0, 238.0)
 FT_X, FT_DZ = (-48.0, 48.0), (38.0, 160.0)
+EAR = (0.0, 0.0)                      # plate over the outer screws of the X blocks: how far beyond the foot along X, and its thickness
+BLOCK_20, BLOCK_15 = 77.5, 61.4       # length of HGH20CA and HGH15CA; the threads of HGH15CA are 26 x 26 apart (read, HIWIN HG table 3.6)
 XS_DZ, ZS_X = 98.0, 137.0
 ZS_H, XS_H = 18.0, 14.0               # screw axes above bed face and saddle
 BEAM_D, SCAN_AZ = 90.0, 90.0          # scanner beam ahead of the tool plane, arms back beside the headstock
@@ -55,7 +57,7 @@ RHO = 7850.0
 K_BOLTED = 1e6                        # bolted, grouted joint, N/mm per patch and axis (assumed)
 X_BACK = 75.0                         # tool tip radius when the turret is out of the way
 Z_END = 0.0                           # the Z bearing and everything beyond moves by this
-TS_WORK, TS_TOOL = (285.0, 385.0), 230.0      # tailstock and tool plane with the longest work
+TS_WORK, TS_TOOL = (287.0, 387.0), 230.0      # tailstock and tool plane with the longest work
 WORK_L = 160.0
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
 globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
@@ -195,7 +197,9 @@ def shared_cost() -> Cost:
 def slide_cost() -> Cost:
     c = Cost()
     c.laser("saddle", "S355_plate", int(T_SADDLE), (SAD_X[1] - SAD_X[0]) * (SAD_DZ[1] - SAD_DZ[0]) * 1e-6 + 35 * 140e-6, 1.7, 40, utilisation=0.85)
-    c.laser("turret pad", "S355_plate", int(T_FOOT), (FT_X[1] - FT_X[0]) * 122e-6, 0.6, 9, utilisation=0.85)
+    c.laser("turret pad", "S355_plate", int(T_FOOT), (FT_X[1] - FT_X[0] + 2 * EAR[0]) * 122e-6, 0.6 + EAR[0] * 8e-3, 9, utilisation=0.85)
+    if EAR[0]:
+        c.op("turret pad", "mill four ears to the height under the lips, minutes assumed", "mill_small", 10, 4.0)
     c.op("saddle", "tap the laser pilot holes, tapping arm", "saw_drill", 5, 8, status="awaiting trial")
     c.op("saddle", "rails bedded in epoxy on a glass plate", "assembly", 10, 20, tolerance="0.02")
     return c
@@ -254,7 +258,7 @@ def moving_parts(pose):
         out.append(_box(f"zrail{i}", (x - 10, Y_FACE, ZR_Z[0]), (x + 10, Y_FACE + 17.5, ZR_Z[1]), STEEL_, 1, "rails"))
         for j, dz in enumerate(ZB_DZ):
             b = Part(f"zblock{i}{j}", kind="bought", color=ORANGE)
-            b.box([x - 22, Y_FACE + 5, z0 + dz - 38], [x + 22, Y_ZB, z0 + dz + 38])
+            b.box([x - 22, Y_FACE + 5, z0 + dz - BLOCK_20 / 2], [x + 22, Y_ZB, z0 + dz + BLOCK_20 / 2])
             b.box([x - 10.1, Y_FACE, z0 + dz - 40], [x + 10.1, Y_FACE + 17.6, z0 + dz + 40], op="cut")
             out.append((b.name, b, None, "rails"))
     sd = Part("saddle", kind="machined", color=BLUE)
@@ -265,10 +269,13 @@ def moving_parts(pose):
         out.append(_box(f"xrail{j}", (XR_X[0], Y_SAD, z0 + dz - 7.5), (XR_X[1], Y_SAD + 13, z0 + dz + 7.5), STEEL_, 1, "rails"))
         for i, dx in enumerate(XB_X):
             b = Part(f"xblock{i}{j}", kind="bought", color=ORANGE)
-            b.box([xa + dx - 28, Y_SAD + 4, z0 + dz - 17], [xa + dx + 28, Y_XB, z0 + dz + 17])
-            b.box([xa + dx - 30, Y_SAD, z0 + dz - 7.6], [xa + dx + 30, Y_SAD + 13.1, z0 + dz + 7.6], op="cut")
+            b.box([xa + dx - BLOCK_15 / 2, Y_SAD + 4, z0 + dz - 17], [xa + dx + BLOCK_15 / 2, Y_XB, z0 + dz + 17])
+            b.box([xa + dx - 32, Y_SAD, z0 + dz - 7.6], [xa + dx + 32, Y_SAD + 13.1, z0 + dz + 7.6], op="cut")
             out.append((b.name, b, None, "rails"))
     out.append(_box("turret_foot", (xa + FT_X[0], Y_XB, z0 + FT_DZ[0]), (xa + FT_X[1], Y_XB + T_FOOT, z0 + FT_DZ[1]), "#6f93b8", 1, "cross"))
+    if EAR[0]:
+        for dz in XB_Z:
+            out[-1][1].box([xa + FT_X[0] - EAR[0], Y_XB, z0 + dz - 17], [xa + FT_X[1] + EAR[0], Y_XB + EAR[1], z0 + dz + 17])
     out.append(_box("z_screw", (ZS_X - 8, Y_FACE + 9, 30), (ZS_X + 8, Y_FACE + 25, 530), "#d0d0d0", 1, "screws"))
     out.append(_box("x_screw", (XR_X[0], Y_XB - 22, z0 + XS_DZ - 8), (XR_X[1] + 5, Y_XB - 6, z0 + XS_DZ + 8), "#d0d0d0", 1, "screws"))
     out.append(_box("z_motor", (ZS_X - 30, Y_FACE + 1, 550), (ZS_X + 30, Y_FACE + 61, 630), "#222222", 1, "motors"))
@@ -282,8 +289,11 @@ def moving_parts(pose):
     q.cyl([0, 0, tsz[0] - 1], [0, 0, 1], 35.2, tsz[1] - tsz[0] + 2, op="cut")
     out.append(("ts_head", q, None, "tailstock"))
     ce = Part("ts_quill", kind="bought", color=STEEL_)
-    ce.cyl([0, 0, tsz[0] - 23], [0, 0, 1], 35, 123)
-    ce.cone([0, 0, tsz[0] - 41], [0, 0, 1], 0.5, 18, 18)
+    ts = params("components")["tailstock"]
+    q0 = tsz[0] - 23                              # front of the quill; the 60 deg point stands 4 mm in the work
+    ce.cyl([0, 0, q0], [0, 0, 1], ts["quill_d"], 123)
+    ce.cyl([0, 0, q0 - ts["centre_out"] + 8], [0, 0, 1], 14, ts["centre_out"] - 7)
+    ce.cone([0, 0, q0 - ts["centre_out"] - 4], [0, 0, 1], 0.2, 14, 12)
     out.append(("ts_quill", ce, None, "tailstock"))
     out += S.scanner_parts(z0 - BEAM_D, SCAN_AZ, arms=-1)
     zp = z0 - BEAM_D - 100

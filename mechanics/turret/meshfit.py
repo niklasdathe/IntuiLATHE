@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -18,22 +19,24 @@ from intuilathe.sclib import emit, run_script
 CHORD, LIMIT = 0.004, 4.0                      # mm, mm3
 
 
-def mesh(p):
+def mesh(p, chord=CHORD):
     """Triangle mesh of one body in its own frame, kept in out/ under a hash of its commands."""
     import manifold3d as m3
-    key = hashlib.sha1((json.dumps(p.cmds, sort_keys=True) + str(CHORD)).encode()).hexdigest()[:16]
+    key = hashlib.sha1((json.dumps(p.cmds, sort_keys=True) + str(chord)).encode()).hexdigest()[:16]
     f = OUT / "mesh" / f"{key}.npz"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
-        o = f.with_suffix(".obj")
-        run_script(emit(p, p.name), str(f.with_suffix(".json")), outs=[str(o)], extra=["--chord", str(CHORD), "--flat-faces", "compact", "--curved-faces", "chord"])
+        o = f.with_suffix(f".{os.getpid()}.obj")                # several positions may be checked side by side
+        run_script(emit(p, p.name), str(o.with_suffix(".json")), outs=[str(o)], extra=["--chord", str(chord), "--flat-faces", "compact", "--curved-faces", "chord"])
         v, t = [], []
         for line in o.read_text().splitlines():
             if line.startswith("v "):
                 v.append([float(x) for x in line.split()[1:4]])
             elif line.startswith("f "):
                 t.append([int(q.split("/")[0]) - 1 for q in line.split()[1:4]])
-        np.savez(f, v=np.array(v), t=np.array(t))
+        n = f.with_suffix(f".{os.getpid()}.npz")
+        np.savez(n, v=np.array(v), t=np.array(t))
+        n.replace(f)
         o.unlink()
     d = np.load(f)
     m = m3.Mesh(vert_properties=np.asarray(d["v"], np.float32), tri_verts=np.asarray(d["t"], np.uint32))
@@ -44,9 +47,9 @@ def mesh(p):
     return out
 
 
-def meshes(parts):
+def meshes(parts, chord=CHORD):
     with ThreadPoolExecutor(4) as ex:
-        return dict(zip((q[0] for q in parts), ex.map(lambda q: mesh(q[1]), parts)))
+        return dict(zip((q[0] for q in parts), ex.map(lambda q: mesh(q[1], chord), parts)))
 
 
 def overlaps(parts, solids=None, limit=LIMIT, same=True):
