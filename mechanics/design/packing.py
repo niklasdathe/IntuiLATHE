@@ -23,7 +23,8 @@ STEEL = 7.85e-6
 MID = ((E.Z[0] - E.TW - E.GAP - E.CAP_L + E.Z[1] + E.TW + E.GAP_R + E.CAP_R) / 2, (E.HF - 37.0 + E.HB) / 2)      # centre of the pallet, z and h
 # bought or non-steel bodies: kg instead of volume x steel
 KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "power_supply": 0.6, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
-      "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "cable_chain": 0.6, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "filter": 0.4, "pump": 0.6, "conduit": 0.2, "x_belt": 0.05,
+      "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "scan_gland_tx": 0.01, "scan_box": 0.3, "scan_box_gland_rx": 0.02, "scan_box_gland_tx": 0.01, "scan_box_gland_chain": 0.02, "scan_box_gland_usb": 0.01,
+      "cable_chain": 0.6, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "filter": 0.4, "pump": 0.6, "conduit": 0.2, "x_belt": 0.05,
       "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, "display_arm": 0.8, "display_joints": 0.5,
       "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05}
 
@@ -61,7 +62,8 @@ def bodies():
         a, b, c = (V[[q[k] for q in t]] for k in range(3))
         v = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6
         p = V[list(seen[n])]
-        out[n] = (KG.get(n, abs(v.sum()) * STEEL), (v[:, None] * (a + b + c) / 4).sum(axis=0) / v.sum(), p.min(axis=0), p.max(axis=0))
+        kg = 0.0 if n.startswith("scan_cable_") and n != "scan_cable_arm" else KG.get(n)          # cables are part of LOOSE_KG
+        out[n] = (kg if kg is not None else abs(v.sum()) * STEEL, (v[:, None] * (a + b + c) / 4).sum(axis=0) / v.sum(), p.min(axis=0), p.max(axis=0))
     return out
 
 

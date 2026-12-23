@@ -26,7 +26,7 @@ def export(view):
     OUT.mkdir(exist_ok=True)
     parts = E.scene("cut", **VIEWS[view])
     if view == "mounts":
-        parts = [p for p in parts if p[3] != "turret"]
+        parts = [p for p in parts if p[3] not in ("turret", "scanner")]
     if view == "packed":
         from design import packing
         parts.append(packing.pallet())
@@ -44,7 +44,7 @@ def export(view):
 PAINT = ("bay_door_control", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
 BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
-FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
+FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
           ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("ts_", "#64745a"),
           ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("turret_drive", "#c9cbc6"), ("power_supply", "#b4babf"), ("controller", "#4a5a48"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
 GLOSS = ("display_bezel", "display_glass", "lid_balls", "tub_balls", "wheel_knob", "stop_button")

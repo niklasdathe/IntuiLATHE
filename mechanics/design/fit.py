@@ -81,6 +81,7 @@ def check(pose):
     known = {frozenset(q) for q in E.FIT_IGNORE}
     group = {p[0]: p[3] for p in mine + rest}
     bad = [q for q in overlaps(mine + rest, solid) if frozenset(q[:2]) not in known and not (group[q[0]] == group[q[1]] and group[q[0]] in ("turret", "spindle"))]
+    bad = [q for q in bad if q[0].split(".")[0] != q[1].split(".")[0]]              # pieces of one cable
     bad = [q for q in bad if not ("cable_clamp" in q[:2] and any(n.startswith("turret_cable") for n in q[:2]))]          # the clamp holds the cables
     gaps = []
     placed = [(n, solid[n].transform(np.asarray(A)) if A is not None else solid[n]) for n, _, A, _ in mine]

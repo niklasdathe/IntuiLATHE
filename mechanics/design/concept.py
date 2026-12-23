@@ -17,6 +17,8 @@ from intuilathe.params import ROOT
 from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
+from design import scan_head
+
 M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=146.0, X_BACK=65.0, X_BORE=-35.0,
                     ZS_H=31.0, XS_H=25.0,            # room for the frame of the Z motor, nuts and support units
                     Z_SUPPORT=(9.5, -15.5, 34.5), Z_MOTOR_Z=-106.0,          # fixed bearing and motor of Z at the headstock end
@@ -366,7 +368,7 @@ def scene(pose):
           B("apron_lip", (x0, top - APRON["lip"], z0 + a), (x0 + t, top - t, z0 + b), C, 1, "cover")]
     (h0, h1), hy, he = HOOD["x"], HOOD["y"], z0 + HOOD["z"]
     ap[0][1].box([h0, top - t, z0 + a], [h1, hy, he]), ap[0][1].box([h0 + t, top - t - 1, z0 + a - 1], [h1 - t, hy - t, he - t], op="cut")
-    parts = [p for p in parts if p[0] not in REPLACED]
+    parts = [p for p in parts if p[0] not in REPLACED + scan_head.REPLACED] + scan_head.parts(M, z0 - M.BEAM_D)
     sd = M.Part("saddle", kind="machined", color=M.BLUE)
     sd.box([M.SAD_X[0], M.Y_ZB, z0 + M.SAD_DZ[0]], [M.SAD_X[1], M.Y_SAD, z0 + M.SAD_DZ[1]])
     sd.box([M.SAD_X[1] - 1, M.Y_ZB, z0 + 62], [270, M.Y_SAD, z0 + M.SAD_DZ[1]])               # X bearing and motor
@@ -386,7 +388,7 @@ def scene(pose):
             for x in M.ZR_X:
                 q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, 520.5], [M.ZS_X + 39, M.Y_FACE, 548.5], op="cut") if x == M.ZR_X[0] else None
                 q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
-    foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (215, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
+    foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 0.3), 2, 8)
     xb = folds("x_bellows", (xa + X_BELLOWS, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 35), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 163), 0, 8, 2.5)

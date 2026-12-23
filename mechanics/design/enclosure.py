@@ -306,7 +306,7 @@ def outline(name, grow=0.0):
 
 
 # The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 26 mm more machine
-POCKET = {"x": (-152.0, -62.0), "y": (-68.0, 67.0), "z": -217.7}
+POCKET = {"x": (62.0, 152.0), "y": (-68.0, 67.0), "z": -217.7}
 
 
 def scan_pocket():
