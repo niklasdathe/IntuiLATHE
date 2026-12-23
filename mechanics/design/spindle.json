@@ -1,0 +1,19 @@
+{
+ "centre_distance_710": 254.68,
+ "motor_xy": [
+  -20.0,
+  -253.9
+ ],
+ "shaft_kg": 3.85,
+ "cartridge_kg": 3.25,
+ "bearing_span_effective": 118.0,
+ "bearing_rpm_share": 0.66,
+ "encoder_khz_at_top": 35.0,
+ "encoder_counts": 2400,
+ "encoder_shaft_load_n_at_15_per_branch": 30,
+ "end_ring_clamp_kn": 22.1,
+ "end_ring_torque_nm": 65.7,
+ "peak_torque_at_spindle_nm": 21.5,
+ "belt_power_reserve": 2.27,
+ "static_shaft_load_n": 320
+}
