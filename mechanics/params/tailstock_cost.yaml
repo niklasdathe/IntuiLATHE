@@ -1,0 +1,22 @@
+# What the tailstock costs to build. EUR without VAT, 100 pieces, unless noted. read = on the seller's page; assumed = our placeholder.
+version: "0.1.0"
+date: "2026-12-23"
+bought:
+  honed tube 45 x 35: {eur: 3.0, tag: "assumed: 75 mm; the size is a catalogue one (HANSA-FLEX HKFT04503500), price only after login"}
+  chromed bar 35 f7: {eur: 3.0, tag: "assumed: 90 mm; the size is a catalogue one (HANSA-FLEX HKFAC035), price only after login"}
+  "bearings 7001, two": {eur: 9.0, tag: assumed}
+  hardened centre: {eur: 9.0, tag: "assumed: turned, hardened and ground outside"}
+  "clamping levers M8, two": {eur: 5.0, tag: assumed}
+  screw and nut Tr12 x 3: {eur: 5.0, tag: "assumed: 60 mm of rolled screw, bronze nut"}
+  "springs, plugs, seal, washers": {eur: 6.0, tag: "assumed: 32 disc springs, 2 brass plugs, lip seal, snap ring, plastic washers"}
+  "screws, knob, resin": {eur: 6.0, tag: assumed}
+work:                     # part: [[what, process, setup_min, run_min], ...]; all assumed
+  body plates: [["stack, seat, threads for levers and plugs", mill_small, 30, 14]]
+  rail: [["dovetail and top, in the clamping of the Z rails", mill_small, 0, 8], [drill and counterbore, saw_drill, 5, 5]]
+  thread bars: [["saw, drill, tap M6", saw_drill, 5, 6]]
+  jaw: [["flank, heel, two holes", mill_small, 15, 4]]
+  quill: [["both ends, bores, thread seat", mill_small, 30, 10], [keyway, mill_small, 15, 2]]
+  sleeve: [[cut to length and slot, mill_small, 15, 4]]
+  knob cup: [["turn, press the screw in", mill_small, 20, 5]]
+one_time_eur: 250.0
+assembly_min: 40          # glue the stack, cast the seat and the sleeve on the test bar, fit the quill; assumed

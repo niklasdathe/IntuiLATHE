@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3418** | 1662 | 1200 |
-| Price with VAT this leads to, EUR | 7140 | **6080** | 3100 | 2310 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3471** | 1662 | 1200 |
+| Price with VAT this leads to, EUR | 7140 | **6170** | 3100 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -62,7 +62,7 @@ Cover and controls 573, body 417, scanner 380, turret 349, slide parts 249, spin
 so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring (110), and the EUR 71 of assembly work in the body.
 
-Extras for the basic lathe, in parts: turret 324, scanner 392, tailstock 125, coolant 82.
+Extras for the basic lathe, in parts: turret 324, scanner 392, tailstock 179, coolant 82.
 
 ## Does the basic lathe still cut everything?
 

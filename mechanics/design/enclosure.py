@@ -43,7 +43,7 @@ SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)
 CONDUIT = (305.0, 200.0, 32.0)                # h, u, diameter: cables from end to end through the sand
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
-POSES = ("cut", "chuck", "bore", "scan", "master", "tailstock", "swing", "swing_master")
+POSES = ("cut", "chuck", "bore", "scan", "master", "tailstock", "tailstock_near", "swing", "swing_master")
 
 
 def xy(h, u):
@@ -343,7 +343,7 @@ def _end_plate(z):
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
     from . import display
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "tailstock_near": M.TS_NEAR + M.TS_TOOL - M.TS_WORK[0], "chuck": 86.0, "swing": 114.0 + M.BEAM_D,
           "swing_master": -8.0 + M.BEAM_D}[pose]
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT

@@ -1,5 +1,5 @@
 {
- "total_100": 3418,
+ "total_100": 3471,
  "double_counted": 394,
  "lines": [
   [
@@ -38,6 +38,11 @@
    "read"
   ],
   [
+   "tailstock quill centre",
+   149,
+   "assumed"
+  ],
+  [
    "spindle shaft housing",
    140,
    "assumed"
@@ -55,11 +60,6 @@
   [
    "cabinet wiring safety",
    110,
-   "assumed"
-  ],
-  [
-   "tailstock quill centre",
-   95,
    "assumed"
   ],
   [

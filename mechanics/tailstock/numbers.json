@@ -1,0 +1,279 @@
+{
+ "axis_above_rail": 126.0,
+ "thrust_needed_N": {
+  "steel_day": 204,
+  "steel_rough": 233,
+  "steel_peak": 560
+ },
+ "thrust": {
+  "spring_travel_mm": 1.2,
+  "at_light_mm": 0.55,
+  "rate_N_mm": 619,
+  "seat_drag_N": 332,
+  "at_the_work_N": [
+   468,
+   1132
+  ],
+  "knob_Nm": 2.9,
+  "self_locking": true,
+  "shaft_200_grows_mm_at_30K": 0.069,
+  "thrust_rises_N": 43,
+  "seat_springs_travel_mm": 0.78
+ },
+ "clamp": {
+  "bolt_N": 3938,
+  "flank_N": 4725,
+  "down_N": 6985,
+  "slip_N": 2791,
+  "slip_factor": 2.5,
+  "lift_factor": 1.7,
+  "yaw_factor": 2.6
+ },
+ "least_seat_force_N": {
+  "steel_day": 103,
+  "steel_rough": 39,
+  "steel_peak": -780
+ },
+ "bearings": {
+  "steel_day": {
+   "radial_front_N": 617,
+   "axial_N": 1306,
+   "life_h": 650,
+   "static_factor": 4.0
+  },
+  "steel_rough": {
+   "radial_front_N": 705,
+   "axial_N": 1331,
+   "life_h": 572,
+   "static_factor": 3.8
+  },
+  "steel_peak": {
+   "radial_front_N": 1697,
+   "axial_N": 1611,
+   "life_h": 182,
+   "static_factor": 1.8
+  }
+ },
+ "free_end_N_um": {
+  "D25 x 200": 0.92,
+  "D40 x 200": 1.96
+ },
+ "stiffness": {
+  "without plates, front at 190": {
+   "N_um": [
+    2.1,
+    3.6
+   ],
+   "um_per_kN": {
+    "bed": [
+     305,
+     155
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  },
+  "without plates, front at 327": {
+   "N_um": [
+    2.0,
+    4.0
+   ],
+   "um_per_kN": {
+    "bed": [
+     340,
+     130
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  },
+  "without plates, front at 400": {
+   "N_um": [
+    2.0,
+    3.1
+   ],
+   "um_per_kN": {
+    "bed": [
+     345,
+     204
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  },
+  "with plates, front at 190": {
+   "N_um": [
+    3.4,
+    5.6
+   ],
+   "um_per_kN": {
+    "bed": [
+     124,
+     61
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  },
+  "with plates, front at 327": {
+   "N_um": [
+    3.3,
+    5.2
+   ],
+   "um_per_kN": {
+    "bed": [
+     137,
+     73
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  },
+  "with plates, front at 400": {
+   "N_um": [
+    3.2,
+    5.5
+   ],
+   "um_per_kN": {
+    "bed": [
+     143,
+     62
+    ],
+    "centre": [
+     32,
+     32
+    ],
+    "bearings": [
+     50,
+     50
+    ],
+    "quill": [
+     6,
+     6
+    ],
+    "seat of the quill": [
+     13,
+     13
+    ],
+    "glue of the pads": [
+     26,
+     4
+    ],
+    "body and rail": [
+     41,
+     15
+    ]
+   }
+  }
+ }
+}

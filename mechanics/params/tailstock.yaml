@@ -1,0 +1,28 @@
+# The movable tailstock. One source of dimensions for tailstock/model.py, calc.py and cost.py.
+# Machine frame: x radial towards the turret, y out of the bed, z along the spindle towards the tailstock (ISO 841). mm, N.
+# Tailstock frame: x and y as the machine, z = 0 at the front of the head.
+version: "0.1.0"
+travel: {front: [190.0, 440.0], tag: "front of the head. 440: parked behind the turret body, as before; 190: work that ends 147 mm from the nose, 63 mm out of the jaws"}
+rail:                     # dovetail rail 45 deg, milled from +Y in the clamping of the Z rails
+  {x: [-76.0, -36.0], z: [178.0, 520.0], gap: 5.0, h: 20.0, land: 3.0, flank: 6.0, tag: "gap: water runs through under the rail, between the pads"}
+pads: {z: [191.0, 243.0, 305.0, 355.0, 405.0, 455.0, 507.0], x: [-74.0, -38.0], l: 26.0, tag: "laser-cut 5 mm, glued and screwed, M6 in the bar behind the sheet"}
+bar: {x: [-71.0, -41.0], t: 20.0, z: [[182.0, 254.0], [297.0, 518.0]], tag: "thread bars behind the bed sheet, in two pieces: the cross plate at 274 and its glued flange stand between them"}
+plates: {z: [195.0, 360.0, 445.0], t: 3.0, right: 70.0, bay: 340.6, holes: [[-101.0, -214.0, 40.0], [-20.0, -265.0, 60.0]], tag: "extra cross plates in front of the bays, glued like the others; without them the bed gives way under the tailstock (tailstock/bed.py)"}
+body:                     # laser-cut plates, stacked, glued and bolted
+  {plates: [20.0, 20.0, 20.0, 10.0], column: [-76.0, -36.0], head_r: 34.0, rear_r: 39.0, shoulder_y: -46.0, jaw_x: -27.0, jaw_y: -138.0, bore: 48.0,
+   tag: "column ends at -36: the lip over the X rails reaches -31 when the tip stands at 3 mm radius"}
+jaw: {x: [-85.0, -76.4], y: [-138.0, -84.0], heel: 6.0, bolt_y: -114.0, bolt_z: [10.0, 50.0], bolt_d: 8.0, lever: 63.0, tag: "loose jaw on the operator's side, two M8 clamping levers"}
+sleeve: {od: 45.0, id: 35.0, slot: 24.0, tag: "honed cylinder tube 45 x 35 H9, E355 (read, HANSA-FLEX HKFT04503500); slot along the bottom, so the quill lies on two lines"}
+quill: {d: 35.0, l: 84.0, out: [4.0, 32.0], work_out: 23.0, front_bore: [28.0, 30.0], mid_bore: [22.0, 39.0], screw_bore: 13.0, nut: [18.0, 15.0], key: [6.0, 2.5, 31.0, 65.5],
+        tag: "chromed bar 35 f7, 20MnV6 (read, HANSA-FLEX HKFAC035); work_out as in the turret's reach check"}
+centre: {out: 20.0, tip: 4.0, nose_d: 16.0, collar_d: 18.0, shaft_d: 12.0, angle: 60.0, tag: "out as components.yaml: face of the work to the quill"}
+bearing: {d: 12.0, D: 28.0, B: 8.0, C: 6350.0, C0: 2980.0, contact: 30.0, da_min: 14.5, front: 4.0, spacer: 10.0, balls: 10, ball_d: 4.76,
+          tag: "7001A, back to back; sizes and loads read, NSK 7001AW; balls and ball diameter assumed", src: "https://www.nsk.com/my-en/engineering/7001aw-apn.html"}
+seat: {force: 700.0, z: [10.0, 30.0], plug_d: 14.0, screw_d: 16.0, friction: 0.10, discs: 4, disc: [14.0, 7.2, 0.8, 1.1], disc_table: [[0.075, 284.0], [0.15, 547.0], [0.225, 797.0]],
+       tag: "two sprung brass plugs press the quill straight down onto the two lines; greased, friction assumed"}
+thrust: {force: 800.0, light: 400.0, bolts: 3, bolt_r: 33.5, discs: 8, disc: [10.0, 5.2, 0.5, 0.75], disc_table: [[0.0625, 122.0], [0.125, 228.0], [0.1875, 325.0]],
+         tag: "spring table read, SPIROL disc springs to DIN EN 16983", src: "https://uk.spirol.com/assets/files/dsc-disc-spring-design-guide-uk.pdf"}
+knob: {screw: [12.0, 3.0], cup: [37.0, 44.0], flange_d: 54.0, washer: 1.0, ring_t: 4.0, grip_d: 56.0, grip_l: 13.0, end_z: 97.0}
+clamp: {hand_n: 100.0, nut_factor: 0.2, friction: 0.15, tag: "hand force at the lever, nut factor and friction (steel on slideway resin) assumed"}
+friction: {thread: 0.12, collar: 0.10, tag: assumed}
+glue_g: 600.0             # as design/concept.py

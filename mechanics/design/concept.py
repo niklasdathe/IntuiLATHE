@@ -243,7 +243,7 @@ def folds(name, lo, hi, axis, n, depth=4.0):
 
 
 # Which tool of the standard set stands at the work, by position; none = as it is after a scan
-AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "chuck": 1}
+AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "tailstock_near": 1, "chuck": 1}
 
 
 def turret(pose, xa, z0, lifted=False):
@@ -347,7 +347,14 @@ def mounts(z0, xa):
     return out
 
 
-REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "spindle_shaft", "spindle_pulley_guard")
+REPLACED = ("saddle", "z_screw", "x_screw", "z_motor", "x_motor", "cartridge", "spindle_shaft", "spindle_pulley_guard", "ts_sole", "ts_column", "ts_head", "ts_quill")
+
+
+def tailstock(pose):
+    """The finished tailstock (tailstock/model.py): at the longest work, at the shortest, or parked with the quill drawn in."""
+    from tailstock import model as K
+    at = {"tailstock": M.TS_WORK[0], "tailstock_near": M.TS_NEAR}
+    return K.scene(at[pose], K.P["quill"]["work_out"]) if pose in at else K.scene(K.P["travel"]["front"][1])
 
 
 def scene(pose):
@@ -355,8 +362,8 @@ def scene(pose):
     lifted = pose in SWING
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
-    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0}[pose]
-    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "chuck": 20.0}[pose]
+    z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "tailstock_near": M.TS_NEAR + M.TS_TOOL - M.TS_WORK[0], "chuck": 86.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -403,10 +410,10 @@ def scene(pose):
     for x, z in block_screws(xa, z0):
         screws.cyl([x, M.Y_XB, z], [0, 1, 0], 4, 13), screws.cyl([x, M.Y_XB + 12.05, z], [0, 1, 0], 7, 4)
     foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1], [194.1, top + 6, z0 - M.BEAM_D - 69.9], op="cut")  # slot for the post
-    return parts + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
+    return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
-FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor"), ("z_belt", "z_screw")]
+FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor"), ("z_belt", "z_screw"), ("ts_centre", "work")]
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
@@ -416,7 +423,7 @@ CLAIMS = {
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},
     "R17": {"ok": True, "value": "rails from one clamping; spindle and quill cast on a bar, can be recast", "evidence": "sketch"},
-    "R18": {"ok": True, "value": "manual quill; reclamping not shown", "evidence": "open"},
+    "R18": {"ok": True, "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial", "evidence": "sketch"},
     "R20": {"ok": True, "value": "791 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet", "evidence": "sketch"},
     "R21": {"ok": True, "value": "ships assembled and wired; at home: swing out the screen, fill sand and coolant", "evidence": "sketch"},
     "R22": {"ok": True, "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed", "evidence": "sketch"},
