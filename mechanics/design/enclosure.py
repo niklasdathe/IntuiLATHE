@@ -356,7 +356,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     strip.append(("gutter", P, None, "cover"))
     # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
     P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 92.0          # just behind the motor
-    x0 = concept.Z_GUARD["x"][1] + 0.5
+    x0 = concept.Z_GUARD["x"][1] + 2.5
     P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (24, M.Y_FACE), (24, M.Y_FACE + 27), (out, M.Y_FACE + 0.5)], 250 - x0)
     P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     strip.append(("ramp", P, None, "cover"))
@@ -437,8 +437,10 @@ def cost():
     c.bends("end covers", 6)
     c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", T, 0.31, 10.5, 46, parts=8)
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
-    c.laser("brackets of the axis motors", "S235_sheet", 6, 0.0124, 1.1, 14, parts=2)
-    c.bends("brackets of the axis motors", 2)
+    c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
+    c.bends("bracket of the X motor", 1)
+    c.laser("plate of the Z motor", "S355_plate", 15, 0.0055, 0.5, 5)
+    c.op("plate of the Z motor", "drill 6 holes, tap 4, minutes assumed", "saw_drill", 5, 3.0)
     c.laser("guard and chute of the Z drive", "S235_sheet", T, 0.026, 1.0, 5, parts=2)
     c.bends("guard and chute of the Z drive", 5)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)

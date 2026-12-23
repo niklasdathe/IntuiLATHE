@@ -204,14 +204,14 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3409 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3393 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Flat patterns for quotes
 
 ![Flat patterns](flat/flat.png)
 
 `python3 -m design.flat` writes a DXF file per sheet part of the body to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
-of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, rail holes are drilled after milling. The small
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL. The small
 sheets that guide coolant and the 22 mm deep left cover are not in it.
 
 ![Covers, tub, motor box and trays](flat/covers.png)
