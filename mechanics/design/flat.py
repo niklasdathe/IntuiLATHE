@@ -1,4 +1,4 @@
-"""Flat patterns of the big sheet parts of the body, for asking shops for a price. python3 -m design.flat  writes design/flat/*.dxf, flat.json, flat.png
+"""Flat patterns of the sheet parts of body and covers, for asking shops for a price. python3 -m design.flat  writes design/flat/*.dxf, flat.json, flat.png
 
 The parts are cut open from the same solids as the pictures, so holes and openings follow the design. For quotes only, not for making parts:
 inner bend radius, bend allowance and glue flanges are not tried yet, rail holes are drilled after milling and do not appear.
@@ -19,7 +19,7 @@ from . import concept as C
 from . import enclosure as E
 
 OUT = ROOT / "design" / "flat"
-RADIUS = {2: 2.0, 3: 3.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
+RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
 FLANGE, RELIEF, LEAST, CORNER = C.FLANGE, 5.0, 45.0, 7.0   # glue flange outside length; its ends stand back; shorter edges get none; radius of the corner relief (assumed)
 DENSITY = 7850e-9                             # kg/mm3
 
@@ -186,6 +186,90 @@ def parts():
     return out
 
 
+def tray(l, w, walls, t):
+    """Flat shape of a tray: floor l x w, outside sizes, walls = outside heights at (x = 0, x = l, y = 0, y = w), 0 for none. The corners are open
+    and get welded or sealed. The floor keeps its coordinates. Returns (shape, bend lines)."""
+    r = RADIUS[t]
+    b, a = r + t, arc(90, r, t)
+    x0, x1, y0, y1 = (b if h else 0.0 for h in walls)
+    out, folds = [box(x0, y0, l - x1, w - y1)], []
+    for h, (p, q), n in zip(walls, (((0, y0), (0, w - y1)), ((l, y0), (l, w - y1)), ((x0, 0), (l - x1, 0)), ((x0, w), (l - x1, w))), ((1, 0), (-1, 0), (0, 1), (0, -1))):
+        if h:
+            p, q, n = np.array(p, float), np.array(q, float), np.array(n, float)
+            s, m = n * b, n * (b - a / 2)
+            e = n * (b - a - (h - b))
+            out.append(Polygon([p + s, q + s, q + e, p + e]))
+            folds.append((tuple(p + m), tuple(q + m)))
+    return unary_union(out), folds
+
+
+def strips(widths, t):
+    """Flat shape of a sheet with 90 deg bends in a row: widths = [(outside width, (z0, z1)), ...]. Returns (shape, bend lines)."""
+    r, at, out, folds = RADIUS[t], 0.0, [], []
+    b, a = r + t, arc(90, r, t)
+    for i, (w, (z0, z1)) in enumerate(widths):
+        f = w - b * ((i > 0) + (i < len(widths) - 1))
+        out.append(box(at, z0, at + f, z1))
+        at += f
+        if i < len(widths) - 1:
+            lo, hi = max(z0, widths[i + 1][1][0]), min(z1, widths[i + 1][1][1])
+            out.append(box(at - 1e-3, lo, at + a + 1e-3, hi))
+            folds.append(((at + a / 2, lo), (at + a / 2, hi)))
+            at += a
+    return unary_union(out), folds
+
+
+def cover_parts():
+    """Lid, tub, motor box, trays and flat covers; the small guides for coolant and the left cover are missing."""
+    T, t2, Z, tub = E.T, int(C.BOX_T), E.Z, E.TUB
+    s = {q[0]: q[1] for q in E.scene("cut")}
+    out = []
+    add = lambda name, t, g, f=(): out.append(dict(name=name, t=t, shape=g, folds=list(f), bends=[90] * len(f)))
+    # Lid: rolled over R 30 and R 60, so the sheet keeps the length of its middle line; the lower edge has two sharp bends
+    line = np.array(E.lid_line(T / 2), float)
+    run = np.hypot(*np.diff(line, axis=0).T)
+    full, wide, lip = run.sum(), (Z[0] - E.TW, Z[1] + E.TW), (Z[0] + 11, Z[1] - 11)
+    g, f = strips([(full, wide), (E.LIP, lip), (8.0 + T, lip)], T)
+    slope = int(np.argmax(np.where(abs(np.diff(line, axis=0) @ [1, -1]) < 1e-6 * run + 1e-6, run, 0)))
+    (a, b), k = ((E.HF + 34.0, E.HF + 34.0 + E.SLOPE), (E.TOP - 26 - E.SLOPE, E.TOP - 26)), 14 / E.R2
+    at = lambda p: run[:slope].sum() + float((np.array(p) - line[slope]) @ (line[slope + 1] - line[slope]) / run[slope])
+    hole = box(at((b[0] - k, b[1] - k)), Z[0] + 74, at((a[0] + k, a[1] + k)), Z[1] - 74)
+    add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)), f)
+    l, w = tub["z"][1] - tub["z"][0], tub["h"][1] - tub["h"][0]
+    add("tank", T, *tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T))
+    add("tank_weir", T, box(0, 0, w - 2 * T, E.WEIR - T))
+    a, b = E.DRAWER_U
+    g, f = tray(l, w, (E.BACK - a, E.BACK - a, b - a, E.BACK - a), T)
+    m = section(solid(s["chip_drawer"]), (*E.xy(tub["h"][0], a + T / 2), tub["z"][0]), (0, 0, 1.0), (1 / E.R2, -1 / E.R2, 0))
+    slots = unary_union([Polygon(q) for q in list(rings(m))[1:]])
+    add("chip_drawer", T, g.difference(slots), f)
+    add("tub_front", T, *strips([(E.HEM + T, wide), (E.SILL - E.GAP - 30.0, wide), (E.TOE + 2 * T, (Z[0] + 0.5, Z[1] - 0.5))], T))
+    add("tub_plinth", T, box(0, 0, wide[1] - wide[0], 30.0 - tub["u"][0] + 4))
+    # Box of the spindle motor in two halves, cut at the middle of the long channel, so a press brake reaches every bend; plus its end
+    q = C.MOTOR_BOX["spindle"]
+    mid = np.array(Polygon(q[0]).buffer(-t2 / 2, join_style="mitre").exterior.coords)[:-1]
+    y = C.MOTOR_XY[1]
+    for n, sign in (("lower", -1), ("upper", 1)):
+        half = Polygon(mid).intersection(box(-1e3, y, 1e3, 1e3) if sign > 0 else box(-1e3, -1e3, 1e3, y))
+        c = [p for p in np.array(half.exterior.coords)[:-1]]
+        ends = [p for p in c if abs(p[1] - y) < 1e-6]
+        i = next(i for i in range(len(c)) if abs(c[i][1] - y) < 1e-6 and abs(c[i - 1][1] - y) < 1e-6)
+        path = c[i:] + c[:i]
+        assert len(ends) == 2
+        g, bends = unfold(solid(s["motor_box_spindle"]), path, (q[1][0], q[1][1] - t2), t2)
+        g = max(getattr(g, "geoms", [g]), key=lambda v: v.area)
+        x0, z0, x1, z1 = g.bounds
+        out.append(dict(name=f"motor_box_{n}", t=t2, shape=g, folds=[((x, z0), (x, z1)) for x, _ in bends], bends=[round(v) for _, v in bends]))
+    add("motor_box_end", t2, Polygon(q[0]))
+    for n, ((u0, u1), (z0, z1)) in C.BAY.items():
+        depth = E.HB - 1.3 - E.S5 - (E.BAY_H - t2)
+        add(f"bay_{n}", t2, *tray(z1 - z0, u1 - u0, [depth] * 4, t2))
+        d = solid(s[f"bay_door_{n}"]).bounding_box()
+        add(f"bay_door_{n}", T, box(0, 0, d[5] - d[2], u1 - u0 + 18))
+    add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
+    return out
+
+
 def rings(g):
     for q in getattr(g, "geoms", [g]):
         yield np.array(q.exterior.coords)[:-1]
@@ -199,7 +283,8 @@ def circle(q):
         return None
     c = (q.min(0) + q.max(0)) / 2
     d = np.hypot(*(q - c).T)
-    return (c, d.max()) if np.ptp(d) < 0.02 * d.max() else None
+    round_ = abs(Polygon(q).length / (2 * math.pi * d.max()) - 1) < 0.02          # the corners of a long strip are equally far from its middle too
+    return (c, d.max()) if np.ptp(d) < 0.02 * d.max() and round_ else None
 
 
 def dxf(p):
@@ -233,13 +318,13 @@ def table(ps):
     return out
 
 
-def figure(ps):
+def figure(ps, file="flat.png"):
     import matplotlib.pyplot as plt
     from matplotlib.patches import PathPatch
     from matplotlib.path import Path
 
     from intuilathe.figures import BG, INK, MUTED
-    fig, ax = plt.subplots(5, 3, figsize=(14, 21), facecolor=BG)
+    fig, ax = plt.subplots(-(-(sum(not p["name"].startswith("glue_angle") for p in ps) + 1) // 3), 3, figsize=(14, 21), facecolor=BG)
     for a in ax.flat:
         a.set_axis_off()
     angle = [p["name"].startswith("glue_angle") for p in ps]
@@ -258,28 +343,33 @@ def figure(ps):
         a.set_aspect("equal")
         a.set_title(f"{p['name'].replace('_', ' ')}: {p['t']} mm, {r['blank_mm'][0]:.0f} x {r['blank_mm'][1]:.0f}, {r['kg']:.1f} kg, {len(p['bends'])} bends", color=INK, fontsize=11, loc="left")
     a = ax.flat[len(rows)]                                     # the four angles below each other
+    if not any(angle):
+        angle = []
     for k, p in enumerate(q for q, w in zip(ps, angle) if w):
         l, w = p["shape"].bounds[2:]
         a.add_patch(PathPatch(Path([(0, -70 * k), (l, -70 * k), (l, w - 70 * k), (0, w - 70 * k), (0, -70 * k)]), facecolor="#c9d6de", edgecolor=INK, lw=0.9))
         a.plot([0, l], [w / 2 - 70 * k] * 2, color="#d6452b", lw=1.1, ls=(0, (5, 3)))
-    a.set_xlim(-10, 420), a.set_ylim(-300, 130)
-    a.set_aspect("equal")
-    a.set_title("angles that hold the side walls: 3 mm, two of each", color=INK, fontsize=11, loc="left")
+    if angle:
+        a.set_xlim(-10, 420), a.set_ylim(-300, 130)
+        a.set_aspect("equal")
+        a.set_title("angles that hold the side walls: 3 mm, two of each", color=INK, fontsize=11, loc="left")
     fig.text(0.01, 0.008, "Flat patterns for quotes, each at its own scale. Red: bend lines. Bend radii and glue flanges are assumed.", color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
-    fig.savefig(OUT / "flat.png", dpi=110)
+    fig.savefig(OUT / file, dpi=110)
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    ps = parts()
+    body, covers = parts(), cover_parts()
+    ps = body + covers
     for p in ps:
         (OUT / f"{p['name']}_{p['t']}mm.dxf").write_text(dxf(p))
     t = table(ps)
     (OUT / "flat.json").write_text(json.dumps(t, indent=1) + "\n")
     for r in t:
         print(r)
-    figure(ps)
+    figure(body)
+    figure(covers, "covers.png")
 
 
 if __name__ == "__main__":

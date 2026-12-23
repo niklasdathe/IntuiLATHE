@@ -128,3 +128,29 @@ def test_price_line_is_the_sum_of_the_parts():
     # No outside reference: the machine cost must carry what tailstock/cost.py adds up
     total = KC.cost().total(100)
     assert load("components")["bought_eur"]["tailstock_quill_centre"]["eur"] + 30 == pytest.approx(total, abs=1)
+
+
+def test_bearing_is_drawn_true_to_size():
+    # Reference: NSK 7001AW (12 x 28 x 8) and SKF 7001 CD/P4A (10 balls 4.762, shoulders 17.1 and 22.9)
+    pytest.importorskip("manifold3d")
+    from design.flat import solid
+    B = P["bearing"]
+    assert (B["d"], B["D"], B["B"], B["balls"], B["ball_d"], B["d1"], B["D1"]) == (12.0, 28.0, 8.0, 10, 4.762, 17.1, 22.9)
+    pitch = (B["d"] + B["D"]) / 2
+    assert pitch * math.sin(math.pi / B["balls"]) > B["ball_d"]                      # the balls do not touch
+    assert B["d1"] < pitch < B["D1"] < B["D2"] < B["D"]
+    r = B["groove"] * B["ball_d"]
+    assert pitch / 2 - r > B["d"] / 2 + 1 and pitch / 2 + r < B["D"] / 2 - 1            # metal under both grooves
+    spacers = solid(next(q for q in T.quill(4.0) if q.name == "ts_spacers"))
+    assert spacers.volume() == pytest.approx(math.pi / 4 * 9.98 * (17.1**2 - 12**2 + 27.98**2 - 22.9**2), rel=0.01)
+
+
+def test_small_parts_fit_their_places():
+    # Reference: DIN 472 (28 x 1.2: groove 29.4 x 1.3, ring 1.2 thick, 4.8 wide at the lugs), ISO 8675 (M12: 18 across flats, 20.03 over corners)
+    Q, C, R, N = P["quill"], P["centre"], P["bought"]["snap_ring"], P["bought"]["centre_nut"]
+    assert R["groove_d"] / 2 - R["a"] > C["collar_d"] / 2                              # lugs pass the turning collar
+    assert R["groove_w"] > R["s"] and (Q["d"] - R["groove_d"]) / 2 > 2
+    assert 20.03 < Q["mid_bore"][0] and P["bearing"]["front"] + 2 * 8 + P["bearing"]["spacer"] + N["m"] <= Q["mid_bore"][1]
+    grip = P["bar"]["t"] + 5.3 + P["rail"]["gap"] + P["rail"]["h"] - 8                  # from under the head to the back of the bar
+    s = P["bought"]["rail_screw"]
+    assert s["l"] < grip and s["l"] - (grip - P["bar"]["t"]) >= 1.5 * s["d"]            # thread in the bar, not through it

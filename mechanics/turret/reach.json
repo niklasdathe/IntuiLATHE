@@ -365,6 +365,206 @@
    "in_work_mm3": 0.0
   }
  ],
+ "swaps": [
+  {
+   "part": "is-drill-2.5",
+   "tool": "T6",
+   "cut": "drill 2.5, 14 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 23.2,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-3.3",
+   "tool": "T6",
+   "cut": "drill 3.3, 18 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 19.7,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-4.2",
+   "tool": "T6",
+   "cut": "drill 4.2, 22 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 16.2,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-5.0",
+   "tool": "T6",
+   "cut": "drill 5.0, 26 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 12.8,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-6.8",
+   "tool": "T6",
+   "cut": "drill 6.8, 34 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 7.2,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-8.5",
+   "tool": "T6",
+   "cut": "drill 8.5, 37 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 151.4,
+   "gap_mm": 5.7,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m3",
+   "tool": "T8",
+   "cut": "thread M3 inside, 7 deep",
+   "x_tip_slide": -31.5,
+   "z_plane": 120.0,
+   "gap_mm": 9.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_7",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m5",
+   "tool": "T8",
+   "cut": "thread M5 inside, 14 deep",
+   "x_tip_slide": -31.3,
+   "z_plane": 120.0,
+   "gap_mm": 9.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_7",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m8",
+   "tool": "T8",
+   "cut": "thread M8 inside, 21 deep",
+   "x_tip_slide": -30.6,
+   "z_plane": 120.0,
+   "gap_mm": 9.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_7",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m20",
+   "tool": "T8",
+   "cut": "thread M20 inside, 31 deep",
+   "x_tip_slide": -31.2,
+   "z_plane": 119.0,
+   "gap_mm": 7.5,
+   "between": [
+    "tool_8_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_8_insert",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m2",
+   "tool": "T4",
+   "cut": "thread M2, 5 long, 3 from a shoulder",
+   "x_tip_slide": 0.8,
+   "z_plane": 114.0,
+   "gap_mm": 1.6,
+   "between": [
+    "tool_6",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 35,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  }
+ ],
  "swing_radius": 90.49,
  "longest": 83.4
 }

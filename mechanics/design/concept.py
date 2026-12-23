@@ -121,7 +121,9 @@ def glued_mesh(h=14.0):
     m, pairs = shell.loosen(shell.mesh(plates + head, h), group)
     on_edge = (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
     glue = lambda w: GLUE_G * w / GLUE_T
-    joints = shell.fasteners(m, pairs[~on_edge], 0.0, line=glue(FLANGE))[0] + shell.fasteners(m, pairs[on_edge], 0.0, line=glue(EDGE))[0]
+    first = n - len(MOTOR_BOX) - len(BAY)                   # motor box and trays pass through openings: glued to the edge of the sheet only
+    box_, bay_ = pairs[:, 3] == first, (pairs[:, 3] > first) & (pairs[:, 3] < n)
+    joints = sum(shell.fasteners(m, pairs[k], 0.0, line=glue(w))[0] for k, w in ((~(on_edge | box_ | bay_), FLANGE), (on_edge, EDGE), (box_, S.te), (bay_, S.t)) if k.any())
     return m, joints, len(m.x) - len(pairs)
 
 

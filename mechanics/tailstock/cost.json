@@ -1,8 +1,8 @@
 {
  "total_eur": {
-  "1": 741,
-  "10": 247,
-  "100": 179
+  "1": 746,
+  "10": 250,
+  "100": 181
  },
  "at_100": {
   "body plates": 46.5,
@@ -11,8 +11,8 @@
   "quill": 11.0,
   "bearings 7001, two": 10.6,
   "hardened centre": 10.6,
+  "springs, plugs, seal, washers": 9.4,
   "thread bars": 9.1,
-  "springs, plugs, seal, washers": 7.1,
   "screws, knob, resin": 7.1,
   "pads and thrust ring": 6.7,
   "clamping levers M8, two": 5.9,

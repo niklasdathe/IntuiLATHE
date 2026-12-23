@@ -8,7 +8,7 @@ bought:
   hardened centre: {eur: 9.0, tag: "assumed: turned, hardened and ground outside"}
   "clamping levers M8, two": {eur: 5.0, tag: assumed}
   screw and nut Tr12 x 3: {eur: 5.0, tag: "assumed: 60 mm of rolled screw, bronze nut"}
-  "springs, plugs, seal, washers": {eur: 6.0, tag: "assumed: 32 disc springs, 2 brass plugs, lip seal, snap ring, plastic washers"}
+  "springs, plugs, seal, washers": {eur: 8.0, tag: "assumed: 32 disc springs, 2 brass plugs, 2 turned threaded plugs M16 x 1, lip seal, snap ring, plastic washers"}
   "screws, knob, resin": {eur: 6.0, tag: assumed}
 work:                     # part: [[what, process, setup_min, run_min], ...]; all assumed
   body plates: [["stack, seat, threads for levers and plugs", mill_small, 30, 14]]

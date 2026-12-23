@@ -252,7 +252,7 @@ def quill(e):
     br, balls, cage = part("ts_bearings", "#aab0b5", "bought"), part("ts_balls", "#dfe3e6", "bought"), part("ts_cages", "#b98a4a", "bought")
     bearing(br, balls, cage, b1, load_up=True), bearing(br, balls, cage, b2, load_up=False)
     sp = part("ts_spacers", STEEL)
-    tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["d1"], B["d"]), tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["D"] - 0.02, B["D1"])
+    tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["D"] - 0.02, B["D1"]), tube(sp, b1 + B["B"] + 0.01, b2 - 0.01, B["d1"], B["d"])      # the outer one first: its bore would cut the other
     n, N = part("ts_centre_nut", DARK, "bought"), P["bought"]["centre_nut"]
     n.hexagon([0, 0, b2 + B["B"] + 0.01], [1, 0, 0], [0, 1, 0], N["af"], N["m"], op="join")
     n.cyl([0, 0, b2 + B["B"] - 1], [0, 0, 1], C["shaft_d"], 10, op="cut")

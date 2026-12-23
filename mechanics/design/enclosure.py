@@ -178,7 +178,7 @@ def tub():
     tank = body("tank", METAL, [(quad(h, u), z)], [(quad((h[0] + T, h[1] - T), (u[0] + T, u[1] + 1)), (z[0] + T, z[1] - T))])
     poly(tank[1], quad((h[0] + T / 2, h[1] - T / 2), (u[0] + T / 2, u[0] + WEIR)), (WEIR_Z, WEIR_Z + T))
     a, b = DRAWER_U
-    slots = [(quad((x, x + 60), (a - 1, a + T + 1)), (q, q + 3)) for q in np.arange(z[0] + 20, WEIR_Z - 20, 24.0) for x in (-180.0, -105.0, -30.0)]
+    slots = [(quad((x, x + 56), (a - 1, a + T + 1)), (q, q + 3)) for q in np.arange(z[0] + 20, WEIR_Z - 20, 24.0) for x in (-152.0, -89.0, -26.0)]      # clear of both folds
     dr = body("chip_drawer", METAL, [(quad(h, (a, a + T)), z), (quad((h[1] - T, h[1]), (a, BACK)), z), (quad((h[0], h[0] + T), (a, b)), z),
                                      *[(quad(h, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
     front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), (quad((HF - T / 2, HF + HEM), (SILL - GAP - T, SILL - GAP)), wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), (Z[0] + 0.5, Z[1] - 0.5))])
@@ -441,19 +441,19 @@ def cost():
     c = Cost()
     L = (Z[1] - Z[0]) * 1e-3
     run = sum(math.dist(a, b) for a, b in zip(lid_line(), lid_line()[1:])) * 1e-3
-    c.laser("lid", "S235_sheet", 2, L * run, 2 * (L + run) + 2.2, 16)
+    c.laser("lid", "S235_sheet", T, L * run, 2 * (L + run) + 2.2, 16)
     c.bends("lid", 6)
-    c.laser("tank", "S235_sheet", 2, (L + .12) * 0.36, 3.0, 10)
+    c.laser("tank", "S235_sheet", T, (L + .12) * 0.36, 3.0, 10)
     c.bends("tank", 5)
-    c.laser("chip drawer", "S235_sheet", 2, (L + .1) * 0.33, 12.0, 90)
+    c.laser("chip drawer", "S235_sheet", T, (L + .1) * 0.33, 12.0, 90)
     c.bends("chip drawer", 6)
-    c.laser("end covers, bay doors", "S235_sheet", 2, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
+    c.laser("end covers, bay doors", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
     c.bends("end covers", 6)
-    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", 2, 0.31, 10.5, 46, parts=8)
+    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", "S235_sheet", T, 0.31, 10.5, 46, parts=8)
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges", 15)
     c.laser("bracket of the Z motor", "S235_sheet", 6, 0.0062, 0.55, 7)
     c.bends("bracket of the Z motor", 1)
-    c.laser("guard and chute of the Z drive", "S235_sheet", 2, 0.026, 1.0, 5, parts=2)
+    c.laser("guard and chute of the Z drive", "S235_sheet", T, 0.026, 1.0, 5, parts=2)
     c.bends("guard and chute of the Z drive", 5)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
