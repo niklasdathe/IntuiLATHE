@@ -6,7 +6,7 @@
    "tool": "T1",
    "x_axis": 89.6,
    "x_tip_slide": -0.4,
-   "z_plane": 119.0,
+   "z_plane": 109.5,
    "gap_mm": 12.9,
    "between": [
     "turret_disc",
@@ -20,7 +20,7 @@
    "tool": "T5",
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
-   "z_plane": 130.0,
+   "z_plane": 120.5,
    "gap_mm": 17.3,
    "between": [
     "wedge_screw_3",
@@ -34,7 +34,7 @@
    "tool": "T6",
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
-   "z_plane": 161.4,
+   "z_plane": 151.9,
    "gap_mm": 15.4,
    "between": [
     "tool_6_insert",
@@ -48,7 +48,7 @@
    "tool": "T7",
    "x_axis": 61.0,
    "x_tip_slide": -29.0,
-   "z_plane": 118.0,
+   "z_plane": 108.5,
    "gap_mm": 7.0,
    "between": [
     "turret_disc",
@@ -62,7 +62,7 @@
    "tool": "T1",
    "x_axis": 108.0,
    "x_tip_slide": 18.0,
-   "z_plane": 89.0,
+   "z_plane": 79.5,
    "gap_mm": 5.1,
    "between": [
     "tool_3_insert",
@@ -76,7 +76,7 @@
    "tool": "T8",
    "x_axis": 63.3,
    "x_tip_slide": -26.7,
-   "z_plane": 133.0,
+   "z_plane": 123.5,
    "gap_mm": 18.9,
    "between": [
     "tool_1",
@@ -90,7 +90,7 @@
    "tool": "T3",
    "x_axis": 97.9,
    "x_tip_slide": 7.9,
-   "z_plane": 89.2,
+   "z_plane": 79.7,
    "gap_mm": 6.9,
    "between": [
     "turret_disc",
@@ -104,7 +104,7 @@
    "tool": "T1",
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
-   "z_plane": 89.0,
+   "z_plane": 79.5,
    "gap_mm": 5.4,
    "between": [
     "tool_3_insert",
@@ -118,7 +118,7 @@
    "tool": "T1",
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
-   "z_plane": 254.0,
+   "z_plane": 244.5,
    "gap_mm": 5.0,
    "between": [
     "turret_disc",
@@ -132,7 +132,7 @@
    "tool": "T1",
    "x_axis": 102.5,
    "x_tip_slide": 12.5,
-   "z_plane": 254.0,
+   "z_plane": 244.5,
    "gap_mm": 5.0,
    "between": [
     "turret_disc",
@@ -146,7 +146,7 @@
    "tool": "T3",
    "x_axis": 100.5,
    "x_tip_slide": 10.5,
-   "z_plane": 97.2,
+   "z_plane": 87.7,
    "gap_mm": 15.0,
    "between": [
     "turret_disc",
@@ -160,7 +160,7 @@
    "tool": "T4",
    "x_axis": 101.1,
    "x_tip_slide": 11.1,
-   "z_plane": 229.0,
+   "z_plane": 219.5,
    "gap_mm": 12.7,
    "between": [
     "turret_disc",
@@ -174,7 +174,7 @@
    "tool": "T1",
    "x_axis": 110.0,
    "x_tip_slide": 20.0,
-   "z_plane": 89.0,
+   "z_plane": 79.5,
    "gap_mm": 5.0,
    "between": [
     "tool_3_insert",
@@ -188,7 +188,7 @@
    "tool": "T6",
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
-   "z_plane": 148.4,
+   "z_plane": 138.9,
    "gap_mm": 14.6,
    "between": [
     "tool_6_insert",
@@ -202,7 +202,7 @@
    "tool": "T1",
    "x_axis": 95.0,
    "x_tip_slide": 5.0,
-   "z_plane": 106.0,
+   "z_plane": 96.5,
    "gap_mm": 2.5,
    "between": [
     "wedge_screw_3",
@@ -216,7 +216,7 @@
    "tool": "T1",
    "x_axis": 139.5,
    "x_tip_slide": 49.5,
-   "z_plane": 87.0,
+   "z_plane": 77.5,
    "gap_mm": 3.0,
    "between": [
     "tool_3_insert",
@@ -230,7 +230,7 @@
    "tool": "T7",
    "x_axis": 68.0,
    "x_tip_slide": -22.0,
-   "z_plane": 108.0,
+   "z_plane": 98.5,
    "gap_mm": 2.7,
    "between": [
     "tool_3",
@@ -244,7 +244,7 @@
    "tool": "T1",
    "x_axis": 99.7,
    "x_tip_slide": 9.7,
-   "z_plane": 107.8,
+   "z_plane": 98.3,
    "gap_mm": 17.0,
    "between": [
     "turret_disc",
@@ -258,7 +258,7 @@
    "tool": "T3",
    "x_axis": 99.2,
    "x_tip_slide": 9.2,
-   "z_plane": 116.5,
+   "z_plane": 107.0,
    "gap_mm": 16.4,
    "between": [
     "turret_disc",
@@ -272,7 +272,7 @@
    "tool": "T4",
    "x_axis": 99.2,
    "x_tip_slide": 9.2,
-   "z_plane": 112.3,
+   "z_plane": 102.8,
    "gap_mm": 4.6,
    "between": [
     "tool_6",
@@ -286,7 +286,7 @@
    "tool": "T5",
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
-   "z_plane": 155.5,
+   "z_plane": 146.0,
    "gap_mm": 20.9,
    "between": [
     "turret_disc",
@@ -300,7 +300,7 @@
    "tool": "T6",
    "x_axis": 58.0,
    "x_tip_slide": -32.0,
-   "z_plane": 197.5,
+   "z_plane": 188.0,
    "gap_mm": 39.6,
    "between": [
     "tool_6_insert",
@@ -314,7 +314,7 @@
    "tool": "T1",
    "x_axis": 97.4,
    "x_tip_slide": 7.4,
-   "z_plane": 124.8,
+   "z_plane": 115.3,
    "gap_mm": 20.6,
    "between": [
     "turret_disc",
@@ -328,7 +328,7 @@
    "tool": "T7",
    "x_axis": 58.6,
    "x_tip_slide": -31.4,
-   "z_plane": 158.8,
+   "z_plane": 149.3,
    "gap_mm": 36.9,
    "between": [
     "turret_disc",
@@ -342,7 +342,7 @@
    "tool": "T7",
    "x_axis": 59.6,
    "x_tip_slide": -30.4,
-   "z_plane": 161.0,
+   "z_plane": 151.5,
    "gap_mm": 37.0,
    "between": [
     "turret_disc",
@@ -356,7 +356,7 @@
    "tool": "T8",
    "x_axis": 60.8,
    "x_tip_slide": -29.2,
-   "z_plane": 154.0,
+   "z_plane": 144.5,
    "gap_mm": 28.9,
    "between": [
     "tool_6_insert",
@@ -370,7 +370,7 @@
    "tool": "T1",
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
-   "z_plane": 136.0,
+   "z_plane": 126.5,
    "gap_mm": 21.4,
    "between": [
     "turret_disc",
@@ -384,7 +384,7 @@
    "tool": "T1",
    "x_axis": 101.0,
    "x_tip_slide": 11.0,
-   "z_plane": 139.0,
+   "z_plane": 129.5,
    "gap_mm": 21.9,
    "between": [
     "turret_disc",
@@ -398,7 +398,7 @@
    "tool": "T3",
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
-   "z_plane": 134.2,
+   "z_plane": 124.7,
    "gap_mm": 20.4,
    "between": [
     "turret_disc",
@@ -412,7 +412,7 @@
    "tool": "T3",
    "x_axis": 101.0,
    "x_tip_slide": 11.0,
-   "z_plane": 137.2,
+   "z_plane": 127.7,
    "gap_mm": 20.7,
    "between": [
     "turret_disc",
@@ -426,7 +426,7 @@
    "tool": "T4",
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
-   "z_plane": 136.0,
+   "z_plane": 126.5,
    "gap_mm": 19.2,
    "between": [
     "tool_6_insert",
@@ -440,7 +440,7 @@
    "tool": "T4",
    "x_axis": 101.0,
    "x_tip_slide": 11.0,
-   "z_plane": 140.7,
+   "z_plane": 131.2,
    "gap_mm": 17.6,
    "between": [
     "tool_6_insert",
@@ -454,7 +454,7 @@
    "tool": "T5",
    "x_axis": 75.0,
    "x_tip_slide": -15.0,
-   "z_plane": 148.0,
+   "z_plane": 138.5,
    "gap_mm": 17.0,
    "between": [
     "turret_disc",
@@ -468,7 +468,7 @@
    "tool": "T5",
    "x_axis": 69.0,
    "x_tip_slide": -21.0,
-   "z_plane": 156.0,
+   "z_plane": 146.5,
    "gap_mm": 25.0,
    "between": [
     "turret_disc",
@@ -482,7 +482,7 @@
    "tool": "T6",
    "x_axis": 76.1,
    "x_tip_slide": -13.9,
-   "z_plane": 206.4,
+   "z_plane": 196.9,
    "gap_mm": 40.0,
    "between": [
     "",
@@ -496,7 +496,7 @@
    "tool": "T6",
    "x_axis": 69.0,
    "x_tip_slide": -21.0,
-   "z_plane": 214.4,
+   "z_plane": 204.9,
    "gap_mm": 40.0,
    "between": [
     "",
@@ -510,7 +510,7 @@
    "tool": "T7",
    "x_axis": 62.0,
    "x_tip_slide": -28.0,
-   "z_plane": 163.0,
+   "z_plane": 153.5,
    "gap_mm": 32.0,
    "between": [
     "turret_disc",
@@ -524,7 +524,7 @@
    "tool": "T7",
    "x_axis": 64.0,
    "x_tip_slide": -26.0,
-   "z_plane": 168.0,
+   "z_plane": 158.5,
    "gap_mm": 37.0,
    "between": [
     "turret_disc",
@@ -538,7 +538,7 @@
    "tool": "T8",
    "x_axis": 63.4,
    "x_tip_slide": -26.6,
-   "z_plane": 160.0,
+   "z_plane": 150.5,
    "gap_mm": 28.7,
    "between": [
     "tool_1",
@@ -552,7 +552,7 @@
    "tool": "T8",
    "x_axis": 65.4,
    "x_tip_slide": -24.6,
-   "z_plane": 165.0,
+   "z_plane": 155.5,
    "gap_mm": 33.3,
    "between": [
     "tool_6_insert",
@@ -567,7 +567,7 @@
    "tool": "T6",
    "cut": "drill 2.5, 14 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 23.2,
    "between": [
     "tool_6_insert",
@@ -585,7 +585,7 @@
    "tool": "T6",
    "cut": "drill 3.3, 18 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 19.7,
    "between": [
     "tool_6_insert",
@@ -603,7 +603,7 @@
    "tool": "T6",
    "cut": "drill 4.2, 22 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 16.2,
    "between": [
     "tool_6_insert",
@@ -621,7 +621,7 @@
    "tool": "T6",
    "cut": "drill 5.0, 26 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 12.8,
    "between": [
     "tool_6_insert",
@@ -639,7 +639,7 @@
    "tool": "T6",
    "cut": "drill 6.8, 34 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 7.2,
    "between": [
     "tool_6_insert",
@@ -657,7 +657,7 @@
    "tool": "T6",
    "cut": "drill 8.5, 37 deep",
    "x_tip_slide": -32.0,
-   "z_plane": 151.4,
+   "z_plane": 141.9,
    "gap_mm": 5.7,
    "between": [
     "tool_6_insert",
@@ -675,7 +675,7 @@
    "tool": "T8",
    "cut": "thread M3 inside, 7 deep",
    "x_tip_slide": -31.5,
-   "z_plane": 120.0,
+   "z_plane": 110.5,
    "gap_mm": 9.0,
    "between": [
     "turret_disc",
@@ -693,7 +693,7 @@
    "tool": "T8",
    "cut": "thread M5 inside, 14 deep",
    "x_tip_slide": -31.3,
-   "z_plane": 120.0,
+   "z_plane": 110.5,
    "gap_mm": 9.0,
    "between": [
     "turret_disc",
@@ -711,7 +711,7 @@
    "tool": "T8",
    "cut": "thread M8 inside, 21 deep",
    "x_tip_slide": -30.6,
-   "z_plane": 120.0,
+   "z_plane": 110.5,
    "gap_mm": 9.0,
    "between": [
     "turret_disc",
@@ -729,7 +729,7 @@
    "tool": "T8",
    "cut": "thread M20 inside, 31 deep",
    "x_tip_slide": -31.2,
-   "z_plane": 119.0,
+   "z_plane": 109.5,
    "gap_mm": 7.5,
    "between": [
     "tool_8_insert",
@@ -747,7 +747,7 @@
    "tool": "T4",
    "cut": "thread M2, 5 long, 3 from a shoulder",
    "x_tip_slide": 0.8,
-   "z_plane": 114.0,
+   "z_plane": 104.5,
    "gap_mm": 1.6,
    "between": [
     "tool_6",
@@ -762,5 +762,6 @@
   }
  ],
  "swing_radius": 90.49,
- "longest": 83.4
+ "longest": 83.4,
+ "note": "z_plane shifted by -9.5 mm for the real chuck (issue 115): cuts are placed from the front of its jaws. Gaps are from the run with the 84 mm chuck."
 }

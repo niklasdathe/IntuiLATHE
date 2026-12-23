@@ -3,13 +3,13 @@
  "name": "Bare plate",
  "summary": "one 20 mm plate bolted to two end plates, nothing else",
  "metrics": {
-  "k_xx": 6.3387,
-  "k_yy": 6.0046,
-  "k_zz": 5.2683,
-  "c_xx_structure": 0.0743,
-  "b_lim": 0.5655,
-  "f1": 25.3876,
-  "f1_cut": 56.0014,
+  "k_xx": 6.5716,
+  "k_yy": 6.3782,
+  "k_zz": 5.3738,
+  "c_xx_structure": 0.0713,
+  "b_lim": 0.5902,
+  "f1": 25.3844,
+  "f1_cut": 56.0843,
   "mass_structure": 45.6432,
   "cost_1": 873.7929,
   "cost_10": 299.6704,
@@ -21,87 +21,87 @@
  },
  "flexibility_um_per_N": [
   [
-   0.15776,
-   0.02124,
-   -0.02137
+   0.15217,
+   0.02062,
+   -0.02071
   ],
   [
-   0.02124,
-   0.16654,
-   -0.0458
+   0.02062,
+   0.15678,
+   -0.04024
   ],
   [
-   -0.02137,
-   -0.0458,
-   0.18981
+   -0.02071,
+   -0.04024,
+   0.18609
   ]
  ],
  "modes_hz": [
   25.4,
   31.4,
-  56.0,
+  56.1,
   85.2,
-  124.4,
-  134.1,
-  186.3,
-  240.7,
-  266.2,
-  289.3,
-  323.2,
-  357.0
+  124.9,
+  133.8,
+  187.2,
+  238.9,
+  264.9,
+  289.1,
+  325.2,
+  357.2
  ],
  "c_xx_owners": {
-  "bed": 0.06017,
+  "bed": 0.0576,
   "chuck": 0.03169,
-  "spindle": 0.01328,
   "x screw": 0.01235,
-  "spindle bearings": 0.00948,
-  "saddle": 0.0085,
+  "spindle": 0.01165,
+  "spindle bearings": 0.00868,
+  "saddle": 0.00848,
   "x blocks": 0.00587,
-  "headstock epoxy": 0.00423,
+  "headstock epoxy": 0.00384,
   "turret": 0.00333,
-  "z blocks": 0.00266,
+  "z blocks": 0.00267,
   "work": 0.00218,
-  "headstock": 0.00184,
+  "headstock": 0.00165,
   "rail seats": 0.00138,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
-  "facing": 0.805,
-  "turning": 0.566
+  "facing": 0.879,
+  "turning": 0.59
  },
  "displacement_um": {
   "hard_finish": [
-   22.02,
-   -8.47,
-   5.29
+   21.23,
+   -7.79,
+   4.93
   ],
   "hard_finish_hi": [
-   43.48,
-   -16.53,
-   10.52
+   41.91,
+   -15.2,
+   9.82
   ],
   "steel_day": [
-   17.84,
-   -54.25,
-   39.32
+   17.15,
+   -50.52,
+   37.16
   ],
   "steel_rough": [
-   20.38,
-   -62.06,
-   44.97
+   19.59,
+   -57.79,
+   42.51
   ],
   "steel_peak": [
-   55.31,
-   -144.84,
-   106.4
+   53.2,
+   -134.82,
+   100.61
   ],
   "drill_d10": [
-   -61.31,
-   -131.4,
-   544.57
+   -59.41,
+   -115.44,
+   533.89
   ]
  },
  "cost_100": {
@@ -123,7 +123,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.3387,
+   "value": 6.5716,
    "evidence": "calculated"
   },
   {
@@ -131,7 +131,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.0046,
+   "value": 6.3782,
    "evidence": "calculated"
   },
   {
@@ -139,7 +139,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.2683,
+   "value": 5.3738,
    "evidence": "calculated"
   },
   {
@@ -147,7 +147,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0743,
+   "value": 0.0713,
    "evidence": "calculated"
   },
   {
@@ -155,7 +155,7 @@
    "name": "Chatter-free roughing depth",
    "status": "fail",
    "mandatory": true,
-   "value": 0.5655,
+   "value": 0.5902,
    "evidence": "calculated"
   },
   {
@@ -163,7 +163,7 @@
    "name": "First mode that moves tool against work",
    "status": "fail",
    "mandatory": true,
-   "value": 56.0014,
+   "value": 56.0843,
    "evidence": "calculated"
   },
   {
@@ -327,8 +327,8 @@
   "R22",
   "R23"
  ],
- "bed_share": 0.04247,
- "head_share": 0.01317,
+ "bed_share": 0.04123,
+ "head_share": 0.01216,
  "bed_kg": 38.6,
  "pieces": 3,
  "bed_cost": {

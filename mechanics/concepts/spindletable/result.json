@@ -3,13 +3,13 @@
  "name": "Spindle-and-tailstock Z table, fixed X column, stationary scanner",
  "summary": "Grinder-style: 15 mm steel table carries headstock, motor and tailstock over four frame-fixed HGH20 blocks; turret on X only on a short welded column; scanner bolted to the frame 190 mm behind the cut; one machined face (table underside), everything else replicated in epoxy.",
  "metrics": {
-  "k_xx": 5.2742,
-  "k_yy": 4.3589,
+  "k_xx": 5.3383,
+  "k_yy": 4.4171,
   "k_zz": 6.0366,
-  "c_xx_structure": 0.0626,
-  "b_lim": 0.4786,
-  "f1": 72.7503,
-  "f1_cut": 146.8917,
+  "c_xx_structure": 0.0637,
+  "b_lim": 0.5322,
+  "f1": 72.754,
+  "f1_cut": 147.0622,
   "mass_structure": 44.106,
   "cost_1": 1267.3303,
   "cost_10": 534.7397,
@@ -21,89 +21,89 @@
  },
  "flexibility_um_per_N": [
   [
-   0.1896,
-   0.02025,
-   -0.04753
+   0.18732,
+   0.0204,
+   -0.04964
   ],
   [
-   0.02025,
-   0.22941,
-   0.00284
+   0.0204,
+   0.22639,
+   0.0067
   ],
   [
-   -0.04753,
-   0.00284,
+   -0.04964,
+   0.0067,
    0.16566
   ]
  ],
  "modes_hz": [
   72.8,
   77.0,
-  112.6,
-  146.9,
+  112.3,
+  147.1,
   155.9,
-  185.3,
-  208.0,
-  243.8,
-  289.0,
-  321.2,
-  372.9,
-  406.3
+  185.1,
+  205.1,
+  244.2,
+  283.2,
+  322.5,
+  372.7,
+  411.3
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
-  "spindle": 0.03078,
-  "headstock joint": 0.02055,
-  "turret joint": 0.01753,
-  "z blocks": 0.01708,
+  "spindle": 0.02711,
+  "turret joint": 0.02002,
+  "headstock joint": 0.01902,
+  "z blocks": 0.01702,
   "x screw": 0.01667,
-  "x blocks": 0.01214,
-  "spindle bearings": 0.01155,
-  "table": 0.01032,
-  "column joint": 0.00574,
-  "bed": 0.00523,
+  "x blocks": 0.01346,
+  "spindle bearings": 0.01058,
+  "table": 0.01011,
+  "column joint": 0.00595,
+  "bed": 0.00541,
   "turret": 0.0034,
   "work": 0.00218,
-  "headstock mount": 0.0019,
-  "column": 0.00129,
+  "headstock mount": 0.00177,
+  "column": 0.00137,
   "tool holder": 0.00075,
-  "feet": 0.0007,
-  "rigid": 0.00011,
+  "feet": 0.00073,
+  "rigid": 0.0001,
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 1.408,
-  "turning": 0.479
+  "facing": 1.681,
+  "turning": 0.532
  },
  "displacement_um": {
   "hard_finish": [
-   26.14,
-   -11.06,
-   -2.43
+   25.72,
+   -10.73,
+   -2.99
   ],
   "hard_finish_hi": [
-   51.58,
-   -21.52,
-   -4.66
+   50.75,
+   -20.87,
+   -5.76
   ],
   "steel_day": [
-   19.71,
-   -66.22,
-   16.16
+   18.94,
+   -64.68,
+   14.61
   ],
   "steel_rough": [
-   22.52,
-   -75.75,
-   18.49
+   21.64,
+   -73.98,
+   16.72
   ],
   "steel_peak": [
-   61.6,
-   -176.44,
-   42.79
+   59.41,
+   -172.25,
+   38.53
   ],
   "drill_d10": [
-   -136.37,
-   8.14,
+   -142.41,
+   19.24,
    475.27
   ]
  },
@@ -125,7 +125,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 5.2742,
+   "value": 5.3383,
    "evidence": "calculated"
   },
   {
@@ -133,7 +133,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 4.3589,
+   "value": 4.4171,
    "evidence": "calculated"
   },
   {
@@ -149,7 +149,7 @@
    "name": "Radial compliance owned by the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 0.0626,
+   "value": 0.0637,
    "evidence": "calculated"
   },
   {
@@ -157,7 +157,7 @@
    "name": "Chatter-free roughing depth",
    "status": "fail",
    "mandatory": true,
-   "value": 0.4786,
+   "value": 0.5322,
    "evidence": "calculated"
   },
   {
@@ -165,7 +165,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 146.8917,
+   "value": 147.0622,
    "evidence": "calculated"
   },
   {

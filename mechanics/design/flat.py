@@ -138,7 +138,7 @@ def flanged(g, t, sides, keep_off=None):
     return unary_union([g, *add]).difference(ends).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), lines
 
 
-TURNED = (109.0,)                             # cross plates whose flanges point to the headstock, away from the bay beside them
+TURNED = (109.0, -20.0)                       # cross plates whose flanges point to the headstock, away from the bay and from the thread bar of BK15 beside them
 
 
 def bay_strip(z, foot, top):
