@@ -384,9 +384,9 @@ def mounts(z0, xa):
     bought.nut(add("x_nut", "#c7b26a", "screws"), [a + 10, XS_Y, zc], (-1, 0, 0), up, q)
     P = add("x_nut_block", "#6f93b8", "cross", "machined")
     P.box([a - 40, M.Y_SAD + 4, zc - 23], [a, M.Y_XB, zc + 23]), P.cyl([a - 41, XS_Y, zc], ex, 28.2, 42, op="cut")
-    r = q["bolt_circle"] / math.sqrt(8)
+    rn = q["bolt_circle"] / math.sqrt(8)
     for s in (-1, 1):                                              # the lower two of the six screws of the nut; cutting presses the flange onto the block
-        P.cyl([a - 15, XS_Y - r, zc + s * r], ex, holes.CORE["M5"], 16, op="cut")
+        P.cyl([a - 15, XS_Y - rn, zc + s * rn], ex, holes.CORE["M5"], 16, op="cut")
     for h in holes.nut_foot(sys.modules[__name__], xa):
         P.cyl([h.x, M.Y_XB - 12, z0 + h.z], up, holes.CORE["M4"], 13, op="cut")
     m, g = bought.B["motor"], bought.B["belt"]
