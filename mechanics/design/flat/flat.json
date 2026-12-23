@@ -10,7 +10,7 @@
   "kg": 23.86,
   "cut_m": 5.27,
   "openings": 8,
-  "drilled": 33,
+  "drilled": 37,
   "bends_deg": [
    45,
    135
@@ -59,6 +59,52 @@
   "openings": 1,
   "drilled": 4,
   "bends_deg": []
+ },
+ {
+  "name": "headstock_rear",
+  "thickness_mm": 20,
+  "pieces": 1,
+  "blank_mm": [
+   147.0,
+   126.0
+  ],
+  "kg": 2.31,
+  "cut_m": 0.71,
+  "openings": 1,
+  "drilled": 8,
+  "bends_deg": []
+ },
+ {
+  "name": "headstock_front",
+  "thickness_mm": 20,
+  "pieces": 1,
+  "blank_mm": [
+   147.0,
+   126.0
+  ],
+  "kg": 2.55,
+  "cut_m": 0.57,
+  "openings": 0,
+  "drilled": 4,
+  "bends_deg": []
+ },
+ {
+  "name": "headstock_side",
+  "thickness_mm": 5,
+  "pieces": 2,
+  "blank_mm": [
+   110.8,
+   131.4
+  ],
+  "kg": 0.52,
+  "cut_m": 0.54,
+  "openings": 6,
+  "drilled": 0,
+  "bends_deg": [
+   90,
+   90,
+   90
+  ]
  },
  {
   "name": "cross_plate_z-138",

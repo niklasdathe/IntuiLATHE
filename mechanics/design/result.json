@@ -3,18 +3,18 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.4912,
+  "k_xx": 6.4913,
   "k_yy": 4.6661,
   "k_zz": 5.8902,
   "c_xx_structure": 0.0479,
   "b_lim": 1.2342,
   "f1": 33.9044,
-  "f1_cut": 131.5513,
+  "f1_cut": 131.5514,
   "mass_structure": 58.2712,
-  "cost_1": 1500.9622,
-  "cost_10": 542.4342,
-  "cost_100": 412.1939,
-  "cost_1000": 388.519,
+  "cost_1": 1526.7255,
+  "cost_10": 550.8515,
+  "cost_100": 418.8767,
+  "cost_1000": 395.0283,
   "sides": 1.0,
   "setups": 4.0,
   "delta_eur": 266.5149
@@ -101,7 +101,7 @@
    66.61
   ],
   "drill_d10": [
-   -132.94,
+   -132.95,
    -66.97,
    487.08
   ]
@@ -112,11 +112,11 @@
   "bought": 27.0,
   "one-time": 5.5,
   "cutting": 20.58,
-  "forming": 32.15,
+  "forming": 34.45,
   "assembly": 71.0,
   "inspection": 6.07,
-  "machining": 21.3,
-  "overhead": 62.88
+  "machining": 24.67,
+  "overhead": 63.9
  },
  "rows": [
   {
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.4912,
+   "value": 6.4913,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 131.5513,
+   "value": 131.5514,
    "evidence": "calculated"
   },
   {
@@ -180,7 +180,7 @@
    "name": "Structure cost at batch 100",
    "status": "fail",
    "mandatory": false,
-   "value": 412.1939,
+   "value": 418.8767,
    "evidence": "calculated"
   },
   {
@@ -188,7 +188,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 1500.9622,
+   "value": 1526.7255,
    "evidence": "calculated"
   },
   {
