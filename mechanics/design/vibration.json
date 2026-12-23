@@ -2,36 +2,36 @@
  "empty": {
   "modes_hz": [
    33.7,
-   51.4,
+   51.3,
    73.0,
    110.7,
    129.8,
-   148.6,
+   148.5,
    165.0,
    199.5
   ],
-  "mass_kg": 105.9,
+  "mass_kg": 106.0,
   "good_gmm": 72.2,
   "balanced": {
    "tool_um_max": 0.39,
    "at_rpm": 3500.0,
    "tool_um_at_mode": 0.209,
-   "headstock_mm_s_rms_max": 2.65,
+   "headstock_mm_s_rms_max": 2.64,
    "headstock_at_rpm": 2030.0
   },
   "off-centre part": {
    "tool_um_max": 2.23,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 1.367,
-   "headstock_mm_s_rms_max": 18.06,
+   "tool_um_at_mode": 1.366,
+   "headstock_mm_s_rms_max": 17.98,
    "headstock_at_rpm": 2030.0
   },
   "cutting_force": {
-   "amplification_max": 1.328,
+   "amplification_max": 1.33,
    "order": 3,
    "at_rpm": 2900.0,
-   "static_um_per_N": 0.135,
-   "tool_um": 8.07
+   "static_um_per_N": 0.134,
+   "tool_um": 8.01
   }
  },
  "with sand": {
@@ -40,33 +40,33 @@
    43.1,
    58.1,
    88.0,
-   108.8,
-   112.6,
-   140.4,
+   108.7,
+   112.5,
+   140.3,
    179.8
   ],
-  "mass_kg": 165.9,
+  "mass_kg": 166.0,
   "good_gmm": 72.2,
   "balanced": {
-   "tool_um_max": 0.62,
+   "tool_um_max": 0.63,
    "at_rpm": 3500.0,
    "tool_um_at_mode": 0.136,
    "headstock_mm_s_rms_max": 1.85,
    "headstock_at_rpm": 1810.0
   },
   "off-centre part": {
-   "tool_um_max": 3.2,
+   "tool_um_max": 3.21,
    "at_rpm": 3500.0,
    "tool_um_at_mode": 0.895,
-   "headstock_mm_s_rms_max": 12.7,
+   "headstock_mm_s_rms_max": 12.67,
    "headstock_at_rpm": 1810.0
   },
   "cutting_force": {
-   "amplification_max": 1.426,
+   "amplification_max": 1.428,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.135,
-   "tool_um": 8.66
+   "static_um_per_N": 0.134,
+   "tool_um": 8.61
   }
  },
  "sound": {

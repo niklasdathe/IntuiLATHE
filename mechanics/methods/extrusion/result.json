@@ -9,7 +9,7 @@
   "c_xx_structure": 0.0972,
   "b_lim": 1.0215,
   "f1": 35.5693,
-  "f1_cut": 144.3444,
+  "f1_cut": 144.3445,
   "mass_structure": 28.4718,
   "cost_1": 980.816,
   "cost_10": 375.7513,
@@ -66,7 +66,7 @@
   "rail seats": 0.00131,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 1.276,
@@ -163,7 +163,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 144.3444,
+   "value": 144.3445,
    "evidence": "calculated"
   },
   {

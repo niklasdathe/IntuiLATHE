@@ -11,12 +11,12 @@ Everything below is **calculated or checked in the model**. Nothing is built or 
 
 1. The motor turns the worm wheel, which is the nut of the screw on the shaft. The disc spring relaxes and the disc lifts 2.8 mm out of its seat.
 2. A dog on the wheel meets a stop on the shaft. Now the disc turns with the wheel.
-3. The motor reverses. Two ball plungers hold the disc in its station while the screw pulls it back into the seat.
+3. The motor reverses. The V grooves catch it up to 6 degrees off and pull it into its station; two ball plungers and the seal keep it from turning back until then.
 
 The seat is three hardened rollers (red) in a ring with 24 V grooves. Six lines of contact fix the disc without play and always in the same place.
-After every power-up the control tightens once (13 motor turns, 2.5 s) before it allows a cut. The sensors see that the disc is seated, but not how hard it is
+After every power-up the control tightens once (14 motor turns, 2.7 s) before it allows a cut. The sensors see that the disc is seated, but not how hard it is
 clamped, and the power may have failed while the spring was half relaxed. If the disc is clamped already, the motor just stalls; even with its whole holding
-torque and the lowest friction that is 15.7 kN and 1830 MPa in the seat, less than the 2040 MPa when a 10 mm drill cuts steel. This needs no extra sensor.
+torque and the lowest friction that is 16.8 kN and 1890 MPa in the seat, less than the 2040 MPa when a 10 mm drill cuts steel. This needs no extra sensor.
 
 Eight Hall sensors behind the shaft see a magnet on the disc side: which station, and seated or lifted.
 
@@ -31,8 +31,9 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 
 - **Seat:** the neck of the disc overlaps the grooved ring by 12.4 mm, and by 9.6 mm while lifted. One O-ring (84 x 2, NBR 70) in the ring closes the 0.2 mm gap.
   It stays covered through the whole tool change. Its friction takes 34 N of the 8000 N clamp force when greased, 85 N when dry (**calculated**, friction assumed).
-- Greased, it needs 1.5 Nm to turn. The two ball plungers centre with 1.8 Nm, so they still pull the disc into its station. A dry ring needs 3.8 Nm: then
-  the disc stays where the motor left it, and only the V grooves centre it. The grease in the seat is therefore part of the design.
+- Greased, it needs 1.5 Nm to turn, dry 3.8 Nm. The real ball plungers only give 1.2 Nm in a station, so they do **not** centre the disc by themselves
+  (an earlier version assumed stronger ones and said they did). The disc stays where the motor left it and the V grooves centre it. Seal and plungers
+  together keep it from turning back while the screw tightens.
 - **Motor, belt and front foot bolts:** the cover now closes the open side of the belt pocket and the two holes above the front bolts.
 - **Rear cover:** goes on after the turret is screwed down. Its slots slide over the bolt heads, so it needs no holes for the key.
 - Edges of both covers get a bead of silicone that cures on the sheet, so they still come off. The ball plungers go in with thread sealant.
@@ -44,19 +45,40 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | | Value | |
 |---|---|---|
 | Clamp force | 8000 N | needed: 2859 N rough turning, 6841 N at the measured 1.5 mm peak cut (1.17 times) |
-| Drive | NEMA 17, 0.59 Nm, 120:1 | needs 0.38 Nm; 9400 N possible at friction 0.12, 7800 N at 0.16 |
-| Tool change | 6.5 s next tool, 9.2 s seven on | ramps not counted, always turns the same way |
-| Stiffness at the tool, X / Y / Z | 36 / 12 / 13 N/um | with the outside tool T1; 89 / 36 / 23 without the tool itself. The rim of the disc backs the shank out to radius 72 |
+| Drive | NEMA 17, 0.59 Nm, 128:1 | needs 0.35 Nm; 10000 N possible at friction 0.12, 8300 N at 0.16 |
+| Tool change | 7.0 s next tool, 9.9 s seven on | ramps not counted, always turns the same way |
+| Stiffness at the tool, X / Y / Z | 37 / 12 / 15 N/um | with the outside tool T1; 99 / 39 / 28 without the tool itself. The rim of the disc backs the shank out to radius 72 |
 | Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
-| Mass | 7.9 kg with tools | disc steel, housing aluminium |
+| Mass | 8.0 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
+| Path of the forces | closed | 34 pairs of parts meet within 0.3 mm when pushed along their load (`play`) |
 | Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more, the 11 swap parts by 1.6 mm, the 9 test cuts that [set the tools](../docs/tool-setting.md) by 4.6 mm | chuck, work and tailstock (`reach`) |
 | Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
 
+## Real bought parts
+
+![The worm shaft cut open](drive.png)
+
+Every bought part of the drive is drawn to the size its maker or a dealer states, with the source, in [`params/turret_parts.yaml`](../params/turret_parts.yaml).
+Sizes marked unverified there come from memory of the standard. Data sheets were read by a program: check each drawing before ordering.
+
+| Part | Type |
+|---|---|
+| Motor | StepperOnline 17HS19-2004S1 |
+| Belt and pulleys | HTD 195-3M-09, 15 teeth with flanges, 48 teeth without. There is no stock wheel with 45 teeth, and 48 give 7 % more clamp force |
+| Worm | KHK SW1.5-R1, pinned on a plain 8 mm bar |
+| Worm bearings | 2 x 608-2Z. The thrust is 600 N while clamping, 0.44 of the static rating. If the motor stalls it is 1000 N, 0.73 of it, above the usual advice of 0.5 for pure axial load |
+| Wheel | size of KHK BG1.5-40R1, face 12 mm, pressed on our own bronze hub against a flange that carries the clamp force into the thrust bearing |
+| Bearings of the wheel | 61808-2RS, AXK 4060 between two AS 4060 |
+| Rings | DIN 472 68 x 2.5 and 30 x 1.2 |
+| Ball plungers | 2 x GN 615-M8-KS, 36 to 62 N |
+
+The stall happens at most once per power-up. The bench test (issue 56) has to show that the bearing stands it; otherwise the motor gets less current for that move.
+
 ## Cost
 
-EUR 353 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
-minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 309 or 427. The first drawing would have cost EUR 538.
+EUR 358 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
+minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 313 or 432. The first drawing would have cost EUR 542.
 
 ![Cost part by part](cost.png)
 
@@ -65,7 +87,7 @@ What makes it cheaper, without changing the seat, the disc or the drive:
 - **Worm pair:** a plain module 1.5 set with a bronze hub pressed in, instead of a catalogue wheel at USD 124. The set's steel wheel has no stated
   strength or centre distance, so one has to be bought and tested first.
 - **Roller ring and grooved ring** start as laser-cut blanks instead of bar.
-- **Rear cover** is folded sheet instead of milled aluminium; a round snap ring holds the bearing seat.
+- **Rear cover** is folded sheet instead of milled aluminium; a standard snap ring holds the bearing seat.
 - **Driver:** DM542TE instead of DM542T.
 
 The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`params/turret_cost.yaml`](../params/turret_cost.yaml), run `python -m turret.cost`.
@@ -81,5 +103,5 @@ The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`pa
 
 ## Run
 
-In `mechanics/`: `python -m turret.calc`, `python -m turret.solidfe` (stiffness), `python -m turret.model fit mass render`,
+In `mechanics/`: `python -m turret.calc`, `python -m turret.solidfe` (stiffness), `python -m turret.model fit play mass render`,
 `python -m turret.reach`, `python -m turret.cables`. All but `calc` need SolidCraft's `solidcraft-cli`; the cables need 0.69 or later. `fit` and `reach` also need manifold3d.

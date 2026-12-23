@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from intuilathe.params import load
 from turret import calc as T
 from turret import model as M
 
@@ -168,7 +169,7 @@ def test_tightening_after_power_up():
     # Reference: a screw moves its pitch per turn, so relaxing the spring by its travel takes travel / pitch x ratio turns; the seat must stay below
     # the pressure of the strength load case even if the motor gives its whole holding torque (issue 72)
     t = T.tighten_once()
-    assert t["turns"] == pytest.approx(T.spring_travel() / 5.0 * 40 * 45 / 15)
+    assert t["turns"] == pytest.approx(T.spring_travel() / 5.0 * 40 * 48 / 15)
     q = T.contact_forces((0, 0, 0), (0, 0, 0), t["worst_n"]).max()
     assert T.line_pressure(q, 10, 4) < max(T.line_pressure(T.contact_forces(f, a, T.P["clamp_n"], k * 45).max(), 10, 4) for f, a in T.cases().values() for k in range(8))
     assert t["worst_n"] < T.spring_force(T.P["spring"]["l0"] - T.P["spring"]["t"])          # the disc spring is not pressed flat
@@ -189,7 +190,6 @@ def test_o_ring_stays_covered_and_costs_little_clamp_force():
     assert s["groove"][0] > c["face_z"] + c["groove_w"] / 2 * math.tan(math.radians(c["flank_deg"]))          # behind the ends of the V grooves
     assert q["cover_lifted_mm"] > 1.2                                                                       # the neck's chamfer
     assert T.P["clamp_n"] - q["pull_N"][1] > max(T.needed_clamp(*v) for v in T.cases().values())
-    assert q["turn_Nm"][0] < T.detent_nm()
 
 
 def test_swap_parts_reach_their_cuts():
@@ -206,3 +206,43 @@ def test_core_holes_of_the_swap_cuts():
     for name, pitch in (("m3", 0.5), ("m5", 0.8), ("m8", 1.25), ("m20", 2.5)):
         _, d, core = THREADS[f"is-thread-{name}"]
         assert core == pytest.approx(d - pitch, abs=0.051)
+
+
+def test_belt_fits_its_pulleys():
+    # Reference: open belt on two pulleys, L = 2 c cos a + r (pi + 2 a) + q (pi - 2 a) with sin a = (r - q) / c; 195 mm with 65 teeth is a stock HTD 3M length (Gates)
+    B, g = load("turret_parts"), T.P["belt"]
+    assert T.belt_length() == pytest.approx(3.0 * B["belt"]["teeth"], abs=0.05)
+    assert (g["z1"], g["z2"], g["teeth"]) == (B["pulley_motor"]["teeth"], B["pulley_worm"]["teeth"], B["belt"]["teeth"])
+
+
+def test_outside_of_the_pulleys():
+    # Reference: HTD 3M: outside diameter = pitch x teeth / pi - 0.762 mm (twice the pitch line distance 0.381); the makers round to 0.1
+    for q in ("pulley_worm", "pulley_motor"):
+        p = load("turret_parts")[q]
+        assert p["od"] == pytest.approx(3.0 * p["teeth"] / math.pi - 0.762, abs=0.06)
+
+
+def test_worm_bearing_while_clamping():
+    # Reference: axial force of the worm = tangential force of the wheel = 2 T / d2 (DIN 3975 geometry); advice for deep groove bearings under pure axial load: Fa <= 0.5 C0
+    # The stall after power-up is above that advice and under C0: reported in turret/README.md
+    q = T.worm_thrust()
+    assert q["clamping_N"] == pytest.approx(2 * T.drive()["need_nm"] / 0.060)
+    assert q["share_of_C0"][0] < 0.5 and q["share_of_C0"][1] < 1.0
+
+
+def test_ball_plungers():
+    # Reference: Elesa+Ganter GN 615-M8-KS: 36 N at rest, 62 N pushed in by 1.5 mm; on a 90 deg flute the side force equals the spring force
+    assert T.detent_nm(0.0) == pytest.approx(2 * 36 * 15e-3) and T.detent_nm(1.5) == pytest.approx(2 * 62 * 15e-3)
+
+
+def test_dog_passes_the_snap_ring():
+    # Reference: DIN 472, ring 68 x 2.5: circle of 51.6 mm stays free inside the lugs while it is fitted
+    assert 2 * M.DOG_R + 1.0 <= load("turret_parts")["ring_housing"]["clear"]
+
+
+def test_every_part_under_load_meets_the_next_one():
+    # Reference: statics: a force only passes where parts touch. Committed result of `python -m turret.model play`; 0.3 mm covers the play of the snap ring in its
+    # groove (DIN 472: 2.7 for a 2.5 ring) and the disc spring, which meets its washer with an edge only
+    rows = json.loads((HERE / "play.json").read_text())
+    assert [(a, b) for a, b, _ in rows] == [(a, b) for a, _, b in M.LOAD_PATH]
+    assert all(t is not None and t <= 0.3 for _, _, t in rows), [r for r in rows if r[2] is None or r[2] > 0.3]
