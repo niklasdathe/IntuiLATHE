@@ -173,6 +173,7 @@ build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _
 Z_RANGE = (82.0, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
 APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 HOOD = {"x": (110.0, 182.0), "y": M.Y_SAD + 11.0, "z": M.SAD_DZ[0]}             # the apron steps up over Z motor, coupling and bearing, all the way to the saddle
+Z_SHIM = (3.0, 6.0)                          # under BK15 (centre height 28) and BF12 (25), so the axis clears the frame of the motor
 Z_FLANGE = -56.0                              # front face of the Z motor
 Z_BRACKET = (-50.0, -22.0)                    # foot of its bracket and the thread bar below, clear of the cross plate at -20
 Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_FLANGE + 6.1, 24.5)}
