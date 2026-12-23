@@ -1,6 +1,6 @@
 {
  "total_100": 3458,
- "double_counted": 394,
+ "double_counted": 387,
  "lines": [
   [
    "lid, tub, modules, controls",
@@ -49,7 +49,7 @@
   ],
   [
    "controller drives psu",
-   126,
+   133,
    "assumed"
   ],
   [
@@ -111,11 +111,6 @@
    "spindle encoder",
    25,
    "assumed"
-  ],
-  [
-   "scanner supply 5v",
-   7,
-   "read"
   ]
  ]
 }
