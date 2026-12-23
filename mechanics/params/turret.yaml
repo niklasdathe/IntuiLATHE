@@ -38,4 +38,4 @@ cables:                           # moving: a U lying in the X-Y plane that roll
   tag: "read: igus chainflex CF9.05.04, 4 x 0.5 mm2, at most 6.0 mm, 5 x d moving; the same type for motor and sensor board"
   start: [[80.5, 35.0, 136.0], [80.5, 35.0, 151.0]]       # motor, sensor; turret frame; they leave along +x
   end: [[184.0, -38.0, 136.0], [184.0, -38.0, 151.0]]     # x from the spindle axis, y, z from the tool plane; they arrive along -x
-  tip_x: [-27.0, 65.0]            # X travel of the tool tip
+  tip_x: [-35.0, 65.0]            # X travel of the tool tip

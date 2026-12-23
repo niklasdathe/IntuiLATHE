@@ -8,7 +8,7 @@
   "k_zz": 6.0324,
   "c_xx_structure": 0.0454,
   "b_lim": 0.997,
-  "f1": 35.0013,
+  "f1": 35.0009,
   "f1_cut": 134.9397,
   "mass_structure": 58.7571,
   "cost_1": 1506.641,
@@ -196,7 +196,7 @@
    "name": "Turning envelope",
    "status": "pass",
    "mandatory": true,
-   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 82 to 352 planned, X motor meets the wall at 337",
+   "value": "D100 x 100 in the chuck, D40 x 200 to the centre; tool plane z 82 to 335, tip X -35 to 65: drills reach the axis",
    "evidence": "sketch"
   },
   {
@@ -210,9 +210,9 @@
   {
    "id": "R12",
    "name": "IntuiSCAN on the Z saddle",
-   "status": "pass",
+   "status": "fail",
    "mandatory": true,
-   "value": "beam 125 mm ahead of the tool, arms back beside the headstock",
+   "value": "beam 125 mm ahead of the tool, so it reaches z 210; the end of a 200 mm shaft stands at 284",
    "evidence": "sketch"
   },
   {
@@ -309,7 +309,8 @@
   "R02",
   "R03",
   "R04",
-  "R07"
+  "R07",
+  "R12"
  ],
  "mandatory_open": [
   "R13",

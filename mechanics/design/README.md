@@ -72,7 +72,7 @@ in two of them with the ring that disc and tools sweep in a full turn while lift
 | Outer screws of the X blocks had no plate above them | ears on the turret pad, 16.5 x 17.4 mm, all 16 screws sunk |
 | Moving cables ended inside the X motor | they now roll as a U in front of the motor over a shelf on its plate, 30.5 mm smallest bend |
 | 13 mm between work and quill was too short for T1 | 20 mm |
-| X and Z blocks were drawn 56 and 76 mm long | 61.4 and 77.5 (HIWIN); the X bellows must fold 10 : 1 instead of 8 : 1 |
+| X and Z blocks were drawn 56 and 76 mm long | 61.4 and 77.5 (HIWIN); the X bellows now starts at the turret pad and folds 5.8 : 1 |
 
 ![Cables over the shelf](../../docs/images/issues/cables_over_shelf.png)
 ![Pad on the X blocks with ears](../../docs/images/issues/x_block_screws.png)
@@ -183,7 +183,8 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Open
 
-- The X motor meets the right wall before the bellows are closed: the tool plane reaches z 337, not 352.
+- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 125 mm ahead of it, so the last 74 mm of a 200 mm shaft cannot be scanned (R12).
+- The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
 - Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.

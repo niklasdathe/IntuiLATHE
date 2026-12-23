@@ -59,6 +59,7 @@ X_BACK = 75.0                         # tool tip radius when the turret is out o
 Z_END = 0.0                           # the Z bearing and everything beyond moves by this
 TS_WORK, TS_TOOL = (287.0, 387.0), 230.0      # tailstock and tool plane with the longest work
 WORK_L = 160.0
+X_BORE = -27.0                               # inner end of the X travel, tip of an outside tool
 Z0, X_TIP = 124.0, 20.0               # tool plane and tip radius of the scoring pose
 globals().update(globals().get("OVERRIDE", {}))      # set by variant() before this file runs
 FACE_BREAKS = sorted({FACE_X[0], -HS_X, HS_X, *(x + d for x in ZR_X for d in (-10, 10)), ZS_X - 25, ZS_X + 25, FACE_X[1]})
@@ -232,7 +233,7 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 def moving_parts(pose):
     """Everything except the bed."""
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "chuck": 86.0}[pose]
-    xt = {"cut": 20.0, "bore": -27.0, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = TS_WORK if pose == "tailstock" else TS_Z
     out = []

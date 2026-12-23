@@ -17,7 +17,7 @@ from intuilathe.params import ROOT
 from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
-M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=159.0, X_BACK=65.0,
+M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0), BED_Z=(-192.0, 564.0), ZS_X=159.0, X_BACK=65.0, X_BORE=-35.0,
                     ZS_H=28.0, XS_H=25.0,            # room for nuts and support units
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
                     ZR_Z=(25.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(327.0, 427.0), TS_TOOL=284.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
@@ -168,7 +168,7 @@ class Glued(Q.Machine):
 _MC = Glued()
 build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _MC.cost
 
-Z_RANGE = (82.0, 352.0)                       # tool plane: scanner on the master ring, bellows closed
+Z_RANGE = (82.0, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
 APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
 BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
@@ -176,7 +176,7 @@ FOLD = 8.0                                    # open to closed length of the bel
 ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
 
 COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wide, 270 open, assumed", 28.0),
-          ("X bellows 124 wide, 102 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
+          ("X bellows 128 wide, 121 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
 
 
 def shoulder_cost():
@@ -192,7 +192,7 @@ def delta_cost_eur():
     return M.DELTA + COVERS + [("X rail seats and shoulder milled on the saddle", shoulder_cost().total(100))]
 
 
-X_TIP = (-27.0, 65.0)                         # boring at the axis, X bellows closed
+X_TIP = (M.X_BORE, M.X_BACK)                  # drills reach the axis at -32, the smallest thread bar needs -33.3; at the other end the X bellows is closed
 BAR_L = 90.0                                  # holder_max.bar_out in params/turret.yaml: longest drill or boring bar in front of the disc
 SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
 SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
@@ -207,6 +207,9 @@ RAIL_BAR = (30.0, 12.0)                       # steel bars glued behind the bed 
 LID_X = math.sqrt(55.2**2 - M.HS_TOP ** 2)     # headstock lids reach the D110 cartridge
 
 
+X_BELLOWS = M.FT_X[1] + M.EAR[0] + 0.5        # its fixed end from the turret axis
+
+
 def bellows_room():
     """(open length, room when closed) of the bellows between saddle and bearing block, mm."""
     end = M.BED_Z[1] - 5
@@ -214,17 +217,17 @@ def bellows_room():
 
 
 def x_bellows_room():
-    """The same for the bellows between the upper X blocks and the X motor."""
-    b = M.PARTS["turret"]["tip_r"] + M.XB_X[1] + M.BLOCK_15 / 2
+    """The same for the bellows between the turret pad and the X motor. It starts at the ears of the pad and reaches over the ends of the blocks."""
+    b = M.PARTS["turret"]["tip_r"] + X_BELLOWS
     return MOTOR_X - X_TIP[0] - b, MOTOR_X - X_TIP[1] - b
 
 
-def folds(name, lo, hi, axis, n):
+def folds(name, lo, hi, axis, n, depth=4.0):
     """Bellows as a hollow zigzag box along machine axis 0 (X) or 2 (Z), open towards the machine bed."""
     P = M.Part(name, kind="bought", color="#2b2b2b")
     p = (hi[axis] - lo[axis]) / n
     for i in range(n):
-        d = 0 if i % 2 else 4
+        d = 0 if i % 2 else depth
         a, b = list(lo), list(hi)
         a[axis], b[axis] = lo[axis] + i * p, lo[axis] + (i + 1) * p
         o = 2 - axis
@@ -232,7 +235,7 @@ def folds(name, lo, hi, axis, n):
         P.box(a, b)
     a, b = list(lo), list(hi)
     a[axis], b[axis], a[1], b[1] = a[axis] - 1, b[axis] + 1, a[1] - 1, b[1] - 7
-    a[2 - axis], b[2 - axis] = a[2 - axis] + 6, b[2 - axis] - 6
+    a[2 - axis], b[2 - axis] = a[2 - axis] + depth + 2, b[2 - axis] - depth - 2
     P.box(a, b, op="cut")
     return (name, P, None, "cover")
 
@@ -298,7 +301,7 @@ def mounts(z0, xa):
     P = add("x_screw", "#d0d0d0", "screws")
     P.cyl([-12, XS_Y, zc], ex, 16, 251), P.cyl([-24, XS_Y, zc], ex, 10, 13), P.cyl([238, XS_Y, zc], ex, 12, 48)
     P = add("x_float", "#7d868e", "screws", "machined")
-    P.box([-24, M.Y_SAD, zc - 24], [-13, M.Y_SAD + 43, zc + 24]), P.cyl([-25, XS_Y, zc], ex, 10.2, 13, op="cut")
+    P.box([-24, M.Y_SAD, zc - 22], [-13, M.Y_SAD + 43, zc + 22]), P.cyl([-25, XS_Y, zc], ex, 10.2, 13, op="cut")
     P = add("x_fixed", "#7d868e", "screws")
     P.box([244, M.Y_SAD, zc - 30], [269, M.Y_SAD + 43, zc + 30]), P.cyl([243, XS_Y, zc], ex, 12.2, 27, op="cut")
     a = xa + M.FT_X[1]                                             # nut flange on the uphill end of the block under the turret foot
@@ -351,7 +354,7 @@ def scene(pose):
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = {"cut": 124.0, "bore": 124.0, "scan": 114.0 + M.BEAM_D, "master": -8.0 + M.BEAM_D, "tailstock": M.TS_TOOL, "chuck": 86.0}[pose]
-    xt = {"cut": 20.0, "bore": -27.0, "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -381,11 +384,11 @@ def scene(pose):
     foot = B("scan_foot", (180, top, z0 + a), (215, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 0.3), 2, 8)
-    xb = folds("x_bellows", (xa + M.XB_X[1] + M.BLOCK_15 / 2, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 36), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 160), 0, 4)
+    xb = folds("x_bellows", (xa + X_BELLOWS, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 35), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 163), 0, 8, 2.5)
     lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + M.HS_T / 2), (b, M.HS_TOP, M.HS_Z[1] - M.HS_T / 2), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
     p = xa + M.FT_X[0]
     roof = B("x_lip", (p - ROOF, ROOF_Y, z0 + M.FT_DZ[0]), (p, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
-    up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + M.XB_X[1] + M.BLOCK_15 / 2, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
+    up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + X_BELLOWS, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
     plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, SHELF_Y, z0 + 162), "#55606b")
     plate[1].cyl([MOTOR_X - 1, XS_Y, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
     from turret.model import CB, P as TP
@@ -403,9 +406,9 @@ def scene(pose):
 
 FIT_IGNORE = M.FIT_IGNORE + [("bearing_front", "scan_beam"), ("x_belt", "x_motor"), ("z_belt", "z_screw")]
 CLAIMS = {
-    "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g} planned, X motor meets the wall at 337", "evidence": "sketch"},
+    "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
-    "R12": {"ok": True, "value": "beam 125 mm ahead of the tool, arms back beside the headstock", "evidence": "sketch"},
+    "R12": {"ok": False, "value": f"beam 125 mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}; the end of a 200 mm shaft stands at 284", "evidence": "sketch"},
     "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 20 to 100 ml stay behind the covers; splash not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
