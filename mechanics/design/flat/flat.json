@@ -7,13 +7,58 @@
    900.8,
    756.0
   ],
-  "kg": 23.85,
-  "cut_m": 5.41,
-  "openings": 15,
+  "kg": 23.86,
+  "cut_m": 5.27,
+  "openings": 8,
+  "drilled": 33,
   "bends_deg": [
    45,
    135
   ]
+ },
+ {
+  "name": "saddle",
+  "thickness_mm": 25,
+  "pieces": 1,
+  "blank_mm": [
+   279.2,
+   294.0
+  ],
+  "kg": 13.1,
+  "cut_m": 1.41,
+  "openings": 1,
+  "drilled": 36,
+  "bends_deg": []
+ },
+ {
+  "name": "x_motor_bracket",
+  "thickness_mm": 4,
+  "pieces": 1,
+  "blank_mm": [
+   86.2,
+   60.0
+  ],
+  "kg": 0.09,
+  "cut_m": 0.59,
+  "openings": 7,
+  "drilled": 0,
+  "bends_deg": [
+   90
+  ]
+ },
+ {
+  "name": "z_motor_plate",
+  "thickness_mm": 15,
+  "pieces": 1,
+  "blank_mm": [
+   78.0,
+   61.0
+  ],
+  "kg": 0.24,
+  "cut_m": 0.44,
+  "openings": 1,
+  "drilled": 4,
+  "bends_deg": []
  },
  {
   "name": "cross_plate_z-138",
@@ -26,6 +71,7 @@
   "kg": 1.5,
   "cut_m": 2.14,
   "openings": 2,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -44,6 +90,7 @@
   "kg": 1.91,
   "cut_m": 1.63,
   "openings": 3,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -62,6 +109,7 @@
   "kg": 1.85,
   "cut_m": 1.7,
   "openings": 3,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -82,6 +130,7 @@
   "kg": 1.85,
   "cut_m": 1.7,
   "openings": 3,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -102,6 +151,7 @@
   "kg": 1.8,
   "cut_m": 1.69,
   "openings": 3,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -121,6 +171,7 @@
   "kg": 0.73,
   "cut_m": 1.09,
   "openings": 2,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -137,6 +188,7 @@
   "kg": 0.73,
   "cut_m": 1.09,
   "openings": 2,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -153,6 +205,7 @@
   "kg": 0.73,
   "cut_m": 1.09,
   "openings": 2,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -169,6 +222,7 @@
   "kg": 3.6,
   "cut_m": 2.37,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -185,6 +239,7 @@
   "kg": 4.46,
   "cut_m": 3.38,
   "openings": 6,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -198,6 +253,7 @@
   "kg": 5.2,
   "cut_m": 2.0,
   "openings": 1,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -211,6 +267,7 @@
   "kg": 0.28,
   "cut_m": 0.77,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90
   ]
@@ -226,6 +283,7 @@
   "kg": 0.28,
   "cut_m": 0.77,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90
   ]
@@ -241,6 +299,7 @@
   "kg": 0.19,
   "cut_m": 0.54,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90
   ]
@@ -256,6 +315,7 @@
   "kg": 0.05,
   "cut_m": 0.2,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90
   ]
@@ -271,6 +331,7 @@
   "kg": 4.94,
   "cut_m": 4.63,
   "openings": 1,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -287,6 +348,7 @@
   "kg": 2.98,
   "cut_m": 2.34,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -305,6 +367,7 @@
   "kg": 0.1,
   "cut_m": 0.48,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -318,6 +381,7 @@
   "kg": 2.38,
   "cut_m": 11.01,
   "openings": 75,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -336,6 +400,7 @@
   "kg": 1.01,
   "cut_m": 1.75,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90
@@ -352,6 +417,7 @@
   "kg": 0.28,
   "cut_m": 1.59,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -365,6 +431,7 @@
   "kg": 0.81,
   "cut_m": 0.95,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -384,6 +451,7 @@
   "kg": 0.82,
   "cut_m": 0.96,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -402,6 +470,7 @@
   "kg": 0.27,
   "cut_m": 0.64,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -415,6 +484,7 @@
   "kg": 1.31,
   "cut_m": 1.35,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -433,6 +503,7 @@
   "kg": 0.41,
   "cut_m": 0.75,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -446,6 +517,7 @@
   "kg": 1.66,
   "cut_m": 1.47,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": [
    90,
    90,
@@ -464,6 +536,7 @@
   "kg": 0.56,
   "cut_m": 0.87,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  },
  {
@@ -477,6 +550,7 @@
   "kg": 2.71,
   "cut_m": 1.88,
   "openings": 0,
+  "drilled": 0,
   "bends_deg": []
  }
 ]

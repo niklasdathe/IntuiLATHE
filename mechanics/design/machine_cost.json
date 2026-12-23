@@ -1,10 +1,10 @@
 {
- "total_100": 3465,
+ "total_100": 3449,
  "double_counted": 394,
  "lines": [
   [
    "lid, tub, modules, controls",
-   582,
+   585,
    "calculated"
   ],
   [
@@ -13,18 +13,18 @@
    "calculated"
   ],
   [
-   "scanner",
-   363,
-   "assumed"
-  ],
-  [
    "turret 8",
    353,
    "assumed"
   ],
   [
+   "scanner",
+   326,
+   "assumed"
+  ],
+  [
    "saddle, covers, bridge, other slide parts",
-   249,
+   267,
    "calculated"
   ],
   [
