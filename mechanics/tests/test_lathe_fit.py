@@ -66,3 +66,40 @@ def test_cables_stay_clear_of_the_x_motor():
     for a, b in zip(cb["start"], cb["end"]):
         assert a[2] == b[2]                                        # the U rolls in one plane
         assert max(a[2], b[2]) + cb["od"] / 2 < C.X_MOTOR_DZ - 30
+
+
+def test_every_cut_lies_inside_the_travel():
+    # Reference: turret/reach.py: where the slides stand for the 17 cuts of params/jobs.yaml
+    for q in json.loads((ROOT / "turret" / "reach.json").read_text())["cuts"]:
+        assert C.X_TIP[0] <= q["x_tip_slide"] <= C.X_TIP[1], q["cut"]
+        assert C.Z_RANGE[0] <= q["z_plane"] <= C.Z_RANGE[1], q["cut"]
+
+
+def test_every_tool_on_a_bore_reaches_its_smallest_hole():
+    # Reference: geometry: a drill stands on the axis; a bar of offset f in a hole of its smallest diameter d (params/tools.yaml, read) has its tip
+    # at d / 2, and pulls back 0.5 mm towards the axis (assumed)
+    from turret import model as T
+    tools = load("tools")
+    for q in [*tools["tools"], *tools["swaps"]]:
+        if q["kind"] in T.OUTSIDE:
+            continue
+        x = 0.0 if q["kind"] in ("drill", "centre") else q["min_bore"] / 2 - 0.5
+        assert x + T.D["bore_r"] - q.get("f", 0.0) - T.P["tip_r"] >= C.X_TIP[0], q["name"]
+
+
+def test_one_x_travel_everywhere():
+    # No outside reference: the slide, the cables and the machine model must use the same numbers
+    assert tuple(load("turret")["cables"]["tip_x"]) == C.X_TIP == (C.M.X_BORE, C.M.X_BACK)
+
+
+def test_x_motor_clears_the_right_wall():
+    # Reference: geometry of design/concept.py: the motor ends 30 mm behind its axis, the wall is 2 mm thick and begins at the end of the bed
+    from design import enclosure as E
+    walls = [p for p in E.scene("tailstock") if p[0] == "wall_right"]
+    assert walls and C.Z_RANGE[1] + C.X_MOTOR_DZ + 30 <= C.M.BED_Z[1] - 2
+
+
+def test_x_bellows_folds_as_far_as_assumed():
+    # Reference: none for the ratio of 8 (assumed); the lengths follow from the travel
+    long, short = C.x_bellows_room()
+    assert long - short == pytest.approx(C.X_TIP[1] - C.X_TIP[0]) and long / short < C.FOLD
