@@ -3,13 +3,13 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.4913,
+  "k_xx": 6.4912,
   "k_yy": 4.6661,
   "k_zz": 5.8902,
   "c_xx_structure": 0.0479,
   "b_lim": 1.2342,
   "f1": 33.9044,
-  "f1_cut": 131.5514,
+  "f1_cut": 131.5513,
   "mass_structure": 58.2712,
   "cost_1": 1500.9622,
   "cost_10": 542.4342,
@@ -101,7 +101,7 @@
    66.61
   ],
   "drill_d10": [
-   -132.95,
+   -132.94,
    -66.97,
    487.08
   ]
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.4913,
+   "value": 6.4912,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 131.5514,
+   "value": 131.5513,
    "evidence": "calculated"
   },
   {

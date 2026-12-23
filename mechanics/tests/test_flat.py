@@ -68,10 +68,53 @@ def test_tray_and_strip_by_hand():
     assert g.bounds[2] == pytest.approx(26 + 4.163 + 16, abs=0.01)
 
 
-def test_files_in_a_second_program(parts, covers, tmp_path):
+@pytest.fixture(scope="module")
+def guides():
+    return {p["name"]: p for p in F.guide_parts()}
+
+
+def test_weight_of_the_guides(guides):
+    # Reference: conservation of mass, as for the covers. Welded or rolled parts are cut at their middle line, so they come out within 2 % of the solid
+    from design import enclosure as E
+    blank = {n: p["shape"].area * p["t"] for n, p in guides.items()}
+    made = {"left_cover_face": "drive_cover", "left_cover_rim": "drive_cover", "apron_end": "apron", "collar_roof": "spindle_collar", "drip_edge": "drip0", "head_lid": "head_lid0"}
+    s = {q[0]: F.solid(q[1]).volume() for q in E.scene("cut") if q[0] in {*blank, *made.values(), "apron_lip"}}
+    s["apron"] += s["apron_lip"]
+    got = {}
+    for n, v in blank.items():
+        got[made.get(n, n)] = got.get(made.get(n, n), 0.0) + v
+    for n, v in got.items():
+        low = 0.90 if n == "apron" else 0.95                                        # five bends close together, whose rounding the solid does not have
+        assert low * s[n] < v < (1.10 if n == "motor_chute" else 1.02) * s[n], n    # the edges of the three-cornered sheet are cut square, those of the solid slanted
+
+
+def test_three_cornered_sheet_by_hand(guides):
+    # Reference: plane geometry by hand: corners (0, 0, 0), (0, 20, -164), (34.5, 0, -164): sides 165.2, 167.6, 39.9 and Heron's formula
+    a, b, c = math.hypot(20, 164), math.hypot(34.5, 164), math.hypot(20, 34.5)
+    h = (a + b + c) / 2
+    assert guides["motor_chute"]["shape"].area == pytest.approx(math.sqrt(h * (h - a) * (h - b) * (h - c)), rel=1e-6)
+
+
+def test_leg_by_hand():
+    # Reference: DIN 6935, r = t = 1.5 mm: 90 deg: arc = pi/2 x 1.9875 = 3.122; legs 50 and 20 less 3 each. 45 deg: setback 3 tan 22.5 = 1.243, arc 1.561. Clause unverified.
+    from shapely.geometry import box
+    for phi, want in ((90, 47 + 3.122 + 17), (45, 50 + 20 - 2 * 1.2426 + 1.561)):
+        g, _ = F.leg(box(0, 0, 100, 50), (0, 0), (100, 0), [(0, 0), (100, 0), (100, 20), (0, 20)], phi, 1.5)
+        x0, y0, x1, y1 = g.bounds
+        assert (x1 - x0, y1 - y0) == pytest.approx((100, want), abs=0.01) and g.geom_type == "Polygon"
+
+
+def test_gutter_leaves_the_sand_plugs_free(guides):
+    # No outside reference: regression. The plugs have a 28 mm head, the foot of the gutter is cut out 1 mm wider around them
+    from design import enclosure as E
+    s = {q[0]: F.solid(q[1]) for q in E.scene("cut") if q[0] == "gutter" or q[0].startswith("sand_plug")}
+    assert all((s["gutter"] ^ v).volume() < 1e-3 for n, v in s.items() if n != "gutter")
+
+
+def test_files_in_a_second_program(parts, covers, guides, tmp_path):
     # Reference: ezdxf reads the file on its own; its areas must be those of the pattern
     ezdxf = pytest.importorskip("ezdxf")
-    for p in [*parts.values(), *covers.values()]:
+    for p in [*parts.values(), *covers.values(), *guides.values()]:
         f = tmp_path / "a.dxf"
         f.write_text(F.dxf(p))
         areas = []

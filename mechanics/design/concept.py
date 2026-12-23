@@ -202,7 +202,7 @@ Z_FLANGE = -80.0                              # front face of the Z motor
 Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider at the foot for two screws
 Z_BRACKET = (-86.0, -58.0)                    # thread bar below it
 Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 18.5)}
-FENCE_X, FENCE_H = 66.0, 27.0                 # upstand on the bed, passes 3 mm under the saddle
+FENCE_X, FENCE_H, FENCE_FOOT = 66.0, 27.0, 10.0                 # upstand on the bed, passes 3 mm under the saddle
 BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
 ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
@@ -345,9 +345,9 @@ def mounts(z0, xa):
             P.cyl([h.x, M.Y_FACE - 1, h.z], up, holes.PASS["M6"], 40, op="cut")
     end = sho - q["seat_l"] - q["drive_l"]                         # the end of the screw stands 1 mm inside the spider
     bought.coupling(add("z_coupling", "#b8bec5", "motors"), [zs, ZS_Y, end + 1 + bought.B["coupling"]["hub"]], dn, up, (q["drive_d"], bought.B["motor"]["shaft_d"]))
-    P = add("z_guard", "#d08a3c", "cover", "machined")             # 1 mm sheet over coupling and bearing, screwed to the bed
+    P = add("z_guard", "#d08a3c", "cover", "machined")             # 1.5 mm sheet over coupling and bearing, sealed to the bed
     (gx0, gx1), gy, (ga, gb) = Z_GUARD["x"], Z_GUARD["y"], Z_GUARD["z"]
-    P.box([gx0, M.Y_FACE, ga], [gx1, gy, gb]), P.box([gx0 + 1, M.Y_FACE - 1, ga - 1], [gx1 - 1, gy - 1, gb - 1], op="cut")
+    P.box([gx0, M.Y_FACE, ga], [gx1, gy, gb]), P.box([gx0 + 1.5, M.Y_FACE - 1, ga - 1], [gx1 - 1.5, gy - 1.5, gb - 1.5], op="cut")
     P.cyl([zs, ZS_Y, gb - 2], zx, 22, 4, op="cut")
     # X: ball bearing in a plate at the lower end, BK12 behind the rails, belt to the motor beside the slide
     zc, ex, q, bk = z0 + M.XS_DZ, (1, 0, 0), bought.B["screws"]["x"], bought.B["supports"]["BK12"]
@@ -467,6 +467,7 @@ def scene(pose):
                 q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
     foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
+    fence[1].box([FENCE_X - FENCE_FOOT, M.Y_FACE, M.HS_Z[1] + 25], [FENCE_X + 1, M.Y_FACE + 1.5, M.BED_Z[1]])          # glued to the bed
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 0.3), 2, 8)
     xb = folds("x_bellows", (xa + X_BELLOWS, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 35), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 163), 0, 8, 2.5)
     lids = [B(f"head_lid{i}", (a, M.HS_TOP - 2, M.HS_Z[0] + M.HS_T / 2), (b, M.HS_TOP, M.HS_Z[1] - M.HS_T / 2), C, 1, "cover") for i, (a, b) in enumerate(((-73.5, -LID_X), (LID_X, 73.5)))]
