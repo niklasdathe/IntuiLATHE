@@ -30,10 +30,27 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | Tool change | 6.5 s next tool, 9.2 s seven on | ramps not counted, always turns the same way |
 | Stiffness at the tool, X / Y / Z | 88 / 34 / 23 N/um | disc, seat and housing; outside tool |
 | Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
-| Mass | 7.2 kg with tools | disc steel, housing aluminium |
+| Mass | 7.4 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
 | Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more, the 9 test cuts that [set the tools](../docs/tool-setting.md) by 4.6 mm | chuck, work and tailstock (`reach`) |
 | Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
+
+## Cost
+
+EUR 349 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
+minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 305 or 422. The first drawing would have cost EUR 534.
+
+![Cost part by part](cost.png)
+
+What makes it cheaper, without changing the seat, the disc or the drive:
+
+- **Worm pair:** a plain module 1.5 set with a bronze hub pressed in, instead of a catalogue wheel at USD 124. The set's steel wheel has no stated
+  strength or centre distance, so one has to be bought and tested first.
+- **Roller ring and grooved ring** start as laser-cut blanks instead of bar.
+- **Rear cover** is folded sheet instead of milled aluminium; a round snap ring holds the bearing seat.
+- **Driver:** DM542TE instead of DM542T.
+
+The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`params/turret_cost.yaml`](../params/turret_cost.yaml), run `python -m turret.cost`.
 
 ## Limits
 
