@@ -83,6 +83,10 @@ CONTACTS = [("static/z_rail_1", "carriage_z/z_blocks_1", "carriages on their rai
             ("carriage_z/x_rail_2", "cross_slide_x/x_blocks_2", "carriages on their rail"), ("carriage_z/x_screw", "cross_slide_x/x_nut", "ball nut on its screw"),
             ("static/cable_chain", "carriage_z/cable_shelf", "the chain's moving end is bolted to the shelf's arm; the chain is drawn as the room it takes over the whole travel")]
 
+# parts that run past each other with a small gap on purpose (mm): not a near miss, but a contact is still a crash
+RUNNING_GAPS = [("carriage_z/apron", "static/z_covers", 0.5, "the apron slides over the cover of the Z screw to keep chips out"),
+                ("carriage_z/scanner", "static/scanner_pocket", 0.8, "the scanner parks in its pocket beside the headstock")]
+
 
 def rule(name):
     for r, group, part in RULES:
@@ -198,6 +202,7 @@ def main(argv):
         "parts": sorted(parts, key=lambda p: (p["group"], p["part"])),
         "bellows": bellows,
         "contacts": [{"a": a, "b": b, "why": w} for a, b, w in CONTACTS],
+        "running_gaps": [{"a": a, "b": b, "gap": g, "why": w} for a, b, g, w in RUNNING_GAPS],
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(len(parts), "parts,", sum(p["triangles"] for p in parts + bellows), "triangles")
