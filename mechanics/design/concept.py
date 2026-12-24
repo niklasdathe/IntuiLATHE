@@ -107,7 +107,7 @@ def air_hole(grow=0.0):
 
 
 def in_air(z):
-    return MOTOR_BOX["spindle"][1][1] < z < BAY["control"][1][0]
+    return "spindle" in MOTOR_BOX and MOTOR_BOX["spindle"][1][1] < z < BAY["control"][1][0]
 
 
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
@@ -213,8 +213,9 @@ def panels_with_boxes(extra=None):
         add(sheet_panels(g if end else g.difference(unary_union(notches(z))), z, T_WALL if end else S.te, "wall" if end else "plate"))
     for pts, (z0, z1) in MOTOR_BOX.values():
         add([shell.rect_panel((*p0, z0), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, z1 - z0), BOX_T, name="motor box") for p0, p1 in zip(pts, pts[1:] + pts[:1])])
-    duct, za, zb = [on_sheet(*xy(*q)) for q in air_hole(BOX_T)], MOTOR_BOX["spindle"][1][1], BAY["control"][1][0]          # the air duct is glued into the plate it passes
-    add([shell.rect_panel((*p0, za), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, zb - za), BOX_T, name="motor box") for p0, p1 in zip(duct, duct[1:] + duct[:1])])
+    if MOTOR_BOX:
+        duct, za, zb = [on_sheet(*xy(*q)) for q in air_hole(BOX_T)], MOTOR_BOX["spindle"][1][1], BAY["control"][1][0]          # the air duct is glued into the plate it passes
+        add([shell.rect_panel((*p0, za), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, zb - za), BOX_T, name="motor box") for p0, p1 in zip(duct, duct[1:] + duct[:1])])
     up, into, foot = np.array([1, 1, 0]) / 2**0.5, np.array([-1, 1, 0]) / 2**0.5, np.array([*Q.C, 0.0])
     for n, (_, (z0, z1)) in BAY.items():                     # tray glued into the opening
         q = [foot + into * d + up * u for d, u in bay_section(n)]

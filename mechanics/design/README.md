@@ -10,11 +10,11 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share. Today, with the finished turret and every opening in the model: **7.1 / 6.3 / 7.2 N/µm**, 1.3 mm chatter-free, structure 66 kg; see [below](#what-the-bed-is-made-of).
+end modules share. Today, with the finished turret and every opening in the model: **7.0 / 6.2 / 7.05 N/µm**, 1.2 mm chatter-free, structure 67 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
-| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.6 / 6.3 / 8.4 |
+| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.6 / 6.3 / 8.4 | 7.0 / 6.2 / 7.05 |
 | Chatter-free depth, mm | 1.3 | 1.1 |
 | Structure, kg | 39 | 59 |
 | Structure at 100 pieces, EUR | 233 | 417 (now also back wall, floor and side walls of the enclosure) |
@@ -47,14 +47,14 @@ through two conduits in the sand.
 
 ## Size and working volume
 
-| | first version 3 | compact | ready to go | with the finished turret |
-|---|---|---|---|---|
-| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 793 x 518 |
-| In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
-| To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 |
-| Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) |
-| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 | 7.2 / 5.3 / 6.0 |
-| Chatter-free depth, mm | 1.65 | 1.15 | 1.1 | 1.0 |
+| | first version 3 | compact | ready to go | with the finished turret | now: stiffer turret, real bays |
+|---|---|---|---|---|---|
+| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 793 x 518 | 793 x 518 |
+| In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
+| To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 | D40 x 200 |
+| Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) | 258, tool plane z 77 to 335 |
+| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 | 7.2 / 5.3 / 6.0 | 7.0 / 6.2 / 7.05 |
+| Chatter-free depth, mm | 1.65 | 1.15 | 1.1 | 1.0 | 1.2 |
 
 The radial target of 11.5 N/µm is missed. Chuck joint (assumed), screw, spindle, bearings, saddle and X blocks alone give about 12 N/µm, so a stiffer bed
 can not reach it; the chuck joint has to be measured first.
@@ -105,7 +105,7 @@ The headstock tilts on the 5 mm face: that alone was more than half of the bed's
 Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
 tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
 
-The table shows the bed with the turret of that time; with today's turret it is 7.1 / 6.3 / 7.2 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
+The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.2 / 7.05 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
 ## Shipping
@@ -196,7 +196,8 @@ Still open: preload value and how to measure it, fits (chosen, tables unverified
 - **Before**, the bays were closed and the drives were drawn smaller than they are. Closed, the spindle drive would have heated its bay by more than 100 K; its maker allows 55 °C and takes 10 % off for every 5 K above 45 °C.
 - **Now** the drives stand upright with their real sizes, and a fan of 60 mm in each door draws the air out. Two bays take it in through a filter mat low in the door. The bay beside the headstock has the small
   electronics; its fan draws air through the slots of the left cover, along the spindle motor and through a duct in the cross plate. All of it is room air, none comes from the wet side.
-- **Price:** three bays instead of two and the hole for the duct cost STIFF. A motor box and a deeper bay in the sand leave 52 kg of sand instead of 61.
+- **Price:** three bays instead of two and the hole for the duct make the lathe softer: 0.9 % in X, 1.4 % in Y, 2.4 % in Z (now 7.0, 6.2 and 7.05 N/µm) and 3 % less chatter-free depth. 52 kg of sand fit instead of 61.
+  The parts of the machine cost EUR 15 more, with the fans.
 - **Open:** the maker asks for 50 mm of free air above and below each drive. The spindle drive has 46 below and 66 above, the axis drives only 21 below and a sloping ceiling above; the plugs in front of the drives have 21 to 27 mm. The first
   machine needs a thermometer in each bay. The heat of the small electronics (35 W) is assumed, and the loss of the drives comes from another maker's table. The mats need changing; at twice their resistance the limits above still hold.
 
@@ -279,13 +280,13 @@ The X motor now sits beside the slide and drives by a belt.
 
 `python3 -m design.vibration`, calculated with 3 % damping and assumed feet:
 
-| | empty | 60 kg sand (mass only) |
+| | empty | 52 kg sand (mass only) |
 |---|---|---|
-| Machine rocks on its feet at | 31 Hz, 1880 rpm | 28 Hz, 1700 rpm |
-| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.42 µm | 0.40 µm |
-| Tool against work, 1 kg part 0.5 mm off centre | 2.1 µm | 2.7 µm |
+| Machine rocks on its feet at | 31 Hz, 1870 rpm | 29 Hz, 1720 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.52 µm | 0.47 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 2.3 µm | 3.1 µm |
 | Headstock, same part, mm/s rms | 14 | 11 |
-| Cutting force varying up to 3 times per turn, factor on the static bend | 1.47 | 1.49 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.50 | 1.52 |
 
 Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
 than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
@@ -297,7 +298,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3484 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3499 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
