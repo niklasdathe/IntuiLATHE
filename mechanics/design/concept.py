@@ -9,9 +9,11 @@ from __future__ import annotations
 import json
 import math
 import sys
+from functools import cached_property
 
 import numpy as np
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import unary_union
 
 from intuilathe import shell
 from intuilathe.params import ROOT
@@ -47,11 +49,12 @@ SLANT_DEG, STRUCTURE_GROUPS = M.SLANT_DEG, M.STRUCTURE_GROUPS
 
 S = Q.Sheet
 S.t, S.tw, S.tb, S.te, S.summary, S.pieces = 5.0, 0.0, 2.0, 3.0, SUMMARY, 9
+T_WALL = 2.0                                  # side walls: 3 mm weighs 3.2 kg more and makes nothing stiffer (issue 66)
 S.ribs = (*(-20.0 if z == M.HS_Z[1] else z for z in S.ribs), 530.0)     # the second one makes room for the end of the spindle motor and stands under the Z motor; the last
 #                    # carries the bed below the parked tailstock: without it the tool is as stiff, but the bed there gives way 1.7 times as much in X
 GLUE_G, GLUE_T = 600.0, 0.3                   # two-part epoxy, N/mm2 (assumed) and bond line, mm (glass beads)
 FLANGE, EDGE = 20.0, 20.0                     # glued flange of the inner plates; the 20 mm headstock ends stand on their edge
-FLANGE_KG = 5.0                               # flanges of cross plates and floor, not in the shell model (from the flat parts, rounded up)
+FLANGE_KG = 3.0                               # flanges of cross plates and floor and the loose angles, not in the shell model (from design/flat/flat.json, rounded up)
 
 
 # The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates it passes: (outline outside, (z0, z1)).
@@ -68,6 +71,57 @@ BAY = {"control": ((110.0, 300.0), (114.0, 268.0)), "power": ((110.0, 300.0), (2
 BAY_D = 88.0
 
 
+# Openings of the plates inside the bed, one source for solids and stiffness model: (h, u, diameter), h to the rear and u up from the bench
+CONDUIT = (305.0, 200.0, 32.0)                # cables from end to end through the sand
+def plate_holes(z):
+    """Round holes of a cross plate: two for the sand, one for the conduit."""
+    return ((79.0, 89.0, 40.0), (230.0, 220.0, 60.0) if z < 500 else (200.0, 90.0, 60.0), CONDUIT)
+
+
+SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
+SHAFT_HOLE = 60.0                             # in the left wall, for the spindle
+SCAN_WINDOW = ((63.5, 150.5), (-66.5, 65.5))  # in the left wall: x and y of the pocket for the scanner's receiver, enclosure.POCKET less its sheet
+WALL = ((-172.0, 0.0), (333.0, 0.0), (335.0, 466.5), (305.0, 496.5), (66.0, 487.0), (-172.0, 251.0), (-172.0, 118.0), (-162.0, 32.0))        # outline of the side walls, (h, u), corners cut straight
+BARS_X = (30.0, 12.0)                         # steel bars glued behind the bed face: thread for rail screws, 2 x M5 needs 10 mm
+HEAD_BAR = ((-76.0, 74.0), (-152.0, -8.0), 12.0)          # steel bar 150 x 12 behind the face below the headstock: passes both plates there, thread for its screws
+PAD_HALF, PAD_Z = 38.0, ((-86.0, -58.0), (-10.0, 17.0), (524.0, 551.0))          # thread bars below Z motor and screw bearings
+
+
+def xy(h, u):
+    s = Q.BENCH / 2**0.5
+    return ((h + u + s) / 2**0.5, (-h + u + s) / 2**0.5)
+
+
+def on_sheet(x, y):
+    """Solids lie below the mounting face, the shells lie in it: a point of the solids in the frame of the shells."""
+    return (x, y + S.t / 2)
+
+
+def bars():
+    """Steel bars behind the bed face: ((x0, x1), (z0, z1), thickness, name)."""
+    from tailstock import model as K
+    w, t = BARS_X
+    rails = [((x - w / 2, x + w / 2), M.ZR_Z, t, "rail bar") for x in M.ZR_X]
+    pads = [((M.ZS_X - PAD_HALF, M.ZS_X + PAD_HALF), z, t, "screw pad") for z in PAD_Z]
+    return [*rails, *pads, (*HEAD_BAR, "head bar"), *((tuple(K.P["bar"]["x"]), tuple(z), K.P["bar"]["t"], "tailstock bar") for z in K.P["bar"]["z"])]
+
+
+def notches(z):
+    """Boxes in (x, y) that the bars take out of the plate at z, 1 mm clear all around; frame of the shells."""
+    y = lambda t: on_sheet(0, M.Y_FACE - S.t - t - 1)[1]
+    return [box(a - 1, y(t), b + 1, M.Y_FACE + 1) for (a, b), (z0, z1), t, _ in bars() if z0 - 1 < z < z1 + 1]
+
+
+def disc(x, y, d):
+    return Point(*on_sheet(x, y)).buffer(d / 2, 4)
+
+
+def sheet_panels(shape, z, t, name):
+    """Upright plate at z as panels with their openings; crumbs under 1 cm2 are left out."""
+    ring = lambda r: [(*q, z) for q in list(r.coords)[:-1]]
+    return [shell.Panel(ring(g.exterior), t, name=name, holes=[ring(i) for i in g.interiors]) for g in getattr(shape, "geoms", [shape]) if g.area > 100]
+
+
 def bays(p):
     """Panels of the bed with the back wall split around the openings of the bays."""
     up, foot = np.array([1, 1, 0]) / 2**0.5, np.array([*Q.C, 0.0])
@@ -79,42 +133,58 @@ def bays(p):
     for a, b in zip(zs, zs[1:]):
         u = next((u for u, (z0, z1) in BAY.values() if z0 <= a and b <= z1), None)
         for u0, u1 in [(0.0, H)] if u is None else [(0.0, u[0]), (u[1], H)]:
-            new.append(shell.rect_panel(foot + up * u0 + [0, 0, a], up * (u1 - u0), (0, 0, b - a), S.t))
+            new.append(shell.rect_panel(foot + up * u0 + [0, 0, a], up * (u1 - u0), (0, 0, b - a), S.t, name="back"))
     return p[:k] + new + p[k + 1:]
 
 
-def panels_with_boxes():
-    """Panels of the bed with openings for the motor boxes, the boxes themselves, and which part each panel belongs to."""
-    p, zs = bays(S().panels()), (Q.ZA, Q.ZB, *S.ribs)
-    n = len(p) - len(zs)
-    sheet = n - 1                                            # the last one before the cross plates is the floor
-    out, part = p[:n], [0] * sheet + [1]
-    for z, whole in zip(zs, p[n:]):
+def face_panels():
+    """The bed face, split where bars lie behind it, with the filling holes for the sand."""
+    out, rects = [], [box(x0, z0, x1, z1) for (x0, x1), (z0, z1), _, _ in bars()]
+    open_ = unary_union([Point(SAND_X, z).buffer(SAND_D / 2, 3) for z in SAND_Z])
+    ring = lambda r: [(x, M.Y_FACE, z) for x, z in list(r.coords)[:-1]]
+    for q in Q.face(S.t):
+        c = np.array(q.pts)
+        strip = box(c[:, 0].min(), c[:, 2].min(), c[:, 0].max(), c[:, 2].max()).difference(open_)
+        for g in (strip.difference(unary_union(rects)), *(strip.intersection(r) for r in rects)):
+            out += [shell.Panel(ring(k.exterior), S.t, name="face", holes=[ring(i) for i in k.interiors]) for k in getattr(g, "geoms", [g]) if k.area > 1]
+    return out
+
+
+def panels_with_boxes(extra=None):
+    """Panels of the bed as it is cut: openings for motor box, sand and conduit, notches for the bars, the full side walls, the boxes and the short
+    plates below the tailstock at the places `extra` (as designed when None). Also which part each panel belongs to."""
+    from tailstock import model as K
+    front, back = Q.wall(S.path[:2], S.t), Q.wall(S.path[2:], S.t)
+    for q in front:
+        q.name = "front"
+    out = bays(front + face_panels() + back)
+    part = [0] * len(out)
+
+    def add(panels):
         g = max(part) + 1
-        hole = next((Polygon(o) for o, (a, e) in MOTOR_BOX.values() if a - 1 < z < e + 1), None)
-        shape = Polygon([q[:2] for q in whole.pts])
-        cuts = [] if hole is None else sorted({q[0] for q in hole.exterior.coords})
-        for a, b in zip([-1e3, *cuts], [*cuts, 1e3]):              # upright strips, above and below the opening
-            strip = shape.intersection(box(a, -1e3, b, 1e3))
-            gap = None if hole is None else hole.intersection(box(a, -1e3, b, 1e3))
-            if gap is not None and gap.area > 1:
-                strip = strip.difference(box(a - 1, gap.bounds[1], b + 1, gap.bounds[3]))
-            for r in getattr(strip, "geoms", [strip]):
-                if r.area > 1:
-                    out.append(Q.cross(list(r.exterior.coords)[:-1], z, S.te))
-                    part.append(g)
+        out.extend(panels), part.extend([g] * len(panels))
+    floor = Q.wall([Q.C, Q.D], S.tb)
+    floor[0].name = "floor"
+    add(floor)
+    inside, wall = Polygon([Q.A, Q.B, Q.C, Q.D]), Polygon([on_sheet(*xy(*q)) for q in WALL])
+    for z in (Q.ZA, Q.ZB, *S.ribs):
+        end = z in (Q.ZA, Q.ZB)
+        g = wall.union(inside) if end else inside
+        g = g.difference(unary_union([Polygon(o) for o, (a, e) in MOTOR_BOX.values() if a - 1 < z < e + 1]))
+        g = g.difference(unary_union([disc(*xy(h, u), d) for h, u, d in ((CONDUIT,) if end else plate_holes(z))]))
+        if z == Q.ZA:
+            (x0, x1), (y0, y1) = SCAN_WINDOW
+            g = g.difference(unary_union([disc(0, 0, SHAFT_HOLE), box(x0, y0 + S.t / 2, x1, y1 + S.t / 2)]))
+        add(sheet_panels(g if end else g.difference(unary_union(notches(z))), z, T_WALL if end else S.te, "wall" if end else "plate"))
     for pts, (z0, z1) in MOTOR_BOX.values():
-        g = max(part) + 1
-        for p0, p1 in zip(pts, pts[1:] + pts[:1]):
-            out.append(shell.rect_panel((*p0, z0), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, z1 - z0), BOX_T))
-            part.append(g)
+        add([shell.rect_panel((*p0, z0), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, z1 - z0), BOX_T, name="motor box") for p0, p1 in zip(pts, pts[1:] + pts[:1])])
     up, into, foot = np.array([1, 1, 0]) / 2**0.5, np.array([-1, 1, 0]) / 2**0.5, np.array([*Q.C, 0.0])
     for (u0, u1), (z0, z1) in BAY.values():                  # tray with four sides and a floor, glued into the opening
-        g = max(part) + 1
         o, h, d, w = foot + up * u0 + [0, 0, z0], up * (u1 - u0), into * BAY_D, np.array([0, 0, z1 - z0])
-        for q in ((o, d, w), (o + h, d, w), (o, d, h), (o + w, d, h), (o + d, h, w)):
-            out.append(shell.rect_panel(*q, BOX_T))
-            part.append(g)
+        add([shell.rect_panel(*q, BOX_T, name="bay") for q in ((o, d, w), (o + h, d, w), (o, d, h), (o + w, d, h), (o + d, h, w))])
+    for z in K.P["plates"]["z"] if extra is None else extra:
+        g = Polygon(K.front_cell()).difference(unary_union([*(disc(*q) for q in K.P["plates"]["holes"]), *notches(z)]))
+        add(sheet_panels(g, z, K.P["plates"]["t"], "tailstock plate"))
     return out, part
 
 
@@ -150,32 +220,109 @@ def head_with_hole():
     return out + [head[3]], own + [3]
 
 
-def glued_mesh(h=14.0):
+def add_bars(m, joints, names):
+    """Glues the bars behind the bed face. Their quads follow all others and count as one more panel each."""
+    face, c = np.array([n == "face" for n in names])[np.minimum(m.panel, len(names) - 1)] & (m.panel < len(names)), m.x[m.q].mean(axis=1)
+    k = m.panel.max()
+    for i, ((x0, x1), (z0, z1), t, _) in enumerate(bars()):
+        on = face & (c[:, 0] > x0) & (c[:, 0] < x1) & (c[:, 2] > z0) & (c[:, 2] < z1)
+        n = len(m.q)
+        m, glue = shell.layer(m, on, t, (0, -(S.t / 2 + GLUE_T + t / 2), 0), GLUE_G / GLUE_T, k + 1 + i)
+        joints = shell.grown(joints, len(m.x)) + glue
+        face, c = np.concatenate([face, np.zeros(len(m.q) - n, bool)]), np.vstack([c, np.zeros((len(m.q) - n, 3))])
+    return m, joints
+
+
+def glued_mesh(h=14.0, extra=None, with_bars=True):
     """Shell mesh with every part on its own nodes, the springs of the glue lines, and the number of nodes before the
     seams were taken apart."""
-    (plates, group), (head, own) = panels_with_boxes(), head_with_hole()
+    (plates, group), (head, own) = panels_with_boxes(extra), head_with_hole()
     n = max(group) + 1
     group += [n + i for i in own]                           # two sides, then two ends
     m, pairs = shell.loosen(shell.mesh(plates + head, h), group)
-    on_edge = (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
-    glue = lambda w: GLUE_G * w / GLUE_T
-    first = n - len(MOTOR_BOX) - len(BAY)                   # motor box and trays pass through openings: glued to the edge of the sheet only
-    box_, bay_ = pairs[:, 3] == first, (pairs[:, 3] > first) & (pairs[:, 3] < n)
-    joints = sum(shell.fasteners(m, pairs[k], 0.0, line=glue(w))[0] for k, w in ((~(on_edge | box_ | bay_), FLANGE), (on_edge, EDGE), (box_, S.te), (bay_, S.t)) if k.any())
-    return m, joints, len(m.x) - len(pairs)
+    before = len(m.x) - len(pairs)
+    kind = np.array([next(p.name for p, g in zip(plates, group) if g == i) for i in range(n)] + ["head"] * 4)
+    a, b = kind[pairs[:, 2]], kind[pairs[:, 3]]
+    sheet, on_edge = pairs[:, 2] == 0, (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
+    box_, bay_, short = b == "motor box", b == "bay", (a == "tailstock plate") | (b == "tailstock plate")
+    x = m.x[pairs[:, 0]]
+    u = ((x[:, :2] - Q.C).sum(axis=1)) / 2**0.5
+    u0, u1 = BAY["control"][0]
+    no_room = (b == "plate") & sheet & (abs(x[:, 2] - 274.0) < 1) & (abs(x[:, 0] - x[:, 1] - Q.B[0] + Q.B[1]) < 1) & (u > u0) & (u < u1)      # no flange between the bays
+    glued = ~(on_edge | box_ | bay_ | no_room) & (~short | sheet)       # the short plates have flanges at the face and the front only
+    glue = lambda w: GLUE_G * w / GLUE_T                                # motor box and trays pass through openings: glued to the edge of the sheet only
+    joints = sum(shell.fasteners(m, pairs[k], 0.0, line=glue(w))[0] for k, w in ((glued, FLANGE), (on_edge, EDGE), (box_, S.te), (bay_ & ~short, S.t)) if k.any())
+    if not with_bars:
+        return m, joints, before
+    edges = [(i, p) for i, p in enumerate(plates) if p.name in ("plate", "tailstock plate")]
+    m, joints = add_bars(m, joints, [p.name for p in plates])
+    return m, joints + tabs(m, edges, len(plates) + len(head)), before
+
+
+TABS, TAB_GAP = True, 1.0                     # a tab of the cross plate is folded against the back of every bar; the glue under it
+
+
+def tabs(m, plates, first):
+    """Glue between the cross plates and the bars that pass through their notches."""
+    A, B, K, P = [], [], [], []
+    for i, ((x0, x1), (z0, z1), t, _) in enumerate(bars()):
+        own = np.unique(m.q[m.panel == first + i])
+        y = on_sheet(0, M.Y_FACE - S.t - t - 1)[1]
+        for k, p in plates:
+            z = p.pts[0][2]
+            if not (TABS and z0 < z < z1):
+                continue
+            n = np.unique(m.q[m.panel == k])
+            n = n[(abs(m.x[n, 1] - y) < 0.1) & (m.x[n, 0] > x0 - 1.1) & (m.x[n, 0] < x1 + 1.1)]
+            n = n[np.argsort(m.x[n, 0])]
+            if len(n) > 1:
+                w = np.gradient(m.x[n, 0])
+                w[[0, -1]] /= 2
+                A += list(n)
+                B += [own[np.argmin(np.linalg.norm(m.x[own] - m.x[q], axis=1))] for q in n]
+                K += list(GLUE_G * FLANGE / TAB_GAP * w)
+    return shell.tie(len(m.x), m.x, A, B, K) if A else 0
+
+
+OWN_SHAPES = 40                               # vibration shapes of the bed itself in the model: 40, 60 and 150 give the same chatter-free depth within 3 %
 
 
 def glued_bed(h=14.0):
     m, joints, own = glued_mesh(h)
-    return shell.condense(m, M.patches(), Q.feet(), joints=joints, own=own)
+    return shell.condense(m, M.patches(), Q.feet(), joints=joints, own=own, modes=OWN_SHAPES)
 
 
 class Glued(Q.Machine):
     def __init__(self):
-        super().__init__("sheet", glued_bed())
+        self.m, self.NAME, self.SUMMARY = S(), NAME, SUMMARY
+        self.head_kg = shell.mass_kg(M.headstock())
+
+    @cached_property
+    def bed(self):                                       # half a minute, and pictures and cutting files do not need it
+        return glued_bed()
+
+    @property
+    def bed_kg(self):
+        return self.bed.mass_kg - self.head_kg
 
     def mass_structure_kg(self):
-        return super().mass_structure_kg() + FLANGE_KG
+        return self.bed.mass_kg + M.FILL_KG + FLANGE_KG
+
+    def shares(self, d=(1, 0, 0)):
+        """Compliance at the tool owned by the bed and by the headstock plates, um/N, for a force pair along `d`."""
+        m, tool, work, pt = self.build_model()
+        u = m.solve(m.point_vector(tool, pt, d) - m.point_vector(work, pt, d))
+        ix, b = m._index(), self.bed
+        q = np.concatenate([u[ix[n]:ix[n] + 6] for n in b.names])
+        e = 2e3 * shell.quad_energy(b.mesh, (b.H @ (b.K @ q)).reshape(-1, 6))
+        names = [p.name for p in panels_with_boxes()[0]]
+        out = {n: 0.0 for n in dict.fromkeys(names)}
+        n = len(names)
+        for k, v in zip(b.mesh.panel, e):
+            key = names[k] if k < n else "head" if k < n + len(head_with_hole()[0]) else "bars"
+            out[key] = out.get(key, 0.0) + float(v)
+        glue = 2e3 * 0.5 * float(q @ b.K @ q) - sum(out.values())
+        return {"bed": sum(out.values()) + glue - out["head"], "head": out["head"], "parts": {**out, "glue and feet": glue}}
 
     def cost(self):
         c = M.shared_cost()
@@ -183,8 +330,12 @@ class Glued(Q.Machine):
         w, k, L = Q.lengths(S.path), 2 + len(S.ribs), Q.L
         c.laser("bed", "S235_sheet", int(S.t), w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 24, utilisation=0.9)
         c.op("bed", "2 folds", "brake", 20, 3.0)
-        c.laser("cross plates and side walls", "S235_sheet", 3, len(S.ribs) * 0.10 + 2 * 0.27, k * 2.0, 8 * k, parts=k)
+        c.laser("cross plates", "S235_sheet", int(S.te), len(S.ribs) * 0.10, len(S.ribs) * 2.0, 8 * len(S.ribs), parts=len(S.ribs))
+        c.laser("side walls", "S235_sheet", int(T_WALL), 2 * 0.27, 2 * 2.0, 16, parts=2)
         c.bends("cross plates and side walls", 4 * k)
+        c.bends("tabs on the bars", sum(z0 < z < z1 for z in S.ribs for _, (z0, z1), _, _ in bars()))
+        c.mat("bar below the headstock", "cold_drawn_flat", 2.1)
+        c.op("bar below the headstock", "saw to length, minutes assumed", "saw_drill", 0, 1.5)
         c.laser("floor", "S235_sheet", 2, 0.31 * L * 1e-3, 2.3, 24)
         c.bends("floor", 2)
         area = sum(Polygon(o).length * (b - a) + Polygon(o).area for o, (a, b) in MOTOR_BOX.values()) * 1e-6
@@ -260,7 +411,8 @@ ARM_T = 3.0                                   # sheet that carries the cable cha
 X_BRACKET = 252.0                             # foot of its bracket, beside the bellows
 X_FLANGE = 274.0                              # front face of the X motor
 SHOULDER = {"z": 3.5, "x": 3.0, "w": 12.0}    # height of the rail shoulders, HIWIN assembly manual table 12.9: HG20 3.5, HG15 3.0 mm
-RAIL_BAR = (30.0, 12.0)                       # steel bars glued behind the bed face: thread for rail screws, 2 x M5 needs 10 mm
+RAIL_BAR = BARS_X
+TURNED = (109.0, -20.0)                       # cross plates whose flanges point to the headstock, away from the bay and from the thread bar of BK15 beside them
 
 
 LID_X = math.sqrt(55.2**2 - M.HS_TOP ** 2)     # headstock lids reach the D110 cartridge
@@ -419,15 +571,15 @@ def mounts(z0, xa):
         for i, dx in enumerate(M.XB_X):
             bought.block(add(f"xblock{i}{j}", M.ORANGE, "rails"), [xa + dx, M.Y_SAD, z0 + dz], ex, up, bought.B["guides"]["15"])
     out += SP.turning_parts()
-    w, t = RAIL_BAR
     bed = holes.bed(sys.modules[__name__])
-    y = M.Y_FACE - S.t
-    for i, x in enumerate(M.ZR_X):
-        P = add(f"rail_bar{i}", "#4d555c", "structure", "machined")
-        P.box([x - w / 2, y - t, M.ZR_Z[0]], [x + w / 2, y - 0.3, M.ZR_Z[1]]), holes.drill(P, [h for h in bed if h.why == "Z rail" and h.x == x], y - t, y)
-    for i, (a, b) in enumerate((Z_BRACKET, (Z_NEAR - 27, Z_NEAR), (Z_FAR - 3, Z_FAR + 24))):
-        P = add(f"screw_pad{i}", "#4d555c", "structure", "machined")
-        P.box([zs - 38, y - t, a], [zs + 38, y - 0.3, b]), holes.drill(P, [h for h in bed if a < h.z < b and h.why != "Z rail"], y - t, y)
+    y, count = M.Y_FACE - S.t, {}
+    for (x0, x1), (z0_, z1_), tb, why in bars():                   # those of the tailstock are drawn in tailstock/model.py
+        if why == "tailstock bar":
+            continue
+        name = why.replace(" ", "_")
+        i = count[name] = count.get(name, -1) + 1
+        P = add(f"{name}{i}" if why != "head bar" else name, "#4d555c", "structure", "machined")
+        P.box([x0, y - tb, z0_], [x1, y - GLUE_T, z1_]), holes.drill(P, [h for h in bed if x0 < h.x < x1 and z0_ < h.z < z1_], y - tb, y)
     # shoulders below the rails, so the weight of the slides rests against them
     x = M.ZR_X[0] - 10
     add("z_shoulder", "#e0c060", "rails", "machined").box([x - SHOULDER["w"], M.Y_FACE, M.ZR_Z[0]], [x, M.Y_FACE + SHOULDER["z"], M.ZR_Z[1]])
@@ -472,7 +624,7 @@ def scene(pose):
     sd.box([M.ZS_X - 31, M.Y_ZB - 1, z0 + 66], [M.ZS_X + 31, M.Y_SAD + 1, z0 + 94.5], op="cut")   # its flange and block
     sd.box([M.ZS_X - 11.5, M.Y_ZB - 1, z0 + M.SAD_DZ[0] - 1], [M.ZS_X + 11.5, ZS_Y + 11.5, z0 + M.SAD_DZ[1] + 1], op="cut")
     holes.drill(sd, holes.saddle(sys.modules[__name__]), M.Y_ZB, M.Y_SAD, z0)
-    for q in parts:                                                                             # cross plates make way for the thread bars
+    for q in parts:                                                                             # cross plates make way for the bars
         if q[0] == "turret_foot":
             q[1].box([xa + M.FT_X[0] - 1, M.Y_XB - 1, z0 + M.XS_DZ - 15], [xa + M.FT_X[1] + 1, M.Y_SAD + 40, z0 + M.XS_DZ + 15], op="cut")
             for x, z in block_screws(xa, z0):                                          # sunk, so turret and lips lie flat on the pad
@@ -487,9 +639,13 @@ def scene(pose):
             head_flanges(q[1])
             SP.cut_headstock(q[1], (M.HS_Z[0] - M.HS_T / 2, M.HS_Z[0] + M.HS_T / 2))
         if q[0].startswith("rib"):
-            for x in M.ZR_X:
-                q[1].box([M.ZS_X - 39, M.Y_FACE - S.t - RAIL_BAR[1] - 1, Z_FAR - 3.5], [M.ZS_X + 39, M.Y_FACE, Z_FAR + 24.5], op="cut") if x == M.ZR_X[0] else None
-                q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
+            z = float(q[0].split("_")[-1])
+            for (x0, x1), (a_, b_), tb, _ in bars():
+                if a_ - 1 < z < b_ + 1:                                                # open notch, 1 mm of glue below the bar, and a tab folded against it
+                    y, w, s = M.Y_FACE - S.t - tb - TAB_GAP, S.te, -1 if z in TURNED else 1
+                    q[1].box([x0 - 1, y, z - 5], [x1 + 1, M.Y_FACE, z + 5], op="cut")
+                    lo, hi = sorted((z - s * w / 2, z + s * (FLANGE - w / 2)))
+                    q[1].box([x0 + 1, y - w, lo], [x1 - 1, y, hi])
     foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     fence[1].box([FENCE_X - FENCE_FOOT, M.Y_FACE, M.HS_Z[1] + 25], [FENCE_X + 1, M.Y_FACE + 1.5, M.BED_Z[1]])          # glued to the bed
@@ -525,7 +681,7 @@ CLAIMS = {
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},
     "R17": {"ok": True, "value": "rails from one clamping; spindle and quill cast on a bar, can be recast", "evidence": "sketch"},
     "R18": {"ok": True, "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial", "evidence": "sketch"},
-    "R20": {"ok": True, "value": "794 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet", "evidence": "sketch"},
+    "R20": {"ok": True, "value": "793 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet", "evidence": "sketch"},
     "R21": {"ok": True, "value": "ships assembled and wired; at home: swing out the screen, fill sand and coolant", "evidence": "sketch"},
     "R22": {"ok": True, "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed", "evidence": "sketch"},
     "R23": {"ok": True, "value": "15.6 inch on a two-link arm at the right rear corner", "evidence": "sketch"},

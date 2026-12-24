@@ -1,8 +1,7 @@
 """How much the bed gives way under the tailstock, with and without the extra cross plates. python3 -m tailstock.bed   writes bed.json
 
 Shell model of design/concept.py. The load is a pair, as in a cut: a force on the centre and its opposite on the slides at the same place
-(or, for the thrust, on the spindle), so what the feet do does not count. The bars behind the sheet are counted as one 25 mm
-strip with it (glued and screwed, assumed); the rail itself is left out here.
+(or, for the thrust, on the spindle), so what the feet do does not count. The bars behind the sheet are glued to it; the rail itself is left out here.
 """
 from __future__ import annotations
 
@@ -23,7 +22,6 @@ from . import model as T
 
 M, Q, P, Y = C.M, C.Q, T.P, C.M.Y_FACE
 FRONTS = (190.0, 327.0, 400.0)                # places of the head that are looked at
-STRIP_T = 5.0 + P["bar"]["t"]
 
 
 def shift(d):
@@ -34,31 +32,8 @@ def shift(d):
 
 
 def shell_bed(plates, h=14.0):
-    """Condensed bed with patches under the tailstock and under the slides at every place."""
-    p, g = C.panels_with_boxes()
-    for z in plates:
-        p.append(Q.cross(T.front_cell(), z, P["plates"]["t"]))
-        g.append(max(g) + 1)
-    (xa, xb), bars = P["bar"]["x"], P["bar"]["z"]
-    out, og = [], []
-    for q, k in zip(p, g):
-        c = np.array(q.pts)
-        if k == 0 and np.allclose(c[:, 1], Y) and c[:, 0].min() < xb < c[:, 0].max():          # the panel over the bars: split it
-            zs = sorted({c[:, 2].min(), *sum(bars, []), c[:, 2].max()})
-            xs = sorted({c[:, 0].min(), xa, xb, c[:, 0].max()})
-            for a, b in zip(zs, zs[1:]):
-                for u, v in zip(xs, xs[1:]):
-                    out.append(shell.rect_panel((u, Y, a), (v - u, 0, 0), (0, 0, b - a), STRIP_T if a in [z for z, _ in bars] and u >= xa - 1e-6 and v <= xb + 1e-6 else q.t))
-                    og.append(0)
-        else:
-            out.append(q)
-            og.append(k)
-    head = M.headstock()
-    n = max(og) + 1
-    m, pairs = shell.loosen(shell.mesh(out + head, h), og + [n + i for i in range(len(head))])
-    on_edge = (pairs[:, 2] == 0) & (pairs[:, 3] >= n + 2)
-    glue = lambda w: C.GLUE_G * w / C.GLUE_T
-    J = shell.fasteners(m, pairs[~on_edge], 0.0, line=glue(C.FLANGE))[0] + shell.fasteners(m, pairs[on_edge], 0.0, line=glue(C.EDGE))[0]
+    """The bed with patches under the tailstock and under the slides at every place."""
+    m, J, own = C.glued_mesh(h, extra=plates)
     on = lambda x0, x1, a, b: lambda x: (abs(x[:, 1] - Y) < 1) & (x[:, 0] > x0 - .1) & (x[:, 0] < x1 + .1) & (x[:, 2] > a - .1) & (x[:, 2] < b + .1)
     pp, xm = M.patches(), sum(P["rail"]["x"]) / 2
     for f in FRONTS:
@@ -67,7 +42,7 @@ def shell_bed(plates, h=14.0):
             for j, dz in enumerate(M.ZB_DZ):
                 z = min(f - P["quill"]["work_out"] - P["centre"]["out"] + dz, 500.0)
                 pp[f"slide{f:g}_{i}{j}"] = ((x, Y, z), on(x - 10, x + 10, z - 40, z + 40))
-    return solve(m, pp, J, len(m.x) - len(pairs))
+    return solve(m, pp, J, own)
 
 
 def solve(m, patches, joints, own, k_foot=8000.0, kh=4000.0):
@@ -112,7 +87,7 @@ def case(job):
 def main():
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     from concurrent.futures import ProcessPoolExecutor
-    jobs = {"without": ((), 14.0), "with": (tuple(P["plates"]["z"]), 14.0), "with, mesh 10": (tuple(P["plates"]["z"]), 10.0)}
+    jobs = {"without": ((), 10.0), "with": (tuple(P["plates"]["z"]), 10.0), "with, mesh 8": (tuple(P["plates"]["z"]), 8.0)}
     with ProcessPoolExecutor(3) as ex:
         res = dict(zip(jobs, ex.map(case, jobs.values())))
     for n, r in res.items():

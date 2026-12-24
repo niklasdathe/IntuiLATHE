@@ -138,7 +138,7 @@ def flanged(g, t, sides, keep_off=None):
     return unary_union([g, *add]).difference(ends).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), lines
 
 
-TURNED = (109.0, -20.0)                       # cross plates whose flanges point to the headstock, away from the bay and from the thread bar of BK15 beside them
+TURNED = C.TURNED
 
 
 def bay_strip(z, foot, top):
@@ -198,8 +198,15 @@ def parts():
         n = next(k for k in s if k.startswith("rib") and k.endswith(f"_{z:g}"))
         g = section(solid(s[n]), (0, 0, z), X, Y)
         g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
-        g, f = flanged(g, int(S.te), sides, bay_strip(z, corners[2], corners[1]))
-        out.append(dict(name=f"cross_plate_z{z:g}", t=int(S.te), shape=g, folds=f, bends=[90] * len(f)))
+        t = int(S.te)
+        g, f = flanged(g, t, sides, bay_strip(z, corners[2], corners[1]))
+        for (x0, x1), (a, b), tb, _ in C.bars():               # tabs in the notches
+            if a < z < b:
+                y, r = C.M.Y_FACE - S.t - tb - C.TAB_GAP, RADIUS[t]
+                g = g.union(box(x0 + 1, y - 0.01, x1 - 1, y + FLANGE - 2 * (r + t) + arc(90, r, t)))
+                m = y + arc(90, r, t) / 2 - (r + t)
+                f.append(((x0 + 1, m), (x1 - 1, m)))
+        out.append(dict(name=f"cross_plate_z{z:g}", t=t, shape=g, folds=f, bends=[90] * len(f)))
     for n in sorted((k for k in s if k.startswith("ts_cross")), key=lambda k: float(k.split("_")[-1])):      # below the tailstock, in front of the bays
         z = float(n.split("_")[-1])
         g, f = flanged(section(solid(s[n]), (0, 0, z), X, Y), int(S.te), [sides[0], sides[3]])
@@ -211,7 +218,7 @@ def parts():
     gaps = unary_union([box(-1e3, z - 5, 1e3, z + 5 + FLANGE) if z not in TURNED else box(-1e3, z - 5 - FLANGE, 1e3, z + 5) for z in S.ribs])      # the cross plates stand here
     g, f = flanged(g, int(S.tb), [((x0, y0), (x0, y1)), ((x1, y0), (x1, y1))], gaps)
     out.append(dict(name="floor", t=int(S.tb), shape=g, folds=f, bends=[90] * len(f)))
-    for n, z, t in (("wall_left", E.Z[0] - E.TW / 2, 3), ("wall_right", E.Z[1] + E.TW / 2, 3)):
+    for n, z, t in (("wall_left", E.Z[0] - E.TW / 2, int(E.TW)), ("wall_right", E.Z[1] + E.TW / 2, int(E.TW))):
         g = section(solid(s[n]), (0, 0, z), X, Y).buffer(-1.0, join_style="mitre").buffer(1.0, join_style="mitre")      # without slivers under 2 mm
         out.append(dict(name=n, t=t, shape=g, folds=[], bends=[]))
     # The side walls are larger than the bed, so they can not have flanges of their own: loose angles hold them to it

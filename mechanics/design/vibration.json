@@ -1,72 +1,72 @@
 {
  "empty": {
   "modes_hz": [
-   33.7,
-   51.3,
-   73.0,
-   110.7,
-   129.8,
-   148.5,
-   165.0,
-   199.5
+   31.0,
+   34.1,
+   37.0,
+   48.7,
+   55.4,
+   58.4,
+   68.8,
+   70.2
   ],
-  "mass_kg": 106.0,
+  "mass_kg": 121.2,
   "good_gmm": 72.2,
   "balanced": {
-   "tool_um_max": 0.39,
+   "tool_um_max": 0.44,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.209,
-   "headstock_mm_s_rms_max": 2.64,
-   "headstock_at_rpm": 2030.0
+   "tool_um_at_mode": 0.143,
+   "headstock_mm_s_rms_max": 2.03,
+   "headstock_at_rpm": 1860.0
   },
   "off-centre part": {
-   "tool_um_max": 2.23,
+   "tool_um_max": 2.2,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 1.366,
-   "headstock_mm_s_rms_max": 17.98,
-   "headstock_at_rpm": 2030.0
+   "tool_um_at_mode": 0.949,
+   "headstock_mm_s_rms_max": 13.91,
+   "headstock_at_rpm": 1860.0
   },
   "cutting_force": {
-   "amplification_max": 1.33,
+   "amplification_max": 1.444,
    "order": 3,
-   "at_rpm": 2900.0,
-   "static_um_per_N": 0.134,
-   "tool_um": 8.01
+   "at_rpm": 3500.0,
+   "static_um_per_N": 0.088,
+   "tool_um": 5.72
   }
  },
  "with sand": {
   "modes_hz": [
-   30.1,
-   43.1,
-   58.1,
-   88.0,
-   108.7,
-   112.5,
-   140.3,
-   179.8
+   28.1,
+   32.4,
+   36.4,
+   43.5,
+   55.0,
+   55.9,
+   58.0,
+   69.5
   ],
-  "mass_kg": 166.0,
+  "mass_kg": 181.2,
   "good_gmm": 72.2,
   "balanced": {
-   "tool_um_max": 0.63,
-   "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.136,
-   "headstock_mm_s_rms_max": 1.85,
-   "headstock_at_rpm": 1810.0
+   "tool_um_max": 0.4,
+   "at_rpm": 3370.0,
+   "tool_um_at_mode": 0.103,
+   "headstock_mm_s_rms_max": 1.51,
+   "headstock_at_rpm": 1690.0
   },
   "off-centre part": {
-   "tool_um_max": 3.21,
-   "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.895,
-   "headstock_mm_s_rms_max": 12.67,
-   "headstock_at_rpm": 1810.0
+   "tool_um_max": 2.67,
+   "at_rpm": 3380.0,
+   "tool_um_at_mode": 0.687,
+   "headstock_mm_s_rms_max": 10.34,
+   "headstock_at_rpm": 1690.0
   },
   "cutting_force": {
-   "amplification_max": 1.428,
+   "amplification_max": 1.47,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.134,
-   "tool_um": 8.61
+   "static_um_per_N": 0.0866,
+   "tool_um": 5.73
   }
  },
  "sound": {

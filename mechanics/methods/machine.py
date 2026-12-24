@@ -129,7 +129,10 @@ def model(bed: Bed, z_from_jaws=40.0):
     for n in bed.names:
         m.node(n, bed.at[n])
     m.superelement(bed.names, bed.K)
-    m.mass("cg", bed.mass_kg, size=(300, 200, 690))
+    if bed.inner:
+        m.own_shapes(bed.names, *bed.inner[:2])
+    else:
+        m.mass("cg", bed.mass_kg, size=(300, 200, 690))
 
     for tag, z in (("f", PARTS["spindle"]["front_z"]), ("r", PARTS["spindle"]["rear_z"])):
         m.node(f"cart_{tag}", (0, 0, z))

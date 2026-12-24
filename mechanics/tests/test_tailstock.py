@@ -116,12 +116,12 @@ def test_same_numbers_everywhere():
 
 
 def test_extra_plates_stiffen_the_bed():
-    # Reference: none (shell model); regression on the committed result, and the finer mesh has to agree within 5 %
+    # Reference: none (shell model); regression on the committed result, and the finer mesh has to agree within 8 %: meshes of 14 to 8 mm scatter by that much since openings, bars and tabs are in
     r = json.loads((ROOT / "tailstock" / "bed.json").read_text())
     x = lambda q, f: 1 / r[q]["flex"][f][0][0]
     for f in ("190", "327", "400"):
         assert x("with", f) > 2 * x("without", f)
-        assert np.diag(r["with"]["flex"][f]) == pytest.approx(np.diag(r["with, mesh 10"]["flex"][f]), rel=0.05)
+        assert np.diag(r["with"]["flex"][f]) == pytest.approx(np.diag(r["with, mesh 8"]["flex"][f]), rel=0.08)
 
 
 def test_price_line_is_the_sum_of_the_parts():

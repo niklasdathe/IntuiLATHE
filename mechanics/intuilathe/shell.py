@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from scipy.sparse import coo_matrix, csc_matrix, diags
-from scipy.sparse.linalg import splu
+from scipy.sparse.linalg import LinearOperator, eigsh, splu
 
 from .frame import _skew_offset
 
@@ -28,6 +28,7 @@ class Panel:
     t: float
     mat: dict = field(default_factory=lambda: STEEL)
     name: str = ""
+    holes: list = field(default_factory=list)      # outlines of openings, each a list of corners in the plane of the panel
 
 
 def rect_panel(p, a, b, t, mat=STEEL, name=""):
@@ -54,9 +55,11 @@ def mesh(panels, h=16.0) -> Mesh:
         occ = gmsh.model.occ
         sf = []
         for p in panels:
-            pt = [occ.addPoint(*map(float, c)) for c in p.pts]
-            ln = [occ.addLine(pt[i], pt[(i + 1) % len(pt)]) for i in range(len(pt))]
-            sf.append((2, occ.addPlaneSurface([occ.addCurveLoop(ln)])))
+            loops = []
+            for ring in (p.pts, *p.holes):
+                pt = [occ.addPoint(*map(float, c)) for c in ring]
+                loops.append(occ.addCurveLoop([occ.addLine(pt[i], pt[(i + 1) % len(pt)]) for i in range(len(pt))]))
+            sf.append((2, occ.addPlaneSurface(loops)))
         owner = {}
         if len(sf) > 1:
             _, m = occ.fragment(sf, [])
@@ -166,8 +169,8 @@ def element_matrices(m: Mesh):
 
 
 def mass_kg(panels) -> float:
-    a = lambda p: np.linalg.norm(sum(np.cross(np.subtract(p.pts[i], p.pts[0]), np.subtract(p.pts[i + 1], p.pts[0])) for i in range(1, len(p.pts) - 1))) / 2
-    return float(sum(a(p) * p.t * p.mat["rho"] for p in panels) * 1e3)
+    a = lambda c: np.linalg.norm(sum(np.cross(np.subtract(c[i], c[0]), np.subtract(c[i + 1], c[0])) for i in range(1, len(c) - 1))) / 2
+    return float(sum((a(p.pts) - sum(map(a, p.holes))) * p.t * p.mat["rho"] for p in panels) * 1e3)
 
 
 def quad_energy(m: Mesh, u):
@@ -206,6 +209,7 @@ class Bed:
     H: np.ndarray                # shell movement per unit patch load
     mass_kg: float
     cg: np.ndarray
+    inner: tuple = ()            # own vibration, with `modes`: stiffness (k), masses (6n + k, 6n + k) and shapes (nodes x 6, k)
 
 
 def huth(t1, t2, d, a, b, E1=205e3, E2=205e3, E3=205e3):
@@ -269,10 +273,48 @@ def fasteners(m: Mesh, pairs, k, pitch=60.0, reach=12.0, line=0.0):
     return coo_matrix((V, (I, J)), shape=(N, N)).tocsc(), count
 
 
-def condense(m: Mesh, patches: dict, feet, k_foot=8000.0, kh=4000.0, joints=None, own=None) -> Bed:
+def layer(m: Mesh, pick, t, offset, per_area, panel, mat=STEEL):
+    """A second plate glued flat onto part of the mesh, e.g. a bar behind a sheet. pick: the quads it lies on (bool); offset: from the middle of
+    the sheet to the middle of the plate, a vector normal to both; per_area: stiffness of the glue, N/mm per mm2, taken alike in shear and in
+    pull. Returns the mesh with the plate as panel number `panel`, and the stiffness matrix of the glue, which acts in the face of the sheet at half
+    its thickness."""
+    d = np.asarray(offset, float)
+    n = d / np.linalg.norm(d)
+    old, inv = np.unique(m.q[pick], return_inverse=True)
+    N, k = len(m.x), int(np.sum(pick))
+    q = inv.reshape(-1, 4) + N
+    full = lambda a, v: np.concatenate([a, np.full(k, v, a.dtype)])
+    out = Mesh(np.vstack([m.x, m.x[old] + d]), np.vstack([m.q, q]), full(m.t, t), full(m.E, mat["E"]), full(m.nu, mat["nu"]), full(m.rho, mat["rho"]), full(m.panel, panel))
+    X = m.x[m.q[pick]]
+    area = np.bincount((q - N).ravel(), np.repeat(np.linalg.norm(np.cross(X[:, 2] - X[:, 0], X[:, 3] - X[:, 1]), axis=1) / 8, 4))
+    ts = np.zeros(len(old))
+    np.maximum.at(ts, (q - N).ravel(), np.repeat(m.t[pick], 4))
+    return out, tie(len(out.x), out.x, old, np.arange(len(old)) + N, per_area * area, m.x[old] + n * ts[:, None] / 2)
+
+
+def tie(n, x, a, b, k, at=None):
+    """Springs of k[i] N/mm in every direction between nodes a[i] and b[i], acting at the point at[i] (default: node a[i]); each node carries its end
+    on a rigid arm. n: nodes of the mesh, x: their places."""
+    I, J, V = [], [], []
+    for i, (u, v) in enumerate(zip(a, b)):
+        p = x[u] if at is None else at[i]
+        B = np.hstack([_skew_offset(p - x[u])[:3], -_skew_offset(p - x[v])[:3]])
+        g = np.concatenate([np.arange(6) + 6 * u, np.arange(6) + 6 * v])
+        I.append(np.repeat(g, 12)), J.append(np.tile(g, 12)), V.append((k[i] * B.T @ B).ravel())
+    return coo_matrix((np.concatenate(V), (np.concatenate(I), np.concatenate(J))), shape=(6 * n, 6 * n)).tocsc()
+
+
+def grown(K, n):
+    """The same stiffness matrix for a mesh to which nodes were added: n nodes."""
+    return csc_matrix((K.data, K.indices, np.concatenate([K.indptr, np.full(6 * n - K.shape[1], K.indptr[-1])])), shape=(6 * n, 6 * n))
+
+
+def condense(m: Mesh, patches: dict, feet, k_foot=8000.0, kh=4000.0, joints=None, own=None, modes=0) -> Bed:
     """patches: name -> (point, node selector(x) -> bool array). feet: selectors with their points, on
     springs to ground as units.feet. Adds the patch "cg" (whole body, mass weighted). joints: extra stiffness;
-    own: patches and feet hold only the first `own` nodes (the nodes a loosened seam adds lie on top of others)."""
+    own: patches and feet hold only the first `own` nodes (the nodes a loosened seam adds lie on top of others).
+    modes: so many of the bed's own shapes are kept beside the shapes the patches give it (component mode synthesis), so that thin walls swing
+    by themselves instead of moving with one lump; the mass then lies in `inner`."""
     K, nm = assemble(m)
     if joints is not None:
         K = K + joints
@@ -293,6 +335,24 @@ def condense(m: Mesh, patches: dict, feet, k_foot=8000.0, kh=4000.0, joints=None
     names.append("cg")
     pos["cg"] = cg
     B = np.vstack([b.toarray() for b in B])
-    H = splu(csc_matrix(K), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.0, options={"SymmetricMode": True}).solve(B.T)
+    lu = splu(csc_matrix(K), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.0, options={"SymmetricMode": True})
+    H = lu.solve(B.T)
     C = B @ H
-    return Bed(m, np.linalg.inv((C + C.T) / 2), names, pos, H, float(nm.sum() * 1e3), cg)
+    Kr = np.linalg.inv((C + C.T) / 2)
+    return Bed(m, Kr, names, pos, H, float(nm.sum() * 1e3), cg, own_shapes(K, lu, nm, B, H @ Kr, modes) if modes else ())
+
+
+def own_shapes(K, lu, nm, B, S, k):
+    """Ritz basis u = S q + P e: S are the shapes for unit motions q of the patches, P the k lowest free shapes of the bed less what they move the
+    patches. Both parts have no stiffness in common. Returns stiffness of e (k, k), masses of (q, e) and P. Masses of the nodes act in the
+    three shifts."""
+    M = np.zeros(len(nm) * 6)
+    M[(np.arange(len(nm))[:, None] * 6 + np.arange(3)).ravel()] = np.repeat(nm, 3)
+    r = np.sqrt(M)
+    n = K.shape[0]
+    op = LinearOperator((n, n), matvec=lambda v: r * lu.solve(r * v.ravel()), dtype=float)
+    mu, y = eigsh(op, k=k, which="LA", tol=1e-6, v0=r / np.linalg.norm(r))
+    P = lu.solve(r[:, None] * y) / np.sqrt(mu)                             # K-normalised shapes
+    P = P - S @ (B @ P)
+    T = np.hstack([S, P])
+    return P.T @ (K @ P), T.T @ (M[:, None] * T), P

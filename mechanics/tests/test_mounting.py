@@ -12,7 +12,7 @@ from design import mounting as F  # noqa: E402
 def test_floor_carries_the_weight_of_the_sand():
     # Reference: statics. Without wall friction the floor carries the column above it: section area x length x density x g.
     m, _, _ = C.glued_mesh()
-    f = F.sand_load(m, C.bays(C.S().panels()))
+    f = F.sand_load(m, C.panels_with_boxes()[0])
     A, B, D, E = (np.array(p) for p in (C.Q.A, C.Q.B, C.Q.C, C.Q.D))
     area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in ((A, B), (B, D), (D, E), (E, A)))) / 2
     length = C.M.BED_Z[1] - C.M.BED_Z[0]
@@ -23,7 +23,7 @@ def test_floor_carries_the_weight_of_the_sand():
 def test_sand_filling_keeps_the_rails_within_the_makers_tolerance():
     # Reference: HIWIN Linear Guideway Assembly Manual, tables 12.3 and 12.4, HG20 with preload ZA
     m, joints, own = C.glued_mesh()
-    _, dx, dy = F.rail_lines(m, own, F.move(m, joints, own, F.sand_load(m, C.bays(C.S().panels()))))
+    _, dx, dy = F.rail_lines(m, own, F.move(m, joints, own, F.sand_load(m, C.panels_with_boxes()[0])))
     p, s = F.errors(dx, dy)
     lim = F.LIMIT["HG20 ZA"]
     assert p < lim["P"] / 2 and s < (C.M.ZR_X[1] - C.M.ZR_X[0]) * lim["K"] * 1e3 / 2       # half is left for milling
