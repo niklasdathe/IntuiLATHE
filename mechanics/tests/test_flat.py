@@ -155,7 +155,9 @@ def test_brackets_and_saddle(parts):
     c = sorted((round(float(q[0][0]), 1), round(float(q[0][1]), 1)) for q in c if q and abs(2 * q[1] - 5.5) < 0.1)
     assert len(c) == 4 and math.dist(c[0], c[1]) == pytest.approx(49.5, abs=0.15) and math.dist(c[0], c[2]) == pytest.approx(49.5, abs=0.15)
     # Drilled holes of the files against the list the solids are made from (regression)
+    from design import fastening as N
     from design import holes as H
-    assert len(parts["saddle"]["drill"]) == len(H.saddle(C)) and len(parts["bed"]["drill"]) == len(H.bed(C))
-    want = sorted(round((H.CORE if h.kind == "tap" else H.PASS)[h.thread], 1) for h in H.saddle(C))
-    assert sorted(d for *_, d in parts["saddle"]["drill"]) == want
+    more = {n: [N.CORE[s.thread] for s in N.screws(C.M.Z0) if s.into == n] for n in ("saddle", "bed_sheet")}
+    assert len(parts["bed"]["drill"]) == len(H.bed(C)) + len(more["bed_sheet"])
+    want = sorted([round((H.CORE if h.kind == "tap" else H.PASS)[h.thread], 1) for h in H.saddle(C)] + more["saddle"])
+    assert sorted(d for *_, d in parts["saddle"]["drill"]) == pytest.approx(sorted(want))

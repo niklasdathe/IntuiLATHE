@@ -34,8 +34,8 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 |---|---|---|
 | Lid | window, handle | hinged at the back, opens the whole top |
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
-| Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
-| Right plate, 1.5 mm | closes the end | screws |
+| Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | six screws M4 with spacers, rivet nuts in the side wall |
+| Right plate, 1.5 mm | closes the end | seven screws M4, rivet nuts in the side wall |
 | Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
@@ -231,11 +231,15 @@ every surface, the hardest case. An older check saw the machine only from above,
 
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
-| turning, boring | 100 % | 20 ml | 0.03 % | 0.6 % | none |
-| with tailstock | 100 % | 22 ml | 1.3 % | 0.6 % | none |
-| scanning | 100 % | 27 ml | 0.04 % | 0.6 % | 1.3 % |
+| turning, boring | 100 % | 20 ml | under 0.01 % | 0.4 % | none |
+| with tailstock | 100 % | 22 ml | 1.3 % | 0.4 % | none |
+| scanning | 100 % | 26 ml | 0.02 % | 0.3 % | none |
 
-Before, 96.5 % came back and 80 to 150 ml stayed. Still open: with the slide pulled back for the scanner the lower ends of the X rails stick out of their bellows.
+Before, 96.5 % came back and 80 to 150 ml stayed. What is counted at the X screw runs over the housing of its bearing block BK12; screw, nut and lock nut stay dry, and so does the belt of the X motor (0.13 % before its cover). Water that drips off that cover now lands on the lower run of a plastic cable chain (0.2 %).
+
+![Slide pulled back for the scanner, before and after](../../docs/images/issues/slide_covers.png)
+
+A second bellows covers the lower ends of the X rails in every position (issue 140). A longer sheet instead would have met the column of the tailstock when the turret goes down. The bellows ends on a sheet 8.5 mm in front of the saddle and folds 5.8 : 1. Its cloth lies closer to the cut than the others and has to stand hot chips (not tried).
 
 What closed the leaks: a strip on the sliding cover beside the rear Z rail and a rim on its left end, slots in the foot of the fence, lips on the ramp, a rubber
 gutter at the right wall, a drip edge that reaches 27.5 mm into the drawer, a tub edge that slopes inwards, rubber stops at both ends of the drip edges, and caps on the
@@ -335,7 +339,29 @@ of the model, bend allowance after DIN 6935. **For quotes only:** inner radius =
 ![Covers, tub, motor box and trays](flat/covers.png)
 ![Coolant guides, covers of the drives, left cover](flat/guides.png)
 
-The left cover is a face with a rim rolled around it, both welded. How the covers are held, and their holes, are not in the files yet (issue 130).
+The left cover is a face with a rim rolled around it, both welded.
+
+### How the covers are held
+
+One list in [`fastening.py`](fastening.py) makes the holes in the model, the holes in the cutting files, the screw heads in the overlap check and the column `held` in `flat.json`. Heads, nuts and rivet nuts
+from makers' tables, unverified. A cover that comes off for service has screws; what stays is glued.
+
+| Sheet | Held by |
+|---|---|
+| Foot of the scanner | 4 M5 into the saddle |
+| Sliding cover (apron) | 5 M4 from the foot of the scanner and 2 from the sheet for its cables, rivet nuts in the apron |
+| Sheet for the cable chain, plate behind the X rails, frame of the lower X bellows | 2 M4 each into the saddle |
+| Shelf for the turret cables | 2 M4 into the plate behind the X rails |
+| Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
+| Cover of the X belt | 2 M5 into spacers of 30 mm that are the nuts of two motor screws |
+| Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
+| Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
+| Left cover, right plate | 6 M4 with spacers of 28 mm, 7 M4; closed rivet nuts in the side walls |
+| Fence, gutter, chute, drip edges | structural glue under foot or leg |
+| Ramp and its lips, motor chute, collar of the spindle, scanner pocket, lids of the headstock | bead of elastic sealant, can be cut open |
+
+Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner and the shelf for the turret cables had no cutting file.
+**Not designed yet** (#163): the hinge of the lid with its rail and the strip below it, and the trays and ends of the cable chains.
 
 ![Headstock with its flanges, turret foot with the X nut](screws.png)
 
