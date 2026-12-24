@@ -7,7 +7,7 @@
    "x_axis": 89.6,
    "x_tip_slide": -0.4,
    "z_plane": 109.5,
-   "gap_mm": 12.9,
+   "gap_mm": 8.0,
    "between": [
     "turret_disc",
     "work"
@@ -161,10 +161,10 @@
    "x_axis": 101.1,
    "x_tip_slide": 11.1,
    "z_plane": 219.5,
-   "gap_mm": 12.7,
+   "gap_mm": 10.0,
    "between": [
     "turret_disc",
-    "tailstock"
+    "work"
    ],
    "in_work_mm3": 0.0
   },
@@ -287,7 +287,7 @@
    "x_axis": 99.7,
    "x_tip_slide": 9.7,
    "z_plane": 98.3,
-   "gap_mm": 17.0,
+   "gap_mm": 10.0,
    "between": [
     "turret_disc",
     "work"
@@ -357,7 +357,7 @@
    "x_axis": 97.4,
    "x_tip_slide": 7.4,
    "z_plane": 115.3,
-   "gap_mm": 20.6,
+   "gap_mm": 15.1,
    "between": [
     "turret_disc",
     "work"
@@ -413,7 +413,7 @@
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
    "z_plane": 126.5,
-   "gap_mm": 21.4,
+   "gap_mm": 16.4,
    "between": [
     "turret_disc",
     "work"
@@ -427,7 +427,7 @@
    "x_axis": 101.0,
    "x_tip_slide": 11.0,
    "z_plane": 129.5,
-   "gap_mm": 21.9,
+   "gap_mm": 16.8,
    "between": [
     "turret_disc",
     "work"
@@ -469,10 +469,10 @@
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
    "z_plane": 126.5,
-   "gap_mm": 19.2,
+   "gap_mm": 16.4,
    "between": [
-    "tool_6_insert",
-    "chuck"
+    "turret_disc",
+    "work"
    ],
    "in_work_mm3": 0.0
   },

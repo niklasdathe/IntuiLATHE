@@ -13,6 +13,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
 
+from intuilathe.params import load
+
 ALU, STEEL = (70e3, 0.33), (206e3, 0.3)
 
 
@@ -159,10 +161,10 @@ def disc_flex(h):
     return F1, Q @ F2 @ Q.T
 
 
-RIM = 72.0                                                              # the slot floor backs the shank out to here
+RIM = load("turret")["slot"]["lug_r"]                                   # the slot floor backs the shank out to here
 
 
-def holder_flex(h, t=1, rim=RIM):
+def holder_flex(h, t=1, rim=RIM, wall=None):
     """An outside tool in its slot: wedge face held, shank against the wall and on the floor of the slot, load on the insert's end of the head.
     The insert itself, and the contact between shank and slot, are taken as stiff."""
     from intuilathe.scene import OUT
@@ -178,7 +180,7 @@ def holder_flex(h, t=1, rim=RIM):
     A = np.asarray(model.tool_place(t, 0))
     x = x @ A[:, :3].T + A[:, 3]
     r, fix = -x[:, 0], np.zeros((len(x), 3), bool)
-    fix[(r < D["flat_r"]) & (abs(x[:, 1] - S["h"]) < .02), 1] = True
+    fix[(r < (wall or S["wall_r"])) & (abs(x[:, 1] - S["h"]) < .02) & (x[:, 2] > D["z"][0] - .02), 1] = True
     fix[(r < rim) & (abs(x[:, 2] - S["floor_z"]) < .02), 2] = True
     fix[(r > S["wedge_r"][0]) & (r < S["wedge_r"][1]) & (abs(x[:, 1]) < .02)] = True
     tip = np.array([-P["tip_r"], 0, 0.0])

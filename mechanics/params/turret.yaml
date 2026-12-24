@@ -6,13 +6,14 @@ stations: 8                       # odd: outside tools (radial), even: bars and 
 tip_r: 90.0
 disc: {d: 146.0, z: [8.0, 38.0], flat_r: 60.0, neck_r: [44.2, 47.5], neck_z: 45.0, pocket_z: 24.0, bore_r: 58.0, bore_d: 20.0,
        material: "C45, nitrocarburised"}      # steel: aluminium was 3 times softer at the tool, and threads and slots wear
-slot: {floor_z: 16.0, h: 12.0, r_in: 26.0, wedge_w: 13.0, wedge_r: [33.0, 53.0], wedge_deg: 10.0, screw: M6, screw_r: 48.5, head_r: 53.0, head_v: [-16.6, 5.6]}   # head: room for deep blade heads
+# wall_r: the wall beside the shank reaches out to here, lug_r: so does the slot floor behind it; its back at lug_z passes the X bellows while the disc turns; not in the slots `deep` (0 = station 1, the blade)
+slot: {wall_r: 76.0, lug_r: 80.0, lug_v: -24.0, lug_z: 32.0, deep: [0], floor_z: 16.0, h: 12.0, r_in: 26.0, wedge_w: 13.0, wedge_r: [33.0, 53.0], wedge_deg: 10.0, screw: M6, screw_r: 48.5, head_r: 53.0, head_v: [-16.6, 5.6]}   # head: room for deep blade heads
 holder_max: {len: 64.0, head: 36.0, bar_out: 90.0}
 coupling:                         # three rollers in a ring of 24 V grooves: 24 is divisible by 3 rollers and by 8 stations
   rollers: 3
   grooves: 24
-  roller_d: 8.0                   # DIN 6325 pin 8 m6 x 10, 60 HRC
-  roller_r: [33.0, 43.0]          # the pin lies along the radius
+  roller_d: 8.0                   # DIN 6325 pin 8 m6 x 14, 60 HRC
+  roller_r: [29.0, 43.0]          # the pin lies along the radius
   groove_w: 8.0                   # width of the 90 deg V at the face
   flank_deg: 45.0
   face_z: 32.6                    # front face of the grooved ring

@@ -164,7 +164,9 @@ def test_holder_is_softer_than_a_plain_shank_of_its_free_length():
     free = T.P["tip_r"] - F.RIM
     z = json.loads((HERE / "stiffness.json").read_text())["outside tool"]["um_per_kN"]["holder"][2]
     assert z > 1e6 * free ** 3 / 3 / 206e3 / (12 ** 4 / 12)
-    assert F.RIM <= math.sqrt((T.P["disc"]["d"] / 2) ** 2 - T.P["slot"]["h"] ** 2)      # the round rim still backs the far edge of the shank
+    slot = T.P["slot"]
+    assert F.RIM == slot["lug_r"] > slot["wall_r"] and slot["lug_v"] < -slot["h"] - 5       # the lug backs the whole width of the shank and carries the wall beside it
+    assert all(M.toolset.tool(t).get("head_down", 0) == 0 for i, t in enumerate(M.STATIONS) if t in (1, 3, 4) and i not in slot["deep"])        # deeper heads would meet that wall
 
 
 def test_tightening_after_power_up():

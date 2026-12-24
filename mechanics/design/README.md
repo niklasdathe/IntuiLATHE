@@ -10,7 +10,7 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share. Today, with the finished turret and every opening in the model: **6.8 / 5.0 / 6.5 N/µm**, 1.3 mm chatter-free, structure 66 kg; see [below](#what-the-bed-is-made-of).
+end modules share. Today, with the finished turret and every opening in the model: **7.1 / 6.3 / 7.2 N/µm**, 1.3 mm chatter-free, structure 66 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
@@ -80,7 +80,7 @@ in two of them with the ring that disc and tools sweep in a full turn while lift
 
 With the calculated flex of seat, disc and housing and 30 mm of free 12 x 12 shank, stiffness along Z falls to 6.0 N/µm and **misses the target of 8**.
 Later the plain shank was replaced by the calculated flex of the real tool T1, which is 2.6 times softer along Z than assumed. The disc now keeps its rim behind the tools and holds the shank 12 mm further out, which makes up for it: 6.4 / 4.6 / 5.9 N/µm.
-Bed 31 %, tool shank 17 %, seat 13 %, housing 9 % and disc 5 % of the flex in Z. The nine beds in construction-methods.md keep the assumed turret, so their comparison stays valid.
+Since then the bed got stiffer ([below](#what-the-bed-is-made-of)) and the turret has [lugs behind the tools and longer rollers](../turret/README.md#what-makes-it-stiffer): **7.1 / 6.3 / 7.2 N/µm**. The nine beds in construction-methods.md keep the assumed turret, so their comparison stays valid.
 
 ## What the bed is made of
 
@@ -105,7 +105,8 @@ The headstock tilts on the 5 mm face: that alone was more than half of the bed's
 Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
 tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
 
-R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**.
+The table shows the bed with the turret of that time; with today's turret it is 7.1 / 6.3 / 7.2 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
+together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
 ## Shipping
 
@@ -277,7 +278,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3481 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3484 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

@@ -42,7 +42,7 @@ bought_eur:  # excl. VAT, common to all concepts
   rails_z_20_500_4blocks: {eur: 35, tag: "read, USD 34.78 to 37 for 2 HGR20 500 mm and 4 HGH20CA (ebay.com 402754263172 and 363232962247), but the pages show one price for all lengths; preload ZA read only on a German offer at the same price; was 75 assumed for 600 mm"}
   rails_x_15_300_4blocks: {eur: 35, tag: "read on the same pages for HGR15 300 mm; was 50 assumed"}
   screws_supports: {eur: 75, tag: assumed}
-  turret_8: {eur: 358, tag: "part by part in turret/cost.py (PR 87, seals and real bought parts added), cheaper build, with driver and 18 % overhead, without 45 min of assembly; a fifth read, the rest on assumed machining minutes, 313 to 432; was 420 as one guess"}
+  turret_8: {eur: 361, tag: "part by part in turret/cost.py (PR 87, seals, real bought parts and lugs of the disc added), cheaper build, with driver and 18 % overhead, without 45 min of assembly; a fifth read, the rest on assumed machining minutes, 313 to 432; was 420 as one guess"}
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 151, tag: "part by part in tailstock/cost.py: 181 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
   spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
