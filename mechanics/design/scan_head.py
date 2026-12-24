@@ -61,6 +61,6 @@ def parts(M, zb):
     P = add("scan_bridge", "#8a5fb0", "machined")
     P.box([p0, M.Y_SAD, z0 + zb], [p1, y1, z1 + zb]), P.box([x0, y0, z0 + zb], [x1, y1, z1 + zb])
     y, (xa, xb), (za, zc) = M.Y_SAD, ARM["x"], ARM["z"]
-    P = add("scan_cable_arm", "#8a5fb0", "machined")                       # one laser-cut sheet, screwed to the saddle under the foot's end
-    P.box([FOOT_X + 0.05, y, za + zb], [xb, y + ARM["t"], za + 40 + zb]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
+    P = add("scan_cable_arm", "#8a5fb0", "machined")                       # one laser-cut sheet, screwed to the saddle under the foot's end; its foot starts behind the rim of the apron
+    P.box([FOOT_X + 0.05, y, zb - 104.9], [xb, y + ARM["t"], zb - 75]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
     return out
