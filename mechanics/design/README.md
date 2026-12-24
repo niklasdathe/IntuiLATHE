@@ -36,14 +36,14 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
-| Two bays in the back wall | spindle drive; axis drives, controller, power supply, [signals and 5 V for the scanner](../docs/scanner-signals.md) | flat doors on rubber |
+| Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
 The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
 shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
 small guard, the apron steps up over all of it. Coolant from the back runs behind the motor and then forward between motor and headstock. The bays lie
-between the cross plates, so none of them is cut. Bars pass through the left cover and the spindle (bore 27). Cables run in a chain in the dry upper corner and
-through a conduit in the sand.
+between the cross plates, so none of them is cut. Bars pass through the left cover and the spindle (bore 27). Cables run in two chains in the dry upper corner and
+through two conduits in the sand.
 
 ## Size and working volume
 
@@ -181,6 +181,25 @@ The bearings carry at their pressure centres, 2 mm inside the back faces, 118 mm
 Assumed: rollers and cage of the bearings, pockets and key length of the motor, shape of the jaws, whether the encoder shaft of 15 mm counts from the face or from the boss (both fit).
 Still open: preload value and how to measure it, fits (chosen, tables unverified), run-out, thread depth in the chuck, and the points in the issues.
 
+## Heat of drives and spindle motor
+
+![Air through the bays](heat.png)
+
+`python3 -m design.heat`, sizes and sources in [`params/heat.yaml`](../params/heat.yaml). Calculated, nothing is measured.
+
+| | Heat at rated load | Air | Warmer than the room | Full power up to a room of |
+|---|---|---|---|---|
+| Spindle drive | 89 W | 28 m³/h | 10 K | 33 °C |
+| X and Z drive | 66 W | 25 m³/h | 8 K | 35 °C |
+| Spindle motor | 140 W | 29 m³/h | 15 K when it leaves, half of that around the motor | 32 °C |
+
+- **Before**, the bays were closed and the drives were drawn smaller than they are. Closed, the spindle drive would have heated its bay by more than 100 K; its maker allows 55 °C and takes 10 % off for every 5 K above 45 °C.
+- **Now** the drives stand upright with their real sizes, and a fan of 60 mm in each door draws the air out. Two bays take it in through a filter mat low in the door. The bay beside the headstock has the small
+  electronics; its fan draws air through the slots of the left cover, along the spindle motor and through a duct in the cross plate. All of it is room air, none comes from the wet side.
+- **Price:** three bays instead of two and the hole for the duct cost STIFF. A motor box and a deeper bay in the sand leave 52 kg of sand instead of 61.
+- **Open:** the maker asks for 50 mm of free air above and below each drive. The spindle drive has 46 below and 66 above, the axis drives only 21 below and a sloping ceiling above; the plugs in front of the drives have 21 to 27 mm. The first
+  machine needs a thermometer in each bay. The heat of the small electronics (35 W) is assumed, and the loss of the drives comes from another maker's table. The mats need changing; at twice their resistance the limits above still hold.
+
 ## Coolant and chips
 
 ![Where it drains](flow.png)
@@ -216,7 +235,7 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 - **Hose** Festo PUN-H 8 x 1.25, one piece from the bed to the turret. It rolls between the two turret cables, runs over the X motor, through a chain, and through a pipe in the sand to the front of the bed. Tightest bend 21 mm, as the maker allows.
 - **Coupling** at the front edge of the bed: it closes when the tub slides in. The line runs empty through the pump when that stops.
 - **Two chains** igus E2.15.20 with 38 mm bend instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
-  below straight into the bay with the controller. The trays under the chains come off to fill the sand.
+  below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
 - **Open:** the scanner's data cable (LAPP) needs 49.5 mm while it moves and gets 38 (#143). The cables of the X motor and the turret between their plugs and the chains are not drawn.
 
 ### Splash and thrown chips
@@ -230,8 +249,8 @@ Not in it: mist, drops that burst on a wall, long chips, and whether the window 
 
 ## Sand
 
-Six plugged openings of 24 mm sit in the dry strip under the cable chains. 42 l of cavity take about 61 kg dry sand; about 1.6 l stay empty between
-the cones (35° angle of repose). Its weight moves the Z rails 1.2 µm out of plane and
+Six plugged openings of 24 mm sit in the dry strip under the cable chains. 36 l of cavity take about 52 kg dry sand; about 1.5 l stay empty between
+the cones (35° angle of repose). Its weight, without the space of the bays, moves the Z rails 1.5 µm out of plane and
 0.1 µm out of parallel; the maker allows 23 and 20 µm (`python3 -m design.mounting`, sand without wall friction).
 
 ![Section](enclosure_section.png)
