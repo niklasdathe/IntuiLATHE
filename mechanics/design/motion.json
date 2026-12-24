@@ -1,0 +1,57 @@
+{
+ "travel_mm": {
+  "x_radius": [
+   -35.0,
+   65.0
+  ],
+  "z": [
+   -97.5,
+   160.5
+  ],
+  "jaw_face_z": -100,
+  "nose_z": -174.5
+ },
+ "chuck_mm": {
+  "d": 100,
+  "body": 55,
+  "jaws": 19.5
+ },
+ "drill_x": -32.0,
+ "rapid_mm_min": 10000,
+ "accel_mm_s2": 2000,
+ "spindle_ramp_rpm_s": 2000,
+ "axes": {
+  "x": {
+   "rpm": 2000.0,
+   "moving_kg": 11.0,
+   "torque_nm": 0.44,
+   "rated_nm": 1.27,
+   "limits_rpm": {
+    "motor, rated": 3000,
+    "nut": 3125,
+    "whirling screw": 19685
+   },
+   "reaction_n": 22,
+   "ramp_mm": 6.9
+  },
+  "z": {
+   "rpm": 2000.0,
+   "moving_kg": 29.2,
+   "torque_nm": 0.51,
+   "rated_nm": 1.27,
+   "limits_rpm": {
+    "motor, rated": 3000,
+    "nut": 2500,
+    "whirling screw": 7584
+   },
+   "reaction_n": 58,
+   "ramp_mm": 6.9
+  }
+ },
+ "spindle_ramp_possible_rpm_s": {
+  "0 rpm": 3548,
+  "2000 rpm": 3548,
+  "3500 rpm": 2027
+ },
+ "spindle_to_top_s": 1.75
+}
