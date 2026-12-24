@@ -32,10 +32,12 @@ SILL = 118.0                                  # lower edge of the lid, upper edg
 CAP_L, CAP_R, GAP_R = 24.5, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
 PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
 GAP, HEM = 4.0, 12.0                          # one shadow gap between all outer panels; edges folded back, so the sheet looks solid
+SILL_IN, SILL_FALL = 22.5, 3.0                # upper edge of the tub front: width inwards and its fall, so that drops run into the drawer with the lid open too
 TOE = 18.0                                    # the plinth stands back, the body seems to float
 R, BOT = 30.0, -4.7                          # outer corner radius and lower edge of the profile
 TUB = {"h": (HF + 21.0, 38.0), "u": (3.0, 62.0), "z": (Z[0] + 4, Z[1] - 4)}      # settling tank
-DRAWER_U, BACK = (66.0, 114.0), 98.0          # chip drawer on the tank, low rear wall under the chute
+DRAWER_U, BACK = (66.0, 106.0), 98.0          # chip drawer on the tank, low rear wall under the chute
+DRAWER_H = (HF + 15.0, 38.0)                  # it stands 6 mm over the front of the tank, so the edge of the tub front drips into it
 LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank; the weir keeps settled fines out of the clean end
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (SP.PM["dp"], SP.PS["dp"])          # 32 and 48 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
@@ -132,10 +134,10 @@ def round_hole(P, ends, z, r):
     P.prism([*(a - 15 * n)], [*e], [0, 0, 1], rounded([(0, z[0]), (L, z[0]), (L, z[1]), (0, z[1])], [r] * 4), 30.0, op="cut")
 
 
-LIP, BULB = 25.5, 7.0                         # drip lip of the lid behind the front; rubber bulb, pressed from 9 to 7 mm
+LIP, BULB = 27.5, 7.0                         # drip lip of the lid behind the front; rubber bulb, pressed from 9 to 7 mm
 
 
-def seals():
+def seals(deg=0.0):
     """EPDM profiles pushed on or glued: around the opening of the lid on both walls, on the tub, under the hinge joint, between tub and walls."""
     out = []
     keep = Polygon([(HF - 1, SILL + T), (HB - R - 26, SILL + T), (HB - R - 26, TOP + 1), (HF - 1, TOP + 1)])
@@ -143,10 +145,10 @@ def seals():
     strip = max(getattr(strip, "geoms", [strip]), key=lambda g: g.area)
     for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] + 3), (Z[1] - 3, Z[1] + TW - 0.1))):
         out.append(body(f"seal_wall{i}", BLACK, [(list(strip.exterior.coords)[:-1], z)]))
-    out.append(body("seal_tub", BLACK, [(quad((HF + 2, HF + HEM - 0.5), (SILL - GAP + 0.02, SILL - 0.02)), (Z[0] - TW, Z[1] + TW))]))
+    out.append(body("seal_tub", BLACK, [(turned(quad((HF + 2, HF + HEM - 0.5), (SILL - GAP + 0.02, SILL - 0.02)), deg), (Z[0] - TW, Z[1] + TW))]))      # sits on the lid, so nothing stands on the tub when it is open
     out.append(body("seal_hinge", BLACK, [(quad((HB - R - 25, HB - R - 13.1), (TOP - T - 4, TOP - T - 0.03)), (Z[0] + 3.1, Z[1] - 3.1))]))
     for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] - 0.1), (Z[1] + 0.1, Z[1] + TW - 0.1))):
-        out.append(body(f"seal_front{i}", BLACK, [(quad((HF + 0.03, HF + 8.9), (32.0, SILL - GAP - T - 0.1)), z)]))
+        out.append(body(f"seal_front{i}", BLACK, [(quad((HF + 0.03, HF + 8.9), (32.0, SILL - GAP - T - 1.5)), z)]))
     return out
 
 
@@ -178,11 +180,13 @@ def tub():
     wide = (Z[0] - TW, Z[1] + TW)
     tank = body("tank", METAL, [(quad(h, u), z)], [(quad((h[0] + T, h[1] - T), (u[0] + T, u[1] + 1)), (z[0] + T, z[1] - T))])
     poly(tank[1], quad((h[0] + T / 2, h[1] - T / 2), (u[0] + T / 2, u[0] + WEIR)), (WEIR_Z, WEIR_Z + T))
-    a, b = DRAWER_U
+    (a, b), d = DRAWER_U, DRAWER_H
     slots = [(quad((x, x + 56), (a - 1, a + T + 1)), (q, q + 3)) for q in np.arange(z[0] + 20, WEIR_Z - 20, 24.0) for x in (-152.0, -89.0, -26.0)]      # clear of both folds
-    dr = body("chip_drawer", METAL, [(quad(h, (a, a + T)), z), (quad((h[1] - T, h[1]), (a, BACK)), z), (quad((h[0], h[0] + T), (a, b)), z),
-                                     *[(quad(h, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
-    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), (quad((HF - T / 2, HF + HEM), (SILL - GAP - T, SILL - GAP)), wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), (Z[0] + 0.5, Z[1] - 0.5))])
+    dr = body("chip_drawer", METAL, [(quad(d, (a, a + T)), z), (quad((d[1] - T, d[1]), (a, BACK)), z), (quad((d[0], d[0] + T), (a, b)), z),
+                                     *[(quad(d, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
+    front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), ([(HF - T / 2, SILL - GAP - T), (HF + SILL_IN, SILL - GAP - SILL_FALL - T), (HF + SILL_IN, SILL - GAP - SILL_FALL), (HF - T / 2, SILL - GAP)], wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), (Z[0] + 0.5, Z[1] - 0.5))])
+    for q in ((wide[0], Z[0] + 8), (Z[1] - 8, wide[1])):      # small tabs turned up at both ends, or the water there falls between wall and drawer
+        poly(front[1], quad((HF + SILL_IN - T, HF + SILL_IN), (SILL - GAP - SILL_FALL - T, SILL - GAP - SILL_FALL + 3.5)), q)
     plinth = body("tub_plinth", BLACK, [(quad((HF + TOE, HF + TOE + T), (u[0] - 4, 29.99)), wide)])
     pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (Z[1] - 95, Z[1] - 45))])
     filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 100, Z[1] - 25))])
@@ -272,7 +276,7 @@ def _edge():
     """What the lid, its rubber and the front of the tub take away from the side walls."""
     lid_side = Polygon(quad((HF - 5, HB - R - 25.5), (SILL - 1, TOP + 5))).difference(Polygon(profile(T + BULB + 0.03)))
     g = max(getattr(lid_side, "geoms", [lid_side]), key=lambda q: q.area)
-    return [list(g.exterior.coords)[:-1], quad((HF - 1, HF + 9), (-1, SILL)), quad((HF - 1, HF + HEM + 1), (108, SILL)), quad((HF - 1, HF + TOE + T + 1), (-1, 31.9))]
+    return [list(g.exterior.coords)[:-1], quad((HF - 1, HF + 9), (-1, SILL)), quad((HF - 1, HF + SILL_IN + 1), (108, SILL)), quad((HF - 1, HF + TOE + T + 1), (-1, 31.9))]
 
 
 EDGE = _edge()
@@ -330,6 +334,8 @@ def _end_plate(z):
 
 
 GUTTER = {"z": (-158.0, Z[1]), "x": (251.0, 260.0), "up": 22.0, "foot": 10.0, "plug_d": 30.0}      # upstand that leans downhill to the left, foot uphill, cut out around the sand plugs
+RAIL_GUTTER = {"z": (19.5, 557.0), "x": (240.0, 236.4), "up": 3.5}      # beside the uphill rail, falls 3.6 mm to the right end; passes below the carriages, which stand 4.6 mm over the bed (HIWIN H1)
+RAMP_LIP = 8.0
 RAMP_UP = (0.5, 27.0)                         # height of the ramp over the bed at its two ends
 DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reach and drop of the lip
 
@@ -372,6 +378,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     for z in SAND_Z:
         P.cyl([SAND_X, M.Y_FACE - 1, z], [0, 1, 0], GUTTER["plug_d"], T + 1.5, op="cut")
     strip.append(("gutter", P, None, "cover"))
+    P = M.Part("rail_gutter", kind="bought", color=BLACK)         # rubber strip: what runs down the side of the bellows creeps below it and would reach the uphill rail
+    P.prism([0, M.Y_FACE + 0.02, 0], [0, 0, 1], [1, 0, 0], [(RAIL_GUTTER["z"][0], RAIL_GUTTER["x"][0]), (RAIL_GUTTER["z"][1], RAIL_GUTTER["x"][1]), (RAIL_GUTTER["z"][1], RAIL_GUTTER["x"][1] + 3.0), (RAIL_GUTTER["z"][0], RAIL_GUTTER["x"][0] + 3.0)], RAIL_GUTTER["up"])
+    strip.append(("rail_gutter", P, None, "cover"))
     # Water uphill of the Z motor runs left on the ramp, down behind the motor, and forward between motor and headstock on the chute
     P, out = M.Part("ramp", kind="machined", color=METAL), concept.Z_FLANGE - 92.0          # just behind the motor
     x0, front = concept.Z_GUARD["x"][1] + 2.5, concept.Z_NEAR + 1.0
@@ -380,6 +389,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (front, M.Y_FACE), (front, y1), (out, y0)], 250 - x0)
     P.prism([251, 0, 0], [0, 0, 1], [0, 1, 0], [(out - 1, M.Y_FACE - 5), (front - T, M.Y_FACE - 5), (front - T, y1 - T * rise - drop), (out - 1, y0 - rise - drop)], 251 - x0 - T, op="cut")
     P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
+    f = lambda z: y0 + rise * (z - out)                          # lip along its lower side, or the water runs over it to the bearing of the Z screw
+    for x, (za, zb) in ((x0, (concept.Z_FLANGE - 10, front)), (x0 + 11, (out, concept.Z_FLANGE - 10 + T))):
+        P.prism([x + T, 0, 0], [0, 0, 1], [0, 1, 0], [(za, f(za) - T), (zb, f(zb) - T), (zb, f(zb) + RAMP_LIP), (za, f(za) + RAMP_LIP)], T)
     strip.append(("ramp", P, None, "cover"))
     P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
     (xa, xb), (za, zb), up = (HS, concept.Z_GUARD["x"][0] - 1), (Z[0], M.HS_Z[1]), 20.0
@@ -405,10 +417,11 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     # Drip edges along both walls: what runs down a wall ends in the drawer, not in the 4 mm between drawer and wall
     for i, (zw, s) in enumerate(((Z[0], 1), (Z[1], -1))):
         P = M.Part(f"drip{i}", kind="machined", color=METAL)
-        top, h0, h1 = DRAWER_U[1] + 2, TUB["h"][0] + T + 1.0, hb - 0.2          # the tip clears the end walls of the drawer (u 98)
+        top, h0, h1 = 116.0, TUB["h"][0] + T + 1.0, hb - 0.2          # the tip clears the end walls of the drawer (u 98)
         q, c = T / math.sqrt(2), T * math.tan(math.radians(22.5))                  # leg on the wall, then a bend of 45 degrees
         pts = [(zw, top), (zw + s * DRIP[1], top - DRIP[1]), (zw + s * (DRIP[1] + q), top - DRIP[1] + q), (zw + s * T, top + c), (zw + s * T, top + DRIP[0]), (zw, top + DRIP[0])]
         P.prism([*xy(h1, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], pts, h1 - h0)      # extruded towards the front
+        P.prism([*xy(h0 + T, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], [pts[0], pts[1], (zw + s * (DRIP[1] + q), top + 1.0), (zw, top + 1.0)], T)      # front end closed
         strip.append((P.name, P, None, "cover"))
     feet = []
     for i, (h, z) in enumerate((h, z) for h in (-150.0, 70.0, 305.0) for z in (Z[0] + 25, Z[1] - 25)):
@@ -418,14 +431,14 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         feet.append((P.name, P, None, "enclosure"))
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *seals(), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *seals(open_deg), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     return [p for p in parts if p[0] not in hide]
 
 
 def volumes():
     h, z = TUB["h"], TUB["z"]
     w = (h[1] - h[0] - 2 * T) * 1e-6
-    return {"settling tank": w * (WEIR_Z - z[0]) * LEVEL, "clean tank": w * (z[1] - WEIR_Z) * LEVEL, "chip drawer": w * (z[1] - z[0]) * (BACK - DRAWER_U[0])}
+    return {"settling tank": w * (WEIR_Z - z[0]) * LEVEL, "clean tank": w * (z[1] - WEIR_Z) * LEVEL, "chip drawer": (DRAWER_H[1] - DRAWER_H[0] - 2 * T) * (z[1] - z[0]) * (BACK - DRAWER_U[0]) * 1e-6}
 
 
 def settles_from(flow_l_min, rho=2700.0, rho_f=1000.0, mu=1.0e-3):

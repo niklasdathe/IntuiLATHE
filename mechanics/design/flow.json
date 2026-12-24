@@ -1,0 +1,161 @@
+{
+ "cut": {
+  "to_drawer_or_tank": 0.9954,
+  "out_of_machine": 0.0046,
+  "stays_ml": 16.6,
+  "pools": [
+   {
+    "ml": 9.2,
+    "z": 177,
+    "h": 68,
+    "u": 331,
+    "beside": [
+     "turret_body",
+     "turret_disc_spring"
+    ]
+   },
+   {
+    "ml": 4.3,
+    "z": -63,
+    "h": 184,
+    "u": 259,
+    "beside": [
+     "z_motor_plate"
+    ]
+   },
+   {
+    "ml": 1.6,
+    "z": 155,
+    "h": 122,
+    "u": 341,
+    "beside": [
+     "turret_disc",
+     "turret_foot"
+    ]
+   }
+  ],
+  "touches": {
+   "Z rails": 0.01349,
+   "Z screw": 0.01349,
+   "X screw": 0.00284,
+   "belt of the X motor": 0.00118
+  }
+ },
+ "scan": {
+  "to_drawer_or_tank": 0.9954,
+  "out_of_machine": 0.0046,
+  "stays_ml": 22.3,
+  "pools": [
+   {
+    "ml": 16.2,
+    "z": 293,
+    "h": 100,
+    "u": 363,
+    "beside": [
+     "turret_body",
+     "turret_disc_spring"
+    ]
+   },
+   {
+    "ml": 4.3,
+    "z": -63,
+    "h": 184,
+    "u": 259,
+    "beside": [
+     "z_motor_plate"
+    ]
+   }
+  ],
+  "touches": {
+   "Z rails": 0.0098,
+   "Z screw": 0.0094,
+   "X rails": 0.01321,
+   "X screw": 0.0026,
+   "belt of the X motor": 0.00118
+  }
+ },
+ "bore": {
+  "to_drawer_or_tank": 0.9954,
+  "out_of_machine": 0.0046,
+  "stays_ml": 17.2,
+  "pools": [
+   {
+    "ml": 9.5,
+    "z": 177,
+    "h": 34,
+    "u": 291,
+    "beside": [
+     "turret_body",
+     "turret_disc_spring"
+    ]
+   },
+   {
+    "ml": 4.3,
+    "z": -63,
+    "h": 184,
+    "u": 259,
+    "beside": [
+     "z_motor_plate"
+    ]
+   },
+   {
+    "ml": 1.6,
+    "z": 155,
+    "h": 84,
+    "u": 303,
+    "beside": [
+     "turret_disc",
+     "turret_foot"
+    ]
+   }
+  ],
+  "touches": {
+   "Z rails": 0.01349,
+   "Z screw": 0.01349,
+   "X screw": 0.00284,
+   "belt of the X motor": 0.00118
+  }
+ },
+ "tailstock": {
+  "to_drawer_or_tank": 0.9954,
+  "out_of_machine": 0.0046,
+  "stays_ml": 17.1,
+  "pools": [
+   {
+    "ml": 9.2,
+    "z": 337,
+    "h": 68,
+    "u": 331,
+    "beside": [
+     "turret_body",
+     "turret_disc_spring"
+    ]
+   },
+   {
+    "ml": 4.3,
+    "z": -63,
+    "h": 184,
+    "u": 259,
+    "beside": [
+     "z_motor_plate"
+    ]
+   },
+   {
+    "ml": 1.6,
+    "z": 315,
+    "h": 122,
+    "u": 341,
+    "beside": [
+     "turret_disc",
+     "turret_foot"
+    ]
+   }
+  ],
+  "touches": {
+   "Z rails": 0.00846,
+   "Z screw": 0.00814,
+   "X screw": 0.00284,
+   "belt of the X motor": 0.00118
+  }
+ }
+}

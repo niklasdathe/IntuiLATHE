@@ -195,7 +195,7 @@ _MC = Glued()
 build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _MC.cost
 
 Z_RANGE = (M.Z_MIN, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
-APRON = {"x": (78.0, 250.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
+APRON = {"x": (78.0, 284.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 HOOD = {"x": (110.0, 182.0), "y": M.Y_SAD + 11.0, "z": M.SAD_DZ[0]}             # the apron steps up over Z motor, coupling and bearing, all the way to the saddle
 Z_SHIM = 3.0                                  # under BK15 and BF15 (centre height 28), so the axis clears the frame of the motor
 Z_FLANGE = -80.0                              # front face of the Z motor
@@ -203,7 +203,9 @@ Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider 
 Z_BRACKET = (-86.0, -58.0)                    # thread bar below it
 Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 18.5)}
 FENCE_X, FENCE_H, FENCE_FOOT = 66.0, 27.0, 10.0                 # upstand on the bed, passes 3 mm under the saddle
-BELLOWS_X, BELLOWS_Y = (72.0, 250.0), (-143.0, -87.0)
+WEEP = (20.0, 90.0, 5.0)                      # slots at the foot of the fence, length, pitch and height: what drips from the apron lands behind it
+RIM = 8.0                                     # edge turned up at the left end of the apron, or it drips on the rails that lie open there
+BELLOWS_X, BELLOWS_Y = (72.0, 251.8), (-145.0, -87.0)     # its uphill side drips behind the strip beside the uphill rail (enclosure.RAIL_GUTTER)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
 ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
 
@@ -439,6 +441,11 @@ def scene(pose):
           B("apron_lip", (x0, top - APRON["lip"], z0 + a), (x0 + t, top - t, z0 + b), C, 1, "cover")]
     (h0, h1), hy, he = HOOD["x"], HOOD["y"], z0 + HOOD["z"]
     ap[0][1].box([h0, top - t, z0 + a], [h1, hy, he]), ap[0][1].box([h0 + t, top - t - 1, z0 + a - 1], [h1 - t, hy - t, he - t], op="cut")
+    for (xa_, xb_), y in (((x0, h0 + t), top), ((h0, h1), hy), ((h1 - t, x1), top)):                       # rim along its left end, over the hood too
+        ap[0][1].box([xa_, y - t, z0 + a - t], [xb_, y + RIM, z0 + a + 0.01])
+    for q in (h0, h1 - t):
+        ap[0][1].box([q, top - t, z0 + a - t], [q + t, hy, z0 + a + 0.01])
+    ap[0][1].box([M.SAD_X[1] + 0.1, top - t, z0 + b - 0.01], [x1, top, z0 + 61.9]), ap[0][1].box([270.1, top - t, z0 + 61.8], [x1, top, z0 + X_MOTOR_DZ + 31])      # strip along the saddle: closes the way to the gutter
     parts = [p for p in parts if p[0] not in REPLACED + scan_head.REPLACED and not p[0].startswith(BOXED)] + scan_head.parts(M, z0 - M.BEAM_D)
     sd = M.Part("saddle", kind="machined", color=M.BLUE)
     sd.box([M.SAD_X[0], M.Y_ZB, z0 + M.SAD_DZ[0]], [M.SAD_X[1], M.Y_SAD, z0 + M.SAD_DZ[1]])
@@ -467,6 +474,8 @@ def scene(pose):
                 q[1].box([x - RAIL_BAR[0] / 2 - 1, M.Y_FACE - S.t - RAIL_BAR[1] - 1, M.ZR_Z[0]], [x + RAIL_BAR[0] / 2 + 1, M.Y_FACE, M.ZR_Z[1]], op="cut")
     foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
+    for z in np.arange(M.BED_Z[1] - WEEP[0], M.HS_Z[1] + 45, -WEEP[1]):
+        fence[1].box([FENCE_X - 1, M.Y_FACE - 1, z], [FENCE_X + 3, M.Y_FACE + WEEP[2], z + WEEP[0] + 1], op="cut")
     fence[1].box([FENCE_X - FENCE_FOOT, M.Y_FACE, M.HS_Z[1] + 25], [FENCE_X + 1, M.Y_FACE + 1.5, M.BED_Z[1]])          # glued to the bed
     be = folds("bellows", (BELLOWS_X[0], BELLOWS_Y[0], z0 + M.SAD_DZ[1]), (BELLOWS_X[1], BELLOWS_Y[1], M.BED_Z[1] - 0.3), 2, 8)
     xb = folds("x_bellows", (xa + X_BELLOWS, M.Y_SAD + SHOULDER["x"] + 0.5, z0 + 35), (MOTOR_X, ROOF_Y + ROOF_T, z0 + 163), 0, 8, 2.5)
@@ -482,11 +491,15 @@ def scene(pose):
     clamp = B("cable_clamp", (CB["end"][0][0] - 12, SHELF_Y + 1.5, z0 + 132), (CB["end"][0][0], SHELF_Y + 13, z0 + 155), "#23272a", 1, "saddle")
     for _, y, z in CB["end"]:
         clamp[1].cyl([CB["end"][0][0] - 13, y, z0 + z], [1, 0, 0], TP["cables"]["od"] + 0.1, 14, op="cut")
+    caps = M.Part("saddle_caps", kind="bought", color="#23272a")       # plastic caps on the sunk screws of the Z carriages, or each head holds 1 ml
+    for h in holes.saddle(sys.modules[__name__]):
+        if h.sink == "top":
+            caps.cyl([h.x, M.Y_SAD - 2.5, z0 + h.z], [0, 1, 0], holes.SINK[h.thread] - 0.1, 2.4)
     screws = M.Part("x_block_screws", kind="bought", color="#23272a")
     for x, z in block_screws(xa, z0):
         screws.cyl([x, M.Y_XB, z], [0, 1, 0], 4, 13), screws.cyl([x, M.Y_XB + 12.05, z], [0, 1, 0], 7, 4)
     foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1], [194.1, top + 6, z0 - M.BEAM_D - 69.9], op="cut")  # slot for the post
-    return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
+    return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (caps.name, caps, None, "saddle"), (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
 FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{q}", "scan_beam") for q in ("", "_cup", "_rollers", "_cage")], ("chuck_studs", "scan_beam"), ("chuck_nuts", "scan_beam"), ("chuck_jaws", "work"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw"), ("ts_centre", "work")]
