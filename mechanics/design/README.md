@@ -143,7 +143,7 @@ taken for its nut. The motor keeps the spindle ramp at every speed with a steel 
 How it goes together:
 
 - **Shaft.** One piece with the flange for the chuck. The outside of the flange is the reference ring of the scanner. Bearings sit against a shoulder of 68 mm and are set by the nut at the rear.
-- **Chuck.** Three studs in the chuck, three nuts behind the flange. There are 10 mm behind it, so a flat 13 mm spanner fits; pull the chuck forward by 4.5 mm and the nuts go on from the side.
+- **Chuck.** Three studs in the chuck, three nuts behind the flange, tightened to 15 Nm. That bulges the reference ring by 2.4 µm beside each stud (calculated, `python3 -m design.flange`), so the ring is measured in with the chuck mounted and its nuts tight. Taking the chuck off and on again may change it by 0.7 µm if the nuts end 30 % tighter or looser; the scanner rejects a ring from 2 µm on (issue 114). There are 10 mm behind it, so a flat 13 mm spanner fits; pull the chuck forward by 4.5 mm and the nuts go on from the side.
 - **Seals.** Front: a cover with a 0.25 mm gap to the shaft, two grooves and a drain at the lowest point, held by a snap ring. Rear: a pot over the nut. No rubbing seal: the shaft runs at 12.5 m/s there.
 - **Pulley.** Spacer, encoder ring and pulley are pressed against a step of the shaft by a ring with six M4 screws. Friction holds 66 Nm, the peak of the motor is 21.5 Nm at the spindle. No key.
 - **Belt tension.** The motor slides in slots of its plate, 4 mm towards the spindle to put the belt on. No idler.
@@ -297,12 +297,12 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m design.fit`: no overlaps in nine positions (turning, chucking, boring, scanning, master ring, [tailstock](../tailstock/README.md) at a long and at a short shaft, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
+`python3 -m design.fit`: no overlaps in ten positions (turning, chucking, boring, scanning near the chuck and at the far end, reference ring, [tailstock](../tailstock/README.md) at a long and at a short shaft, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
 
 ## Open
 
 - The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is held at the scanner foot only, so its free end needs a second screw point.
-- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 125 mm ahead of it, so the last 74 mm of a 200 mm shaft cannot be scanned (R12).
+- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws; R12 asks for the whole part, so it still fails. Turning the shaft around for a second scan shows all of it if it is at most 171 mm long (20 mm in the jaws), or if it is thin enough (22 mm) to slide back through the chuck. A longer, thicker shaft hides the 20 mm at each end that the jaws hold, because the scanner never reaches its free end (issue 91). Joining two scans in IntuiSCAN is open.
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.

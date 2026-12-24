@@ -15,7 +15,7 @@ Not tried on metal. Prices were read on 2026-12-22, for one piece.
 | Sealed tool setter, IP54 | [EUR 105](https://www.damencnc.com/en/dcnc-toolsetter/a492) without VAT | 0.01 mm (maker) | made for coolant | one direction; holder |
 | Swing arm of an industrial lathe | [USD 3500](https://industrynestparts.com) without stylus and base (Renishaw HPRA kit) | 0.005 mm, 2 sigma (data sheet) | fast, proven | costs more than the whole machine should |
 | Electric contact between tip and bar | wires only | not found | nearly free | coated inserts may not conduct, coolant may; not checked |
-| Scanner looks at the tool (more below) | none | - | no cut needed | not possible: the beam stands 125 mm in front of the tools on the same saddle |
+| Scanner looks at the tool (more below) | none | - | no cut needed | not possible: the beam stands 109 mm in front of the tools on the same saddle |
 
 A probe saves time, but does not make the machine more accurate, because it does not see what bends in the cut.
 
@@ -82,7 +82,7 @@ comes back to within 0.01 mm, a cover against chips, and a place between chuck a
 
 ## Can the scanner set drills?
 
-- **By looking at them: no.** The beam is 125 mm in front of the tool plane on the same saddle, and the longest tool stands 83 mm in front of the
+- **By looking at them: no.** The beam is 109 mm in front of the tool plane on the same saddle, and the longest tool stands 83 mm in front of the
   disc. The scanner also looks up and down (Y), but the slide has to be corrected in X.
 - **By scanning what they cut: Z yes, X perhaps.** Z works already: a drill cuts a rim on the scrap bar and the scan shows where. For X, the drill
   could shave the *outside* of the bar with one corner, about 0.3 mm deep, and the scan reads the diameter. The lips have to lie flat, small drills bend, and it
