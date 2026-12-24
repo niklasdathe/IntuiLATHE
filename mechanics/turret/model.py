@@ -577,6 +577,12 @@ OUTSIDE = ("turning", "parting", "threading")
 STATIONS = toolset.spec()["stations"]
 
 
+def station(t):
+    """Index of the station of a tool or swap part; one that replaces none stands in the free place."""
+    n = toolset.tool(t)["t"]
+    return STATIONS.index(n if n in STATIONS else None)
+
+
 def tool_place(t, station):
     """Matrix from the tool frame of params/tools.yaml to the turret. station 0 is at the work."""
     u, v = station_axes(station)
@@ -592,10 +598,10 @@ def standard_tools(swap=None):
     """[(name, part, matrix)] of the whole set; tool_1 .. tool_8 are the holders by station, free stations left out. swap: id of a swap part, in the place of its tool."""
     out = []
     for k, t in enumerate(STATIONS):
+        if swap and k == station(swap):
+            t = swap
         if t is None:
             continue
-        if swap and toolset.tool(swap)["t"] == t:
-            t = swap
         for n, p in toolset.tool_parts(t):
             out.append((f"tool_{k + 1}" if n in ("Holder", "Drill") else f"tool_{k + 1}_{n.lower()}", p, tool_place(t, k)))
     return out

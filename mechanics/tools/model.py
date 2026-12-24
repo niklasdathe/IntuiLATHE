@@ -95,6 +95,10 @@ def turning_head(q):
     pts = rhombic(q["insert"], q["kapr"])[0]
     b, f, l2 = q["b"], q["f"], q["head_l"]
     g = 0.35                                            # the insert stands this far proud of the seat (assumed)
+    if q["kapr"] < 90:                                  # neutral: the head is a wedge that follows both edges out to the sides of the shank
+        c = np.array(pts[0]) - [0, g / math.sin(math.radians(INSERTS[q["insert"]][0] / 2))]
+        k = math.tan(math.radians(q["kapr"]))
+        return [tuple(c), (f, c[1] - k * (f - c[0])), (f, -l2 - 3), (f - b, -l2 - 3), (f - b, c[1] - k * (c[0] - f + b))], None
     a0 = math.radians(180 - q["kapr"] - INSERTS[q["insert"]][0])
     p0, major = np.array(pts[0]), math.radians(q["kapr"] - 90)
     front = lambda x: p0[1] - g / math.cos(a0) - math.tan(a0) * (x - p0[0])
@@ -110,10 +114,10 @@ def turning(q):
     a0 = math.radians(180 - q["kapr"] - INSERTS[q["insert"]][0])
     head, front = turning_head(q)
     _ext(p, head, -0.0, h, taper=0)
-    p.box([f - b, -l1, -h], [f, -l2 + 1, 0])
+    p.box([f - b, -l1, -h], [f, -l2 + (1 if front else -2), 0])
     # clearance under the cutting edges: 7 deg, below the insert seat
     t7 = math.tan(math.radians(7))
-    p.prism([-30, 0, 0], Y, Z, [(front(0) + 3, 0.5), (front(0) + 3, -h - 1), (front(0) - (h + 1) * t7, -h - 1), (front(0) + 0.5 * t7, 0.5)], 30 + f + 1, op="cut") if a0 < 0.3 else None
+    p.prism([-30, 0, 0], Y, Z, [(front(0) + 3, 0.5), (front(0) + 3, -h - 1), (front(0) - (h + 1) * t7, -h - 1), (front(0) + 0.5 * t7, 0.5)], 30 + f + 1, op="cut") if front and a0 < 0.3 else None
     _ext(p, pts, 0.5, s + 0.5, "cut")                  # insert pocket
     p.cyl([c[0], c[1], 0], [0, 0, -1], hole * 0.8, h - 1, "cut")
     return [("Holder", p), ("Insert", ins), ("Screw", _screw(c, hole, s, hole * 1.3))]
@@ -221,7 +225,7 @@ def boring(q):
 
 
 def threading_in(q):
-    """Solid carbide thread bar: blank, neck, half cut away in front, one 60 deg tooth."""
+    """Solid carbide bar: blank, neck, half cut away in front, one tooth: a 60 deg one for threads, a square one for grooves."""
     d, f, l1, (n0, n1), gl = q["d"], q["f"], q["total_l"], q["neck"], q["gullet"]
     p = Part("Holder", kind="bought", color=CARBIDE)
     p.cyl([f, -q["reach"] - d / 4, 0], [0, -1, 0], d, l1 - q["reach"] - d / 4)
@@ -232,7 +236,11 @@ def threading_in(q):
     i = Part("Insert", kind="bought", color=GOLD)
     w, z, y0 = q["tooth"] + 0.075 * d, q["edge_z"], -q["edge_y"]
     back = w + 0.15 * d
-    _ext(i, [(0, y0), (w, y0 + w * k), (back, y0 + w * k), (back, y0 - w * k), (w, y0 - w * k)], 0, z, round_=[(0, min(0.08, 0.1 * q["pitch"][0]))])
+    if q["kind"] == "grooving_in":
+        a, c = q["width"], q["corner_r"]
+        _ext(i, [(0, y0), (back, y0), (back, y0 - a), (0, y0 - a)], 0, z, round_=[(0, c), (3, c)])
+    else:
+        _ext(i, [(0, y0), (w, y0 + w * k), (back, y0 + w * k), (back, y0 - w * k), (w, y0 - w * k)], 0, z, round_=[(0, min(0.08, 0.1 * q["pitch"][0]))])
     # the flank under the edge must clear the wall of the smallest bore
     rl = math.tan(math.radians(q["relief"]))
     i.prism([-2, 1, 0], X, Z, [(2, 0), (2 + 2 * z * rl, -2 * z), (0, -2 * z), (0, 0)], 8, op="cut")
@@ -321,7 +329,7 @@ def drill(q):
 
 
 KINDS = {"turning": turning, "parting": parting, "threading": threading, "boring": boring,
-         "threading_in": threading_in, "threading_bar": threading_bar, "centre": centre, "drill": drill}
+         "threading_in": threading_in, "grooving_in": threading_in, "threading_bar": threading_bar, "centre": centre, "drill": drill}
 
 
 def tool_parts(t):

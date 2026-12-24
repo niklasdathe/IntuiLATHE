@@ -1,4 +1,6 @@
-"""Do the standard tools reach every cut of params/jobs.yaml without anything else touching? python3 -m turret.reach [render]
+"""Do the standard tools reach every cut of params/jobs.yaml without anything else touching? python3 -m turret.reach [render | swaps ID ...]
+
+`swaps` checks only the named swap parts and puts them into reach.json, for a change that leaves the turret and the other tools alone.
 
 The test cuts that set the tools are checked too. For each cut the active tool stands at its deepest point. Reported: smallest gap between everything on the turret and the
 chuck, the work and the tailstock, and how far the X slide travels. The chuck jaws are taken as the ring they sweep.
@@ -129,7 +131,7 @@ def surroundings(m3, work, extra):
 
 
 # swap part: (thread, outer d of the finished thread, core hole of an inside thread); drills are not listed. ISO 261 sizes; core holes per ISO 2306
-THREADS = {"is-thread-m3": ("M3", 3.0, 2.5), "is-thread-m5": ("M5", 5.0, 4.2), "is-thread-m8": ("M8", 8.0, 6.8), "is-thread-m20": ("M20", 20.0, 17.5), "is-thread-m2": ("M2", 2.0, None)}
+THREADS = {"is-thread-m3": ("M3", 3.0, 2.5), "is-thread-m5": ("M5", 5.0, 4.2), "is-thread-m8": ("M8", 8.0, 6.8), "is-thread-m20": ("M20", 20.0, 17.5), "is-thread-m2": ("M2", 2.0, None), "is-thread-m2.5": ("M2.5", 2.5, None)}
 SWAP_BAR, CLEAR = {"is-thread-m20": 30.0}, 1.0   # work diameter if not 20; smallest gap wanted when looking for the shortest work
 RUN_OUT = 1.0                                  # the tooth stops this much before the end of its reach
 
@@ -139,10 +141,21 @@ def swap_cut(q, stick):
     f, d = JAW + stick, SWAP_BAR.get(q["id"], 20.0)
     a = JAW - 15
     if q["kind"] == "drill":
-        return f"drill {q['d']}, {q['flute_l']} deep", 0.0, f - q["flute_l"], [(a, f, d, 0)]
+        deep = q.get("hole", q["flute_l"])
+        return f"{'spot' if 'hole' in q else 'drill'} {q['d']}, {deep} deep", 0.0, f - deep, [(a, f, d, 0)]
+    if q["kind"] == "grooving_in":             # a circlip groove in a bore of 16: DIN 472, d2 16.8, 1.1 wide
+        z = f - q["reach"] + RUN_OUT
+        return f"groove 16.8 in a bore of 16, {f - z:g} deep", 8.4, z, [(max(u, a), v, *w) for u, v, *w in ((a, z - 1, d, 0), (z - 1, z, d, 16.0), (z, z + 1.1, d, 16.82), (z + 1.1, f, d, 16.0)) if v > a]
+    if q["kind"] == "turning":                 # a neck behind a collar, 5 deep, its walls as steep as the insert is
+        k = 5 / math.tan(math.radians(q["kapr"])) + 1.0
+        z = f - 5 - k
+        steps = [(z + s * (0.5 + k * i / 20), z + s * (0.5 + k * (i + 1) / 20), 2 * (15 + 5 * (i / 20)) - 0.02) for s in (1, -1) for i in range(20)]
+        neck = sorted((min(u, v), max(u, v), w) for u, v, w in steps)
+        return "neck 30 behind a collar 40, both walls", 15.0, z, [(a, neck[0][0], 40, 0), *[(u, v, w, 0) for u, v, w in neck], (z - 0.5, z + 0.5, 29.98, 0), (neck[-1][1], f, 40, 0)]
     name, od, core = THREADS[q["id"]]
     if core is None:                           # outside thread, 5 long, behind a shoulder
-        return f"thread {name}, 5 long, 3 from a shoulder", od / 2 - 0.25, f - 5, [(a, f - 8, d, 0), (f - 8, f - 5, 1.48, 0), (f - 5, f, 1.48, 0)]
+        core = od - 1.2269 * q["pitch"][0]     # d3 of ISO 965-1
+        return f"thread {name}, 5 long, 3 from a shoulder", core / 2, f - 5, [(a, f - 8, d, 0), (f - 8, f, core - 0.03, 0)]
     L = q["reach"] - RUN_OUT
     z0 = f - q["reach"] - 1
     work = [(z0, f - L, d, core), (f - L, f, d, od + 0.02)]
@@ -194,15 +207,15 @@ def check():
     return rows
 
 
-def check_swaps(stick=35.0):
-    """Every swap part of params/tools.yaml in its station at its deepest cut, with the work `stick` out of the jaws; and the shortest work (whole mm) that keeps CLEAR."""
+def check_swaps(stick=35.0, only=()):
+    """Every swap part (or those with the ids `only`) of params/tools.yaml in its station at its deepest cut, with the work `stick` out of the jaws; and the shortest work (whole mm) that keeps CLEAR."""
     import manifold3d as m3
     from .meshfit import meshes
-    base, swaps = [q for q in M.scene() if not q[0].startswith(("cable", "tool_"))], load("tools")["swaps"]
+    base, swaps = [q for q in M.scene() if not q[0].startswith(("cable", "tool_"))], [q for q in load("tools")["swaps"] if not only or q["id"] in only]
     sets = {q["id"]: M.standard_tools(q["id"]) for q in swaps}
     own = {}                                   # mesh name of a body: the standard tools once, each swap part by itself
     for q in swaps:
-        s = M.STATIONS.index(q["t"]) + 1
+        s = M.station(q["id"]) + 1
         for n, p, A in sets[q["id"]]:
             m = f"{n}_{q['num']}" if n.split("_")[1] == str(s) else n
             if m not in own:
@@ -210,7 +223,7 @@ def check_swaps(stick=35.0):
     solid = meshes(base + list(own.values()))
     rows = []
     for q in swaps:
-        k = M.STATIONS.index(q["t"])
+        k = M.station(q["id"])
         tools = [(n, f"{n}_{q['num']}" if n.split("_")[1] == str(k + 1) else n, A) for n, _, A in sets[q["id"]]]
         r, zt = M.tip(q["id"])
 
@@ -254,7 +267,7 @@ def picture(name, k, folder):
         _, _, t, x, z, work, _ = next(q for q in cuts() if q[1] == k)
     r, zt = M.tip(k if swap else t)
     at = (x + r, 0, z - zt)
-    turn = M.compose(M.mat(None, at), M.mat(M.rotz(-45.0 * M.STATIONS.index(t))))
+    turn = M.compose(M.mat(None, at), M.mat(M.rotz(-45.0 * (M.station(k) if swap else M.STATIONS.index(t)))))
     parts = [(n, p, M.compose(turn, A), "") for n, p, A in M.standard_tools(k if swap else None)]
     parts += [(n, p, M.compose(turn, T), "") for n, p, T, g in M.scene() if n.startswith(("turret_disc", "wedge", "set_"))]
     w = Part("work", kind="bought", color="#d6a24a")
@@ -271,6 +284,14 @@ def picture(name, k, folder):
 if __name__ == "__main__" and sys.argv[1:] == ["render"]:
     for name, k in (("tool_setting_drill", "drill 10.2 for the bars"), ("tool_setting_bore", "bore into the cone"), ("tool_setter_drill", "drill 10.2, X"), ("tool_setter_bar", "boring bar, X")):
         print(picture(name, k, Path(__file__).parents[1] / "docs/figures"))
+elif __name__ == "__main__" and sys.argv[1:2] == ["swaps"]:
+    f = Path(__file__).parent / "reach.json"
+    new = {q["part"]: q for q in check_swaps(only=sys.argv[2:])}
+    done = json.loads(f.read_text())
+    old = {q["part"]: q for q in done["swaps"]}
+    done["swaps"] = [{**old, **new}[q["id"]] for q in load("tools")["swaps"] if q["id"] in {**old, **new}]
+    f.write_text(json.dumps(done, indent=1) + "\n")
+    print("\n".join(json.dumps(q) for q in new.values()))
 elif __name__ == "__main__":
     rows, (r, out) = check(), swing()
     for q in rows:

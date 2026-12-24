@@ -29,13 +29,16 @@ def build(q, out, save=None):
 def price_table():
     p = spec()["prices"]
     rows, total = ["| Item | For | Read price | EUR without VAT |", "|---|---|---|---|"], 0.0
-    for q in p["items"]:
+    for q in [*p["items"], None, *p["extras"]]:
+        if q is None:
+            rows.append(f"| **One set** | | | **{total:.0f}** |")
+            continue
         eur = q["price"] * p["eur"][q["cur"]] / (1.19 if q["vat"] else 1.0) * q.get("n", 1)
         total += eur
         n = f"{q['n']} x " if q.get("n", 1) > 1 else ""
         item = f"{q['item']} (assumed)" if q.get("assumed") else f"[{q['item']}]({q['src']})"
         rows.append(f"| {item} | {q['t']} | {n}{q['cur']} {q['price']:.2f} | {eur:.0f} |")
-    return "\n".join(rows + [f"| **One set** | | | **{total:.0f}** |", ""])
+    return "\n".join([*rows, ""])
 
 
 def main(argv):
@@ -58,8 +61,8 @@ def main(argv):
         elif what == "renders":
             sc = f"/tmp/tools-build/{q['id']}.sc"
             build(q, "/tmp/tools-build", save=sc)
-            ax = q["kind"] in ("centre", "drill", "boring", "threading_in", "threading_bar")
-            iso = {"drill": ([5, -40, -5], 125), "boring": ([5, -28, -5], 88), "threading_in": ([5, -28, -5], 88), "centre": ([0, -24, -3], 72), "threading_bar": ([5, -30, -5], 100)}.get(q["kind"], ([5, -30, -5], 90))
+            ax = q["kind"] in ("centre", "drill", "boring", "threading_in", "grooving_in", "threading_bar")
+            iso = {"drill": ([5, -40, -5], 125), "boring": ([5, -28, -5], 88), "threading_in": ([5, -28, -5], 88), "grooving_in": ([5, -28, -5], 88), "centre": ([0, -24, -3], 72), "threading_bar": ([5, -30, -5], 100)}.get(q["kind"], ([5, -30, -5], 90))
             yaw = 2.45 if ax else 2.6
             for view, cam in (("iso", {"target": iso[0], "yaw": yaw, "pitch": 0.6, "distance": iso[1]}),
                               ("tip", {"target": [4, -8, -2], "yaw": yaw, "pitch": 0.75, "distance": 42})):

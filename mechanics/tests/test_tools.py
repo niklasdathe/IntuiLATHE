@@ -85,16 +85,50 @@ def test_inside_threads_from_m3(D):
 
 
 def test_outside_threads_from_m2():
-    # Reference: ISO 261 coarse pitches: M2 0.4, M3 0.5, M24 3.0
+    # Reference: ISO 261 coarse pitches: M2 0.4, M2.5 0.45, M3 0.5, M24 3.0
     out = [q for q in every_tool() if q["kind"] == "threading"]
-    for P in (0.4, 0.5, 3.0):
+    for P in (0.4, 0.45, 0.5, 3.0):
         assert any(q["pitch"][0] <= P <= q["pitch"][1] for q in out)
 
 
 def test_drills_follow_din_1897():
-    # Reference: DIN 1897 l1/l2 as listed by ZPS-FN; the upper three are also in IntuiCAM's table from the standard
-    table = {2.5: (43, 14), 3.3: (49, 18), 4.2: (55, 22), 5.0: (62, 26), 6.8: (74, 34), 8.5: (79, 37), 10.2: (89, 43)}
-    assert {q["d"]: (q["total_l"], q["flute_l"]) for q in every_tool() if q["kind"] == "drill"} == table
+    # Reference: DIN 1897 l1/l2 as listed by ZPS-FN (2.6: a dealer's size table, 7.8: Hoffmann); the upper three are also in IntuiCAM's table from the standard
+    table = {2.0: (38, 12), 2.3: (40, 13), 2.6: (43, 14), 7.5: (74, 34), 7.8: (79, 37), 2.5: (43, 14), 3.3: (49, 18), 4.2: (55, 22), 5.0: (62, 26), 6.8: (74, 34), 8.5: (79, 37), 10.2: (89, 43)}
+    assert {q["d"]: (q["total_l"], q["flute_l"]) for q in every_tool() if q["kind"] == "drill" and "hole" not in q} == table
+
+
+def test_spotting_drill_breaks_the_edge_of_every_drilled_hole():
+    # Reference: closed form: a 90 deg point is as deep as its radius; its mouth must be wider than the largest drill of the set that is not bored out
+    q = tool("is-spot")
+    assert q["point"] == 90 and 2 * q["hole"] < q["d"]
+    assert 2 * q["hole"] > max(d["d"] for d in every_tool() if d["kind"] == "drill" and d["d"] < 10)
+
+
+def test_groove_bar_makes_circlip_grooves():
+    # Reference: DIN 472 (values as in dealers' tables): ring for a bore of 16: groove 16.8 wide across, 1.1 long; for a bore of 68: 71 and 2.65
+    q = tool("is-groove-in")
+    R, d, (n0, n1) = q["min_bore"] / 2, q["edge_z"], q["neck"]
+    for bore, groove, length in ((16, 16.8, 1.1), (68, 71.0, 2.65)):
+        assert q["min_bore"] <= bore and (groove - bore) / 2 <= q["tooth"] < n0 and q["width"] <= length
+    assert math.hypot(R - d * math.tan(math.radians(q["relief"])), d) < R          # closed form, as for the thread bars
+    assert abs(R - (n0 + n1) / 2) + (n1 - n0) / 2 < R
+
+
+def test_neutral_holder():
+    # Reference: ISO 5608 holder code: third letter N = style with 62.5 deg (unverified in the standard, read on the maker's page), fifth letter N = no hand; ISO 3002-1: minor cutting edge angle = 180 - major - included, here the same on both sides
+    q = tool("is-neutral")
+    assert q["holder"][1] == q["insert"][0] and q["holder"][2] == "N" and q["holder"][4] == "N" and q["insert"] == T[1]["insert"]
+    assert 180 - q["kapr"] - INSERTS[q["insert"]][0] == q["kapr"] and q["f"] == q["b"] / 2
+
+
+def test_why_there_is_no_longer_blade():
+    from tools import long_blade as L
+    # Reference: Kienzle by hand, C45, 2.2 wide, 0.07 per turn: 1500 x 2.2 x 0.07^0.78 = 414.7 N; 6.13 Nm turn that at D 29.6
+    assert L.largest_bar(1500, 0.22, 2.2, 0.07) == pytest.approx(2000 * 6.13 / 414.7, rel=2e-3)
+    # Reference: beam theory by hand: 3 x 206000 x (26 x 1.6^3 / 12) / 34^3 = 139.5 N/mm
+    assert L.sideways(1.6, 26, 34) == pytest.approx(139.5, rel=2e-3)
+    # Reference: Timoshenko and Gere, narrow cantilever with a load at its end: 4.013 sqrt(E I G J) / l^2 = 7860 N
+    assert L.tips_over_at(1.6, 26, 34) == pytest.approx(7860, rel=2e-3)
 
 
 def test_everything_fits_the_turret():
@@ -145,4 +179,4 @@ def test_library_puts_every_tool_in_its_station():
     assert set(place) == {t["number"] for t in lib["tools"]}
     assert [place[t] for t in (3, 7, 1, 5, 6, 4, 8)] == [1, 2, 3, 4, 6, 7, 8]
     for q in load("tools")["swaps"]:
-        assert place[q["num"]] == place[q["t"]]
+        assert place[q["num"]] == (place[q["t"]] if q["t"] in T else 5)        # what replaces no tool stands in the free place
