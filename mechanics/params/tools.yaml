@@ -9,9 +9,12 @@
 # assumed (no source: check on the first real tool). Nothing here has been measured on a tool.
 # 0.2.0 (2026-12-22): the owner asked for inside threads from M3 and outside threads from M2 with as few tools as
 # possible. Was: 8 tools, inside threads from M12. SCLCR1212F09 (T1) dropped, SDJCR1212F07 is now T1, T2 is free.
-version: "0.2.0"
+# 0.2.1 (2026-12-23): drill chuck with the 28 mm "mini" nut (ER20M); was 34 mm, which reached into the jaws beside T4 (issue 81).
+version: "0.2.1"
 # order round the disc, station 1 first: odd stations radial (shank 12 x 12), even ones axial (bore 20 H7); null = free.
-# T3 and T1 go to the spindle axis, so they stand between slim sleeves and the drill chuck stands beside the free station.
+# The four slots hold three outside tools, so the drill chuck always has at least one of them as a neighbour. It must not be T1 or T3:
+# both go to the spindle axis, where even the 28 mm chuck is wider than the room beside the jaws. T4 stops at M2, so the chuck stands
+# between T4 and the free station. All 144 orders were tried (issue 81).
 stations: [3, 7, 1, 5, null, 6, 4, 8]
 holding:
   outside: {shank: [12, 12], cut_to: 64, tag: "turret limit 64 from the tip; the tools are sold 80 to 100 long and are cut"}
@@ -20,9 +23,9 @@ holding:
   sleeve16: {od: 20, bore: 16, collar_d: 26, collar_l: 5, in_disc: 30, slit: 1.5,
              tag: "read: a 20/16 sleeve exists (Sandvik 5760694, 78 mm long); collar taken as on the 20/8 sleeve, assumed", src: "https://sourceatlantic.ca/Product/12071592"}
   bush: {od: 8, collar_d: 12, collar_l: 1, len: 30, slit: 0.6, tag: "turned part, own design: holds bars of 3, 4 and 6 mm in the 20/8 sleeve"}
-  chuck: {collet: ER20, shank_d: 20, nose_l: 36.4, body_d: 34, nut_d: 34, nut_l: 19, length_sold: 111.4, in_disc: 30,
-          tag: "read: shank, body D34, 111.4 - 75 = 36.4 in front of the shank; nut length assumed; shank cut from 75 to 30",
-          src: "https://www.haastooling.com/p/04-1486"}
+  chuck: {collet: ER20, nut: ER20M, shank_d: 20, nose_l: 40, body_d: 28, nut_d: 28, nut_l: 19, length_sold: 120, in_disc: 30,
+          tag: "read: shank 20 x 80, head D28 x 40; nut length assumed; shank cut from 80 to 30. A second shop lists D28 x 37 for the same type: measure",
+          src: &chuck "https://www.shop-apt.co.uk/straight-shank-collet-chucks-mini-and-standard-type/straight-shank-collet-chuck-mini-type-for-er20-collets-20mm-dia-shank-80mm-shank-length.html"}
 tools:
   - {t: 1, id: is-turn, kind: turning, name: "SDJCR1212F07 all outside turning", holder: SDJCR1212F07, insert: DCMT070204,
      b: 12, h: 12, f: 16, head_l: 17, sold_l: 80, kapr: 93, tag: read,
@@ -81,7 +84,7 @@ prices:
     - {t: T5, item: "Centre drill DIN 333 A3.15", price: 4.11, cur: EUR, vat: false, src: "https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS"}
     - {t: T6, item: "Drill 10.2 DIN 1897", price: 47.03, cur: EUR, vat: false, src: "https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2"}
     - {t: T6, item: "Six small drills DIN 1897", price: 4.0, cur: EUR, n: 6, vat: false, assumed: true}
-    - {t: T6, item: "ER20 chuck, 20 mm shank", price: 69.95, cur: USD, vat: false, src: "https://www.haastooling.com/p/04-1486"}
+    - {t: T6, item: "ER20 chuck with 28 mm nut, 20 mm shank", price: 12.00, cur: GBP, vat: false, src: *chuck}
     - {t: T6, item: "ER20 collet, price of the 12 mm size", price: 6.30, cur: USD, n: 6, vat: false, src: "https://www.ebay.com/itm/285405174263"}
     - {t: T7, item: "A08H-SCLCR06 boring bar", price: 29.58, cur: GBP, vat: false, src: "https://www.cutwel.co.uk/a08h-sclcl-06-8mm-shank-100mm-long-left-hand-95-degree-approach-screw-on-clamp-through-coolant-steel-shank-boring-bar-for-ccmt06-inserts-sclcr-l-series-teknik-ka232"}
     - {t: "T8, M3 to M6", item: "MIR 2 L8 and MIR 4 L15 thread bars", price: 29.29, cur: GBP, n: 2, vat: false, src: &m "https://www.protool-ltd.co.uk/collections/carmex-carbide-tiny-tools-small-threading-partial-profile-60-tool-mir"}

@@ -84,7 +84,7 @@ def kind(q):
                 "body": body(q, q["out"] - e + sl["collar_l"], back, [[round(v - 0.05, 3) for v in r] for r in p], h=d, b=d, round_=True)}
     if k == "drill":
         return {"type": "drill", "diameter": q["d"], "point_angle_deg": float(q["point"]), "flute_length": float(q["flute_l"]), "material": "hss",
-                "holder": {"kind": {"type": "er_collet_chuck", "collet": "Er20", "nut": "SlimA", "body_diameter": float(ch["body_d"]),
+                "holder": {"kind": {"type": "er_collet_chuck", "collet": "Er20", "nut": "MiniM", "body_diameter": float(ch["body_d"]),
                                     "body_length": round(ch["nose_l"] - 20.0, 3), "adapter": None},   # IntuiCAM draws an ER20 nut 20 mm long
                            "stickout": float(q["out"]), "mount": "turret_axial", "source": f"{ch['tag']} ({ch['src']})"}}
     if k == "centre":

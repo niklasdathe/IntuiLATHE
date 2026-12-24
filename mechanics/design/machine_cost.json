@@ -1,6 +1,6 @@
 {
- "total_100": 3430,
- "double_counted": 394,
+ "total_100": 3458,
+ "double_counted": 387,
  "lines": [
   [
    "lid, tub, modules, controls",
@@ -9,7 +9,7 @@
   ],
   [
    "body: sheet, plates, headstock",
-   412,
+   419,
    "calculated"
   ],
   [
@@ -19,7 +19,7 @@
   ],
   [
    "scanner",
-   301,
+   315,
    "assumed"
   ],
   [
@@ -49,7 +49,7 @@
   ],
   [
    "controller drives psu",
-   126,
+   133,
    "assumed"
   ],
   [

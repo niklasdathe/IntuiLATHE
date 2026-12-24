@@ -15,12 +15,14 @@ been measured or cut with yet.
 | 3 | radial | grooves from 2 mm, parting | MGEHR1212-2 | MGMN200 |
 | 4 | radial | outside threads, 60°, pitch 0.5 to 3 | SER1212F16 | 16ER AG60 |
 | 5 | axial | centre holes A3.15, starting small drills | sleeve 20/8 | DIN 333 centre drill |
-| 6 | axial | drilling | ER20 chuck, 20 mm shank | DIN 1897 drill |
+| 6 | axial | drilling | ER20 chuck, 20 mm shank, 28 mm nut | DIN 1897 drill |
 | 7 | axial | boring from 10 mm | A08H-SCLCR06 in the sleeve 20/8 | CCMT060204 |
 | 8 | axial | inside threads, 60° | thread bar in the sleeve 20/8 | solid carbide |
 
 T2 is free (radial). Order round the disc: T3, T7, T1, T5, free, T6, T4, T8. T1 and T3 go to the spindle axis, so the wide
-drill chuck stands beside neither. With it the 17 cuts of [`turret.reach`](../turret/README.md) clear by 2.5 mm or more.
+drill chuck stands beside neither. It stands beside T4 and has the slim 28 mm nut (ER20M), so it passes the jaws there too.
+With it the 17 cuts of [`turret.reach`](../turret/README.md) clear by 2.5 mm or more. The slim nut needs its own spanner and may be
+tightened less than the standard one: what it holds with a 10.2 mm drill is not checked.
 
 T1 also does the roughing: its insert is rated to 2 mm depth, and the motor's continuous torque ends near 1 mm at
 0.15 mm/rev in steel at D40 (calculated with Kienzle).
@@ -61,7 +63,7 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [Centre drill DIN 333 A3.15](https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS) | T5 | EUR 4.11 | 4 |
 | [Drill 10.2 DIN 1897](https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2) | T6 | EUR 47.03 | 47 |
 | Six small drills DIN 1897 (assumed) | T6 | 6 x EUR 4.00 | 24 |
-| [ER20 chuck, 20 mm shank](https://www.haastooling.com/p/04-1486) | T6 | USD 69.95 | 61 |
+| [ER20 chuck with 28 mm nut, 20 mm shank](https://www.shop-apt.co.uk/straight-shank-collet-chucks-mini-and-standard-type/straight-shank-collet-chuck-mini-type-for-er20-collets-20mm-dia-shank-80mm-shank-length.html) | T6 | GBP 12.00 | 14 |
 | [ER20 collet, price of the 12 mm size](https://www.ebay.com/itm/285405174263) | T6 | 6 x USD 6.30 | 33 |
 | [A08H-SCLCR06 boring bar](https://www.cutwel.co.uk/a08h-sclcl-06-8mm-shank-100mm-long-left-hand-95-degree-approach-screw-on-clamp-through-coolant-steel-shank-boring-bar-for-ccmt06-inserts-sclcr-l-series-teknik-ka232) | T7 | GBP 29.58 | 34 |
 | [MIR 2 L8 and MIR 4 L15 thread bars](https://www.protool-ltd.co.uk/collections/carmex-carbide-tiny-tools-small-threading-partial-profile-60-tool-mir) | T8, M3 to M6 | 2 x GBP 29.29 | 67 |
@@ -71,7 +73,7 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [Split sleeve 20/8](https://www.protool-ltd.co.uk/products/om20202) | T5, T7, T8 | 3 x GBP 16.07 | 55 |
 | Sleeve 20/16, taken at the price of 20/8 (assumed) | T8, M20 up | GBP 16.07 | 18 |
 | Bushes 8/3, 8/4, 8/6, turned (assumed) | T8, M3 to M10 | 3 x EUR 5.00 | 15 |
-| **One set** | | | **598** |
+| **One set** | | | **551** |
 Missing in the sum: spare inserts, shipping.
 
 ## Models

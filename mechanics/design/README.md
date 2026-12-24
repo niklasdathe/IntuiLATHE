@@ -204,7 +204,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3430 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3458 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -223,7 +223,12 @@ of the model, bend allowance after DIN 6935. **For quotes only:** inner radius =
 ![Covers, tub, motor box and trays](flat/covers.png)
 ![Coolant guides, covers of the drives, left cover](flat/guides.png)
 
-The left cover is a face with a rim rolled around it, both welded. Screws of the headstock, the X nut and the covers are not in the files yet.
+The left cover is a face with a rim rolled around it, both welded. How the covers are held, and their holes, are not in the files yet (issue 130).
+
+![Headstock with its flanges, turret foot with the X nut](screws.png)
+
+The side plates of the headstock have flanges to both end plates and to the bed. Eight screws M5 from inside hold the box together and four hold it on the bed while the glue cures; the glue carries the load, as in the stiffness model. The X nut sits
+with two screws M5 on its block (cutting presses its flange onto the block), and the block with four M4 under the turret foot.
 
 What unfolding the parts showed:
 
