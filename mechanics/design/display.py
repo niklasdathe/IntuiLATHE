@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+from shapely.geometry import MultiPoint
+
 from . import enclosure as E
 
 M = E.M
@@ -15,9 +17,15 @@ EZ, EH, EU = np.array([0, 0, 1.0]), np.array([1, -1, 0]) / E.R2, np.array([1, 1,
 SCREEN = (344.0, 194.0)                       # visible area of a 15.6 inch 16:9 panel: 15.6 x 25.4 x 16 / sqrt(337), x 9
 CASE = (392.0, 306.0, 34.0)                   # aluminium case: width, height, depth
 POST = (520.0, E.HB - 17.0)                   # z, h: on the hinge rail, behind the open lid
-TUBE = (32.0, 3.0)                            # arm, aluminium tube
+TUBE, LINK = (32.0, 3.0), (28.0, 3.0)         # post and both links, aluminium tube
 MASS = {"screen": 1.3, "case, glass, wheel, stop button": 2.6, "computer": 0.4}
 ELBOW, WRIST = (618.0, E.HB - 17.0), (650.0, -60.0)
+# Folded for shipping: the same two links, screen face up in the middle of the roof (z, h). It rests on four foam pads and two belts around the machine hold it,
+# one on either side of the handle of the lid: (z0, z1), (h0, h1) of the pads, which stand on the flat of the lid and on the fixed hinge rail behind it
+FOLD_WRIST, FOLD_SCREEN = (140.0, 172.0), ((E.Z[0] + E.Z[1]) / 2, 172.0)
+REST = [(z, h) for h in ((100.0, 135.0), (296.0, 324.0)) for z in ((-9.0, 26.0), (346.0, 381.0))]
+FOLD_UP = 28.0                                # links over the roof: 9 mm stay free below the joints and 1 mm above them
+BELT = {"z": ((-8.0, 12.0), (360.0, 380.0)), "t": 1.0}
 # Swivel joint, three alike: a hollow pin in two plastic flange bushes carries the screen, a friction disc under a disc spring only holds the arm where it was put
 JOINT = {"pin": (20.0, 16.0), "bush": (23.0, 5.0), "span": 28.0, "play": 0.05, "mu": 0.15, "spring": 900.0, "disc_r": 15.5, "tag": "sizes chosen, friction, play and spring force assumed"}
 CABLES = {"supply 24 V, 2 x 0.75 mm2": 6.0, "network": 6.0, "stop button, 2 channels": 5.0}     # outside diameters, assumed; pass through the pins and tubes, plugs are fitted afterwards
@@ -72,14 +80,34 @@ def screen(centre, turn, lean):
     return parts, pos(0, 0, -d), n
 
 
+def fold_elbow():
+    """Where the elbow comes to lie when both links keep their length, (z, h): the solution towards the front."""
+    (zp, hp), (zw, hw) = POST, FOLD_WRIST
+    a, b, d = math.dist(POST, ELBOW), math.dist(ELBOW, WRIST), math.dist(POST, FOLD_WRIST)
+    x = (d * d + a * a - b * b) / (2 * d)
+    y = math.sqrt(a * a - x * x)
+    ez, eh = (zw - zp) / d, (hw - hp) / d
+    return min(((zp + x * ez + s * y * eh, hp + x * eh - s * y * ez) for s in (-1, 1)), key=lambda q: q[1])
+
+
+def rests():
+    """Foam under the folded screen and two belts around the whole machine, only for shipping."""
+    foam = [E.body(f"pack_rest{i}", "#e9e6da", [(E.quad(h, (E.TOP + 0.05, E.TOP + 47.95)), z)]) for i, (z, h) in enumerate(REST)]
+    h, half = FOLD_SCREEN[1], CASE[1] / 2
+    around = MultiPoint([*E.profile(), *E.quad((h - half, h + half), (E.TOP + 48.0, E.TOP + 84.0)),            # over the edge of the bezel, 2 mm proud of the case,
+                         *E.quad((E.HF - 2.0, E.HB - 1.2 + E.DOOR_H), (5.0, 309.0))]).convex_hull           # the front of the tub and the doors of the bays
+    line = lambda g: list(around.buffer(g, join_style="mitre").exterior.coords)[:-1]
+    return foam + [E.body(f"pack_belt{i}", "#3c4650", [(line(0.3 + BELT["t"]), z)], [(line(0.3), (z[0] - 1, z[1] + 1))]) for i, z in enumerate(BELT["z"])]
+
+
 def parts(folded=False):
     A = M.Part("display_arm", kind="machined", color=E.STEEL)
     J = M.Part("display_joints", kind="machined", color=E.BLACK)
     foot = at(*POST, E.TOP + 0.05)
-    if folded:                                                   # both links and the screen lie on the roof for shipping
-        top = E.TOP + 24.0
-        elbow, wrist = at(POST[0] - 76.0, POST[1], top), at(150.0, 214.0, top)
-        body, back, n = screen(at(150.0, 172.0, E.TOP + 82.0), 0.0, 90.0)
+    if folded:                                                   # both links and the screen lie over the roof for shipping
+        top = E.TOP + FOLD_UP
+        elbow, wrist = at(*fold_elbow(), top), at(*FOLD_WRIST, top)
+        body, back, n = screen(at(*FOLD_SCREEN, E.TOP + 82.0), 0.0, 90.0)
     else:
         top = UP
         elbow, wrist = at(*ELBOW, top), at(*WRIST, top)
@@ -92,23 +120,48 @@ def parts(folded=False):
     link(A, foot + EU * 8.02, head - EU * 19.02, TUBE[0])
     for p, q in ((head, elbow), (elbow, wrist)):
         v = (q - p) / np.linalg.norm(q - p)
-        link(A, p + v * (r + 0.05), q - v * (r + 0.05), TUBE[0] - 4)
+        link(A, p + v * (r + 0.05), q - v * (r + 0.05), LINK[0])
     if not folded:
         J.cyl(list(back - n * 10.02), list(n), 60, 10)
         v = back - n * 10.0 - wrist
         v /= np.linalg.norm(v)
         link(A, wrist + v * (r + 0.05), back - n * 10.0 - v * 9.0, 18)
-    return [("display_arm", A, None, "enclosure"), ("display_joints", J, None, "enclosure"), *body]
+    return [("display_arm", A, None, "enclosure"), ("display_joints", J, None, "enclosure"), *body, *(rests() if folded else [])]
+
+
+def second_moment(tube):
+    d, t = tube
+    return math.pi / 64 * (d**4 - (d - 2 * t) ** 4)
+
+
+def compliance(points, tubes, load, e=70e3, g=26e3, n=200):
+    """mm/N downwards at `load` (z, h, u) of a chain of straight tubes that is clamped at its first point: unit load, bending and torsion of every piece."""
+    c = 0.0
+    for a, b, tube in zip(points, points[1:], tubes):
+        a, b, i = np.asarray(a, float), np.asarray(b, float), second_moment(tube)
+        length = np.linalg.norm(b - a)
+        v = (b - a) / length
+        s = (np.arange(n) + 0.5) / n
+        m = np.cross(np.asarray(load, float) - (a + s[:, None] * (b - a)), [0.0, 0.0, -1.0])
+        twist = m @ v
+        c += length / n * float((((m * m).sum(axis=1) - twist**2) / (e * i) + twist**2 / (g * 2 * i)).sum())
+    return c
+
+
+def folded_arm():
+    """The folded arm alone, without foam: stiffness at the middle of the screen in N/mm, its lever at the post and at the worst tube in mm."""
+    top = FOLD_UP
+    p = [(*POST, 8.0), (*POST, top), (*fold_elbow(), top), (*FOLD_WRIST, top)]
+    return 1 / compliance(p, (TUBE, LINK, LINK), (*FOLD_SCREEN, top)), math.dist(POST, FOLD_SCREEN), math.dist(fold_elbow(), FOLD_SCREEN)
 
 
 def stiffness():
     """Sag at the screen (mm) and first natural frequency (Hz) of post and links as round tubes in bending and torsion."""
-    e, g = 70e3, 26e3                                            # aluminium
-    d, t = TUBE
-    I = math.pi / 64 * (d**4 - (d - 2 * t) ** 4)
     post = UP - E.TOP
-    a, b = ELBOW[0] - POST[0], math.dist((ELBOW[0], ELBOW[1]), WRIST) + 60.0
-    c = post * (a**2 + b**2) / (e * I) + a**3 / (3 * e * I) + b**3 / (3 * e * I) + a * b**2 / (g * 2 * I)      # post bends, first link bends and twists, second bends
+    v = [WRIST[k] - ELBOW[k] for k in (0, 1)]
+    far = 1 + 60.0 / math.dist(ELBOW, WRIST)                     # the screen hangs 60 mm in front of the last joint
+    end = (ELBOW[0] + v[0] * far, ELBOW[1] + v[1] * far, post)
+    c = compliance([(*POST, 0.0), (*POST, post), (*ELBOW, post), end], (TUBE, LINK, LINK), end)
     m = sum(MASS.values())
     return m * 9.81 * c, math.sqrt(1 / (c * m * 1e-3)) / (2 * math.pi), m
 

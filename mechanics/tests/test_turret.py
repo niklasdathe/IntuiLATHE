@@ -201,7 +201,7 @@ def test_swap_parts_reach_their_cuts():
     from intuilathe.params import load
     r = {q["part"]: q for q in json.loads((HERE / "reach.json").read_text())["swaps"]}
     assert set(r) == {q["id"] for q in load("tools")["swaps"]}
-    assert all(q["gap_mm"] >= (0.4 if q["part"] == "is-thread-m2" else 1.0) and q["in_work_mm3"] < 0.5 and q["shortest_work_mm"] <= 36 for q in r.values())
+    assert all(q["gap_mm"] >= (0.4 if q["part"].startswith("is-thread-m2") and q["tool"] == "T4" else 1.0) and q["in_work_mm3"] < 0.5 and q["shortest_work_mm"] <= 36 for q in r.values())
 
 
 def test_core_holes_of_the_swap_cuts():

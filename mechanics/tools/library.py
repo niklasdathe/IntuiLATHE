@@ -71,17 +71,19 @@ def kind(q):
              [q["out"], *collar(f)], [q["out"] + sl["collar_l"], *collar(f)]]
         return {"type": "turning", "insert": q["insert"], "holder": q["holder"], "internal": True, "min_bore_diameter": float(q["min_bore"]),
                 "body": body(q, q["out"] + sl["collar_l"], q["head_l"], [[round(v - re, 3) for v in r] for r in p], h=d, b=d, round_=True)}
-    if k in ("threading_in", "threading_bar"):
+    if k in ("threading_in", "grooving_in", "threading_bar"):
         d, f = q["d"], q["f"]
         bar = [f - d / 2, f + d / 2]
-        if k == "threading_in":
+        if k != "threading_bar":
             e, neck, back = q["edge_y"], q["neck"], q["reach"] - q["edge_y"]
         else:
             e, neck, back = q["edge_x"], [f - q["d_neck"] / 2, f + q["d_neck"] / 2], q["reach"] - q["edge_x"]
         p = [[-e, *neck], [back, *neck], [back + min(d / 4, (q["out"] - e - back) / 2), *bar], [q["out"] - e, *bar], [q["out"] - e, *collar(f)], [q["out"] - e + sl["collar_l"], *collar(f)]]
-        return {"type": "threading", "profile_angle_deg": 60.0, "min_pitch": q["pitch"][0], "max_pitch": q["pitch"][1], "internal": True,
-                "min_bore_diameter": float(q["min_bore"]),
-                "body": body(q, q["out"] - e + sl["collar_l"], back, [[round(v - 0.05, 3) for v in r] for r in p], h=d, b=d, round_=True)}
+        bar = {"internal": True, "min_bore_diameter": float(q["min_bore"]),
+               "body": body(q, q["out"] - e + sl["collar_l"], back, [[round(v - 0.05, 3) for v in r] for r in p], h=d, b=d, round_=True)}
+        if k == "grooving_in":
+            return {"type": "grooving", "width": q["width"], "corner_radius": q["corner_r"], "max_depth": q["tooth"], **bar}
+        return {"type": "threading", "profile_angle_deg": 60.0, "min_pitch": q["pitch"][0], "max_pitch": q["pitch"][1], **bar}
     if k == "drill":
         return {"type": "drill", "diameter": q["d"], "point_angle_deg": float(q["point"]), "flute_length": float(q["flute_l"]), "material": "hss",
                 "holder": {"kind": {"type": "er_collet_chuck", "collet": "Er20", "nut": "MiniM", "body_diameter": float(ch["body_d"]),
@@ -99,7 +101,8 @@ def kind(q):
 def places():
     """The turret station of every tool. Swap parts name the station of the tool they replace, which is listed first."""
     order = spec()["stations"]
-    return [{"tool": q.get("num", q["t"]), "pocket": order.index(q["t"]) + 1} for q in every_tool()]
+    free = order.index(None)                            # a tool that replaces none stands in the free place
+    return [{"tool": q.get("num", q["t"]), "pocket": (order.index(q["t"]) if q["t"] in order else free) + 1} for q in every_tool()]
 
 
 def library():

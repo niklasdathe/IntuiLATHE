@@ -1,0 +1,26 @@
+{
+ "torque_nm": 6.13,
+ "largest_bar": {
+  "C45": {
+   "0.03": 57.3,
+   "0.05": 38.4,
+   "0.07": 29.6,
+   "0.1": 22.4
+  },
+  "EN AW-6082": {
+   "0.03": 110.4,
+   "0.05": 75.3,
+   "0.07": 58.5,
+   "0.1": 44.8
+  }
+ },
+ "today_mm": 28.0,
+ "solid_bar_any_length": 33.0,
+ "longest_piece_if_larger": 11.8,
+ "sideways_n_mm": {
+  "T3": 1614,
+  "long blade": 140
+ },
+ "tips_over_at_n": 7860,
+ "force_n": 548
+}
