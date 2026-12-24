@@ -220,7 +220,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked",
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked",
    "evidence": "open"
   },
   {

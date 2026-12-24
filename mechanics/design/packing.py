@@ -26,7 +26,8 @@ KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_dri
       "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "scan_gland_tx": 0.01, "scan_box": 0.3, "scan_box_gland_rx": 0.02, "scan_box_gland_tx": 0.01, "scan_box_gland_chain": 0.02, "scan_box_gland_usb": 0.01,
       "cable_chain": 0.6, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "filter": 0.4, "pump": 0.6, "conduit": 0.2, "x_belt": 0.05,
       "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, "display_arm": 0.8, "display_joints": 0.5,
-      "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05}
+      "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05,
+      "rail_gutter": 0.05, "sill_stops": 0.01, "drip_stop0": 0.01, "drip_stop1": 0.01, "saddle_caps": 0.01}
 
 
 def pallet():
