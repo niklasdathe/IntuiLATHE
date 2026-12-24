@@ -17,6 +17,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import manifold3d as M3
 import numpy as np
 
 from turret import model as T
@@ -77,6 +78,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"bellows", "bellows", "bellows_z"), (r"x_bellows", "bellows", "bellows_x"))]
 OUTSIDE = ("side_walls", "motor_box", "chip_drawer", "tub_front", "tub_handle", "covers", "drive_cover", "seals_and_feet", "display_arm", "display", "display_glass", "hand_wheel", "stop_button", "lid", "window", "chutes",
            "z_motor", "x_motor", "scanner_cables", "tailstock_rail", "tailstock_levers", "cable_chain")
+R_WORK, SLAB, FIT = 50.0, 3.0, 0.1             # largest radius in the chuck (requirement R10); thinnest slab of an outline along Z; its outline may be off by this
 STILL, Z, X, XZ = (0, 0), (0, 1), (1, 0), (1, 1)
 MOVES = {"static": STILL, "lid": STILL, "spindle": STILL, "tailstock": STILL, "carriage_z": Z, "cross_slide_x": XZ}          # with (X, Z) of the machine
 # parts of different groups that touch on purpose; every other contact inside the travel is a crash or a fault of the design
@@ -149,6 +151,64 @@ def stl(path, solids):
     return len(tri)
 
 
+def clearance(groups, r):
+    """Outlines of what rides on the X slide and can come near the work, seen along Z, slab by slab: IntuiCAM checks a program against
+    them without the meshes. x, y as in the meshes at pose zero; each outline holds everything
+    of the part inside its slab that can come within R_WORK of the spindle axis, without its holes, to FIT."""
+    out = []
+    for (group, part), solids in sorted(groups.items()):
+        if group not in ("cross_slide_x", "turret_disc"):
+            continue
+        m = M3.Manifold.batch_boolean([s for s, _ in solids], M3.OpType.Add)
+        if group != "turret_disc":                      # what the travel can bring near the work
+            size = np.array((R_WORK - C.X_TIP[0] + C.X_TIP[1] + R_WORK, 2 * R_WORK, 1000.0))
+            m ^= M3.Manifold.cube(size).translate((-R_WORK - C.X_TIP[1], -R_WORK, -500.0))
+            if m.is_empty():
+                continue
+        b = m.bounding_box()
+        # nearest the part can come to the spindle axis with the tip inside the X travel; the disc turns
+        near = r + C.X_TIP[0] - turning_radius(m, r) if group == "turret_disc" else min(reach(m.project(), x) for x in np.linspace(*C.X_TIP, 41))
+        if near > R_WORK:
+            continue
+        faces = np.unique(np.round(np.array(m.to_mesh().vert_properties)[:, 2], 3))
+        cuts = [b[2]]
+        for z in (*faces, b[5]):                        # slabs end on faces of the part, thin ones joined
+            if z - cuts[-1] >= SLAB or z == b[5]:
+                cuts.append(float(z))
+        slabs = []
+        for z0, z1 in zip(cuts, cuts[1:]):
+            q = m.trim_by_plane((0, 0, 1), z0).trim_by_plane((0, 0, -1), -z1).project()
+            if q.is_empty():
+                continue
+            q = M3.CrossSection([p for p in q.to_polygons() if area(p) > 0])
+            if slabs and (slabs[-1][2] + q).area() - (slabs[-1][2] ^ q).area() < 100 * FIT:
+                slabs[-1] = (slabs[-1][0], z1, slabs[-1][2] + q)
+            else:
+                slabs.append((z0, z1, q))
+        out.append({"part": f"{group}/{part}", "turns": group == "turret_disc",
+                    "slabs": [{"z": [round(z0, 2), round(z1, 2)], "outlines": [np.round(p, 2).tolist() for p in q.simplify(FIT).to_polygons()]} for z0, z1, q in slabs]})
+    return out
+
+
+def area(p):
+    return float((p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]).sum()) / 2
+
+
+def turning_radius(m, r):
+    return float(np.linalg.norm(np.array(m.to_mesh().vert_properties)[:, :2] - (r, 0), axis=1).max())
+
+
+def reach(section, x):
+    """Distance of a section, moved by x, from the spindle axis."""
+    best = np.inf
+    for p in section.to_polygons():
+        a = p + (x, 0)
+        e = np.roll(a, -1, 0) - a
+        t = np.clip(-(a * e).sum(1) / np.maximum((e * e).sum(1), 1e-12), 0, 1)
+        best = min(best, float(np.linalg.norm(a + t[:, None] * e, axis=1).min()))
+    return best
+
+
 def main(argv):
     folder = Path(argv[0])
     at = {pose: placed(pose) for pose in AT}
@@ -200,6 +260,7 @@ def main(argv):
         "turret": {"index_axis_x": r, "stations": T.STATIONS, "station_deg": -45.0, "lift_z": -T.P["lift"]},
         "jaw_grip_radius": round(grip, 3),
         "slope_deg": C.SLANT_DEG,
+        "clearance": clearance(groups, r),
         "parts": sorted(parts, key=lambda p: (p["group"], p["part"])),
         "bellows": bellows,
         "contacts": [{"a": a, "b": b, "why": w} for a, b, w in CONTACTS],
