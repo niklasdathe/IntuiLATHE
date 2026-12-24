@@ -9,7 +9,7 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3463** | 1672 | 1200 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3466** | 1672 | 1200 |
 | Price with VAT this leads to, EUR | 7140 | **6150** | 3110 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
@@ -60,7 +60,7 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 586, body 419, scanner 315, turret 358, slide parts 249, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+Cover and controls 586, body 419, scanner 315, turret 361, slide parts 249, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
 so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring (110), and the EUR 71 of assembly work in the body.
 

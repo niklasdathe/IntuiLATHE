@@ -77,13 +77,20 @@ def disc():
     d.cyl([0, 0, z0 - 1], ZX, SH["head_d"] + 0.1, SH["head_z"] + 6 - z0 + 1, op="cut")
     d.cyl([0, 0, z0], ZX, SH["d"] + 0.02, 30, op="cut")
     f, zf = D["flat_r"], SL["floor_z"]
+    w, l, e = SL["wall_r"], SL["lug_r"], SL["lug_v"]
+    for i in range(0, 8, 2):                                                       # a lug behind the shank backs it out to lug_r; the blade needs the room for parting
+        u, v = station_axes(i)
+        if i not in SL["deep"]:
+            d.prism([0, 0, zf], list(u), list(v), [(f, e), (l, e), (l, 0), (f, 0)], SL["lug_z"] - zf)
     for i in range(0, 8, 2):
         u, v = station_axes(i)
-        d.prism(list(u * f - v * 60 + [0, 0, z0 - 1]), list(u), list(v), [(0, 0), (30, 0), (30, 120), (0, 120)], zf - z0 + 1, op="cut")     # only in front of the slot floor: behind it the rim backs the shank out to radius 72
+        d.prism([0, 0, z0 - 1], list(u), list(v), [(f, -60), (l + 5, -60), (l + 5, 60), (f, 60)], zf - z0 + 1, op="cut")     # only in front of the slot floor
+        if i not in SL["deep"]:                                                    # wall beside the shank; not in the slot for heads that are deeper than their shank
+            d.prism([0, 0, z0], list(u), list(v), [(f - 1, e), (w, e), (w, -SL["h"]), (f - 1, -SL["h"])], zf - z0 + .1)
         d.prism([0, 0, z0 - 1], list(u), list(v), [(SL["r_in"], -SL["h"]), (f + 1, -SL["h"]), (f + 1, 0), (SL["r_in"], 0)], zf - z0 + 1, op="cut")
         a, b = SL["wedge_r"]
         d.prism([0, 0, z0 - 1], list(u), list(v), [(a - .5, -1), (b + .5, -1), (b + .5, wedge_far(z0)), (a - .5, wedge_far(z0))], 13, op="cut")
-        q0, q1 = SL["head_v"]
+        q0, q1 = SL["head_v"] if i in SL["deep"] else (-SL["h"], SL["head_v"][1])
         d.prism([0, 0, z0 - 1], list(u), list(v), [(SL["head_r"], q0), (f + 1, q0), (f + 1, q1), (SL["head_r"], q1)], zf - z0 + 1, op="cut")
         d.hole(list(u * SL["screw_r"] + v * 6.5 + [0, 0, 20]), ZX, 6.0, 16)
     for i in range(1, 8, 2):
@@ -271,7 +278,7 @@ def groove_ring():
     for k in range(C["grooves"]):
         q = 360 / C["grooves"] * k
         u, t = polar(1, q), polar(1, q + 90)
-        r.prism(polar(31.0, q, z0), t, ZX, [(-w - .5, -.5), (w + .5, -.5), (0, h)], 20, op="cut")
+        r.prism(polar(C["roller_r"][0] - 2, q, z0), t, ZX, [(-w - .5, -.5), (w + .5, -.5), (0, h)], 25, op="cut")
     for q in (22.5, 112.5, 202.5, 292.5):
         r.cyl(polar(24, q, z0 - 1), ZX, 5.5, 40, op="cut")
         r.cyl(polar(24, q, z0 - 1), ZX, 9.5, 7, op="cut")

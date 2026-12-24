@@ -16,7 +16,7 @@ Everything below is **calculated or checked in the model**. Nothing is built or 
 The seat is three hardened rollers (red) in a ring with 24 V grooves. Six lines of contact fix the disc without play and always in the same place.
 After every power-up the control tightens once (14 motor turns, 2.7 s) before it allows a cut. The sensors see that the disc is seated, but not how hard it is
 clamped, and the power may have failed while the spring was half relaxed. If the disc is clamped already, the motor just stalls; even with its whole holding
-torque and the lowest friction that is 16.8 kN and 1890 MPa in the seat, less than the 2040 MPa when a 10 mm drill cuts steel. This needs no extra sensor.
+torque and the lowest friction that is 16.8 kN and 1600 MPa in the seat, less than the 1750 MPa when a 10 mm drill cuts steel. This needs no extra sensor.
 
 Eight Hall sensors behind the shaft see a magnet on the disc side: which station, and seated or lifted.
 
@@ -44,16 +44,32 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 
 | | Value | |
 |---|---|---|
-| Clamp force | 8000 N | needed: 2859 N rough turning, 6841 N at the measured 1.5 mm peak cut (1.17 times) |
+| Clamp force | 8000 N | needed: 2969 N rough turning, 7106 N at the measured 1.5 mm peak cut (1.13 times) |
 | Drive | NEMA 17, 0.59 Nm, 128:1 | needs 0.35 Nm; 10000 N possible at friction 0.12, 8300 N at 0.16 |
 | Tool change | 7.0 s next tool, 9.9 s seven on | ramps not counted, always turns the same way |
-| Stiffness at the tool, X / Y / Z | 37 / 12 / 15 N/um | with the outside tool T1; 99 / 39 / 28 without the tool itself. The rim of the disc backs the shank out to radius 72 |
-| Stiffness of the seat | 291 radial, 582 axial N/um, 4.2e5 Nm/rad | used in the lathe model since issue 38 |
-| Mass | 8.0 kg with tools | disc steel, housing aluminium |
+| Stiffness at the tool, X / Y / Z | 45 / 23 / 19 N/um | with the outside tool T1; 112 / 43 / 31 without the tool itself. A lug on the disc backs the shank out to radius 80, a wall beside it to 76 |
+| Stiffness of the seat | 381 radial, 762 axial N/um, 4.9e5 Nm/rad | used in the lathe model since issue 38 |
+| Mass | 8.1 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
 | Path of the forces | closed | 34 pairs of parts meet within 0.3 mm when pushed along their load (`play`) |
 | Reach | 17 cuts of J1 to J4 clear by 2.5 mm or more, the 11 swap parts by 1 mm or more (M2 outside 0.5 mm), 3 outside threads 5 mm from the jaws by 0.5 mm or more, the 9 test cuts that [set the tools](../docs/tool-setting.md) by 7.1 mm | chuck, work and tailstock (`reach`) |
 | Moving cables | 30.5 mm smallest bend | 30 allowed, over the whole X travel; a U that rolls over a shelf in front of the X motor |
+
+## What makes it stiffer
+
+![Lugs behind the tools](../../docs/images/issues/turret_lugs.png)
+
+Compared for issues 60 and 74, stiffness of the whole lathe at the tool along Z, **calculated**:
+
+| Change | Gain along Z | Price of it | |
+|---|---|---|---|
+| Lug and wall behind the shank, out to radius 80 and 76 | 7 % | 2 EUR | done, for the tools at three of the four slots |
+| Rollers 14 instead of 10 mm long | 2.5 % | none | done; the seat is loaded less, 1750 instead of 2040 MPa at the worst |
+| Steel or cast iron instead of aluminium for the housing | 2 to 4 % | 2.2 to 2.6 kg on the X slide, dearer milling | not done |
+| Larger roller circle | not calculated | larger disc and housing; no room beside the X bellows | not done |
+
+The wall beside the shank used to end at the head pocket, 53 mm from the axis, while the calculation held the shank out to 60. Along Y the tool was therefore softer than the old numbers said (79 instead of 59 µm/kN); now it is 20.
+**The blade goes into station 1 only**: its head is deeper than its shank and it needs the room behind it for parting, so that slot has neither lug nor wall.
 
 ## Real bought parts
 
@@ -89,8 +105,8 @@ changed size changes the sheet. Fits after ISO 286, form and position after ISO 
 
 ## Cost
 
-EUR 358 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
-minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 313 or 432. The first drawing would have cost EUR 542.
+EUR 361 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
+minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 316 or 435. The first drawing would have cost EUR 545.
 
 ![Cost part by part](cost.png)
 
@@ -102,7 +118,7 @@ What makes it cheaper, without changing the seat, the disc or the drive:
 - **Rear cover** is folded sheet instead of milled aluminium; a standard snap ring holds the bearing seat.
 - **Driver:** DM542TE instead of DM542T.
 
-The disc (EUR 51) and the housing (EUR 42) are now the largest parts. Data: [`params/turret_cost.yaml`](../params/turret_cost.yaml), run `python -m turret.cost`.
+The disc (EUR 54) and the housing (EUR 42) are now the largest parts. Data: [`params/turret_cost.yaml`](../params/turret_cost.yaml), run `python -m turret.cost`.
 
 ## Limits
 
