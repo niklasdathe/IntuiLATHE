@@ -108,13 +108,24 @@ tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 
 The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.2 / 7.05 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
+## Room for a milling head
+
+![Room for a milling head](milling.png)
+
+`python3 -m design.milling`: the turret comes off with its four screws M8, and a plate with a small milling spindle goes onto the same threads of its foot, for cross holes, flats
+and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cutting, scanning and tailstock positions; the cutter reaches the axis of the work from 31 to
+270 mm from the jaws and goes 20 mm deep before the collet nut touches. Sizes in `params/milling.yaml`, assumed. Not designed: the head itself, its stiffness, its cable and a brake that holds the lathe spindle.
+
 ## Shipping
 
 ![On a half pallet](photo_packed.png)
 
 `python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), screwed to it through the feet, assembled and wired. The arm with the screen
-folds onto the roof. About 193 kg packed and 780 mm high (estimate from the CAD volumes). It tips at 0.56 g sideways, without straps. At each end only 4.5 mm are left, so
-the ends get film and one layer of cardboard, no foam; whether carriers and drops allow that is open. At home: swing out the screen, fill sand and coolant.
+folds onto the roof. 793 x 572 mm, about 197 kg packed and 780 mm high (estimate from the CAD volumes). At each end only 4 mm are left, so the ends get film and one
+layer of cardboard, no foam. The packed machine tips at 30° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.57 g
+sideways and 0.95 g towards an end, against 0.5 and 0.8 g (EN 12195-1, unverified): little margin sideways, so the carrier must strap it. A flat drop of 76 mm (same test) gives about 20 g or 6 kN per
+foot if wood and feet give way by 4 mm (assumed). Calculated only: no tip, drop or shaking test has been made, and what 20 g do to screen arm and drives is open.
+At home: swing out the screen, fill sand and coolant.
 
 ## Seal
 
@@ -127,7 +138,14 @@ With 0.2 mm leaks along 5 m (assumed) instead of 2 mm gaps, the sound at 1 m fal
 ## Screen
 
 `python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, 32 x 3 mm tube. 4.3 kg sag 1.4 mm and swing at 13 Hz (rigid joints assumed,
-so real values are worse). The post stands behind the hinge, so the open lid clears the arm. Cable through the tubes, glass bonded in (not detailed).
+so real values are worse). The post stands behind the hinge, so the open lid clears the arm.
+
+![Joint of the screen arm](display_joint.png)
+
+All three joints are the same: a hollow pin of 20 mm in two plastic bushes 28 mm apart carries the screen (19 Nm at the post, 6.8 MPa in the bushes), a friction disc under a
+disc spring only holds the arm where it was put. It moves with a push of about 9 N at the screen; the play of the bushes adds up to 1.6 mm there. Supply, network and stop
+button cables (11.8 mm as a bundle) run through the 16 mm bore and the tubes; their plugs are fitted afterwards. Calculated, with friction, play and cable sizes assumed.
+Not detailed: how the glass is sealed and where the cables pass from the post into the bay for the control.
 
 ## Spindle drive
 
@@ -137,7 +155,7 @@ Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt H
 (`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used: the maker gives no
 overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
-140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
+140 W at full load (estimate), its air is described under [Heat of drives and spindle motor](#heat-of-drives-and-spindle-motor).
 
 ## Speeds and ramps
 

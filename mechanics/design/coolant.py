@@ -240,7 +240,6 @@ def parts(z0, xa):
         z = tuple(sorted((b, c)))
         base = lambda h: h + (2 * M.Y_FACE - E.Q.BENCH) / E.R2 + 0.05
         body(f"chain_tray_{name}", "#c98b2e", [([(leg, base(leg)), (leg + 1.5, base(leg + 1.5)), (leg + 1.5, U0 - 0.1), (H0, U0 - 0.1), (H0, U0 - 1.6), (leg, U0 - 1.6)], z)])
-    up = [*(np.array(E.xy(0, 1)) - np.array(E.xy(0, 0))), 0]
     rear = [*(np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))), 0]
     f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["axes"][0][1] + 0.05                       # through the face at a right angle, then down
     g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, CABLE_PIPE["h"] - f
@@ -265,41 +264,17 @@ def results():
 
 def main():
     """Picture: the bodies of the line and the chains with a few around them, seen from the front right and from behind the turret."""
-    import matplotlib.pyplot as plt
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-
-    from intuilathe.figures import BG, INK, MUTED
-    from intuilathe.scene import rot_to_world
-    from turret.meshfit import triangles
+    from . import sketch
     r = results()
     (ROOT / "design" / "coolant.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
     show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "cable_pipe": 1.0, "work": 1.0,
             "chuck": 1.0, "headstock": 1.0, "pump": 1.0, "turret_cable": 1.0, "xrail": 1.0, "turret_foot": 1.0}
     names = [p for p in E.scene("cut") if p[0].startswith(tuple(show)) and not p[0].endswith("saddle_caps")]
-    W, light = rot_to_world(45.0), np.array([0.35, -0.5, 0.8]) / np.linalg.norm([0.35, -0.5, 0.8])
-    fig = plt.figure(figsize=(12, 9.4), facecolor=BG)
-    ax = fig.add_axes((0, 0.02, 1, 0.92), projection="3d", computed_zorder=True, facecolor=(0, 0, 0, 0))
-    T_, F_ = [], []
-    for n, p, A, _ in names:
-        v, f = triangles(p, 0.1)
-        if A is not None:
-            v = v @ np.asarray(A)[:, :3].T + np.asarray(A)[:, 3]
-        t = (v @ W.T - [0, 0, E.Q.BENCH / E.R2])[f]
-        m = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
-        s = 0.55 + 0.45 * np.abs(m @ light) / np.maximum(np.linalg.norm(m, axis=1), 1e-9)
-        c = np.array([int((p.color if not n.startswith("coolant") else "#1d8fd1")[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-        T_.append(t), F_.append(np.clip(c * s[:, None], 0, 1))
-    t, c = np.concatenate(T_), np.concatenate(F_)
-    ax.add_collection3d(Poly3DCollection(t, facecolors=c, edgecolors="none"))
-    lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
-    ax.set(xlim=(lo[0], hi[0]), ylim=(lo[1], hi[1]), zlim=(lo[2], hi[2]))
-    ax.set_box_aspect(hi - lo, zoom=1.3), ax.view_init(22, -62), ax.set_axis_off()
-    for x, y, text in ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner\nand turret"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
-                       (0.47, 0.965, "Loop for the X travel"), (0.70, 0.50, "Pipe through the sand"), (0.77, 0.165, "Coupling that closes when\nthe tub slides in"), (0.52, 0.08, "Pump in the tank")):
-        fig.text(x, y, text, fontsize=11, color=INK)
-    fig.text(0.015, 0.02, f"Blue: coolant. {r['l_min']:.1f} l/min, jets {r['jet_m_s']:.1f} m/s, pump at {r['bar_at_the_pump']:.1f} bar (calculated)", fontsize=10, color=MUTED)
-    fig.savefig(ROOT / "design" / "coolant.png", dpi=110, facecolor=BG)
+    texts = ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner\nand turret"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
+             (0.47, 0.965, "Loop for the X travel"), (0.70, 0.50, "Pipe through the sand"), (0.77, 0.165, "Coupling that closes when\nthe tub slides in"), (0.52, 0.08, "Pump in the tank"))
+    sketch.draw(names, ROOT / "design" / "coolant.png", texts, f"Blue: coolant. {r['l_min']:.1f} l/min, jets {r['jet_m_s']:.1f} m/s, pump at {r['bar_at_the_pump']:.1f} bar (calculated)",
+                colour=lambda n, p: "#1d8fd1" if n.startswith("coolant") else p.color)
 
 
 if __name__ == "__main__":

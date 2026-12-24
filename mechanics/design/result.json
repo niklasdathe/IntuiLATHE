@@ -68,7 +68,7 @@
   "turret disc": 0.00123,
   "headstock": 0.00111,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 3.728,
@@ -242,10 +242,10 @@
   {
    "id": "R16",
    "name": "Milling attachment",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "no placeholder yet",
-   "evidence": "open"
+   "value": "room kept free: a plate with a small milling spindle goes onto the four M8 threads of the turret foot; cutter axis 31 to 270 mm from the jaws; the head and a brake for the spindle are not designed",
+   "evidence": "sketch"
   },
   {
    "id": "R17",
@@ -260,7 +260,7 @@
    "name": "Tailstock",
    "status": "pass",
    "mandatory": true,
-   "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; 10 um after a move needs a trial",
+   "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; that it comes back within 10 um after a move is not shown, it needs a trial (issue 122)",
    "evidence": "sketch"
   },
   {
@@ -276,7 +276,7 @@
    "name": "Packs on a half pallet",
    "status": "pass",
    "mandatory": true,
-   "value": "793 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
+   "value": "793 x 572 mm with the arm folded, on 800 x 600; tips at 30 deg, tests not made; no room for foam at the ends, screwed to the pallet through its feet",
    "evidence": "sketch"
   },
   {
@@ -312,7 +312,5 @@
   "R07",
   "R12"
  ],
- "mandatory_open": [
-  "R16"
- ]
+ "mandatory_open": []
 }

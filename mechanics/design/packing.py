@@ -1,7 +1,7 @@
 """The machine on a half pallet, 800 x 600 mm: python3 -m design.packing (after -m design.photo export packed)
 
 It lies on its feet, screwed to the pallet through the feet, fully assembled, with the arm of the screen folded onto the roof. Because the feet hold it, the
-hood needs no foam: one layer of cardboard. Writes design/packing.json. No drop, tip or vibration test has been made.
+hood needs no foam: one layer of cardboard. Writes design/packing.json. Tipping and a drop are calculated; no drop, tip or vibration test has been made.
 """
 from __future__ import annotations
 
@@ -20,6 +20,10 @@ HOOD = 3.0                                    # single wall cardboard (assumed)
 PALLET_KG, HOOD_KG = 10.0, 4.0                # assumed
 LOOSE_KG = 9.0                                # cables, hoses, screws, tool holders, glue (assumed)
 STEEL = 7.85e-6
+TIP_DEG = 22.0                                # tip test for goods on skids, ISTA 3B, read in the public overview ista.org/docs/3Boverview.pdf
+DROP = 76.0                                   # flat drop that the same test allows instead of an impact at 1.2 m/s, read there
+SIDE_G, FRONT_G = 0.5, 0.8                    # acceleration in a truck, sideways and when braking, EN 12195-1 (unverified: text not seen)
+STOP = 4.0                                    # way in which wood and feet stop the machine after the drop, mm (assumed)
 MID = ((E.Z[0] - E.TW - E.GAP - E.CAP_L + E.Z[1] + E.TW + E.GAP_R + E.CAP_R) / 2, (E.HF - 37.0 + E.HB) / 2)      # centre of the pallet, z and h
 # bought or non-steel bodies: kg instead of volume x steel
 KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "power_supply": 0.6, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
@@ -69,6 +73,17 @@ def bodies():
     return out
 
 
+def tipping(reach, up, kg):
+    """What tips goods that stand on an edge `reach` mm from the centre of gravity, `up` mm above the floor."""
+    return {"at_g": reach / up, "at_deg": math.degrees(math.atan2(reach, up)), "strap_N": lambda g, arm: max(0.0, kg * 9.81 * (g * up - reach) / arm)}
+
+
+def drop(kg, h=DROP, stop=STOP):
+    """Mean deceleration in g and force on each of the six feet in N when a fall from h ends within `stop`."""
+    g = 1 + h / stop
+    return g, kg * 9.81 * g / 6
+
+
 def results():
     b = {n: v for n, v in bodies().items() if n != "pallet"}
     w, c = np.array([v[0] for v in b.values()]), np.array([v[1] for v in b.values()])
@@ -81,7 +96,14 @@ def results():
     return {"machine_mm": [round(float(q), 1) for q in s], "machine_kg": round(kg), "packed_kg": round(kg + PALLET_KG + HOOD_KG),
             "packed_height_mm": round(float(s[2]) + PALLET[2] + HOOD), "room_per_end_after_hood_mm": round(float(PALLET[0] - s[0]) / 2 - HOOD, 1),
             "room_per_side_after_hood_mm": round(float(PALLET[1] - s[1]) / 2 - HOOD, 1), "cg_above_floor_mm": round(float(up)), "cg_off_centre_mm": round(float(off)),
-            "tips_sideways_at_g": round(float((PALLET[1] / 2 - off) / up), 2), "tips_at_deg": round(math.degrees(math.atan((PALLET[1] / 2 - off) / up)), 1)}
+            **outcome(PALLET[1] / 2 - off, PALLET[0] / 2 - abs(cg[0] - (lo[0] + hi[0]) / 2), up, kg)}
+
+
+def outcome(side, end, up, kg):
+    """Tipping over the long side and over the end, and the drop."""
+    a, b, (g, foot) = tipping(side, up, kg + PALLET_KG + HOOD_KG), tipping(end, up, kg + PALLET_KG + HOOD_KG), drop(kg)
+    return {"tips_sideways_at_g": round(a["at_g"], 2), "tips_at_deg": round(a["at_deg"], 1), "tips_over_the_end_at_g": round(b["at_g"], 2), "stands_the_tip_test": a["at_deg"] > TIP_DEG and b["at_deg"] > TIP_DEG,
+            "stands_in_the_truck_without_straps": bool(a["at_g"] > SIDE_G and b["at_g"] > FRONT_G), "drop_g": round(g, 1), "drop_N_per_foot": round(foot)}
 
 
 def main():

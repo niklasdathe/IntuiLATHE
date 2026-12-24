@@ -1,0 +1,16 @@
+{
+ "x_mm": [
+  -40.0,
+  60.0
+ ],
+ "z_from_jaws_mm": [
+  31.0,
+  270.5
+ ],
+ "overlaps_mm3": {
+  "cut": [],
+  "scan": [],
+  "scan_end": [],
+  "tailstock": []
+ }
+}
