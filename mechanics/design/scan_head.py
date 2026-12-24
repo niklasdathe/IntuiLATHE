@@ -10,7 +10,7 @@ from intuilathe.params import load
 
 REPLACED = ("scan_rx", "scan_tx", "scan_gland", "scan_bridge")
 FOOT_X = 230.0                                # the foot is wide enough for the electronics box
-ARM = {"x": (300.0, 323.0), "z": (-115.0, 269.5), "t": 3.0}     # sheet beside the slide that carries the cables; Z from the beam plane
+ARM = {"x": (296.0, 311.0), "z": (-115.0, 269.5), "t": 3.0}     # sheet beside the slide that carries the cables; Z from the beam plane
 COLOR = {"scan_rx": "#2f6db3", "scan_tx": "#2a8f6a", "scan_box": "#9aa3ad"}
 
 

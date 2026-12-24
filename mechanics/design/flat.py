@@ -15,6 +15,7 @@ from shapely.ops import unary_union
 
 from intuilathe.params import ROOT
 
+from . import coolant as K
 from . import concept as C
 from . import enclosure as E
 
@@ -292,7 +293,9 @@ def cover_parts():
     hole = box(at((b[0] - k, b[1] - k)), Z[0] + 74, at((a[0] + k, a[1] + k)), Z[1] - 74)
     add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)), f)
     l, w = tub["z"][1] - tub["z"][0], tub["h"][1] - tub["h"][0]
-    add("tank", T, *tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T))
+    g, f = tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T)
+    on_wall = lambda side, high, t: side + arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t) + high          # place on the far wall of a tray, `high` over the outside of its floor
+    add("tank", T, g.difference(Point(K.PIPE["z_out"] - tub["z"][0], on_wall(w, K.PIPE["out"][1] - tub["u"][0], T)).buffer(K.NIPPLE["od"] / 2 + 0.05, 32)), f)
     add("tank_weir", T, box(0, 0, w - 2 * T, E.WEIR - T))
     a, b = E.DRAWER_U
     g, f = tray(l, E.DRAWER_H[1] - E.DRAWER_H[0], (E.BACK - a, E.BACK - a, b - a, E.BACK - a), T)
@@ -319,7 +322,11 @@ def cover_parts():
     add("motor_box_end", t2, Polygon(q[0]))
     for n, ((u0, u1), (z0, z1)) in C.BAY.items():
         depth = E.HB - 1.3 - E.S5 - (E.BAY_H - t2)
-        add(f"bay_{n}", t2, *tray(z1 - z0, u1 - u0, [depth] * 4, t2))
+        g, f = tray(z1 - z0, u1 - u0, [depth] * 4, t2)
+        if n == "control":                                     # the cables of both chains come in from above
+            for z in K.CABLE_PIPE["z"]:
+                g = g.difference(Point(z - z0, on_wall(u1 - u0, K.CABLE_PIPE["h"] - E.BAY_H + t2, t2)).buffer(K.CABLE_PIPE["od"] / 2 - K.CABLE_PIPE["wall"], 32))
+        add(f"bay_{n}", t2, g, f)
         d = solid(s[f"bay_door_{n}"]).bounding_box()
         add(f"bay_door_{n}", T, box(0, 0, d[5] - d[2], u1 - u0 + 18))
     add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
@@ -459,7 +466,13 @@ def guide_parts():
     add("back_strip", T, box(0, 0, E.TOP - E.R - 6 - 330.0, l))
     flat = lambda n, t, axis: (lambda b, o: add(n, t, section(solid(s[n]), [(b[k] + b[k + 3]) / 2 for k in range(3)], *o)))(solid(s[n]).bounding_box(), axis)
     level, upright = ((0, 0, 1.0), X), ((0, 0, 1.0), Y)
-    for n, t, axis in (("chain_arm", 3, level), ("x_motor_plate", 2, upright), ("x_lip", 2, level), ("x_lip_up", 2, level)):
+    for n in K.CHAINS:                                         # trays and carriers of the two cable chains
+        q, w = zspan(f"chain_tray_{n}"), K.CH["outer"][0]
+        base = lambda h, y: h + (2 * y - E.Q.BENCH) / E.R2 + 0.05                      # u of a face parallel to the bed
+        add(f"chain_tray_{n}", T, *strips([(w - 4.0 + T, q), (K.U0 - 0.1 - base(K.H0 + w - 4.0, M.Y_FACE), q)], T))
+        q, low = zspan(f"chain_end_{n}"), K.MID[1] - K.CH["outer"][1] / 2 - 0.1
+        add(f"chain_end_{n}", 2, *strips([(low - base(285.5, M.Y_SAD + C.ARM_T), q), (K.H0 + w - 285.5, q)], 2))
+    for n, t, axis in (("scan_cable_arm", 3, level), ("chain_arm", 3, level), ("x_motor_plate", 2, upright), ("x_lip", 2, level), ("x_lip_up", 2, level)):
         flat(n, t, axis)
     b = solid(s["head_lid0"]).bounding_box()
     add("head_lid", 2, box(0, 0, b[5] - b[2], b[3] - b[0]), n=2)

@@ -18,6 +18,7 @@ def test_committed_check_is_clear_in_every_position():
     for pose, q in r.items():
         assert q["overlaps_mm3"] == [], pose
         assert all(g[0] >= 1.9 for g in q["least_gaps_mm"]), pose
+        assert q["hose_beside_cables_mm"] >= 0.5, pose            # one row out of one clamp, rolling together
 
 
 def test_swept_ring_of_a_box():

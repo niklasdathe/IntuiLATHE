@@ -68,7 +68,7 @@
   "turret disc": 0.00123,
   "headstock": 0.00109,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 3.39,
@@ -218,10 +218,10 @@
   {
    "id": "R13",
    "name": "Drainage and chips",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked",
-   "evidence": "open"
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked",
+   "evidence": "sketch"
   },
   {
    "id": "R14",
@@ -313,7 +313,6 @@
   "R12"
  ],
  "mandatory_open": [
-  "R13",
   "R16"
  ]
 }

@@ -194,7 +194,7 @@ every surface, the hardest case. An older check saw the machine only from above,
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
 | turning, boring | 100 % | 20 ml | 0.03 % | 0.6 % | none |
-| with tailstock | 100 % | 22 ml | 0.8 % | 0.6 % | none |
+| with tailstock | 100 % | 22 ml | 1.3 % | 0.6 % | none |
 | scanning | 100 % | 27 ml | 0.04 % | 0.6 % | 1.3 % |
 
 Before, 96.5 % came back and 80 to 150 ml stayed. Still open: with the slide pulled back for the scanner the lower ends of the X rails stick out of their bellows.
@@ -203,9 +203,34 @@ What closed the leaks: a strip on the sliding cover beside the rear Z rail and a
 gutter at the right wall, a drip edge that reaches 27.5 mm into the drawer, a tub edge that slopes inwards, rubber stops at both ends of the drip edges, and caps on the
 sunk screws of the Z carriages. The pool in the turret enters at the bore of the ball plunger; the turret design seals it with thread sealant, the model does not show that.
 
+### Coolant line and cable chains
+
+![Coolant line](coolant.png)
+
+`python3 -m design.coolant`, sizes and sources in [`params/coolant.yaml`](../params/coolant.yaml). Everything is calculated, nothing was pumped yet.
+
+- **Pump:** 24 V, under water in the clean end of the tank (DC40 class, 7 m head, 11 l/min free). In this line it gives about **3.1 l/min** at 0.5 bar, 4.6 m/s from two bores of 3 mm.
+  At full cutting power the water comes back 6 K warmer. The curve of the pump between its two end points is assumed straight.
+- **Two jets** on one bent steel tube that moves with the turret but does not turn: one onto the work beside the outside tools, one onto drills and bars. The cutting faces look down, so chips fall
+  away and the jet comes from above, onto the side of the edge. The tube stays 5 mm outside the circle of the turning tools.
+- **Hose** Festo PUN-H 8 x 1.25, one piece from the bed to the turret. It rolls between the two turret cables, runs over the X motor, through a chain, and through a pipe in the sand to the front of the bed. Tightest bend 21 mm, as the maker allows.
+- **Coupling** at the front edge of the bed: it closes when the tub slides in. The line runs empty through the pump when that stops.
+- **Two chains** igus E2.15.20 with 38 mm bend instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
+  below straight into the bay with the controller. The trays under the chains come off to fill the sand.
+- **Open:** the scanner's data cable (LAPP) needs 49.5 mm while it moves and gets 38 (#143). The cables of the X motor and the turret between their plugs and the chains are not drawn.
+
+### Splash and thrown chips
+
+![Splash with the lid closed](splash.png)
+
+`python3 -m design.splash`: drops leave chuck (3500 rpm, 20.5 m/s at the jaws) and work along the tangent, chips leave the edge with at most 5.8 m/s. Each flies with air drag until it hits something, then the water runs on
+as above. With the lid closed nothing leaves the machine and all water comes back to the drawer. With the tailstock 1.4 % of the drops off the chuck hit the open Z rails and the Z screw and 4 % run over the rails; 0.3 % hit the cable chains. Of the
+chips 0.25 % reach the X rails, which have wipers on their carriages. Most chips land on the sloped covers, not in the drawer: the coolant has to wash them down.
+Not in it: mist, drops that burst on a wall, long chips, and whether the window holds a thrown part (ISO 23125, needs a specialist).
+
 ## Sand
 
-Six plugged openings of 24 mm sit in the dry strip under the cable chain. 42 l of cavity take about 61 kg dry sand; about 1.6 l stay empty between
+Six plugged openings of 24 mm sit in the dry strip under the cable chains. 42 l of cavity take about 61 kg dry sand; about 1.6 l stay empty between
 the cones (35° angle of repose). Its weight moves the Z rails 1.2 µm out of plane and
 0.1 µm out of parallel; the maker allows 23 and 20 µm (`python3 -m design.mounting`, sand without wall friction).
 
@@ -253,7 +278,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3466 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3484 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -310,4 +335,4 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 - Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
 `python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.fit`,
-`python3 -m design.flow`, `python3 -m design.mounting`, `python3 -m design.photo export closed`
+`python3 -m design.flow`, `python3 -m design.splash`, `python3 -m design.coolant`, `python3 -m design.mounting`, `python3 -m design.photo export closed`

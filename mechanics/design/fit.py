@@ -65,7 +65,7 @@ def turning(parts):
 
 
 def check(pose):
-    """(overlaps, the five smallest [gap, turret part, lathe part]) ; the gaps are those of the turret."""
+    """(overlaps, the five smallest [gap, turret part, lathe part], least gap between the hose and the turret cables beside it); the gaps are those of the turret."""
     parts = [p for p in E.scene(pose) if p[0] != "scan_beam"]
     mine = [p for p in parts if p[3] == "turret"]
     rest = [p for p in parts if p[3] != "turret"]
@@ -83,7 +83,7 @@ def check(pose):
     bad = [q for q in overlaps(mine + rest, solid) if frozenset(q[:2]) not in known and not (group[q[0]] == group[q[1]] and group[q[0]] in ("turret", "spindle"))]
     bad = [q for q in bad if q[0].split(".")[0] != q[1].split(".")[0]]              # pieces of one cable
     bad = [q for q in bad if not ("cable_clamp" in q[:2] and any(n.startswith("turret_cable") for n in q[:2]))]          # the clamp holds the cables
-    gaps = []
+    gaps, side = [], []
     placed = [(n, solid[n].transform(np.asarray(A)) if A is not None else solid[n]) for n, _, A, _ in mine]
     for n, _, A, _ in rest:
         if n in SEAT or (n == "work" and pose in C.AT_WORK):              # the turret stands on the first ones, a tool cuts the last
@@ -97,8 +97,9 @@ def check(pose):
             if (box[:3] < b[3:] + NEAR).all() and (b[:3] < box[3:] + NEAR).all():
                 g = q.min_gap(s, NEAR)
                 if g < NEAR:
-                    gaps.append([round(g, 2), m, n])
-    return bad, sorted(gaps)[:5]
+                    # hose and cables come out of one clamp and roll side by side as one row: they may lie close
+                    (side if m.startswith("turret_cable") and n.startswith("coolant_loop") else gaps).append([round(g, 2), m, n])
+    return bad, sorted(gaps)[:5], min(side)[0]
 
 
 def main(argv):
@@ -106,9 +107,9 @@ def main(argv):
     out, poses = {}, argv or E.POSES
     with ProcessPoolExecutor(min(4, len(poses))) as ex:
         results = list(ex.map(check, poses))
-    for pose, (bad, gaps) in zip(poses, results):
-        out[pose] = {"overlaps_mm3": bad, "least_gaps_mm": gaps}
-        print(f"{pose:13s} overlaps: {bad or 'none'}  least gaps: {gaps}", flush=True)
+    for pose, (bad, gaps, side) in zip(poses, results):
+        out[pose] = {"overlaps_mm3": bad, "least_gaps_mm": gaps, "hose_beside_cables_mm": side}
+        print(f"{pose:13s} overlaps: {bad or 'none'}  least gaps: {gaps}  hose beside cables: {side}", flush=True)
     if not argv:
         (ROOT / "design" / "fit.json").write_text(json.dumps(out, indent=1) + "\n")
 

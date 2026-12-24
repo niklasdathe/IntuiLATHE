@@ -16,7 +16,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from intuilathe import shell
-from intuilathe.params import ROOT
+from intuilathe.params import ROOT, load
 from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
@@ -79,6 +79,7 @@ def plate_holes(z):
 
 
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
+# Four more holes of 16 to 20 mm for cables and coolant stand in design/coolant.py (CABLE_PIPE, PIPE, SOCKET). The stiffness model leaves them out: small and away from the rails.
 SHAFT_HOLE = 60.0                             # in the left wall, for the spindle
 SCAN_WINDOW = ((63.5, 150.5), (-66.5, 65.5))  # in the left wall: x and y of the pocket for the scanner's receiver, enclosure.POCKET less its sheet
 WALL = ((-172.0, 0.0), (333.0, 0.0), (335.0, 466.5), (305.0, 496.5), (66.0, 487.0), (-172.0, 251.0), (-172.0, 118.0), (-162.0, 32.0))        # outline of the side walls, (h, u), corners cut straight
@@ -678,6 +679,8 @@ def scene(pose):
     clamp = B("cable_clamp", (CB["end"][0][0] - 12, SHELF_Y + 1.5, z0 + 132), (CB["end"][0][0], SHELF_Y + 13, z0 + 155), "#23272a", 1, "saddle")
     for _, y, z in CB["end"]:
         clamp[1].cyl([CB["end"][0][0] - 13, y, z0 + z], [1, 0, 0], TP["cables"]["od"] + 0.1, 14, op="cut")
+    x, y, z = load("coolant")["loop"]["end"]
+    clamp[1].cyl([x - 13, y, z0 + z], [1, 0, 0], load("coolant")["hose"]["od"] + 0.1, 14, op="cut")
     caps = M.Part("saddle_caps", kind="bought", color="#23272a")       # plastic caps on the sunk screws of the Z carriages, or each head holds 1 ml
     for h in holes.saddle(sys.modules[__name__]):
         if h.sink == "top":
@@ -694,7 +697,7 @@ CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
     "R12": {"ok": False, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}, {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm from the jaws; a part up to {int(Z_RANGE[1] - M.BEAM_D - JAWS + 20)} mm long is seen whole in two scans, turned around; the ends of a longer one are not", "evidence": "sketch"},
-    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked", "evidence": "open"},
+    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked", "evidence": "sketch"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "no placeholder yet", "evidence": "open"},
