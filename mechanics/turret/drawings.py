@@ -168,7 +168,7 @@ def groove_ring():
     s.frame("perpendicularity", .02, "od", "A", dia=True).frame("flatness", .01, (53, 30), at=(53, 30, -48, -8))
     s.frame("parallelism", .01, (32.6, 24), "A", at=(32.6, 24, 36, 14)).frame("concentricity", .02, "bore", "B", dia=True, up=False)
     p = M.polar(24, 22.5, 32.6)
-    s.call((p[0] + 4.75, p[1], 32.6), (15, 52), "4x Ø5.5 through, Ø9.5 x 6 deep, on Ø48")
+    s.call((p[0] * (1 - 4.75 / 24), p[1] * (1 - 4.75 / 24), 32.6), (15, 52), "4x Ø5.5 through, Ø9.5 x 6 deep, on Ø48")
     return s
 
 
@@ -188,6 +188,7 @@ def turret_disc():
     s = Sheet(M.disc(), "Turret disc", STEEL, NITRO, at=(105, 172), sec_x=275, move=mat(rotz(45)), notes=(
         "4 slots 12 deep across the flats and 4 bores Ø20 H7 alternate every 45°; the bores lie on Ø116 within 0.05 of C, square to A within 0.02.",
         "Slots: floor 8 ±0.05 below the front face, parallel to A within 0.02, all four at the same height within 0.03; flats 60 from the axis.",
+        "Three slots have a lug, 24 wide, 16 thick and 80 from the axis, level with the slot floor, and a wall 12 wide beside the shank, 76 from the axis. The slot for the blade has neither.",
         "4 threads M6 x 16 beside the slots, 8 threads M8 from the rim into the bores, 6 threads M5 x 9 on Ø76 in the pocket, 4 holes Ø4.5 on Ø40.")).over(d["z"][0], d["neck_z"], 73)
     s.dia(30, 73, 34, None, "od").dia(42, 47.5, 10, (0, -.1), "neck").dia(30, 44.2, 22, "H8", "pocket").dia(23, 15.01, -12, "H7", "bore", "Ø30").dia(12, 25.05, -42, "H8", "head", "Ø50")
     s.len((8, 40), (38, 72), 10).len((8, 40), (45, 46), 19).len((8, 30), (21, 22), -8).len((8, 30), (24, 36), -16, (.02, -.02))

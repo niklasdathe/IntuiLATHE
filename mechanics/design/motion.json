@@ -23,7 +23,7 @@
  "axes": {
   "x": {
    "rpm": 2000.0,
-   "moving_kg": 11.0,
+   "moving_kg": 11.1,
    "torque_nm": 0.44,
    "rated_nm": 1.27,
    "limits_rpm": {
@@ -36,7 +36,7 @@
   },
   "z": {
    "rpm": 2000.0,
-   "moving_kg": 29.2,
+   "moving_kg": 29.3,
    "torque_nm": 0.51,
    "rated_nm": 1.27,
    "limits_rpm": {
@@ -44,7 +44,7 @@
     "nut": 2500,
     "whirling screw": 7584
    },
-   "reaction_n": 58,
+   "reaction_n": 59,
    "ramp_mm": 6.9
   }
  },

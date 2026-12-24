@@ -1,25 +1,25 @@
 {
  "as_drawn": {
   "total_eur": {
-   "1": 2886.2,
-   "10": 818.9,
-   "100": 542.2,
-   "1000": 494.8
+   "1": 2891.6,
+   "10": 822.6,
+   "100": 545.2,
+   "1000": 497.5
   },
   "by_group_100": {
-   "disc": 55.9,
+   "disc": 58.5,
    "housing and covers": 76.0,
    "seat: rings, rollers": 34.0,
    "worm and wheel": 171.7,
    "shaft, detent, spring, bearings": 42.7,
    "motor, driver, belt": 48.1,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 94.7
+   "programs, purchasing": 95.2
   },
   "by_part_100": {
    "worm_wheel": 124.0,
-   "overhead": 82.7,
-   "turret_disc": 51.0,
+   "overhead": 83.2,
+   "turret_disc": 53.5,
    "turret_body": 41.2,
    "worm": 31.6,
    "groove_ring": 19.9,
@@ -56,30 +56,30 @@
   "machining_min": 169.5,
   "read_share": 0.34,
   "total_100_if_minutes_x0.7_x1.5": [
-   492,
-   625
+   495,
+   628
   ]
  },
  "cheaper": {
   "total_eur": {
-   "1": 2548.1,
-   "10": 590.6,
-   "100": 357.7,
-   "1000": 323.9
+   "1": 2553.4,
+   "10": 594.3,
+   "100": 360.7,
+   "1000": 326.6
   },
   "by_group_100": {
-   "disc": 55.9,
+   "disc": 58.5,
    "housing and covers": 65.2,
    "seat: rings, rollers": 29.2,
    "worm and wheel": 35.4,
    "shaft, detent, spring, bearings": 42.7,
    "motor, driver, belt": 43.8,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 66.6
+   "programs, purchasing": 67.0
   },
   "by_part_100": {
-   "overhead": 54.6,
-   "turret_disc": 51.0,
+   "overhead": 55.0,
+   "turret_disc": 53.5,
    "turret_body": 41.6,
    "groove_ring": 19.2,
    "worm_and_wheel": 17.6,
@@ -118,8 +118,8 @@
   "machining_min": 143.0,
   "read_share": 0.21,
   "total_100_if_minutes_x0.7_x1.5": [
-   313,
-   432
+   316,
+   435
   ]
  },
  "assembly_eur_not_included": 30.0

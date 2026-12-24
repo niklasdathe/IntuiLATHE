@@ -30,7 +30,7 @@ def blanks(build):
     """part: (kg as bought, EUR per kg). Saw cut and clamping stock: 3 mm longer, 4 mm thicker than the part."""
     D, S, R = P["disc"], P["shaft"], P["coupling"]
     c45, alu, cu = Q["steel_eur_per_kg"], load("process")["material_eur_per_kg"]["alu_6082_plate"], Q["bronze_eur_per_kg"]
-    out = {"turret_disc": (rod(D["d"] + 4, D["neck_z"] - D["z"][0] + 3), c45), "shaft": (rod(S["head_d"] + 2, S["end_z"] - S["head_z"] + 3), c45),
+    out = {"turret_disc": (rod(2 * math.hypot(P["slot"]["lug_r"], P["slot"]["lug_v"]) + 3, D["neck_z"] - D["z"][0] + 3), c45), "shaft": (rod(S["head_d"] + 2, S["end_z"] - S["head_z"] + 3), c45),
            "dog": (rod(56, 9), c45), "wedges": (4 * 16 * 24 * 13 * STEEL, c45), "wheel_hub": (rod(42, 35, BRONZE), cu),
            "turret_body": (100 * 114 * 88 * ALU, alu), "bearing_seat": (rod(72, 10), c45)}
     if build == "as_drawn":
