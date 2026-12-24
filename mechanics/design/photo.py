@@ -16,10 +16,11 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_de
                                "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
-CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.2, -2.5, 1.2), (0.17, 0.05, 0.2), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
+CAMS = {"closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
 def export(view):
+    from design import packing
     from design import enclosure as E
     from intuilathe.scene import OUT, scene_cmds
     from intuilathe.sclib import run_script
@@ -28,8 +29,7 @@ def export(view):
     if view == "mounts":
         parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
     if view == "packed":
-        from design import packing
-        parts.append(packing.pallet())
+        parts += [*packing.cushions(), packing.pallet()]
     if view == "back":
         parts = [p for p in parts if p[0] not in ("bay_door_power", "bay_door_axes", "bay_fan_power", "bay_fan_axes", "bay_filter_power", "bay_filter_axes")]
     run_script(scene_cmds(parts, 45.0), str(OUT / f"photo_{view}_cad.json"), outs=[str(OUT / f"photo_{view}.obj")], extra=("--chord", "0.05", "--flat-faces", "compact"))
@@ -37,7 +37,7 @@ def export(view):
     foot, head = E.turned([(h, u0), (h, u1)], VIEWS[view].get("open_deg", 0.0))
     rise = E.Q.BENCH / E.R2                                              # bench frame -> picture frame
     plate = {"z": (z0 + z1) / 2, "foot": (foot[0], foot[1] + rise), "head": (head[0], head[1] + rise)}
-    (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18 - (144 if view == "packed" else 0), "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2,
+    (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18 - (packing.PALLET[2] + packing.LIFT if view == "packed" else 0), "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2,
                                                         "plate": plate, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
 
 
