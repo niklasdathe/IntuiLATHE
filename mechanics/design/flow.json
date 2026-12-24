@@ -56,9 +56,10 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00626,
+   "belt of the X motor": 0.00129,
+   "cable chains": 8e-05
   }
  },
  "scan": {
@@ -108,10 +109,10 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00039,
-   "X rails": 0.01321,
-   "X screw": 0.00552,
-   "belt of the X motor": 0.00112
+   "Z rails": 0.0004,
+   "X rails": 0.01219,
+   "X screw": 0.00604,
+   "belt of the X motor": 0.00128
   }
  },
  "bore": {
@@ -171,9 +172,10 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00626,
+   "belt of the X motor": 0.00129,
+   "cable chains": 8e-05
   }
  },
  "tailstock": {
@@ -227,17 +229,16 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_screws",
-     "zblock10",
-     "zrail1"
+     "bed_sheet",
+     "zblock10"
     ]
    }
   ],
   "touches": {
    "Z rails": 0.00754,
    "Z screw": 0.00035,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "X screw": 0.00626,
+   "belt of the X motor": 0.00129
   }
  }
 }

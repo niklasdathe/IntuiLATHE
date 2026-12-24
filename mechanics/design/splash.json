@@ -47,7 +47,7 @@
     "after_mm": 60
    },
    "inside": {
-    "meets": "bed_sheet",
+    "meets": "nothing at the edge",
     "after_mm": 259
    }
   }
@@ -93,7 +93,7 @@
   },
   "jets": {
    "outside": {
-    "meets": "rib51_109",
+    "meets": "nothing at the edge",
     "after_mm": 225
    },
    "inside": {
@@ -151,7 +151,7 @@
     "after_mm": 60
    },
    "inside": {
-    "meets": "bed_sheet",
+    "meets": "nothing at the edge",
     "after_mm": 259
    }
   }
