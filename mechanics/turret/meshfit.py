@@ -19,9 +19,8 @@ from intuilathe.sclib import emit, run_script
 CHORD, LIMIT = 0.004, 4.0                      # mm, mm3
 
 
-def mesh(p, chord=CHORD):
-    """Triangle mesh of one body in its own frame, kept in out/ under a hash of its commands."""
-    import manifold3d as m3
+def triangles(p, chord=CHORD):
+    """Points and triangles of one body in its own frame, kept in out/ under a hash of its commands."""
     key = hashlib.sha1((json.dumps(p.cmds, sort_keys=True) + str(chord)).encode()).hexdigest()[:16]
     f = OUT / "mesh" / f"{key}.npz"
     if not f.exists():
@@ -39,7 +38,14 @@ def mesh(p, chord=CHORD):
         n.replace(f)
         o.unlink()
     d = np.load(f)
-    m = m3.Mesh(vert_properties=np.asarray(d["v"], np.float32), tri_verts=np.asarray(d["t"], np.uint32))
+    return d["v"], d["t"]
+
+
+def mesh(p, chord=CHORD):
+    """The same as a closed solid."""
+    import manifold3d as m3
+    v, t = triangles(p, chord)
+    m = m3.Mesh(vert_properties=np.asarray(v, np.float32), tri_verts=np.asarray(t, np.uint32))
     m.merge()
     out = m3.Manifold(m)
     if out.status() != m3.Error.NoError or out.volume() <= 0:

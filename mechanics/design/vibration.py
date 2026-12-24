@@ -85,8 +85,9 @@ def run(sand):
         tip = spin(rx) * 1e3
         v = np.sqrt(sum(spin(o) ** 2 for o in body)) * 2 * np.pi * f1 / math.sqrt(2)
         curves[name] = tip
-        i = int(tip.argmax())
-        r[name] = {"tool_um_max": round(float(tip[i]), 2), "at_rpm": float(RPM[i]), "tool_um_at_mode": round(float(tip[(RPM > fn[0] * 57) & (RPM < fn[0] * 63)].max()), 3),
+        i, rock = int(tip.argmax()), fn[abs(fn * 60 - RPM[int(v.argmax())]).argmin()]          # the whole machine on its feet; lower modes are thin walls
+        r["rocks_at_hz"] = round(float(rock), 1)
+        r[name] = {"tool_um_max": round(float(tip[i]), 2), "at_rpm": float(RPM[i]), "tool_um_at_mode": round(float(tip[(RPM > rock * 57) & (RPM < rock * 63)].max()), 3),
                    "headstock_mm_s_rms_max": round(float(v.max()), 2), "headstock_at_rpm": float(RPM[int(v.argmax())])}
     st = abs(response(fn, V, rx, rx, [0.0]))[0]
     amp = np.array([abs(response(fn, V, rx, rx, k * f1)) for k in (1, 2, 3)]) / st

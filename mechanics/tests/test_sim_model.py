@@ -1,0 +1,49 @@
+"""The model for the simulator (design/sim_model.py): every body of the lathe has its place in it. The meshes themselves need solidcraft-cli and
+are checked while they are written."""
+import json
+
+import numpy as np
+import pytest
+
+from design import concept as C
+from design import enclosure as E
+from design import sim_model as S
+
+
+@pytest.fixture(scope="module")
+def scenes():
+    return {pose: {p[0]: p for p in E.scene(pose)} for pose in ("cut", "chuck", "bore")}
+
+
+def test_every_body_has_a_group(scenes):
+    # No outside reference: completeness against the scene itself, in every position of the overlap check.
+    for pose in E.POSES:
+        for name in scenes.get(pose) or {p[0] for p in E.scene(pose)}:
+            S.rule(name)
+    with pytest.raises(KeyError, match="new in the scene"):
+        S.rule("a_new_bracket")
+
+
+def test_every_rule_is_used_and_every_contact_exists(scenes):
+    used = {S.rule(n) for n in scenes["cut"]}
+    parts = {f"{g}/{p}" for g, p in used if p}
+    assert {(g, p) for _, g, p in S.RULES if p} - used <= {("turret_tools", f"station_{k + 1}") for k, t in enumerate(S.T.STATIONS) if t is None}
+    for a, b, _ in S.CONTACTS:
+        assert a in parts and b in parts
+
+
+def test_bodies_that_stand_still_are_drawn_the_same_in_every_position(scenes):
+    """Reference: ISO 841, clause on lathes: the carriage moves in Z, the cross slide in X and Z, the rest not at all (clause number unverified).
+    Commands and placement of a standing body may not depend on the slides."""
+    def same(a, b):
+        A, B = (np.asarray(q[2]) if q[2] is not None else np.eye(4)[:3] for q in (a, b))
+        return json.dumps(a[1].cmds) == json.dumps(b[1].cmds) and np.allclose(A, B)
+    moves = {pose: {n for n, q in scenes["cut"].items() if n in scenes[pose] and not same(q, scenes[pose][n])} for pose in ("chuck", "bore")}
+    for n in scenes["cut"]:
+        group, part = S.rule(n)
+        if part is None or group == "bellows" or group.startswith("turret_"):
+            continue
+        dx, dz = S.MOVES[group]
+        assert (n in moves["chuck"]) == bool(dz), n           # these two differ only in Z
+        assert (n in moves["bore"]) == bool(dx), n            # and these only in X and in the tool
+    assert C.M.plane("bore") == C.M.plane("cut")

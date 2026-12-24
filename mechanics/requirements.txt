@@ -1,0 +1,11 @@
+# what the tests and calculations of mechanics/ import; CI installs the same file
+numpy
+scipy
+pyyaml
+matplotlib
+pillow
+pytest
+shapely
+gmsh==5.0.0
+manifold3d
+ezdxf

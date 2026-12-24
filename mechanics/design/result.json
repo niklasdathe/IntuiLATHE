@@ -9,12 +9,12 @@
   "c_xx_structure": 0.0404,
   "b_lim": 1.2915,
   "f1": 23.2447,
-  "f1_cut": 180.4839,
+  "f1_cut": 180.4841,
   "mass_structure": 66.4074,
-  "cost_1": 1560.5951,
-  "cost_10": 567.3715,
-  "cost_100": 432.4054,
-  "cost_1000": 407.9035,
+  "cost_1": 1561.1622,
+  "cost_10": 558.7852,
+  "cost_100": 424.4278,
+  "cost_1000": 400.4166,
   "sides": 1.0,
   "setups": 4.0,
   "delta_eur": 266.5149
@@ -60,7 +60,7 @@
   "saddle": 0.00637,
   "turret coupling": 0.00571,
   "x blocks": 0.005,
-  "headstock epoxy": 0.00383,
+  "headstock epoxy": 0.00382,
   "turret housing": 0.00317,
   "z blocks": 0.00308,
   "work": 0.00218,
@@ -107,16 +107,16 @@
   ]
  },
  "cost_100": {
-  "material": 142.57,
+  "material": 135.95,
   "coating": 28.6,
   "bought": 27.0,
   "one-time": 5.5,
-  "cutting": 20.58,
+  "cutting": 20.44,
   "forming": 39.45,
   "assembly": 71.0,
   "inspection": 6.07,
   "machining": 25.67,
-  "overhead": 65.96
+  "overhead": 64.74
  },
  "rows": [
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.4839,
+   "value": 180.4841,
    "evidence": "calculated"
   },
   {
@@ -180,7 +180,7 @@
    "name": "Structure cost at batch 100",
    "status": "fail",
    "mandatory": false,
-   "value": 432.4054,
+   "value": 424.4278,
    "evidence": "calculated"
   },
   {
@@ -188,7 +188,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 1560.5951,
+   "value": 1561.1622,
    "evidence": "calculated"
   },
   {
@@ -220,7 +220,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked",
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked",
    "evidence": "open"
   },
   {
@@ -276,7 +276,7 @@
    "name": "Packs on a half pallet",
    "status": "pass",
    "mandatory": true,
-   "value": "794 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
+   "value": "793 x 567 mm with the arm folded, on 800 x 600; no room for foam at the ends, screwed to the pallet through its feet",
    "evidence": "sketch"
   },
   {

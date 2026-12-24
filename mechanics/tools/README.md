@@ -79,7 +79,7 @@ Missing in the sum: spare inserts, shipping.
 ## Models
 
 ```sh
-cd mechanics                                   # SOLIDCRAFT_CLI = solidcraft-cli 0.68 or later
+cd mechanics                                   # SOLIDCRAFT_CLI = solidcraft-cli 0.69 or later
 python -m tools.export step OUT                # one STEP file per tool and swap part
 python -m tools.export renders OUT             # pictures; TOOLS=is-thread-m3,is-turn picks some
 python -m tools.export library FILE            # IntuiCAM's library "intui-standard"

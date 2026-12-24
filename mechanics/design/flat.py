@@ -295,11 +295,11 @@ def cover_parts():
     add("tank", T, *tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T))
     add("tank_weir", T, box(0, 0, w - 2 * T, E.WEIR - T))
     a, b = E.DRAWER_U
-    g, f = tray(l, w, (E.BACK - a, E.BACK - a, b - a, E.BACK - a), T)
-    m = section(solid(s["chip_drawer"]), (*E.xy(tub["h"][0], a + T / 2), tub["z"][0]), (0, 0, 1.0), (1 / E.R2, -1 / E.R2, 0))
+    g, f = tray(l, E.DRAWER_H[1] - E.DRAWER_H[0], (E.BACK - a, E.BACK - a, b - a, E.BACK - a), T)
+    m = section(solid(s["chip_drawer"]), (*E.xy(E.DRAWER_H[0], a + T / 2), tub["z"][0]), (0, 0, 1.0), (1 / E.R2, -1 / E.R2, 0))
     slots = unary_union([Polygon(q) for q in list(rings(m))[1:]])
     add("chip_drawer", T, g.difference(slots), f)
-    add("tub_front", T, *strips([(E.HEM + T, wide), (E.SILL - E.GAP - 30.0, wide), (E.TOE + 2 * T, (Z[0] + 0.5, Z[1] - 0.5))], T))
+    add("tub_front", T, *strips([(E.SILL_IN + T, wide), (E.SILL - E.GAP - 30.0, wide), (E.TOE + 2 * T, (Z[0] + 0.5, Z[1] - 0.5))], T))
     add("tub_plinth", T, box(0, 0, wide[1] - wide[0], 30.0 - tub["u"][0] + 4))
     # Box of the spindle motor in two halves, cut at the middle of the long channel, so a press brake reaches every bend; plus its end
     q = C.MOTOR_BOX["spindle"]
@@ -388,6 +388,8 @@ def guide_parts():
     g = g.difference(box(-1, -100, notch, 11.0))
     g, f1 = leg(g.intersection(box(-1, -100, L, 1e3)), (L, 4.0), (L, x1 - x0), [(0, 0), (x1 - x0 - 4, 0), (x1 - x0 - 4, up), (0, up)], 90 + math.degrees(th), T)
     add("ramp", T, g, [f0, f1], [90, round(90 + math.degrees(th))])
+    for i in (0, 1):
+        add(f"ramp_lip{i}", T, section(solid(s[f"ramp_lip{i}"]), (x0 + 11 * i + T / 2, 0, 0), (0, 0, 1.0), Y))
     # Three-cornered sheet between motor and headstock, flat
     xa, xb, za, zb, y = E.HS, C.Z_GUARD["x"][0] - 1, Z[0], M.HS_Z[1], 20.0
     p = [np.array(v, float) for v in ((xa, 0, zb), (xa, y, za), (xb, 0, za))]
@@ -429,8 +431,13 @@ def guide_parts():
     path = [(A["x"][0] + 1, top - A["lip"]), (A["x"][0] + 1, top - 1), (H["x"][0] + 1, top - 1), (H["x"][0] + 1, H["y"] - 1), (H["x"][1] - 1, H["y"] - 1), (H["x"][1] - 1, top - 1), (A["x"][1], top - 1)]
     m = solid(s["apron"]) + solid(s["apron_lip"])
     z = zspan("apron")
+    z = z[0], z[0] + A["z"][1] - A["z"][0]
     g, lines = unfold(m, path, z, t)
+    end = g.bounds[2]                                          # strip beside the saddle, flat
+    beside = section(m, (0, top - t / 2, 0), X, (0, 0, 1.0)).intersection(box(M.SAD_X[1], z[1] - 1, A["x"][1], 1e3))
+    g = unary_union([g, translate(beside, end - A["x"][1], 0)]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre")
     add("apron", t, g, [((x, z[0]), (x, z[1])) for x, _ in lines], [round(a) for _, a in lines])
+    add("apron_rim", t, Polygon(C.apron_rim()))
     add("apron_end", t, box(0, 0, H["x"][1] - H["x"][0] - 2 * t, H["y"] - top))
     # Collar around the spindle at the left wall, its roof over the pit, the pocket for the scanner's receiver
     z = zspan("spindle_collar")
