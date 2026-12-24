@@ -1,16 +1,21 @@
 {
  "machine_mm": [
   792.5,
-  566.6,
+  571.9,
   633.0
  ],
- "machine_kg": 182,
- "packed_kg": 196,
+ "machine_kg": 183,
+ "packed_kg": 197,
  "packed_height_mm": 780,
  "room_per_end_after_hood_mm": 0.8,
- "room_per_side_after_hood_mm": 13.7,
- "cg_above_floor_mm": 405,
- "cg_off_centre_mm": 71,
+ "room_per_side_after_hood_mm": 11.1,
+ "cg_above_floor_mm": 402,
+ "cg_off_centre_mm": 70,
  "tips_sideways_at_g": 0.57,
- "tips_at_deg": 29.5
+ "tips_at_deg": 29.8,
+ "tips_over_the_end_at_g": 0.95,
+ "stands_the_tip_test": true,
+ "stands_in_the_truck_without_straps": true,
+ "drop_g": 20.0,
+ "drop_N_per_foot": 5989
 }

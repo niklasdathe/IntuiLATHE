@@ -1,0 +1,8 @@
+# Place kept free for a milling head on the cross slide (design/milling.py, requirement R16). Checked: tests/test_milling.py. The head itself is not designed.
+version: "0.1.0"
+plate: {x: [-48.0, 48.0], z: [46.0, 131.0], t: 14.0}        # stands on the foot in place of the turret, frame of the turret: x from its axis, z from the tool plane
+arm: {x: [-30.0, 48.0], y: 32.0}                            # carries the spindle in front of the plate, up to this height
+spindle: {d: 52.0, x: [-60.0, 112.0], z: 10.0, tag: "envelope of the common 300 to 500 W spindles with ER11 collet, assumed; no model chosen"}
+nut: {d: 19.0, l: 15.0, tag: "ER11 nut type A"}
+cutter: {d: 6.0, out: 20.0}
+clear: 5.0                                                  # wanted between spindle body and jaws
