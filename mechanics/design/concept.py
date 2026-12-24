@@ -67,15 +67,47 @@ MOTOR_BOX = {"spindle": ([(MX - 58, MY - 46), (MX - 46, MY - 58), (MX + 58, MY -
 BOX_T = 2.0                                   # one corner of the spindle box is cut off by 12 mm: room for the fold of the cross plate at the floor
 FLANGE_IN = 22.0                              # the flange of the spindle motor stands this far inside the left wall, so its shaft ends 23 mm outside
 # Bays for the electronics, open to the back: heights above the bench, along the spindle. Between the cross plates and clear of their glue flanges (20 mm).
-BAY = {"control": ((110.0, 300.0), (114.0, 268.0)), "power": ((110.0, 300.0), (299.0, 516.0))}
-BAY_D = 88.0
+# "axes" is deeper: its two drives stand with their fronts to the door, and its ceiling slopes with the bed face. "control" is low, because the bed bends
+# most beside the headstock, and deep enough to meet the box of the spindle motor: the air of that motor leaves through it.
+BAY = {"control": ((18.0, 156.0), (5.0, 84.0)), "axes": ((18.0, 300.0), (114.0, 268.0)), "power": ((14.0, 300.0), (299.0, 516.0))}
+BAY_D = {"control": 150.0, "axes": 160.0, "power": 88.0}
+BAY_ROOM = 44.0                               # least h - u of a sloping ceiling below the bed face: clears the bars behind the face
+AIR = [(187.0, 36.0), (242.0, 91.0), (187.0, 146.0)]                       # way of the air from the motor box into the bay "control", inside, (h, u)
+
+
+def bay_section(name):
+    """Corners of the inside of a bay as (depth from the back wall, height), from its lower edge around to the upper one."""
+    (u0, u1), d = BAY[name][0], BAY_D[name]
+    back = (Q.C[0] - Q.C[1]) / 2**0.5
+    if name != "axes":
+        return [(0.0, u0), (d, u0), (d, u1), (0.0, u1)]
+    return [(0.0, u0), (d, u0), (d, back - d + BAY_ROOM), (back + BAY_ROOM - u1, u1), (0.0, u1)]
+
+
+def bay_area(name):
+    """Sheet of a tray in m2: its floor and walls all around, and the two ends."""
+    q, (z0, z1) = bay_section(name), BAY[name][1]
+    return (sum(math.dist(a, b) for a, b in zip(q, q[1:])) * (z1 - z0) + 2 * Polygon(q).area) * 1e-6
 
 
 # Openings of the plates inside the bed, one source for solids and stiffness model: (h, u, diameter), h to the rear and u up from the bench
 CONDUIT = (305.0, 200.0, 32.0)                # cables from end to end through the sand
+CONDUIT_LOW = (305.0, 100.0, 32.0)            # from the bay "control" to the bay "axes"
+
+
 def plate_holes(z):
-    """Round holes of a cross plate: two for the sand, one for the conduit."""
-    return ((79.0, 89.0, 40.0), (230.0, 220.0, 60.0) if z < 500 else (200.0, 90.0, 60.0), CONDUIT)
+    """Round holes of a cross plate: two for the sand, the conduits."""
+    low = (CONDUIT_LOW,) if BAY["control"][1][1] < z < BAY["axes"][1][0] else ()
+    return ((79.0, 89.0, 40.0), (230.0, 220.0, 60.0) if z < 500 else (200.0, 90.0, 60.0), CONDUIT, *low)
+
+
+def air_hole(grow=0.0):
+    """Section of the air duct behind the motor box, larger by `grow`, corners in (h, u)."""
+    return list(Polygon(AIR).buffer(grow, join_style="mitre").exterior.coords)[:-1]
+
+
+def in_air(z):
+    return "spindle" in MOTOR_BOX and MOTOR_BOX["spindle"][1][1] < z < BAY["control"][1][0]
 
 
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
@@ -173,18 +205,24 @@ def panels_with_boxes(extra=None):
         g = wall.union(inside) if end else inside
         g = g.difference(unary_union([Polygon(o) for o, (a, e) in MOTOR_BOX.values() if a - 1 < z < e + 1]))
         g = g.difference(unary_union([disc(*xy(h, u), d) for h, u, d in ((CONDUIT,) if end else plate_holes(z))]))
+        if in_air(z):
+            g = g.difference(Polygon([on_sheet(*xy(*q)) for q in air_hole(BOX_T)]))
         if z == Q.ZA:
             (x0, x1), (y0, y1) = SCAN_WINDOW
             g = g.difference(unary_union([disc(0, 0, SHAFT_HOLE), box(x0, y0 + S.t / 2, x1, y1 + S.t / 2)]))
         add(sheet_panels(g if end else g.difference(unary_union(notches(z))), z, T_WALL if end else S.te, "wall" if end else "plate"))
     for pts, (z0, z1) in MOTOR_BOX.values():
         add([shell.rect_panel((*p0, z0), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, z1 - z0), BOX_T, name="motor box") for p0, p1 in zip(pts, pts[1:] + pts[:1])])
+    if MOTOR_BOX:
+        duct, za, zb = [on_sheet(*xy(*q)) for q in air_hole(BOX_T)], MOTOR_BOX["spindle"][1][1], BAY["control"][1][0]          # the air duct is glued into the plate it passes
+        add([shell.rect_panel((*p0, za), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, zb - za), BOX_T, name="motor box") for p0, p1 in zip(duct, duct[1:] + duct[:1])])
     up, into, foot = np.array([1, 1, 0]) / 2**0.5, np.array([-1, 1, 0]) / 2**0.5, np.array([*Q.C, 0.0])
-    for (u0, u1), (z0, z1) in BAY.values():                  # tray with four sides and a floor, glued into the opening
-        o, h, d, w = foot + up * u0 + [0, 0, z0], up * (u1 - u0), into * BAY_D, np.array([0, 0, z1 - z0])
-        add([shell.rect_panel(*q, BOX_T, name="bay") for q in ((o, d, w), (o + h, d, w), (o, d, h), (o + w, d, h), (o + d, h, w))])
+    for n, (_, (z0, z1)) in BAY.items():                     # tray glued into the opening
+        q = [foot + into * d + up * u for d, u in bay_section(n)]
+        add([shell.rect_panel(p + [0, 0, z0], r - p, (0, 0, z1 - z0), BOX_T, name="bay") for p, r in zip(q, q[1:])]
+            + [shell.Panel([tuple(p + [0, 0, z]) for p in q], BOX_T, name="bay") for z in (z0, z1)])          # their holes for air and cables are left out
     for z in K.P["plates"]["z"] if extra is None else extra:
-        g = Polygon(K.front_cell()).difference(unary_union([*(disc(*q) for q in K.P["plates"]["holes"]), *notches(z)]))
+        g = Polygon(K.front_cell(z)).difference(unary_union([*(disc(*q) for q in K.P["plates"]["holes"]), *notches(z)]))
         add(sheet_panels(g, z, K.P["plates"]["t"], "tailstock plate"))
     return out, part
 
@@ -248,7 +286,7 @@ def glued_mesh(h=14.0, extra=None, with_bars=True):
     box_, bay_, short = b == "motor box", b == "bay", (a == "tailstock plate") | (b == "tailstock plate")
     x = m.x[pairs[:, 0]]
     u = ((x[:, :2] - Q.C).sum(axis=1)) / 2**0.5
-    u0, u1 = BAY["control"][0]
+    u0, u1 = BAY["axes"][0]
     no_room = (b == "plate") & sheet & (abs(x[:, 2] - 274.0) < 1) & (abs(x[:, 0] - x[:, 1] - Q.B[0] + Q.B[1]) < 1) & (u > u0) & (u < u1)      # no flange between the bays
     glued = ~(on_edge | box_ | bay_ | no_room) & (~short | sheet)       # the short plates have flanges at the face and the front only
     glue = lambda w: GLUE_G * w / GLUE_T                                # motor box and trays pass through openings: glued to the edge of the sheet only
@@ -340,7 +378,7 @@ class Glued(Q.Machine):
         c.laser("floor", "S235_sheet", 2, 0.31 * L * 1e-3, 2.3, 24)
         c.bends("floor", 2)
         area = sum(Polygon(o).length * (b - a) + Polygon(o).area for o, (a, b) in MOTOR_BOX.values()) * 1e-6
-        area += sum(((b[1] - b[0]) * (a[1] - a[0]) + 2 * BAY_D * (a[1] - a[0] + b[1] - b[0])) * 1e-6 for a, b in BAY.values())
+        area += sum(bay_area(n) for n in BAY)
         c.laser("motor box and bays", "S235_sheet", int(BOX_T), area, 4.4, 18, parts=3)
         c.bends("motor box and bays", 20)
         c.op("bed", "blast or grind the bond areas, wipe", "assembly", 10, 8, status="awaiting trial")

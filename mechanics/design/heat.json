@@ -1,0 +1,32 @@
+{
+ "power": {
+  "heat_w": 89.0,
+  "m3_h": 28.0,
+  "warmer_k": 9.9,
+  "warmer_k_old_mat": 12.0,
+  "closed_k": 128,
+  "full_power_up_to_room_c": 33.0
+ },
+ "axes": {
+  "heat_w": 66.0,
+  "m3_h": 24.9,
+  "warmer_k": 8.2,
+  "warmer_k_old_mat": 10.3,
+  "closed_k": 133,
+  "full_power_up_to_room_c": 34.7
+ },
+ "motor": {
+  "heat_w": 140,
+  "m3_h": 29.1,
+  "warmer_k": 15.0,
+  "warmer_k_old_mat": 15.8,
+  "full_power_up_to_room_c": 32.1
+ },
+ "control": {
+  "heat_w": 175,
+  "m3_h": 29.1,
+  "warmer_k": 18.7,
+  "warmer_k_old_mat": 19.7,
+  "closed_k": 247
+ }
+}

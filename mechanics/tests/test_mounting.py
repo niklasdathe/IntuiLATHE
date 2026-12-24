@@ -10,13 +10,16 @@ from design import mounting as F  # noqa: E402
 
 
 def test_floor_carries_the_weight_of_the_sand():
-    # Reference: statics. Without wall friction the floor carries the column above it: section area x length x density x g.
+    # Reference: statics. Without wall friction floor and boxes carry the columns above them: (section area x length - boxes) x density x g.
     m, _, _ = C.glued_mesh()
     f = F.sand_load(m, C.panels_with_boxes()[0])
     A, B, D, E = (np.array(p) for p in (C.Q.A, C.Q.B, C.Q.C, C.Q.D))
     area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in ((A, B), (B, D), (D, E), (E, A)))) / 2
     length = C.M.BED_Z[1] - C.M.BED_Z[0]
-    assert -(f[:, :3] @ F.UP).sum() == pytest.approx(area * length * F.RHO * F.G, rel=0.01)
+    room = area * length - sum(o.area * (b - a) for o, a, b in F.boxes_in_sand())
+    assert -(f[:, :3] @ F.UP).sum() == pytest.approx(room * F.RHO * F.G, rel=0.03)              # mesh of 14 mm
+    empty = F.sand_load(m, C.panels_with_boxes()[0], boxes=[])
+    assert -(empty[:, :3] @ F.UP).sum() == pytest.approx(area * length * F.RHO * F.G, rel=0.01)
     assert abs(f[:, 2]).max() == 0
 
 

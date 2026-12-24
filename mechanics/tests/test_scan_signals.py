@@ -32,11 +32,12 @@ def test_five_volts_reach_the_scanner():
 
 def test_electronics_fit_their_bays():
     # Reference: makers' sizes in params/scanner_signals.yaml; the bays are the model's own (regression)
-    t, top = C.BOX_T, E.HB - 1.3
-    for n, (bay, *box) in E.BOXES.items():
-        (u0, u1), (z0, z1) = C.BAY[bay]
-        for (a, b), (lo, hi) in zip(box, ((E.BAY_H, top), (u0 + t, u1 - t), (z0 + t, z1 - t))):
-            assert lo <= a < b <= hi, n
+    from shapely.geometry import Polygon, box
+    t, door = C.BOX_T, E.HB - 1.3 + 0.1 + E.DOOR_H - E.T
+    for n, (bay, h, u, z) in E.BOXES.items():
+        z0, z1 = C.BAY[bay][1]
+        assert z0 + t <= z[0] < z[1] <= z1 - t and h[1] <= door, n
+        assert Polygon(E.bay_shape(bay, True)).covers(box(h[0], u[0], min(h[1], E.HB), u[1])), n
     for (n, (_, *p)), (m, (_, *q)) in itertools.combinations(E.BOXES.items(), 2):
         assert any(a[1] <= b[0] or b[1] <= a[0] for a, b in zip(p, q)), (n, m)
     for name, key in (("scanner_board", "board"), ("supply_5v", "supply")):

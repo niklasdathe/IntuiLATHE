@@ -6,69 +6,69 @@
    31.2,
    37.0,
    38.9,
-   49.0,
+   48.7,
    61.2,
-   63.9
+   64.1
   ],
-  "mass_kg": 118.9,
+  "mass_kg": 119.9,
   "good_gmm": 72.2,
   "rocks_at_hz": 31.2,
   "balanced": {
-   "tool_um_max": 0.42,
+   "tool_um_max": 0.52,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.15,
+   "tool_um_at_mode": 0.134,
    "headstock_mm_s_rms_max": 2.1,
-   "headstock_at_rpm": 1880.0
+   "headstock_at_rpm": 1870.0
   },
   "off-centre part": {
-   "tool_um_max": 2.14,
+   "tool_um_max": 2.26,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.997,
-   "headstock_mm_s_rms_max": 14.38,
-   "headstock_at_rpm": 1880.0
+   "tool_um_at_mode": 0.885,
+   "headstock_mm_s_rms_max": 14.42,
+   "headstock_at_rpm": 1870.0
   },
   "cutting_force": {
-   "amplification_max": 1.468,
+   "amplification_max": 1.501,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.0819,
-   "tool_um": 5.41
+   "static_um_per_N": 0.0807,
+   "tool_um": 5.45
   }
  },
  "with sand": {
   "modes_hz": [
    22.8,
-   25.2,
-   28.3,
-   36.6,
+   25.3,
+   28.6,
+   36.7,
    38.5,
-   42.8,
-   56.2,
-   61.0
+   43.2,
+   57.0,
+   61.1
   ],
-  "mass_kg": 178.9,
+  "mass_kg": 171.9,
   "good_gmm": 72.2,
-  "rocks_at_hz": 28.3,
+  "rocks_at_hz": 28.6,
   "balanced": {
-   "tool_um_max": 0.4,
-   "at_rpm": 3380.0,
-   "tool_um_at_mode": 0.107,
-   "headstock_mm_s_rms_max": 1.54,
-   "headstock_at_rpm": 1700.0
+   "tool_um_max": 0.47,
+   "at_rpm": 3440.0,
+   "tool_um_at_mode": 0.102,
+   "headstock_mm_s_rms_max": 1.61,
+   "headstock_at_rpm": 1720.0
   },
   "off-centre part": {
-   "tool_um_max": 2.66,
-   "at_rpm": 3390.0,
-   "tool_um_at_mode": 0.709,
-   "headstock_mm_s_rms_max": 10.58,
-   "headstock_at_rpm": 1700.0
+   "tool_um_max": 3.1,
+   "at_rpm": 3440.0,
+   "tool_um_at_mode": 0.671,
+   "headstock_mm_s_rms_max": 11.02,
+   "headstock_at_rpm": 1720.0
   },
   "cutting_force": {
-   "amplification_max": 1.495,
+   "amplification_max": 1.519,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.0812,
-   "tool_um": 5.46
+   "static_um_per_N": 0.0806,
+   "tool_um": 5.51
   }
  },
  "sound": {

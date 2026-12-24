@@ -32,7 +32,7 @@ AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in
 RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
-    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|cable_pipe.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
+    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit.*|bay_fan_.*|bay_filter_.*|cover_filter|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|cable_pipe.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
     (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|supply_5v|scanner_board|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
@@ -40,7 +40,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"bed_sheet|base|rib.*|ts_cross.*|rail_bar.*|screw_pad.*|head_bar|ts_bars", "static", "bed"),
     (r"headstock|head_lid.*|cartridge|front_cover|rear_cover", "static", "headstock"),
     (r"wall_.*", "static", "side_walls"),
-    (r"motor_box_spindle|bay_(control|power)", "static", "motor_box"),
+    (r"motor_box_spindle|bay_(control|axes|power)|air_duct", "static", "motor_box"),
     (r"zrail0", "static", "z_rail_1"), (r"zrail1", "static", "z_rail_2"), (r"z_shoulder", "static", "z_shoulder"),
     (r"z_screw", "static", "z_screw"), (r"z_(float|fixed|lock_nut|shim.*)", "static", "z_screw_supports"), (r"z_(motor|motor_plate|coupling)", "static", "z_motor"),
     (r"z_guard|gutter|rail_gutter|fence", "static", "z_covers"), (r"ramp|ramp_lip.*|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),

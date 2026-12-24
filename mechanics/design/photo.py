@@ -31,7 +31,7 @@ def export(view):
         from design import packing
         parts.append(packing.pallet())
     if view == "back":
-        parts = [p for p in parts if p[0] != "bay_door_power"]
+        parts = [p for p in parts if p[0] not in ("bay_door_power", "bay_door_axes", "bay_fan_power", "bay_fan_axes", "bay_filter_power", "bay_filter_axes")]
     run_script(scene_cmds(parts, 45.0), str(OUT / f"photo_{view}_cad.json"), outs=[str(OUT / f"photo_{view}.obj")], extra=("--chord", "0.05", "--flat-faces", "compact"))
     h, (u0, u1), (z0, z1) = E.HF - 1.8, E.PLATE["u"], E.PLATE["z"]
     foot, head = E.turned([(h, u0), (h, u1)], VIEWS[view].get("open_deg", 0.0))
@@ -41,7 +41,7 @@ def export(view):
                                                         "plate": plate, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
 
 
-PAINT = ("bay_door_control", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
+PAINT = ("bay_door_control", "bay_door_axes", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
 BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
 FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),

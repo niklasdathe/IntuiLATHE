@@ -40,14 +40,15 @@ def covers():
 
 
 def test_weight_of_the_covers(covers):
-    # Reference: conservation of mass: a blank weighs what its folded solid weighs. The solids have sharp corners, so up to 5 % less
+    # Reference: conservation of mass: a blank weighs what its folded solid weighs. The solids have sharp corners, so up to 5 % less, 7 % for the smallest bay, its door and the duct, where the bends are a larger share
     from design import enclosure as E
-    s = {q[0]: F.solid(q[1]).volume() for q in E.scene("cut") if q[0] in ("lid", "tank", "chip_drawer", "tub_front", "tub_plinth", "motor_box_spindle", "bay_control", "bay_power", "end_cover")}
+    s = {q[0]: F.solid(q[1]).volume() for q in E.scene("cut") if q[0] in ("lid", "tank", "chip_drawer", "tub_front", "tub_plinth", "motor_box_spindle", "bay_control", "bay_axes", "bay_power", "bay_door_control", "bay_door_axes", "bay_door_power", "air_duct", "end_cover")}
     blank = {n: p["shape"].area * p["t"] for n, p in covers.items()}
     blank["tank"] += blank["tank_weir"]
     blank["motor_box_spindle"] = sum(blank[f"motor_box_{q}"] for q in ("lower", "upper", "end"))
+    blank["bay_axes"] = sum(blank[f"bay_axes_{q}"] for q in ("around", "left", "right"))
     for n, v in s.items():
-        assert 0.95 * v < blank[n] < 1.005 * v, n
+        assert (0.93 if n in ("bay_control", "bay_door_control", "air_duct") else 0.95) * v < blank[n] < 1.005 * v, n
 
 
 def test_no_slot_in_a_fold_of_the_drawer(covers):

@@ -25,8 +25,8 @@ def cost():
         g = T.outline(r)
         cut = (g.length + math.pi * (B["bore"] + 3 * 8)) * 1e-3
         c.laser("body plates", "S355_plate", t, n * g.envelope.area * 1e-6, n * cut, 5 * n, parts=n)
-    g = Polygon(T.front_cell())
-    c.laser("cross plates", "S235_sheet", int(P["plates"]["t"]), 3 * g.area * 1.25e-6, 3 * (g.length + 320) * 1e-3, 9, parts=3)
+    g = [Polygon(T.front_cell(z)) for z in P["plates"]["z"]]
+    c.laser("cross plates", "S235_sheet", int(P["plates"]["t"]), sum(q.area for q in g) * 1.25e-6, sum(q.length + 320 for q in g) * 1e-3, 3 * len(g), parts=len(g))
     c.bends("cross plates", 12)
     n, (xa, xb) = len(P["pads"]["z"]), P["pads"]["x"]
     c.laser("pads and thrust ring", "S235_sheet", 5, n * (xb - xa) * P["pads"]["l"] * 1.3e-6 + 0.006, n * 0.15 + 0.4, 2 * n, parts=n + 1)
