@@ -42,7 +42,7 @@ LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (SP.PM["dp"], SP.PS["dp"])          # 32 and 48 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
 SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
-CONDUIT = concept.CONDUIT
+CONDUIT, CONDUIT_LOW = concept.CONDUIT, concept.CONDUIT_LOW
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
 POSES = ("cut", "chuck", "bore", "scan", "scan_end", "master", "tailstock", "tailstock_near", "swing", "swing_master")
@@ -223,28 +223,75 @@ def drive():
     return out + SP.tail() + SP.motor(z0 + concept.FLANGE_IN) + SP.encoder((z0, Z[0]), xy(h, u))
 
 
-# electronics in the bays: (bay, h, u, z). A6-1500RS 182 high, 170 deep, 80 wide (maker's page and model), upright, 50 mm in front of it for plugs; the rest assumed
-BOXES = {"spindle_drive": ("power", (248.0, 328.0), (114.0, 296.0), (309.0, 479.0)), "axis_drive_x": ("control", (248.0, 318.0), (146.0, 294.0), (118.0, 164.0)),
-         "axis_drive_z": ("control", (248.0, 318.0), (146.0, 294.0), (170.0, 216.0)), "turret_drive": ("control", (248.0, 308.0), (214.0, 294.0), (222.0, 264.0)),
-         "power_supply": ("control", (248.0, 298.0), (116.0, 142.0), (118.0, 216.0)), "controller": ("control", (248.0, 300.0), (116.0, 206.0), (222.0, 264.0)),
-         # the scanner's signal board, flat above the controller with its plugs, and its 5 V supply (params/scanner_signals.yaml)
-         "scanner_board": ("control", (304.0, 320.0), (120.0, 190.0), (221.0, 265.0)), "supply_5v": ("power", (248.0, 299.0), (118.0, 180.5), (484.0, 512.0))}
-BAY_H = 246.0                                 # floor of the bays, from the front
+# Electronics in the bays: (bay, h, u, z). The servo drives stand upright; the manual (2.2) asks for 50 mm free above and below, the axis drives get 21 below and 4 to 60 under the sloping ceiling, so a fan moves the air and have the sizes of its figures 2-1 and 2-4:
+# A6-400RS 40 wide, 170 high, 150 deep, front to the door; A6-1500RS 80 wide, 170 high, 182 deep, front to the right, 27 mm for its plugs. The rest assumed.
+BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0)),
+         "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (141.0, 181.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (191.0, 231.0)),
+         "controller": ("control", (188.0, 240.0), (22.0, 112.0), (40.0, 82.0)), "turret_drive": ("control", (246.0, 306.0), (22.0, 102.0), (40.0, 82.0)),
+         "power_supply": ("control", (188.0, 286.0), (127.0, 153.0), (32.0, 82.0)),
+         # the scanner's signal board between them, and its 5 V supply (params/scanner_signals.yaml)
+         "scanner_board": ("control", (242.0, 312.0), (107.0, 123.0), (38.0, 82.0)), "supply_5v": ("control", (250.0, 301.0), (22.0, 84.5), (9.0, 37.0))}
+BAY_FRONT = 332.0                             # h of the edge of the trays; their depth counts from here
+DOOR_H = 11.5                                 # the doors are flat pans: 346.9 at the outside, less than the hinges of the screen (348.6)
+FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (122.0, 41.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, inside of the doors
+VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
+
+
+def bay_shape(name, inside=False):
+    """Corners of a tray across the spindle in (h, u): its outside, or the room inside it, open to the back."""
+    q = [(BAY_FRONT - d, u) for d, u in concept.bay_section(name)]
+    if not inside:
+        return [(HB - 1.3 - S5, q[0][1]), *q[1:-1], (HB - 1.3 - S5, q[-1][1])]
+    p = Polygon([(HB + 9, q[0][1]), *q[1:-1], (HB + 9, q[-1][1])]).buffer(-concept.BOX_T, join_style="mitre")
+    return list(p.exterior.coords)[:-1]
 
 
 def bays():
-    """Trays for the electronics, open to the back, each with a flat door on a rubber seal."""
+    """Trays for the electronics, open to the back, each with a door on a rubber seal; fans in the doors, and the way of the air from the motor box."""
     out = [body(n, DRY, [(quad(h, u), z)], group="drive") for n, (_, h, u, z) in BOXES.items()]
     back = HB - 1.3                                                  # outside of the back wall
+    rear, t = [1 / R2, -1 / R2, 0], concept.BOX_T
+    lines = {"control": (CONDUIT_LOW,), "axes": (CONDUIT, CONDUIT_LOW), "power": (CONDUIT,)}
     for name, ((u0, u1), (z0, z1)) in concept.BAY.items():
-        t = concept.BOX_T
-        P = body(f"bay_{name}", INNER, [(quad((BAY_H - t, back - S5), (u0, u1)), (z0, z1))], [(quad((BAY_H, back + 1), (u0 + t, u1 - t)), (z0 + t, z1 - t))], group="structure")
-        D = body(f"bay_door_{name}", GREEN, [(quad((back + 0.1, back + 0.1 + T), (u0 - 9, u1 + 9)), (z0 - 9 if name == "control" else z0 - 3, z1 + 3 if name == "control" else z1 + 9))])
-        out += [P, D]
+        P = body(f"bay_{name}", INNER, [(bay_shape(name), (z0, z1))], [(bay_shape(name, True), (z0 + t, z1 - t))], group="structure")
+        for h, u, d in lines[name]:
+            ends = {"control": (z1,), "axes": (z0, z1) if u == CONDUIT[1] else (z0,), "power": (z0, z1)}[name]
+            for z in ends:
+                P[1].cyl([*xy(h, u), z - 4], [0, 0, 1], d - 4, 8, op="cut")
+        if name == "control":
+            poly(P[1], concept.air_hole(), (z0 - 1, z0 + t + 1), "cut")
+        a, b = (z0 - 9, z1 + 9) if name != "power" else (z0 - 3, z1 + 9)
+        lo, hi, o = u0 - 9, u1 + 9, back + 0.1
+        D = body(f"bay_door_{name}", GREEN, [(quad((o, o + DOOR_H), (lo, hi)), (a, b))], [(quad((o - 1, o + DOOR_H - T), (lo + T, hi - T)), (a + T, b - T))])
+        uf, zf = FAN["at"][name]
+        D[1].cyl([*xy(o + DOOR_H - T - 1, uf), zf], rear, FAN["hole"], T + 2, op="cut")
+        for du, dz in ((-25, -25), (-25, 25), (25, -25), (25, 25)):
+            D[1].cyl([*xy(o + DOOR_H - T - 1, uf + du), zf + dz], rear, 4.3, T + 2, op="cut")            # screws of the fan, 50 mm apart
+        F = body(f"bay_fan_{name}", BLACK, [(quad((o + DOOR_H - T - FAN["deep"] - 0.05, o + DOOR_H - T - 0.05), (uf - FAN["size"] / 2, uf + FAN["size"] / 2)), (zf - FAN["size"] / 2, zf + FAN["size"] / 2))], group="drive")
+        F[1].cyl([*xy(o - 20, uf), zf], rear, FAN["hole"], 40, op="cut")
+        F[1].cyl([*xy(o + DOOR_H - T - 20, uf), zf], rear, 24, 16)
+        out += [P, D, F]
+        if name in VENT["z"]:
+            (va, vb), (za, zb) = VENT["u"], VENT["z"][name]
+            for k in range(int((vb - va) / VENT["pitch"]) + 1):
+                q = va + k * VENT["pitch"]
+                poly(D[1], quad((o + DOOR_H - T - 1, o + DOOR_H + 1), (q - VENT["slot"] / 2, q + VENT["slot"] / 2)), (za, zb), "cut")
+            out.append(body(f"bay_filter_{name}", "#c9c8c0", [(quad((o + DOOR_H - T - 0.05 - VENT["mat"], o + DOOR_H - T - 0.05), (va - 7, vb + 7)), (za - 6, zb + 6))], group="drive"))
+    a, b = MOTOR_BOX["spindle"][1][1], concept.BAY["control"][1][0]
+    out.append(body("air_duct", "#8b7765", [(concept.air_hole(t), (a + 0.02, b - 0.02))], [(concept.air_hole(), (a - 1, b + 1))], group="structure"))
     return out
 
 
 S5 = 5.2                                      # thickness of the bed sheet and glue
+
+
+COVER_SLOTS = {"n": 12, "h": (150.0, 320.0), "u": 340.0, "pitch": 11.0, "wide": 4.0}
+
+
+def cover_mat():
+    """Filter mat behind the slots of the left cover."""
+    s, a = COVER_SLOTS, Z[0] - TW - GAP - CAP_L + T
+    return body("cover_filter", "#c9c8c0", [(quad((s["h"][0] + 2, s["h"][1] - 2), (s["u"] - 6, s["u"] + s["pitch"] * (s["n"] - 1) + s["wide"] + 6)), (a + 0.05, a + 0.05 + VENT["mat"]))], group="drive")
 
 
 def cap(name, z, wall_at_low):
@@ -260,8 +307,9 @@ def cap(name, z, wall_at_low):
     poly(P[1], quad((HF + 0.5, HF + TOE + T), (29.0, 29.0 + T)), (a, b))
     if wall_at_low:
         P[1].cyl([0, 0, a - 1], [0, 0, 1], 35, 4, op="cut")
-        for k in range(7):                                   # air outlet, filtered inlet is in the floor
-            poly(P[1], quad((150 + 0 * k, 320), (395 + 11 * k, 399 + 11 * k)), (a - 1, a + 4), "cut")
+        for k in range(COVER_SLOTS["n"]):                    # air for the spindle motor, with a filter mat behind
+            u = COVER_SLOTS["u"] + COVER_SLOTS["pitch"] * k
+            poly(P[1], quad(COVER_SLOTS["h"], (u, u + COVER_SLOTS["wide"])), (a - 1, a + 4), "cut")
     return P
 
 
@@ -323,6 +371,7 @@ def motor_boxes():
         P = M.Part(f"motor_box_{name}", kind="machined", color="#8b7765")
         P.prism([0, 0, a], [1, 0, 0], [0, 1, 0], outline(name), b - a)
         P.prism([0, 0, a - 1], [1, 0, 0], [0, 1, 0], outline(name, -BOX_T), b - a - BOX_T + 1, op="cut")
+        poly(P, concept.air_hole(), (b - BOX_T - 1, b + 1), "cut")
         out.append((P.name, P, None, "structure"))
     return out
 
@@ -359,6 +408,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
             z = float(n.split("_")[1])
             for h, u, d in concept.plate_holes(z):
                 P.cyl([*xy(h, u), z - 5], [0, 0, 1], d, 10, op="cut")
+            if concept.in_air(z):
+                poly(P, concept.air_hole(concept.BOX_T + 0.2), (z - 5, z + 5), "cut")
             for name, (_, (a, b)) in MOTOR_BOX.items():
                 if a < z < b:
                     P.prism([0, 0, z - 5], [1, 0, 0], [0, 1, 0], outline(name, 0.2), 10, op="cut")
@@ -370,10 +421,14 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         strip.append((P.name, P, None, "enclosure"))
     P = M.Part("conduit", kind="bought", color="#7d868e")
     b = concept.BAY                                             # three pieces: left end, between the bays, right end
-    for lo, hi in ((Z[0] - TW, b["control"][1][0]), (b["control"][1][1], b["power"][1][0]), (b["power"][1][1], Z[1] + TW)):
+    for lo, hi in ((Z[0] - TW, b["axes"][1][0]), (b["axes"][1][1], b["power"][1][0]), (b["power"][1][1], Z[1] + TW)):
         P.cyl([*xy(ho, uo), lo + 0.05], [0, 0, 1], dc - 0.2, hi - lo - 0.1)
     P.cyl([*xy(ho, uo), Z[0] - TW - 1], [0, 0, 1], dc - 4, Z[1] - Z[0] + 2 * TW + 2, op="cut")
     strip.append(("conduit", P, None, "enclosure"))
+    P, (hl, ul, dl) = M.Part("conduit_low", kind="bought", color="#7d868e"), CONDUIT_LOW
+    lo, hi = b["control"][1][1], b["axes"][1][0]
+    P.cyl([*xy(hl, ul), lo + 0.05], [0, 0, 1], dl - 0.2, hi - lo - 0.1), P.cyl([*xy(hl, ul), lo - 1], [0, 0, 1], dl - 4, hi - lo + 2, op="cut")
+    strip.append(("conduit_low", P, None, "enclosure"))
     P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 9 mm downhill to the left
     (ga, gb), (g0, g1) = GUTTER["z"], GUTTER["x"]
     P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(ga, g0), (gb, g1), (gb, g1 + T), (ga, g0 + T)], GUTTER["up"])
@@ -438,7 +493,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     coolant.cut(parts)
     return [p for p in parts if p[0].split(".")[0] not in hide]
 
@@ -490,9 +545,9 @@ def cost():
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
-                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
+                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
                  ("two cable chains igus E2.15.20.038.0, 0.71 m, with ends; conduits", 34.0, "chain read at USD 30.84 a metre for 10 (tme.eu), ends 4 EUR each and conduits assumed; was 16 for one chain"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
-                 ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
+                 ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
     return c
@@ -506,7 +561,7 @@ def sand():
         s = (b - a) / (1 if a == Z[0] or b == Z[1] else 2)
         lost += (1 if a == Z[0] or b == Z[1] else 2) * s**2 / 2 * math.tan(math.radians(35)) * 250 / 3
     v = area * (Z[1] - Z[0]) * 1e-6 - sum(Polygon(o).area * (b - a) for o, (a, b) in MOTOR_BOX.values()) * 1e-6
-    v -= sum((q[1] - q[0]) * (w[1] - w[0]) for q, w in concept.BAY.values()) * concept.BAY_D * 1e-6
+    v -= sum(Polygon(concept.bay_section(n)).area * (w[1] - w[0]) for n, (_, w) in concept.BAY.items()) * 1e-6
     return v, lost * 1e-6, 1.5 * (v - lost * 1e-6)
 
 

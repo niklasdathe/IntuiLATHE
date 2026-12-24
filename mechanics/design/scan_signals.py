@@ -7,7 +7,7 @@ from intuilathe.params import ROOT, load
 P = load("scanner_signals")
 NEW = ("scanner_board", "supply_5v")
 LABEL = {"spindle_drive": "Spindle\ndrive", "axis_drive_x": "X drive", "axis_drive_z": "Z drive", "turret_drive": "Turret\ndrive", "power_supply": "24 V supply",
-         "controller": "", "scanner_board": "Scanner board\n(above the\ncontroller)", "supply_5v": "5 V supply"}
+         "controller": "", "scanner_board": "Scanner board", "supply_5v": "5 V supply"}
 
 
 def z_um_per_count():
@@ -36,7 +36,7 @@ def picture():
         new = n in NEW
         a.add_patch(Rectangle((z[0], u[0]), z[1] - z[0], u[1] - u[0], fc="#2f7d5b" if new else "#d5d8db", ec="#333"))
         a.text(sum(z) / 2, sum(u) / 2, LABEL[n], ha="center", va="center", fontsize=9, color="white" if new else "#222", rotation=0 if z[1] - z[0] > 60 else 90)
-    a.set(xlim=(105, 525), ylim=(100, 312), aspect="equal", xlabel="along the spindle, Z in mm", ylabel="height in mm", title="Bays in the lathe's back wall: the two new parts in green")
+    a.set(xlim=(-5, 525), ylim=(5, 312), aspect="equal", xlabel="along the spindle, Z in mm", ylabel="height in mm", title="Bays in the lathe's back wall: the two new parts in green")
     b.set(xlim=(0, 10), ylim=(0, 10), title="Wiring")
     b.axis("off")
 

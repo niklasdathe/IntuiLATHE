@@ -319,16 +319,43 @@ def cover_parts():
         g = max(getattr(g, "geoms", [g]), key=lambda v: v.area)
         x0, z0, x1, z1 = g.bounds
         out.append(dict(name=f"motor_box_{n}", t=t2, shape=g, folds=[((x, z0), (x, z1)) for x, _ in bends], bends=[round(v) for _, v in bends]))
-    add("motor_box_end", t2, Polygon(q[0]))
+    add("motor_box_end", t2, Polygon(q[0]).difference(Polygon([E.xy(*p) for p in C.air_hole()])))
+    r3 = [E.xy(*p) for p in C.air_hole(t2 / 2)]                 # air duct: triangular tube, its seam in the middle of the long side
+    k = max(range(3), key=lambda i: math.dist(r3[i - 1], r3[i]))
+    seam = tuple(np.mean([r3[k - 1], r3[k]], axis=0))
+    duct = (q[1][1] + 0.02, C.BAY["control"][1][0] - 0.02)
+    g, f = unfold(solid(s["air_duct"]), [seam, r3[k], r3[(k + 1) % 3], r3[k - 1], seam], duct, t2)
+    out.append(dict(name="air_duct", t=t2, shape=g, folds=[((x, duct[0]), (x, duct[1])) for x, _ in f], bends=[round(v) for _, v in f]))
+    back = E.HB - 1.3 - E.S5
     for n, ((u0, u1), (z0, z1)) in C.BAY.items():
-        depth = E.HB - 1.3 - E.S5 - (E.BAY_H - t2)
-        g, f = tray(z1 - z0, u1 - u0, [depth] * 4, t2)
-        if n == "control":                                     # the cables of both chains come in from above
-            for z in K.CABLE_PIPE["z"]:
-                g = g.difference(Point(z - z0, on_wall(u1 - u0, K.CABLE_PIPE["h"] - E.BAY_H + t2, t2)).buffer(K.CABLE_PIPE["od"] / 2 - K.CABLE_PIPE["wall"], 32))
-        add(f"bay_{n}", t2, g, f)
+        m = solid(s[f"bay_{n}"])
+        if n == "axes":                                        # sloping ceiling: one sheet folded around, two flat ends welded in between
+            line = LineString([(E.BAY_FRONT - d if d else back, u) for d, u in C.bay_section(n)]).offset_curve(-t2 / 2, join_style="mitre")
+            line = [E.xy(*c) for c in line.coords]
+            g, f = unfold(m, line, (z0, z1), t2)
+            out.append(dict(name="bay_axes_around", t=t2, shape=max(getattr(g, "geoms", [g]), key=lambda v: v.area), folds=[((x, z0), (x, z1)) for x, _ in f], bends=[round(v) for _, v in f]))
+            inner = Polygon([E.xy(*c) for c in E.bay_shape(n, True)])
+            for name, z in (("left", z0 + t2 / 2), ("right", z1 - t2 / 2)):
+                add(f"bay_axes_{name}", t2, section(m, (0, 0, z), (1.0, 0, 0), (0, 1.0, 0)).intersection(inner))
+        else:
+            depth = back - (E.BAY_FRONT - C.BAY_D[n])
+            g, f = tray(z1 - z0, u1 - u0, [depth] * 4, t2)
+            put = lambda h, u, right: (on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2) if right else z1 - z0 - on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2), u - u0)
+            for h, u, d in ((E.CONDUIT_LOW,) if n == "control" else (E.CONDUIT,)):
+                for right in ((True,) if n == "control" else (False, True)):
+                    g = g.difference(Point(put(h, u, right)).buffer(d / 2 - 2, 32))
+            if n == "control":
+                g = g.difference(Polygon([put(h, u, False) for h, u in C.air_hole()]))
+            add(f"bay_{n}", t2, g, f)
         d = solid(s[f"bay_door_{n}"]).bounding_box()
-        add(f"bay_door_{n}", T, box(0, 0, d[5] - d[2], u1 - u0 + 18))
+        l, w, lo = d[5] - d[2], u1 - u0 + 18, u0 - 9
+        g, f = tray(l, w, [E.DOOR_H] * 4, T)
+        uf, zf = E.FAN["at"][n]
+        cut = [Point(zf - d[2], uf - lo).buffer(E.FAN["hole"] / 2, 32), *(Point(zf - d[2] + i, uf - lo + j).buffer(2.15, 16) for i in (-25, 25) for j in (-25, 25))]
+        if n in E.VENT["z"]:
+            (va, vb), za, zb = E.VENT["u"], *E.VENT["z"][n]
+            cut += [box(za - d[2], v - lo - E.VENT["slot"] / 2, zb - d[2], v - lo + E.VENT["slot"] / 2) for v in np.arange(va, vb + 1, E.VENT["pitch"])]
+        add(f"bay_door_{n}", T, g.difference(unary_union(cut)), f)
     add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
     return out
 

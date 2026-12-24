@@ -17,7 +17,7 @@ from intuilathe.params import ROOT, load
 from . import concept as C
 
 ZETA = 0.03                                   # modal damping, assumed as in the chatter screen
-SAND_KG = 60.0                                # design.enclosure sand()
+SAND_KG = 52.0                                # design.enclosure sand()
 RPM = np.arange(200, 3501, 10.0)              # chuck limit 3500, components.yaml
 PART_KG = 1.0                                 # D40 x 100 steel
 G_CHUCK = 6.3                                 # balance grade, e x omega in mm/s (ISO 21940-11), at the highest speed

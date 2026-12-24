@@ -1,0 +1,18 @@
+# Heat of the drives and the spindle motor and the air that takes it away (design/heat.py). Checked: tests/test_heat.py
+version: "0.1.0"
+room_c: 25.0                   # assumed for the picture; IEC 60204-1 4.4.3 asks machines to work from 5 to 40 degC (clause from memory, unverified)
+limits:
+  drive_c: 45.0                # full current up to here, then 10 % less for every 5 K, never above 55
+  drive_max_c: 55.0
+  motor_c: 40.0
+  derate_per_k: 0.02
+  tag: "read: A6-RS servo drive manual, sections 1.6 and 2.1 (files.omc-stepperonline.com)"
+drives:                        # W lost in one drive at rated load
+  spindle: {w: 89.0, tag: "read: Yaskawa SGDH user's manual table 4.1, 1.5 kW single phase; the maker of the A6 gives none"}
+  axis: {w: 33.0, tag: "read: the same table, 0.4 kW; the axes rarely need their rated load"}
+small: {w: 35.0, tag: "assumed: turret drive, controller, 24 V and 5 V supplies, scanner board"}
+fan: {model: "Sunon MF60252VX-1000U-A99, 60 x 60 x 25, 24 V, 31 dB(A)", m3_h: 45.4, pa: 77.2, w: 1.92, tag: "read: digikey.ca 6198985, 27.0 CFM and 0.310 in H2O; straight line between the two assumed"}
+mat: {model: "Freudenberg Viledon P 15/150 S, class G2, 8 mm", pa: 30.0, m_s: 2.0, dirty: 2.0, tag: "read: P15 data sheet, new mat; pressure in proportion to speed, and a mat with twice the resistance before it is changed, assumed"}
+loss: {entry: 0.5, turn: 1.1, exit: 1.0, slots: 2.7, friction: 0.04, tag: "textbook values for sharp edges (VDI Heat Atlas L1); slots with 50 % open area assumed"}
+air: {rho: 1.15, cp: 1007.0, tag: "handbook, 35 degC"}
+closed: {w_m2k: 10.0, tag: "handbook: free convection and radiation at a painted wall, 8 to 12"}

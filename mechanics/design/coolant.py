@@ -29,7 +29,7 @@ LEAD = 30.0                                   # straight link before the bend st
 CHAINS = {"left": {"slide": -25.0, "bed": 215.0, "way": -1}, "right": {"slide": 75.0, "bed": 340.0, "way": 1}}
 LANE = H0 + (CH["outer"][0] - CH["inner"][0]) / 2 + 5.0        # the hose lies on the front side of the left chain
 HOLE_X = 277.5                                # middle of the openings in the bed face, between the foot of the gutter and the fold at the back
-CABLE_PIPE = {"z": (230.0, 256.0), "od": 20.0, "wall": 1.5, "h": 317.0}       # from the strip under the chains into the bay with the controller, one for each chain
+CABLE_PIPE = {"z": (230.0, 256.0), "od": 20.0, "wall": 1.5, "h": 317.0}       # from the strip under the chains into the bay with the axis drives, one for each chain
 PIPE = {"od": 16.0, "z": 287.0, "path": [(294.5, 382.9), (327.0, 350.4), (150.0, 173.3), (80.0, 62.0)], "z_out": 478.0, "out": (44.5, 56.0)}
 SOCKET = {"od": 20.0, "id": 10.2, "deep": 14.0}
 NIPPLE = {"od": 10.0, "len": 15.5}
@@ -198,9 +198,9 @@ def cut(parts):
             for z, d in ((PIPE["z"], PIPE["od"]), *((z, CABLE_PIPE["od"]) for z in CABLE_PIPE["z"])):
                 p.cyl([HOLE_X, M.Y_FACE - 8, z], [0, 1, 0], d + 0.2, 10, op="cut")
             p.cyl(at(40, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], SOCKET["od"] + 0.2, 20, op="cut")
-        if n == "bay_control":
+        if n == "bay_axes":
             for z in CABLE_PIPE["z"]:
-                p.cyl(at(CABLE_PIPE["h"], C.BAY["control"][0][1] - 10, z), [*up, 0], CABLE_PIPE["od"] - 2 * CABLE_PIPE["wall"], 20, op="cut")
+                p.cyl(at(CABLE_PIPE["h"], C.BAY["axes"][0][1] - 10, z), [*up, 0], CABLE_PIPE["od"] - 2 * CABLE_PIPE["wall"], 20, op="cut")
         if n == "tank":
             p.cyl(at(E.TUB["h"][1] - 10, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], NIPPLE["od"] + 0.1, 20, op="cut")
 
@@ -242,7 +242,7 @@ def parts(z0, xa):
         body(f"chain_tray_{name}", "#c98b2e", [([(leg, base(leg)), (leg + 1.5, base(leg + 1.5)), (leg + 1.5, U0 - 0.1), (H0, U0 - 0.1), (H0, U0 - 1.6), (leg, U0 - 1.6)], z)])
     up = [*(np.array(E.xy(0, 1)) - np.array(E.xy(0, 0))), 0]
     rear = [*(np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))), 0]
-    f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["control"][0][1] + 0.05                       # through the face at a right angle, then down
+    f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["axes"][0][1] + 0.05                       # through the face at a right angle, then down
     g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, CABLE_PIPE["h"] - f
     for i, z in enumerate(CABLE_PIPE["z"]):
         out.extend(pieces(f"cable_pipe{i}", rounded([[at(f - 10, g + 10, z), 0], [at(f + k, g - k, z), 20.0], [at(f + k, top, z), 0]], 5), CABLE_PIPE["od"], "#7d868e", "coolant"))

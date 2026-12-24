@@ -307,26 +307,26 @@ def knob():
     return [*wash, cup, ring, bolts, spr, grip]
 
 
-def front_cell():
-    """Shape of an extra cross plate: the front of the bed up to the bays, corners in (x, y)."""
+def front_cell(z):
+    """Shape of the extra cross plate at z: the front of the bed up to the bay behind it, corners in (x, y)."""
     from design import concept as C
-    r, k, s = P["plates"]["right"], P["plates"]["bay"], sum(C.Q.C)           # x - y in front of the bays; x + y of the bench plane
+    deep = max([C.BAY_D[n] for n, (_, (a, b)) in C.BAY.items() if a < z < b], default=0.0)
+    r, k, s = P["plates"]["right"], min(P["plates"]["bay"], C.Q.C[0] - C.Q.C[1] - 2**0.5 * (deep + 2.3)), sum(C.Q.C)           # x - y in front of the bays; x + y of the bench plane
     return [C.Q.A, (r, Y_FACE), (r, r - k), ((s + k) / 2, (s - k) / 2), C.Q.D]
 
 
 def plates():
     """The extra cross plates as solids, clear of the sheets, with a notch for the thread bars and holes for the sand."""
     from shapely.geometry import LineString
-    q, (xa, xb) = front_cell(), P["bar"]["x"]
-    g = Polygon(q).difference(LineString([*q, q[0]][-3:] + [q[1]]).buffer(2.7))        # half of the 5 mm sheet and the glue
-    g = Polygon([(x, y - 2.5) for x, y in g.exterior.coords])                           # the solids lie below the mounting face
-    y = Y_FACE - 5.3 - P["bar"]["t"] - 1
-    cells, out = g.difference(box(xa - 1, y, xb + 1, 0)), []
+    (xa, xb), y, out = P["bar"]["x"], Y_FACE - 5.3 - P["bar"]["t"] - 1, []
     for z in P["plates"]["z"]:
+        c = front_cell(z)
+        g = Polygon(c).difference(LineString([*c, c[0]][-3:] + [c[1]]).buffer(2.7))        # half of the 5 mm sheet and the glue
+        g = Polygon([(px, py - 2.5) for px, py in g.exterior.coords])                       # the solids lie below the mounting face
         q = part(f"ts_cross_{z:g}", "#8b7765")
-        ring_poly(q, cells, z - P["plates"]["t"] / 2, z + P["plates"]["t"] / 2)
-        for x, y, d in P["plates"]["holes"]:
-            q.cyl([x, y, z - 5], [0, 0, 1], d, 10, op="cut")
+        ring_poly(q, g.difference(box(xa - 1, y, xb + 1, 0)), z - P["plates"]["t"] / 2, z + P["plates"]["t"] / 2)
+        for hx, hy, d in P["plates"]["holes"]:
+            q.cyl([hx, hy, z - 5], [0, 0, 1], d, 10, op="cut")
         out.append((q.name, q, None, "structure"))
     return out
 
