@@ -713,6 +713,114 @@
    ]
   },
   {
+   "part": "is-spot",
+   "tool": "T6",
+   "cut": "spot 10.0, 4.75 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 165.8,
+   "gap_mm": 31.8,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6_insert",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-2.0",
+   "tool": "T6",
+   "cut": "drill 2.0, 12 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 145.5,
+   "gap_mm": 25.0,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-2.3",
+   "tool": "T6",
+   "cut": "drill 2.3, 13 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 145.5,
+   "gap_mm": 24.1,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-2.6",
+   "tool": "T6",
+   "cut": "drill 2.6, 14 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 145.5,
+   "gap_mm": 23.2,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-7.5",
+   "tool": "T6",
+   "cut": "drill 7.5, 34 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 145.5,
+   "gap_mm": 7.0,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-drill-7.8",
+   "tool": "T6",
+   "cut": "drill 7.8, 37 deep",
+   "x_tip_slide": -32.0,
+   "z_plane": 145.5,
+   "gap_mm": 6.0,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
    "part": "is-thread-m3",
    "tool": "T8",
    "cut": "thread M3 inside, 7 deep",
@@ -799,6 +907,60 @@
    "shortest_work_mm": 36,
    "then_limited_by": [
     "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-thread-m2.5",
+   "tool": "T4",
+   "cut": "thread M2.5, 5 long, 3 from a shoulder",
+   "x_tip_slide": 1.0,
+   "z_plane": 104.5,
+   "gap_mm": 0.6,
+   "between": [
+    "tool_6",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 36,
+   "then_limited_by": [
+    "tool_6",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-groove-in",
+   "tool": "T8",
+   "cut": "groove 16.8 in a bore of 16, 21 deep",
+   "x_tip_slide": -27.4,
+   "z_plane": 114.5,
+   "gap_mm": 13.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_8_insert",
+    "chuck"
+   ]
+  },
+  {
+   "part": "is-neutral",
+   "tool": "T2",
+   "cut": "neck 30 behind a collar 40, both walls",
+   "x_tip_slide": 15.0,
+   "z_plane": 90.9,
+   "gap_mm": 5.0,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 16,
+   "then_limited_by": [
+    "tool_5",
     "chuck"
    ]
   }
