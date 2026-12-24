@@ -234,7 +234,7 @@
    }
   ],
   "touches": {
-   "Z rails": 0.01277,
+   "Z rails": 0.01211,
    "Z screw": 0.00035,
    "X screw": 0.00587,
    "belt of the X motor": 0.00118
