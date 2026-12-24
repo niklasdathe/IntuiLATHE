@@ -61,14 +61,15 @@ Threads are drawn plain, as in ISO 6410-1. The seal behind the snap ring is a cu
 ### Stiffness, and what it needs from the bed
 
 `python3 -m tailstock.bed`. The 5 mm sheet is soft where the tailstock stands, between the cross plates at z 274 and 530 (issue 103). Three small cross plates in front
-of the bays and a 20 mm thread bar behind the rail make the bed there about 2.5 times as stiff across the spindle.
+of the bays and a 20 mm thread bar behind the rail make the bed there about three times as stiff across the spindle. The bed model now has the openings
+of the plates and tabs against every bar; meshes of 14 to 8 mm scatter by up to 8 %.
 
 | Centre against the slides, N/µm in X / Y | bed only | whole tailstock |
 |---|---|---|
-| 200 mm shaft, without the extra plates | 2.9 / 7.7 | 2.0 / 4.0 |
-| 200 mm shaft, with them | 7.3 / 13.6 | **3.3 / 5.2** |
+| 200 mm shaft, without the extra plates | 2.6 / 8.5 | 1.8 / 4.2 |
+| 200 mm shaft, with them | 7.9 / 19.3 | **3.4 / 5.9** |
 
-Without a tailstock the end of a 25 mm shaft, 200 mm long, gives way at 0.9 N/µm (chuck joint assumed). The bed is still the softest part (137 of 306 µm per kN in X), then bearings, body and rail, and
+Without a tailstock the end of a 25 mm shaft, 200 mm long, gives way at 0.9 N/µm (chuck joint assumed). The bed is still the softest part (126 of 294 µm per kN in X), then bearings, body and rail, and
 the centre. In a rough cut of 175 N radial force the centre moves about 53 µm, in a finishing cut of 50 N about 15 µm. **So a long shaft comes out slightly thicker at the tailstock
 end**; the program has to take that out, or the last pass is repeated.
 
@@ -80,7 +81,6 @@ are the largest parts. Minutes and nearly all prices are **assumed**, no quotes.
 ## Open
 
 - **10 µm after every move (R18) is not shown.** The seat is made for it, but only a trial with a dial gauge can tell.
-- The extra plates and bars are not in the scorecard and the mass of the body yet. Their flat patterns are in `design/flat/`.
 - Chips on the rail must be wiped off before the tailstock is moved; there is no wiper.
 - The control does not know where the tailstock stands. Collision checks need its position.
 - The new plates divide the space for the sand; two holes in each let it through, filling is not tried.

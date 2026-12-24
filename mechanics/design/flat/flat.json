@@ -114,11 +114,12 @@
    472.5,
    289.6
   ],
-  "kg": 1.5,
-  "cut_m": 2.14,
+  "kg": 1.45,
+  "cut_m": 2.2,
   "openings": 2,
   "drilled": 0,
   "bends_deg": [
+   90,
    90,
    90,
    90,
@@ -133,11 +134,12 @@
    472.5,
    289.6
   ],
-  "kg": 1.91,
-  "cut_m": 1.63,
+  "kg": 1.86,
+  "cut_m": 1.68,
   "openings": 3,
   "drilled": 0,
   "bends_deg": [
+   90,
    90,
    90,
    90,
@@ -152,11 +154,13 @@
    472.5,
    289.6
   ],
-  "kg": 1.85,
-  "cut_m": 1.7,
+  "kg": 1.87,
+  "cut_m": 1.76,
   "openings": 3,
   "drilled": 0,
   "bends_deg": [
+   90,
+   90,
    90,
    90,
    90,
@@ -173,11 +177,13 @@
    472.5,
    289.6
   ],
-  "kg": 1.85,
-  "cut_m": 1.7,
+  "kg": 1.87,
+  "cut_m": 1.76,
   "openings": 3,
   "drilled": 0,
   "bends_deg": [
+   90,
+   90,
    90,
    90,
    90,
@@ -194,11 +200,14 @@
    472.5,
    289.6
   ],
-  "kg": 1.8,
-  "cut_m": 1.69,
+  "kg": 1.84,
+  "cut_m": 1.78,
   "openings": 3,
   "drilled": 0,
   "bends_deg": [
+   90,
+   90,
+   90,
    90,
    90,
    90,
@@ -276,13 +285,13 @@
  },
  {
   "name": "wall_left",
-  "thickness_mm": 3,
+  "thickness_mm": 2,
   "pieces": 1,
   "blank_mm": [
    703.8,
    537.0
   ],
-  "kg": 4.46,
+  "kg": 2.97,
   "cut_m": 3.4,
   "openings": 6,
   "drilled": 0,
@@ -290,13 +299,13 @@
  },
  {
   "name": "wall_right",
-  "thickness_mm": 3,
+  "thickness_mm": 2,
   "pieces": 1,
   "blank_mm": [
    703.8,
    537.0
   ],
-  "kg": 5.2,
+  "kg": 3.46,
   "cut_m": 2.02,
   "openings": 1,
   "drilled": 0,
@@ -372,10 +381,10 @@
   "pieces": 1,
   "blank_mm": [
    736.7,
-   762.0
+   760.0
   ],
-  "kg": 4.96,
-  "cut_m": 4.64,
+  "kg": 4.94,
+  "cut_m": 4.63,
   "openings": 1,
   "drilled": 0,
   "bends_deg": [
@@ -441,7 +450,7 @@
   "pieces": 1,
   "blank_mm": [
    123.2,
-   762.0
+   760.0
   ],
   "kg": 1.1,
   "cut_m": 1.77,
@@ -457,11 +466,11 @@
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   762.0,
+   760.0,
    31.0
   ],
   "kg": 0.28,
-  "cut_m": 1.59,
+  "cut_m": 1.58,
   "openings": 0,
   "drilled": 0,
   "bends_deg": []
@@ -619,10 +628,10 @@
   "pieces": 1,
   "blank_mm": [
    1839.9,
-   33.6
+   34.6
   ],
-  "kg": 0.7,
-  "cut_m": 3.82,
+  "kg": 0.72,
+  "cut_m": 3.83,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [
@@ -781,10 +790,10 @@
   "pieces": 1,
   "blank_mm": [
    250.8,
-   439.2
+   455.2
   ],
-  "kg": 0.72,
-  "cut_m": 1.38,
+  "kg": 0.79,
+  "cut_m": 1.41,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [
@@ -858,11 +867,11 @@
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   105.6,
-   150.6
+   139.6,
+   184.6
   ],
-  "kg": 0.18,
-  "cut_m": 0.51,
+  "kg": 0.27,
+  "cut_m": 0.65,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [

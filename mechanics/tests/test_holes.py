@@ -15,7 +15,7 @@ NOMINAL = {"M4": 4.0, "M5": 5.0, "M6": 6.0}
 
 @pytest.fixture(scope="module")
 def solids():
-    names = ("saddle", "bed_sheet", "z_", "x_", "zrail", "zblock", "xrail", "rail_bar", "screw_pad", "headstock", "turret_foot")
+    names = ("saddle", "bed_sheet", "z_", "x_", "zrail", "zblock", "xrail", "rail_bar", "screw_pad", "head_bar", "headstock", "turret_foot")
     return {n: F.solid(P) for n, P, *_ in C.scene("cut") if n.startswith(names) and "bellows" not in n and "x_block_screws" != n}
 
 
@@ -48,7 +48,7 @@ def test_screws_of_the_bed(solids):
         for n, s in solids.items():
             if n.startswith(held[h.why]):
                 assert (up ^ s).volume() < 1e-3, h
-        steel = sum((down ^ s).volume() for n, s in solids.items() if n.startswith(("bed_sheet", "rail_bar", "screw_pad")))
+        steel = sum((down ^ s).volume() for n, s in solids.items() if n.startswith(("bed_sheet", "rail_bar", "screw_pad", "head_bar")))
         assert steel >= 0.98 * ring(h, (1 if h.why == "headstock" else 2) * NOMINAL[h.thread]), h      # the headstock is glued, its screws hold it while the glue cures
 
 

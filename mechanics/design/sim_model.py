@@ -37,7 +37,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
     # stands still
-    (r"bed_sheet|base|rib.*|ts_cross.*|rail_bar.*|screw_pad.*|ts_bars", "static", "bed"),
+    (r"bed_sheet|base|rib.*|ts_cross.*|rail_bar.*|screw_pad.*|head_bar|ts_bars", "static", "bed"),
     (r"headstock|head_lid.*|cartridge|front_cover|rear_cover", "static", "headstock"),
     (r"wall_.*", "static", "side_walls"),
     (r"motor_box_spindle|bay_(control|power)", "static", "motor_box"),

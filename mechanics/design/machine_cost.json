@@ -1,15 +1,15 @@
 {
- "total_100": 3476,
+ "total_100": 3463,
  "double_counted": 387,
  "lines": [
   [
    "lid, tub, modules, controls",
-   604,
+   586,
    "calculated"
   ],
   [
    "body: sheet, plates, headstock",
-   419,
+   424,
    "calculated"
   ],
   [

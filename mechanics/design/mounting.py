@@ -30,18 +30,17 @@ def sand_load(m, plates):
     f = np.zeros((len(m.x), 6))
     face_h = lambda h: (h * math.sqrt(2) + 2 * M.Y_FACE - Q.BENCH) / math.sqrt(2)      # height of the bed face over the bench at depth h
     n = len(plates)
-    floor = n - len(C.S.ribs) - 3                             # front leg, face strips, pieces of the back wall, floor, two walls and the cross plates
-    legs = {0: -BACK, **{i: BACK for i in range(1 + len(Q.face(C.S.t)), floor)}}      # the bays carry sand too: not in the load, so the floor gets a little too much
+    out = {"front": -BACK, "back": BACK, "floor": -UP}           # the bays carry sand too: not in the load, so the floor gets a little too much
     for e, q in enumerate(m.q):
         p = m.panel[e]
-        if p >= n or (p not in legs and p != floor):
+        if p >= n or plates[p].name not in out:
             continue
         x = m.x[q]
         area = np.linalg.norm(np.cross(x[2] - x[0], x[3] - x[1])) / 2
         c = x.mean(axis=0)
         h, u = c @ BACK, c @ UP - Q.BENCH / math.sqrt(2)
         depth = max(0.0, face_h(h) - u)
-        load = -UP if p == floor else KA * legs[p]
+        load = out[plates[p].name] * (1 if plates[p].name == "floor" else KA)
         f[q, :3] += RHO * G * depth * area / 4 * load
     return f
 
@@ -78,7 +77,7 @@ def errors(dx, dy):
 
 def main():
     m, joints, own = C.glued_mesh()
-    f = sand_load(m, C.bays(C.S().panels()))
+    f = sand_load(m, C.panels_with_boxes()[0])
     print("sand on the floor: %.0f kg" % (-(f[:, :3] @ UP).sum() / 9.81))
     u = move(m, joints, own, f)
     zs, dx, dy = rail_lines(m, own, u)
