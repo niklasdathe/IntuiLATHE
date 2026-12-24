@@ -27,6 +27,43 @@ tightened less than the standard one: what it holds with a 10.2 mm drill is not 
 T1 also does the roughing: its insert is rated to 2 mm depth, and the motor's continuous torque ends near 1 mm at
 0.15 mm/rev in steel at D40 (calculated with Kienzle).
 
+## Drills and extras
+
+![Added parts](added.png)
+
+IntuiCAM planned 45 real parts with this set (simulated). Ten of the 14 it made completely needed a drill the set did not have, so these are in since 0.3.0:
+
+| Part | Goes in | For |
+|---|---|---|
+| Spotting drill 10 mm, 90° | T6 | breaks the edge of drilled holes up to a mouth of 9.5 mm; needed by all ten |
+| Drills 2.0, 2.3, 2.6, 7.5, 7.8 | T6 | holes of those parts |
+
+Extras, not in the price of the set:
+
+| Part | Goes in | For |
+|---|---|---|
+| SDNCN1212F07, same insert as T1 | T2, the free place | necks and profiles with a slope on both sides, 62.5° at most, without turning the part round. Not for square shoulders |
+| MGR 8 B1.0 L22 | T8, sleeve 20/8 | grooves inside a bore from 8.1 mm, 1.7 deep: circlips, thread run-outs. Wider grooves in several cuts |
+| Insert 16ER 0.45 ISO | T4 | outside thread M2.5 |
+
+**T2 stays free**, so that the set stays small. The neutral holder is what we would put there first. A left-hand SDJCL was not chosen: its head would
+meet the lug of the disc that backs the shank out.
+
+## Why there is no longer parting blade
+
+![Largest bar the motor parts off](long_blade.png)
+
+T3 parts solid bar up to 28 mm. Some real parts need 47 to 68 mm. No 12 mm holder that reaches so far was found, but a 26 mm high blade (HOLEX 273000,
+bars to 75 mm) would, in a holder of our own. **Calculated** (`python -m tools.long_blade`, Kienzle and the torque the motor holds all day):
+
+- **Steel:** the motor stops it, not the blade. At 0.07 mm per turn, the least the insert is made for, it parts C45 up to 30 mm. A longer blade gains nothing.
+  Parting takes seconds, so a short overload may do more, but the maker publishes none.
+- **Aluminium:** up to 58 mm at 0.07 and 75 mm at 0.05 per turn. Here it would help.
+- **Room:** above 33 mm solid bar the piece must be shorter than about 12 mm, or it meets the disc.
+- **Stiffness:** sideways about 12 times softer than T3 (140 instead of 1600 N/mm), inside what the maker allows. It does not tip over: that takes 7900 N, the cut makes 550.
+
+So it is not in the set. Part off with T3 as deep as it goes, then saw the rest and face the back in a second clamping.
+
 ## Swapped to suit the thread
 
 | Inside thread | Drill | Thread bar | Held in | Deepest |
@@ -37,7 +74,7 @@ T1 also does the roughing: its insert is rated to 2 mm depth, and the motor's co
 | M12 to M16, any larger size with pitch to 2 | 10.2, then bored | MIR 8 L22 A60 | sleeve 20/8 | 22 |
 | M20 and up, pitch 2.5 and 3 | 10.2, then bored | SIR0013M16, 16IR AG60 | sleeve 20/16 | 32 |
 
-Outside thread M2 (pitch 0.4): insert 16ER 0.4 ISO in the T4 holder.
+Outside thread M2 (pitch 0.4): insert 16ER 0.4 ISO in the T4 holder. M2.5: insert 16ER 0.45 ISO.
 
 ## Limits
 
@@ -45,8 +82,8 @@ Outside thread M2 (pitch 0.4): insert 16ER 0.4 ISO in the T4 holder.
 - The MIR 2 bar is about 1.5 mm thick and breaks easily. Steel needs a test.
 - Thin outside threads bend: about 5 mm free length at M2 and 8 mm at M3 (calculated, half the 6g pitch diameter tolerance).
 - Solid bar is parted up to 28 mm.
-- Not covered: pitches over 3 mm, coarse inside M18, outside M2.5 (needs a 16ER 0.45 ISO insert), grooves inside a bore or
-  in a face, 55° threads. The part is turned round for its second end.
+- Not covered: pitches over 3 mm, coarse inside M18 (its core is 15.3 mm, the bar for pitch 2.5 needs 16; M18 x 1.5 and M18 x 1 work), grooves in a face,
+  55° threads, square shoulders facing the chuck. The part is turned round for its second end.
 - Cutting speed at 3500 rpm is only 22 m/min on D2 and 33 on D3, slow for carbide.
 
 ## Price of one set
@@ -62,9 +99,10 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [Insert 16ER 0.4 ISO, sold in twos](https://protool-ltd.co.uk/collections/carmex-thread-turning-external-inserts-iso-right-left-hand) | T4, M2 | 2 x GBP 14.65 | 34 |
 | [Centre drill DIN 333 A3.15](https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS) | T5 | EUR 4.11 | 4 |
 | [Drill 10.2 DIN 1897](https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2) | T6 | EUR 47.03 | 47 |
-| Six small drills DIN 1897 (assumed) | T6 | 6 x EUR 4.00 | 24 |
+| Eleven small drills DIN 1897 (assumed) | T6 | 11 x EUR 4.00 | 44 |
+| [Spotting drill 10 mm, 90 deg](https://hoffmann-group.com/p/112000-10) | T6 | EUR 18.15 | 18 |
 | [ER20 chuck with 28 mm nut, 20 mm shank](https://www.shop-apt.co.uk/straight-shank-collet-chucks-mini-and-standard-type/straight-shank-collet-chuck-mini-type-for-er20-collets-20mm-dia-shank-80mm-shank-length.html) | T6 | GBP 12.00 | 14 |
-| [ER20 collet, price of the 12 mm size](https://www.ebay.com/itm/285405174263) | T6 | 6 x USD 6.30 | 33 |
+| [ER20 collet, price of the 12 mm size](https://www.ebay.com/itm/285405174263) | T6 | 7 x USD 6.30 | 38 |
 | [A08H-SCLCR06 boring bar](https://www.cutwel.co.uk/a08h-sclcl-06-8mm-shank-100mm-long-left-hand-95-degree-approach-screw-on-clamp-through-coolant-steel-shank-boring-bar-for-ccmt06-inserts-sclcr-l-series-teknik-ka232) | T7 | GBP 29.58 | 34 |
 | [MIR 2 L8 and MIR 4 L15 thread bars](https://www.protool-ltd.co.uk/collections/carmex-carbide-tiny-tools-small-threading-partial-profile-60-tool-mir) | T8, M3 to M6 | 2 x GBP 29.29 | 67 |
 | [MIR 6 L22 thread bar](https://www.protool-ltd.co.uk/collections/carmex-carbide-tiny-tools-small-threading-partial-profile-60-tool-mir) | T8, M8 to M10 | GBP 32.13 | 37 |
@@ -73,7 +111,12 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [Split sleeve 20/8](https://www.protool-ltd.co.uk/products/om20202) | T5, T7, T8 | 3 x GBP 16.07 | 55 |
 | Sleeve 20/16, taken at the price of 20/8 (assumed) | T8, M20 up | GBP 16.07 | 18 |
 | Bushes 8/3, 8/4, 8/6, turned (assumed) | T8, M3 to M10 | 3 x EUR 5.00 | 15 |
-| **One set** | | | **551** |
+| **One set** | | | **595** |
+| [SDNCN1212H07 holder with insert (cut to length)](https://www.paulimot.de/en-gb/turning-tool-with-insert-12-x-12-mm-sdncn1212h07) | T2, both ways | EUR 14.50 | 12 |
+| [MGR 8 grooving bar, price of the left-hand one 2 mm wide](https://www.protool-ltd.co.uk/products/mgl8b2-0l22tnx) | T8, grooves | GBP 30.93 | 36 |
+| [Insert 16ER 0.45 ISO, sold in twos](https://www.protool-ltd.co.uk/products/16er0-45isobma) | T4, M2.5 | 2 x GBP 14.65 | 34 |
+
+The three lines below the sum are extras: buy them when a part needs them.
 Missing in the sum: spare inserts, shipping.
 
 ## Models
