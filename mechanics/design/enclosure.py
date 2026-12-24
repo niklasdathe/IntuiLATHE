@@ -225,7 +225,9 @@ def drive():
 # electronics in the bays: (bay, h, u, z). A6-1500RS 182 high, 170 deep, 80 wide (maker's page and model), upright, 50 mm in front of it for plugs; the rest assumed
 BOXES = {"spindle_drive": ("power", (248.0, 328.0), (114.0, 296.0), (309.0, 479.0)), "axis_drive_x": ("control", (248.0, 318.0), (146.0, 294.0), (118.0, 164.0)),
          "axis_drive_z": ("control", (248.0, 318.0), (146.0, 294.0), (170.0, 216.0)), "turret_drive": ("control", (248.0, 308.0), (214.0, 294.0), (222.0, 264.0)),
-         "power_supply": ("control", (248.0, 298.0), (116.0, 142.0), (118.0, 216.0)), "controller": ("control", (248.0, 300.0), (116.0, 206.0), (222.0, 264.0))}
+         "power_supply": ("control", (248.0, 298.0), (116.0, 142.0), (118.0, 216.0)), "controller": ("control", (248.0, 300.0), (116.0, 206.0), (222.0, 264.0)),
+         # the scanner's signal board, flat above the controller with its plugs, and its 5 V supply (params/scanner_signals.yaml)
+         "scanner_board": ("control", (304.0, 320.0), (120.0, 190.0), (221.0, 265.0)), "supply_5v": ("power", (248.0, 299.0), (118.0, 180.5), (484.0, 512.0))}
 BAY_H = 246.0                                 # floor of the bays, from the front
 
 

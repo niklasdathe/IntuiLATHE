@@ -36,7 +36,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 24.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
-| Two bays in the back wall | spindle drive; axis drives, controller, power supply | flat doors on rubber |
+| Two bays in the back wall | spindle drive; axis drives, controller, power supply, [signals and 5 V for the scanner](../docs/scanner-signals.md) | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
 The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
@@ -112,6 +112,15 @@ Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt H
 overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), so its box needs about 42 m³/h of air for 10 K; the air path is not designed yet.
+
+## Speeds and ramps
+
+![Limits of axes and spindle](motion.png)
+
+Rapids 10 m/min and 2 m/s² on both axes, spindle 2000 rpm/s (0 to 3500 rpm in 1.75 s). Chosen in [`params/motion.yaml`](../params/motion.yaml), checked by
+`python3 -m design.motion` against the real motors and screws: X needs 0.44 and Z 0.51 of the motor's continuous 1.27 Nm, the Z screw turns at 80 % of the limit
+taken for its nut. The motor keeps the spindle ramp at every speed with a steel part D100 x 100. Friction, the nut's limit and some masses are assumed.
+[`motion.json`](motion.json) also gives travel, machine zero and chuck size: the simulator and IntuiCAM's machine profile copy it.
 
 ### Spindle and headstock with makers' parts
 
@@ -204,7 +213,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3430 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3458 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -223,7 +232,12 @@ of the model, bend allowance after DIN 6935. **For quotes only:** inner radius =
 ![Covers, tub, motor box and trays](flat/covers.png)
 ![Coolant guides, covers of the drives, left cover](flat/guides.png)
 
-The left cover is a face with a rim rolled around it, both welded. Screws of the headstock, the X nut and the covers are not in the files yet.
+The left cover is a face with a rim rolled around it, both welded. How the covers are held, and their holes, are not in the files yet (issue 130).
+
+![Headstock with its flanges, turret foot with the X nut](screws.png)
+
+The side plates of the headstock have flanges to both end plates and to the bed. Eight screws M5 from inside hold the box together and four hold it on the bed while the glue cures; the glue carries the load, as in the stiffness model. The X nut sits
+with two screws M5 on its block (cutting presses its flange onto the block), and the block with four M4 under the turret foot.
 
 What unfolding the parts showed:
 

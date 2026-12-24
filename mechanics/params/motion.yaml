@@ -1,0 +1,11 @@
+# Speeds and ramps of the axes and the spindle. One source for the simulator (linuxcnc-lathe-sim configs/intui_lathe) and IntuiCAM's
+# profile "intui-lathe"; design/motion.py checks them against motors and screws and writes design/motion.json, which the two copy.
+version: "0.1.0"
+rapid_mm_min: 10000               # chosen: 2000 rpm of the screws. Was 6000, assumed before the motors were known
+accel_mm_s2: 2000                 # chosen: both motors need less than half their continuous torque. Was 500, assumed
+spindle_ramp_rpm_s: 2000          # chosen: the motor keeps it all day at every speed with the heaviest part. Was 2500, assumed
+bar: {d: 100, l: 100}             # heaviest part held in the chuck alone (R10), steel
+spindle_friction_share: 0.15      # assumed: share of the motor's torque for bearings, grease and belt while it speeds up
+friction_n: 100                   # assumed: seals and grease of four carriages, nut and wipers, per axis
+x_extra_kg: 3.0                   # assumed: foot, nut, cable clamp and screws that move with the turret
+screw_dn: 50000                   # rolled ball screws, diameter in mm x rpm; common catalogue limit, unverified

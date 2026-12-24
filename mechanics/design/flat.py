@@ -176,6 +176,22 @@ def parts():
     p = dict(name="z_motor_plate", t=15, shape=section(solid(s["z_motor_plate"]), (0, 0, C.Z_PLATE[0] + 2), X, Y), folds=[], bends=[])
     split_drill(p)
     out.append(p)
+    # Headstock: two end plates, and two side plates with flanges to them and to the bed
+    head = solid(s["headstock"])
+    for n, z in (("rear", C.M.HS_Z[0] + C.M.HS_T / 2 - 4), ("front", C.M.HS_Z[1] - C.M.HS_T / 2 + 4)):
+        p = dict(name=f"headstock_{n}", t=int(C.M.HS_T), shape=section(head, (0, 0, z), X, Y), folds=[], bends=[])
+        split_drill(p, 9.5)
+        low = dict(shape=section(head, (0, 0, z - 12 if n == "rear" else z + 12), X, Y))      # holes that come from the outside
+        split_drill(low, 9.5)
+        out.append(dict(p, drill=sorted({tuple(round(v, 2) for v in q) for q in p["drill"] + low["drill"]})))
+    a, b, y0, y1 = C.M.HS_Z[0] + C.M.HS_T / 2, C.M.HS_Z[1] - C.M.HS_T / 2, C.M.Y_FACE, C.M.HS_TOP - 5
+    t = int(C.M.HS_TS)
+    g, f = flanged(box(a, y0, b, y1), t, [((a, y0), (a, y1)), ((b, y0), (b, y1)), ((a, y0), (b, y0))])
+    back = 2 * (RADIUS[t] + t) - arc(90, RADIUS[t], t) - (C.M.HS_X + C.M.HS_TS / 2 - C.holes.HEAD_X)         # from the edge of the side plate to a hole in the flat flange, inwards
+    at = [(z, y) for z in (a + back, b - back) for y in C.holes.HEAD_Y] + [(z, y0 + back) for z in C.holes.HEAD_Z]
+    for q in at:
+        g = g.difference(Point(q).buffer(C.holes.PASS["M5"] / 2, 24))
+    out.append(dict(name="headstock_side", t=t, n=2, shape=g, folds=f, bends=[90] * len(f)))
     corners = [drop(p) for p in (Q.A, Q.B, Q.C, Q.D)]
     sides = list(zip(corners, corners[1:] + corners[:1]))
     for z in S.ribs:

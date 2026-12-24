@@ -149,6 +149,10 @@ def test_brackets_and_saddle(parts):
     assert x1 - x0 == pytest.approx(sum(leg) - 16 + 8.325, abs=0.02)
     bend = parts["x_motor_bracket"]["folds"][0][0][0]                         # shop rule: holes clear of the bend itself
     assert all(abs(q[:, 0] - bend).min() > 8.325 / 2 for q in list(F.rings(parts["x_motor_bracket"]["shape"]))[1:])
+    # Reference: drawing A3559 of the motor (params/bought_parts.yaml): four holes 5.5 on a circle of 70, so 49.5 apart
+    c = [F.circle(q) for q in F.rings(parts["x_motor_bracket"]["shape"])]
+    c = sorted((round(float(q[0][0]), 1), round(float(q[0][1]), 1)) for q in c if q and abs(2 * q[1] - 5.5) < 0.1)
+    assert len(c) == 4 and math.dist(c[0], c[1]) == pytest.approx(49.5, abs=0.15) and math.dist(c[0], c[2]) == pytest.approx(49.5, abs=0.15)
     # Drilled holes of the files against the list the solids are made from (regression)
     from design import holes as H
     assert len(parts["saddle"]["drill"]) == len(H.saddle(C)) and len(parts["bed"]["drill"]) == len(H.bed(C))
