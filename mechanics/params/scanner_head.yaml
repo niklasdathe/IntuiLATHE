@@ -1,22 +1,22 @@
 # The IntuiSCAN head as it stands on this lathe: envelopes in the machine frame, X and Y from the spindle axis, Z from the beam plane.
 # The frame is that of cad/gen/cable_lathe.py in IntuiSCAN: machine X = x, Y = z, Z = -y, a rotation, so the head is not mirrored (issue 80).
 # Read from IntuiSCAN main b53ea0e unless noted. Nothing is built.
-version: "0.1.0"
+version: "0.2.0"   # 0.2.0: box 14.2 mm further back, because the beam moved from 125 to 109 mm in front of the tools (issue 91)
 boxes:                    # name: [low corner, high corner]
   scan_rx: [[68.5, -16.5, -171.4], [148.5, 63.5, 21.0]]
   scan_tx: [[-148.5, -16.5, -125.8], [-68.5, 63.5, 21.0]]
-  scan_box: [[196.8, -90.9, -30.0], [227.2, 24.5, 35.4]]             # Hammond 1550Z106, stands on the scanner foot
+  scan_box: [[196.8, -90.9, -44.2], [227.2, 24.5, 21.2]]             # Hammond 1550Z106, stands on the scanner foot
 glands:                   # name: [base, direction, across corners, length outside]
   scan_gland: [[148.55, 40.0, -130.0], [1, 0, 0], 21.94, 25.95]      # receiver, M16
   scan_gland_tx: [[-148.55, 9.5, -85.0], [-1, 0, 0], 17.32, 21.95]   # light module, M12
-  scan_box_gland_rx: [[212.0, -40.0, -30.05], [0, 0, -1], 21.94, 25.95]
-  scan_box_gland_tx: [[212.0, 2.0, -30.05], [0, 0, -1], 17.32, 21.95]
+  scan_box_gland_rx: [[212.0, -40.0, -44.25], [0, 0, -1], 21.94, 25.95]
+  scan_box_gland_tx: [[212.0, 2.0, -44.25], [0, 0, -1], 17.32, 21.95]
   # ours: on the same face as the other two. On the far face, as IntuiSCAN has them, the turning boring bars would hit them
-  scan_box_gland_chain: [[212.0, -70.0, -30.05], [0, 0, -1], 21.94, 25.95]
-  scan_box_gland_usb: [[212.0, -19.0, -30.05], [0, 0, -1], 17.32, 21.95]
+  scan_box_gland_chain: [[212.0, -70.0, -44.25], [0, 0, -1], 21.94, 25.95]
+  scan_box_gland_usb: [[212.0, -19.0, -44.25], [0, 0, -1], 17.32, 21.95]
 cables:                   # name: {d, path: [[point, bend radius], ...]}; every bend at least 5 x d, or fixed_bend x d where the maker allows less
-  scan_cable_rx: {d: 7.5, path: [[[174.5, 40, -130], 0], [[212, 40, -130], 37.4], [[212, -40, -130], 37.5], [[212, -40, -56.1], 0]]}
-  scan_cable_tx: {d: 5.5, path: [[[-170.6, 9.5, -85], 0], [[-237.2, 9.5, -85], 27.5], [[-171.4, 75, -85], 27.5], [[150, 75, -85], 60], [[212, 84, -85], 27.5], [[212, 2, -85], 27.5], [[212, 2, -52.1], 0]]}
-  scan_cable_chain: {d: 6.7, path: [[[212, -70, -56.1], 0], [[212, -70, -95], 37.5], [[307, -70, -95], 37.5], [[307, -70, 286], 0]]}                      # 5 V, encoder; ours
-  scan_cable_usb: {d: 6.6, fixed_bend: 4, path: [[[212, -19, -52.1], 0], [[212, -19, -82], 27.5], [[318, -19, -82], 27.5], [[318, -80, -82], 27.5], [[318, -80, 286], 0]]}   # LAPP UNITRONIC FD CP (TP) plus 2 x 2 x 0.25, 4 x d fixed by the maker (IntuiSCAN 178); ours
+  scan_cable_rx: {d: 7.5, path: [[[174.5, 40, -130], 0], [[212, 40, -130], 37.4], [[212, -40, -130], 37.5], [[212, -40, -70.3], 0]]}
+  scan_cable_tx: {d: 5.5, path: [[[-170.6, 9.5, -85], 0], [[-237.2, 9.5, -85], 27.5], [[-171.4, 75, -85], 27.5], [[150, 75, -85], 60], [[212, 84, -95], 27.5], [[212, 2, -95], 27.5], [[212, 2, -66.3], 0]]}
+  scan_cable_chain: {d: 6.7, path: [[[212, -70, -70.3], 0], [[212, -70, -109], 37.5], [[307, -70, -109], 37.5], [[307, -70, 270], 0]]}                      # 5 V, encoder; ours
+  scan_cable_usb: {d: 6.6, fixed_bend: 4, path: [[[212, -19, -66.3], 0], [[212, -19, -96], 27.5], [[318, -19, -96], 27.5], [[318, -80, -96], 27.5], [[318, -80, 270], 0]]}   # LAPP UNITRONIC FD CP (TP) plus 2 x 2 x 0.25, 4 x d fixed by the maker (IntuiSCAN 178); ours
 bridge: {x: [-158.0, 194.0], y: [66.0, 72.0], z: [-100.0, -70.0], post_x: [188.0, 194.0]}

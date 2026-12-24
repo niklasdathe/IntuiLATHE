@@ -46,7 +46,7 @@ SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
 CONDUIT = concept.CONDUIT
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
-POSES = ("cut", "chuck", "bore", "scan", "master", "tailstock", "tailstock_near", "swing", "swing_master")
+POSES = ("cut", "chuck", "bore", "scan", "scan_end", "master", "tailstock", "tailstock_near", "swing", "swing_master")
 
 
 def xy(h, u):
@@ -304,8 +304,8 @@ def outline(name, grow=0.0):
     return list(Polygon(MOTOR_BOX[name][0]).buffer(grow, join_style="mitre").exterior.coords)[:-1]
 
 
-# The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 26 mm more machine
-POCKET = {"x": (62.0, 152.0), "y": (-68.0, 67.0), "z": -220.2}
+# The receiver of the scanner dips into the left module when the tool is at the chuck: a pocket in the wall instead of 10 mm more machine
+POCKET = {"x": (62.0, 152.0), "y": (-68.0, 67.0), "z": -204.2}
 
 
 def scan_pocket():

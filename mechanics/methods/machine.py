@@ -62,6 +62,7 @@ TS_WORK, TS_TOOL, TS_NEAR = (JAWS + 203.0, JAWS + 303.0), JAWS + 146.0, 190.0   
 TS_MASS = 7.8                                # kg, tailstock/model.py: 5.8 moving, 2.0 rail, pads and screws
 WORK_L = 160.0
 X_BORE = -27.0                               # inner end of the X travel, tip of an outside tool
+Z_MAX = None                          # furthest tool plane, where a design names it
 Z_MIN = 0.0                           # nearest tool plane, where the machine can not reach the jaws
 Z0, X_TIP = JAWS + 40.0, 20.0               # tool plane and tip radius of the scoring pose
 Z_SUPPORT = None                      # screw bearing on the bed: (its middle, patch from, to); None = at the far end
@@ -243,14 +244,14 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 
 def plane(pose):
     """Tool plane in the poses of the pictures and overlap checks."""
-    return {"cut": Z0, "bore": Z0, "scan": JAWS + 30.0 + BEAM_D, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0],
+    return {"cut": Z0, "bore": Z0, "scan": JAWS + 30.0 + BEAM_D, "scan_end": Z_MAX, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0],
             "chuck": max(JAWS + 2.0, Z_MIN)}[pose]
 
 
 def moving_parts(pose):
     """Everything except the bed."""
     z0 = plane(pose)
-    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "scan_end": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = {"tailstock": TS_WORK, "tailstock_near": (TS_NEAR, TS_NEAR + 100.0)}.get(pose, TS_Z)
     out = []

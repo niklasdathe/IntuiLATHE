@@ -7,9 +7,9 @@
   "k_yy": 4.9773,
   "k_zz": 6.5324,
   "c_xx_structure": 0.0404,
-  "b_lim": 1.2915,
+  "b_lim": 1.2817,
   "f1": 23.2447,
-  "f1_cut": 180.4841,
+  "f1_cut": 180.5723,
   "mass_structure": 66.4074,
   "cost_1": 1561.1622,
   "cost_10": 558.7852,
@@ -60,7 +60,7 @@
   "saddle": 0.00637,
   "turret coupling": 0.00571,
   "x blocks": 0.005,
-  "headstock epoxy": 0.00382,
+  "headstock epoxy": 0.00383,
   "turret housing": 0.00317,
   "z blocks": 0.00308,
   "work": 0.00218,
@@ -71,8 +71,8 @@
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 3.286,
-  "turning": 1.292
+  "facing": 3.332,
+  "turning": 1.282
  },
  "displacement_um": {
   "hard_finish": [
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.2915,
+   "value": 1.2817,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.4841,
+   "value": 180.5723,
    "evidence": "calculated"
   },
   {
@@ -212,7 +212,7 @@
    "name": "IntuiSCAN on the Z saddle",
    "status": "fail",
    "mandatory": true,
-   "value": "beam 125 mm ahead of the tool, so it reaches z 210; the end of a 200 mm shaft stands at 274.5",
+   "value": "beam 109 mm ahead of the tool, so it reaches z 226, 151.5 mm from the jaws; a part up to 171 mm long is seen whole in two scans, turned around; the ends of a longer one are not",
    "evidence": "sketch"
   },
   {
