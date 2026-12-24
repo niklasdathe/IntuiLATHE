@@ -193,7 +193,7 @@ every surface, the hardest case. An older check saw the machine only from above,
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
 | turning, boring | 100 % | 20 ml | 0.03 % | 0.6 % | none |
-| with tailstock | 100 % | 22 ml | 0.8 % | 0.6 % | none |
+| with tailstock | 100 % | 22 ml | 1.3 % | 0.6 % | none |
 | scanning | 100 % | 27 ml | 0.04 % | 0.6 % | 1.3 % |
 
 Before, 96.5 % came back and 80 to 150 ml stayed. Still open: with the slide pulled back for the scanner the lower ends of the X rails stick out of their bellows.
@@ -223,7 +223,7 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 ![Splash with the lid closed](splash.png)
 
 `python3 -m design.splash`: drops leave chuck (3500 rpm, 20.5 m/s at the jaws) and work along the tangent, chips leave the edge with at most 5.8 m/s. Each flies with air drag until it hits something, then the water runs on
-as above. With the lid closed nothing leaves the machine and all water comes back to the drawer. With the tailstock 0.5 % of the drops off the chuck hit the open Z rails and 2 % run over them; 0.3 % hit the cable chains. Of the
+as above. With the lid closed nothing leaves the machine and all water comes back to the drawer. With the tailstock 1.4 % of the drops off the chuck hit the open Z rails and the Z screw and 4 % run over the rails; 0.3 % hit the cable chains. Of the
 chips 0.25 % reach the X rails, which have wipers on their carriages. Most chips land on the sloped covers, not in the drawer: the coolant has to wash them down.
 Not in it: mist, drops that burst on a wall, long chips, and whether the window holds a thrown part (ISO 23125, needs a specialist).
 
@@ -277,7 +277,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3476 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3481 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

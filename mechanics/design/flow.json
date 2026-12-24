@@ -1,7 +1,7 @@
 {
  "cut": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 19.6,
   "pools": [
    {
@@ -56,19 +56,20 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013,
+   "cable chains": 8e-05
   }
  },
  "scan": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
-  "stays_ml": 26.6,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 26.4,
   "pools": [
    {
     "ml": 16.2,
-    "z": 293,
+    "z": 277,
     "h": 100,
     "u": 363,
     "beside": [
@@ -86,7 +87,7 @@
     ]
    },
    {
-    "ml": 3.2,
+    "ml": 3.0,
     "z": 19,
     "h": 274,
     "u": 347,
@@ -98,7 +99,7 @@
    },
    {
     "ml": 1.1,
-    "z": 241,
+    "z": 225,
     "h": 272,
     "u": 349,
     "beside": [
@@ -108,15 +109,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00039,
-   "X rails": 0.01321,
-   "X screw": 0.00552,
-   "belt of the X motor": 0.00112
+   "Z rails": 0.00041,
+   "X rails": 0.01232,
+   "X screw": 0.00611,
+   "belt of the X motor": 0.00129
   }
  },
  "bore": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 20.2,
   "pools": [
    {
@@ -171,14 +172,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013,
+   "cable chains": 8e-05
   }
  },
  "tailstock": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 21.9,
   "pools": [
    {
@@ -227,17 +229,16 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_screws",
-     "zblock10",
-     "zrail1"
+     "bed_sheet",
+     "zblock10"
     ]
    }
   ],
   "touches": {
-   "Z rails": 0.00754,
+   "Z rails": 0.01298,
    "Z screw": 0.00035,
-   "X screw": 0.00585,
-   "belt of the X motor": 0.00118
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013
   }
  }
 }

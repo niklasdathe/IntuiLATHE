@@ -9,7 +9,7 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3463** | 1672 | 1200 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3481** | 1672 | 1200 |
 | Price with VAT this leads to, EUR | 7140 | **6150** | 3110 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |

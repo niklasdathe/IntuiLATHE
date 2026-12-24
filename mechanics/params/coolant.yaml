@@ -19,7 +19,7 @@ nozzles:                       # turret frame: x from the index axis, y, z from 
   bore: 3.0
   discharge: 0.8               # short drilled bore, textbook 0.6 to 0.98 (assumed)
   outside: {at: [-97.0, 76.0, 1.0], to: [-93.0, 0.0, 1.0]}      # onto the work beside the edge: the cutting face looks down, the jet comes from above
-  inside: {at: [-55.0, 84.0, 2.0], to: [-56.0, 0.0, -40.0]}     # onto drills and bars
+  inside: {at: [-55.6, 84.0, 2.0], to: [-56.0, 0.0, -40.0]}     # onto drills and bars
   clear: 95.0                  # radius the tools sweep, 90 plus 5
 loop: {start: [46.0, 16.0, 143.5], end: [184.0, -38.0, 143.5], len: 172.0, tag: "rolls over the shelf between the two cables of the turret; x of the end from the spindle axis"}
 losses: 6.0                    # sum of loss factors of bends, couplings and the T, assumed

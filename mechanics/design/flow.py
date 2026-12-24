@@ -119,7 +119,8 @@ def follow(r, source):
 
 def rain_from_above(r):
     src = wet.upper(r.solid)
-    src &= ((r.x > E.Z[0]) & (r.x < E.Z[1]))[:, None, None] & ((r.h > E.HF + 1) & (r.h < E.HB - E.R - 14))[None, :, None]
+    e = E.BULB / 2                                                # what falls on the rubber on top of the side walls is not in the machine
+    src &= ((r.x > E.Z[0] + e) & (r.x < E.Z[1] - e))[:, None, None] & ((r.h > E.HF + 1) & (r.h < E.HB - E.R - 14))[None, :, None]
     return src.astype(np.float32)
 
 

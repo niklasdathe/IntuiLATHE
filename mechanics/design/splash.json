@@ -3,16 +3,16 @@
   "chuck": {
    "speed_m_s": 20.5,
    "size_mm": 1.72,
-   "straight_into_drawer": 0.116,
+   "straight_into_drawer": 0.089,
    "out_of_machine": 0.0,
    "hits": {
-    "cable chains": 0.0033
+    "cable chains": 0.0032
    },
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "cable chains": 0.00067
+     "cable chains": 0.0005
     }
    }
   },
@@ -56,16 +56,16 @@
   "chuck": {
    "speed_m_s": 20.5,
    "size_mm": 1.72,
-   "straight_into_drawer": 0.116,
+   "straight_into_drawer": 0.089,
    "out_of_machine": 0.0,
    "hits": {
-    "cable chains": 0.0033
+    "cable chains": 0.0032
    },
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "cable chains": 0.00067
+     "cable chains": 0.0005
     }
    }
   },
@@ -106,19 +106,19 @@
   "chuck": {
    "speed_m_s": 20.5,
    "size_mm": 1.72,
-   "straight_into_drawer": 0.031,
+   "straight_into_drawer": 0.065,
    "out_of_machine": 0.0,
    "hits": {
-    "Z rails": 0.0045,
-    "Z screw": 0.003
+    "Z rails": 0.006,
+    "Z screw": 0.008
    },
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "Z rails": 0.0215,
-     "Z screw": 0.001,
-     "cable chains": 0.0005
+     "Z rails": 0.03917,
+     "Z screw": 0.00133,
+     "cable chains": 0.00017
     }
    }
   },

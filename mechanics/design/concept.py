@@ -79,6 +79,7 @@ def plate_holes(z):
 
 
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
+# Four more holes of 16 to 20 mm for cables and coolant stand in design/coolant.py (CABLE_PIPE, PIPE, SOCKET). The stiffness model leaves them out: small and away from the rails.
 SHAFT_HOLE = 60.0                             # in the left wall, for the spindle
 SCAN_WINDOW = ((63.5, 150.5), (-66.5, 65.5))  # in the left wall: x and y of the pocket for the scanner's receiver, enclosure.POCKET less its sheet
 WALL = ((-172.0, 0.0), (333.0, 0.0), (335.0, 466.5), (305.0, 496.5), (66.0, 487.0), (-172.0, 251.0), (-172.0, 118.0), (-162.0, 32.0))        # outline of the side walls, (h, u), corners cut straight

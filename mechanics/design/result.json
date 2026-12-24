@@ -7,9 +7,9 @@
   "k_yy": 4.9773,
   "k_zz": 6.5324,
   "c_xx_structure": 0.0404,
-  "b_lim": 1.2915,
+  "b_lim": 1.2817,
   "f1": 23.2447,
-  "f1_cut": 180.4841,
+  "f1_cut": 180.5724,
   "mass_structure": 66.4074,
   "cost_1": 1561.1622,
   "cost_10": 558.7852,
@@ -71,8 +71,8 @@
   "z screw": 0.0
  },
  "b_lim": {
-  "facing": 3.286,
-  "turning": 1.292
+  "facing": 3.329,
+  "turning": 1.282
  },
  "displacement_um": {
   "hard_finish": [
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.2915,
+   "value": 1.2817,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.4841,
+   "value": 180.5724,
    "evidence": "calculated"
   },
   {
@@ -212,16 +212,16 @@
    "name": "IntuiSCAN on the Z saddle",
    "status": "fail",
    "mandatory": true,
-   "value": "beam 125 mm ahead of the tool, so it reaches z 210; the end of a 200 mm shaft stands at 274.5",
+   "value": "beam 109 mm ahead of the tool, so it reaches z 226, 151.5 mm from the jaws; a part up to 171 mm long is seen whole in two scans, turned around; the ends of a longer one are not",
    "evidence": "sketch"
   },
   {
    "id": "R13",
    "name": "Drainage and chips",
-   "status": "open",
+   "status": "pass",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked",
-   "evidence": "open"
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked",
+   "evidence": "sketch"
   },
   {
    "id": "R14",
@@ -313,7 +313,6 @@
   "R12"
  ],
  "mandatory_open": [
-  "R13",
   "R16"
  ]
 }
