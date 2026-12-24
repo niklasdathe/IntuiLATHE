@@ -17,6 +17,6 @@ glands:                   # name: [base, direction, across corners, length outsi
 cables:                   # name: {d, path: [[point, bend radius], ...]}; every bend at least 5 x d, or fixed_bend x d where the maker allows less
   scan_cable_rx: {d: 7.5, path: [[[174.5, 40, -130], 0], [[212, 40, -130], 37.4], [[212, -40, -130], 37.5], [[212, -40, -56.1], 0]]}
   scan_cable_tx: {d: 5.5, path: [[[-170.6, 9.5, -85], 0], [[-237.2, 9.5, -85], 27.5], [[-171.4, 75, -85], 27.5], [[150, 75, -85], 60], [[212, 84, -85], 27.5], [[212, 2, -85], 27.5], [[212, 2, -52.1], 0]]}
-  scan_cable_chain: {d: 6.7, path: [[[212, -70, -56.1], 0], [[212, -70, -95], 37.5], [[307, -70, -95], 37.5], [[307, -70, 286], 0]]}                      # 5 V, encoder; ours
-  scan_cable_usb: {d: 6.6, fixed_bend: 4, path: [[[212, -19, -52.1], 0], [[212, -19, -82], 27.5], [[318, -19, -82], 27.5], [[318, -80, -82], 27.5], [[318, -80, 286], 0]]}   # LAPP UNITRONIC FD CP (TP) plus 2 x 2 x 0.25, 4 x d fixed by the maker (IntuiSCAN 178); ours
+  scan_cable_chain: {d: 6.7, path: [[[212, -70, -56.1], 0], [[212, -70, -95], 37.5], [[307, -70, -95], 37.5], [[307, -70, 128], 37.5], [[348.4, -71.2, 188], 37.5], [[348.4, -71.2, 200], 0]]}                      # 5 V, encoder; ours
+  scan_cable_usb: {d: 6.6, fixed_bend: 4, path: [[[212, -19, -52.1], 0], [[212, -19, -90], 27.5], [[307.2, -19, -90], 27.5], [[307.2, -81, -90], 27.5], [[307.2, -81, 136], 37.5], [[343.7, -76, 188], 37.5], [[343.7, -76, 200], 0]]}   # LAPP UNITRONIC FD CP (TP) plus 2 x 2 x 0.25, 4 x d fixed by the maker (IntuiSCAN 178); ours
 bridge: {x: [-158.0, 194.0], y: [66.0, 72.0], z: [-100.0, -70.0], post_x: [188.0, 194.0]}

@@ -41,7 +41,6 @@ DRAWER_H = (HF + 15.0, 38.0)                  # it stands 6 mm over the front of
 LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank; the weir keeps settled fines out of the clean end
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (SP.PM["dp"], SP.PS["dp"])          # 32 and 48 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
-CHAIN = {"h": (299.0, 324.0), "u": (416.0, 488.0)}                              # cable chain, 25 wide, bend radius 28
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # beside the fold at the back: 10 mm (2 x thickness) from hole to bend
 CONDUIT = (305.0, 200.0, 32.0)                # h, u, diameter: cables from end to end through the sand
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
@@ -188,8 +187,10 @@ def tub():
     stops = body("sill_stops", BLACK, [(quad((HF + SILL_IN - 4, HF + SILL_IN), (SILL - GAP - SILL_FALL + 0.55, SILL - GAP - SILL_FALL + 4)), q)      # rubber, or the water at both ends falls between wall and drawer
                                        for q in ((wide[0] + 0.1, Z[0] + 8), (Z[1] - 8, wide[1] - 0.1))])
     plinth = body("tub_plinth", BLACK, [(quad((HF + TOE, HF + TOE + T), (u[0] - 4, 29.99)), wide)])
-    pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (Z[1] - 95, Z[1] - 45))])
-    filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 100, Z[1] - 25))])
+    from . import coolant
+    l, w, hi = coolant.P["pump"]["size"]
+    pump = body("pump", DRY, [(quad((-88 - w, -88), (u[0] + T + 1, u[0] + T + 1 + hi)), (Z[1] - 15 - l, Z[1] - 15))])
+    filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 80.5, Z[1] - 5.5))])
     return [tank, dr, front, stops, plinth, *handle("tub", 72.0, 300.0), pump, filt]
 
 
@@ -343,7 +344,7 @@ DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reac
 
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
-    from . import display
+    from . import coolant, display, scan_head
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
@@ -411,9 +412,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB - 1.3 + T), (330.0, TOP - R - 6)), Z)]))
     strip.append(body("hinge_rail", GREEN, [(rounded(quad((HB - R - 13, HB), (TOP - R - 6, TOP)), [0, 0, R, 0]), Z)],
                       [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
-    strip.append(body("cable_chain", "#1b1e21", [(quad(CHAIN["h"], CHAIN["u"]), (30.0, Z[1] - 4))], group="motors"))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
-    P.box([168.0, M.Y_SAD, z0 + 162], [330.0, M.Y_SAD + concept.ARM_T, z0 + 184])
+    P.box([168.0, M.Y_SAD, z0 + 162], [scan_head.ARM["x"][1], M.Y_SAD + concept.ARM_T, z0 + 184])
     P.box([concept.X_BRACKET, M.Y_SAD, z0 + 183], [270.0, M.Y_SAD + concept.ARM_T, z0 + concept.X_MOTOR_DZ + 30])      # lies under the bracket of the X motor
     strip.append(("chain_arm", P, None, "cover"))
     (ha, ua), (hb, ub) = CHUTE
@@ -437,8 +437,10 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         feet.append((P.name, P, None, "enclosure"))
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *seals(open_deg), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
-    return [p for p in parts if p[0] not in hide]
+    xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    coolant.cut(parts)
+    return [p for p in parts if p[0].split(".")[0] not in hide]
 
 
 def volumes():
@@ -489,7 +491,7 @@ def cost():
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
                  ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("fan with filter mat", 10.0, "assumed"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
-                 ("cable chain, conduit", 16.0, "assumed"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
+                 ("two cable chains igus E2.15.20.038.0, 0.71 m, with ends; conduits", 34.0, "chain read at USD 30.84 a metre for 10 (tme.eu), ends 4 EUR each and conduits assumed; was 16 for one chain"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed"), ("fan and duct for the motor box", 8.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
@@ -514,6 +516,8 @@ S_T = 4.0
 def bounds(pose):
     """Bounding box of the moving machine in (h, u, z), and its least distance from the lid slope."""
     from intuilathe import wet
+
+    from . import coolant
     from intuilathe.scene import OUT, rot_to_world, scene_cmds
     from intuilathe.sclib import run_script
     OUT.mkdir(exist_ok=True)
@@ -522,11 +526,11 @@ def bounds(pose):
     run_script(scene_cmds(keep, concept.SLANT_DEG), str(OUT / f"ext_{pose}.json"), outs=[o], extra=("--chord", "0.1", "--flat-faces", "compact"))
     m = wet.read_obj(o)[0] @ rot_to_world(concept.SLANT_DEG)
     h, u = (m[:, 0] - m[:, 1]) / R2, (m[:, 0] + m[:, 1] - Q.BENCH) / R2
-    return pose, h.min() - HF, CHAIN["h"][0] - h.max(), TOP - u.max(), m[:, 2].min() - Z[0], ((SLOPE - (u - h)) / R2).min()
+    return pose, h.min() - HF, coolant.H0 - h.max(), TOP - u.max(), m[:, 2].min() - Z[0], ((SLOPE - (u - h)) / R2).min()
 
 
 FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
-                                   ("chain_arm", "cable_chain"), ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
+                                   ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate",

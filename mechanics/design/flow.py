@@ -22,7 +22,7 @@ LID = ("lid", "window", "window_frame", "lid_bar", "lid_balls", "name_plate", "s
 ABOVE = ("scan_beam", "display_case", "display_glass", "display_bezel", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button")
 # must stay dry: guides, screws with their bearings, plugs and belts of the motors, the cavity with the sand, the bays and the dry room at the left end
 DRY = {"Z rails": ("zrail",), "Z screw": ("z_screw", "z_float", "z_fixed", "z_nut"), "X rails": ("xrail",), "X screw": ("x_screw", "x_float", "x_fixed", "x_nut"),
-       "belt of the X motor": ("x_belt", "x_screw_pulley", "x_motor_pulley"), "coupling of the Z motor": ("z_coupling",), "cable chain": ("cable_chain",),
+       "belt of the X motor": ("x_belt", "x_screw_pulley", "x_motor_pulley"), "coupling of the Z motor": ("z_coupling",), "cable chains": ("chain_left", "chain_right"),
        "spindle belts and encoder": ("spindle_belt", "encoder_belt", "spindle_motor", "encoder")}
 LEAST = 1.0                                   # ml, smaller pools are not listed
 

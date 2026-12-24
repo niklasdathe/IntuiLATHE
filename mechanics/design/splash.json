@@ -1,0 +1,159 @@
+{
+ "cut": {
+  "chuck": {
+   "speed_m_s": 20.5,
+   "size_mm": 1.72,
+   "straight_into_drawer": 0.116,
+   "out_of_machine": 0.0,
+   "hits": {
+    "cable chains": 0.0033
+   },
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {
+     "cable chains": 0.00067
+    }
+   }
+  },
+  "work": {
+   "speed_m_s": 7.3,
+   "size_mm": 2.0,
+   "straight_into_drawer": 0.13,
+   "out_of_machine": 0.0,
+   "hits": {},
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {
+     "cable chains": 0.00017
+    }
+   }
+  },
+  "chips": {
+   "speed_m_s": 5.8,
+   "size_mm": 1.0,
+   "straight_into_drawer": 0.0,
+   "out_of_machine": 0.0,
+   "hits": {
+    "Z rails": 0.0003,
+    "X rails": 0.0025,
+    "cable chains": 0.0012
+   }
+  },
+  "jets": {
+   "outside": {
+    "meets": "work",
+    "after_mm": 60
+   },
+   "inside": {
+    "meets": "bed_sheet",
+    "after_mm": 259
+   }
+  }
+ },
+ "bore": {
+  "chuck": {
+   "speed_m_s": 20.5,
+   "size_mm": 1.72,
+   "straight_into_drawer": 0.116,
+   "out_of_machine": 0.0,
+   "hits": {
+    "cable chains": 0.0033
+   },
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {
+     "cable chains": 0.00067
+    }
+   }
+  },
+  "work": {
+   "speed_m_s": 1.8,
+   "size_mm": 2.0,
+   "straight_into_drawer": 0.093,
+   "out_of_machine": 0.0,
+   "hits": {},
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {}
+   }
+  },
+  "chips": {
+   "speed_m_s": 5.8,
+   "size_mm": 1.0,
+   "straight_into_drawer": 0.211,
+   "out_of_machine": 0.0,
+   "hits": {
+    "X rails": 0.0007,
+    "X screw": 0.0005
+   }
+  },
+  "jets": {
+   "outside": {
+    "meets": "rib51_109",
+    "after_mm": 225
+   },
+   "inside": {
+    "meets": "work",
+    "after_mm": 42
+   }
+  }
+ },
+ "tailstock": {
+  "chuck": {
+   "speed_m_s": 20.5,
+   "size_mm": 1.72,
+   "straight_into_drawer": 0.031,
+   "out_of_machine": 0.0,
+   "hits": {
+    "Z rails": 0.0045,
+    "Z screw": 0.003
+   },
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {
+     "Z rails": 0.0215,
+     "Z screw": 0.001,
+     "cable chains": 0.0005
+    }
+   }
+  },
+  "work": {
+   "speed_m_s": 7.3,
+   "size_mm": 2.0,
+   "straight_into_drawer": 0.13,
+   "out_of_machine": 0.0,
+   "hits": {},
+   "then": {
+    "to_drawer_or_tank": 1.0,
+    "out_of_machine": 0.0,
+    "touches": {}
+   }
+  },
+  "chips": {
+   "speed_m_s": 5.8,
+   "size_mm": 1.0,
+   "straight_into_drawer": 0.0,
+   "out_of_machine": 0.0,
+   "hits": {
+    "Z rails": 0.0008,
+    "X rails": 0.0025,
+    "cable chains": 0.001
+   }
+  },
+  "jets": {
+   "outside": {
+    "meets": "work",
+    "after_mm": 60
+   },
+   "inside": {
+    "meets": "bed_sheet",
+    "after_mm": 259
+   }
+  }
+ }
+}

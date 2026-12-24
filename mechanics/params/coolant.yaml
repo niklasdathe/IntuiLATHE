@@ -1,0 +1,42 @@
+# Coolant from the tank to the cutting edge, and the two cable chains (design/coolant.py). Checked: tests/test_coolant.py
+version: "0.1.0"
+pump:
+  model: "DC40-2470 class: brushless centrifugal pump, 24 V, under water"
+  size: [84.5, 61.8, 43.8]     # along z, h, u
+  max_l_min: 11.0              # with nothing on the outlet
+  head_m: 7.0                  # with the outlet closed
+  tag: "read: china.org.ru/product/60653090725, USD 10 to 15; the line between both ends is assumed straight, measure the real curve. Its model for 24 V must be asked for"
+hose:
+  model: "Festo PUN-H-8x1,25"
+  od: 8.0
+  id: 5.7
+  bend_min: 21.0               # mm
+  bend_flow: 37.0              # below this the bore flattens
+  bar_max: 3.0                 # with water up to 60 deg C
+  tag: "read: Festo PUN_H_F_EN.PDF 2024, resists water and may run in chains; cutting fluid with oil not stated, ask for it"
+tube: {od: 8.0, wall: 1.0, bend: 16.0, roughness_mm: 0.0015, tag: "stainless steel tube 8 x 1, bend 2 x d assumed"}
+nozzles:                       # turret frame: x from the index axis, y, z from the tool plane. Nothing may stand inside `clear`
+  bore: 3.0
+  discharge: 0.8               # short drilled bore, textbook 0.6 to 0.98 (assumed)
+  outside: {at: [-97.0, 76.0, 1.0], to: [-93.0, 0.0, 1.0]}      # onto the work beside the edge: the cutting face looks down, the jet comes from above
+  inside: {at: [-55.0, 84.0, 2.0], to: [-56.0, 0.0, -40.0]}     # onto drills and bars
+  clear: 95.0                  # radius the tools sweep, 90 plus 5
+loop: {start: [46.0, 16.0, 143.5], end: [184.0, -38.0, 143.5], len: 172.0, tag: "rolls over the shelf between the two cables of the turret; x of the end from the spindle axis"}
+losses: 6.0                    # sum of loss factors of bends, couplings and the T, assumed
+use: {heat_w: 1280, share: 1.0, cp: 4186.0, tag: "all of the cutting power into the water, the worst case for its temperature"}
+chain:                         # one for the scanner and the turret, one for the X motor and the hose
+  model: "igus E2.15.20.038.0"
+  inner: [20.0, 14.4]
+  outer: [27.8, 19.3]
+  bend: 38.0
+  eur_m: 28.0
+  tag: "read: tme.eu, USD 30.84 a metre at 10, sizes on the same page; exchange rate assumed"
+  gap: {cable: 0.1, hose: 0.2} # free room around each, share of its diameter (igus rule, from memory: unverified)
+cables:                        # d = outer diameter, moving = smallest bend while it moves, times d
+  scanner supply: {chain: right, d: 6.7, moving: 5.0, tag: "design docs/scanner-signals.md; factor assumed as chainflex CF9"}
+  scanner data: {chain: right, d: 6.6, moving: 7.5, tag: "read: LAPP UNITRONIC FD CP (TP) plus A 2 x 2 x 0.25, artno 11139508; 4 x d only where it does not move"}
+  turret motor: {chain: right, d: 6.0, moving: 5.0, tag: "params/turret.yaml, chainflex CF9.05.04"}
+  turret sensors: {chain: right, d: 6.0, moving: 5.0, tag: "as above"}
+  X motor: {chain: left, d: 6.5, moving: 5.0, tag: "read: chainflex CF9.07.05, 5 x 0.75 mm2, 6.5 mm, 5 x d (RS data sheet 0900766b805db5fa); no shield, keep it off the encoder cable or take the shielded type"}
+  X encoder: {chain: left, d: 6.0, moving: 5.0, tag: "assumed: shielded chainflex CF10 of this size"}
+  coolant: {chain: left, d: 8.0, hose: true}

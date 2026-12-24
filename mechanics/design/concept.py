@@ -14,7 +14,7 @@ import numpy as np
 from shapely.geometry import Polygon, box
 
 from intuilathe import shell
-from intuilathe.params import ROOT
+from intuilathe.params import ROOT, load
 from intuilathe.sclib import compose, mat  # noqa: F401  used by design.fit
 from methods import machine, methods
 
@@ -522,6 +522,8 @@ def scene(pose):
     clamp = B("cable_clamp", (CB["end"][0][0] - 12, SHELF_Y + 1.5, z0 + 132), (CB["end"][0][0], SHELF_Y + 13, z0 + 155), "#23272a", 1, "saddle")
     for _, y, z in CB["end"]:
         clamp[1].cyl([CB["end"][0][0] - 13, y, z0 + z], [1, 0, 0], TP["cables"]["od"] + 0.1, 14, op="cut")
+    x, y, z = load("coolant")["loop"]["end"]
+    clamp[1].cyl([x - 13, y, z0 + z], [1, 0, 0], load("coolant")["hose"]["od"] + 0.1, 14, op="cut")
     caps = M.Part("saddle_caps", kind="bought", color="#23272a")       # plastic caps on the sunk screws of the Z carriages, or each head holds 1 ml
     for h in holes.saddle(sys.modules[__name__]):
         if h.sink == "top":
