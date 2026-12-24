@@ -1,8 +1,8 @@
 {
  "cut": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
-  "stays_ml": 19.5,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 19.6,
   "pools": [
    {
     "ml": 9.2,
@@ -56,14 +56,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00587,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013,
+   "cable chains": 8e-05
   }
  },
  "scan": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 26.4,
   "pools": [
    {
@@ -102,21 +103,21 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_screws",
+     "bed_sheet",
      "zblock10"
     ]
    }
   ],
   "touches": {
-   "Z rails": 0.00039,
-   "X rails": 0.01321,
-   "X screw": 0.00554,
-   "belt of the X motor": 0.00112
+   "Z rails": 0.00041,
+   "X rails": 0.01232,
+   "X screw": 0.00611,
+   "belt of the X motor": 0.00129
   }
  },
  "bore": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 20.2,
   "pools": [
    {
@@ -171,14 +172,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00033,
-   "X screw": 0.00587,
-   "belt of the X motor": 0.00118
+   "Z rails": 0.00035,
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013,
+   "cable chains": 8e-05
   }
  },
  "tailstock": {
-  "to_drawer_or_tank": 0.9989,
-  "out_of_machine": 0.0011,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
   "stays_ml": 21.9,
   "pools": [
    {
@@ -227,17 +229,16 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_screws",
-     "zblock10",
-     "zrail1"
+     "bed_sheet",
+     "zblock10"
     ]
    }
   ],
   "touches": {
-   "Z rails": 0.01211,
+   "Z rails": 0.01298,
    "Z screw": 0.00035,
-   "X screw": 0.00587,
-   "belt of the X motor": 0.00118
+   "X screw": 0.00632,
+   "belt of the X motor": 0.0013
   }
  }
 }
