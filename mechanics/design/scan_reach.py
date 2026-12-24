@@ -1,0 +1,46 @@
+"""Picture of what the scanner reaches along the spindle: python3 -m design.scan_reach  writes design/scan_reach.png
+Seen from above the slant, X up. All places come from the model (concept.py, params/scanner_head.yaml, turret)."""
+from __future__ import annotations
+
+from intuilathe.params import ROOT, load
+
+from . import concept as C
+
+
+def main():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    from turret import model as T
+    M, Q, z1 = C.M, load("scanner_head")["boxes"], C.Z_RANGE[1]
+    f, ax = plt.subplots(2, 1, figsize=(9, 9.6), dpi=130, layout="constrained")
+    for a, z0, title in ((ax[0], C.SWING["swing_master"][1], "Reading the reference ring"), (ax[1], z1, "Slide at its far end")):
+        zb = z0 - M.BEAM_D
+
+        def box(z, x, c, label=None, alpha=1.0):
+            a.add_patch(Rectangle((z[0], x[0]), z[1] - z[0], x[1] - x[0], fc=c, ec="#1b1f24", lw=.8, alpha=alpha))
+            if label:
+                a.text(sum(z) / 2, sum(x) / 2, label, ha="center", va="center", fontsize=8)
+        box((-150, -22), (-55, 55), "#c9d1d9", "headstock"), box((-12, 0), (-48, 48), "#ffd33d"), box((0, 55), (-50, 50), "#8b949e", "chuck"), box((55, C.JAWS), (-48, 48), "#afb8c1")
+        box((C.JAWS, C.JAWS + 200), (-20, 20), "#e8c9a0"), a.text(C.JAWS + 100, -34, "shaft D40, 200 mm out of the jaws", ha="center", fontsize=8)
+        for n, c, t in (("scan_rx", "#79b8ff", "receiver"), ("scan_tx", "#85e89d", "light"), ("scan_box", "#d1d5da", "box")):
+            lo, hi = Q[n]
+            box((zb + lo[2], zb + hi[2]), (lo[0], hi[0]), c, t)
+        a.plot([zb, zb], [-68, 68], color="#d1242f", lw=2.5), a.text(zb + 26, 56 if z0 == z1 else -62, f"beam z {zb:.0f}", color="#d1242f", va="center", fontsize=9)
+        xa, (d0, d1) = C.X_TIP[1] + T.P["tip_r"], T.D["z"]
+        box((z0 + d0 - T.P["lift"], z0 + d1), (xa - 73, xa + 73), "#d8b4fe", "disc")
+        r = T.D["bore_r"] + 8
+        box((z0 + d0 - T.P["lift"] - C.BAR_L, z0 + d0 - T.P["lift"]), (xa - r, xa + r), "#d8b4fe", "room for turning\n90 mm drills", .35)
+        a.set(xlim=(-215, 390), ylim=(-200, 240), aspect="equal", title=title, ylabel="X, mm"), a.grid(alpha=.25)
+        if z0 == z1:
+            e, w = z1 - M.BEAM_D, C.JAWS
+            a.annotate("", (w, -165), (e, -165), arrowprops={"arrowstyle": "<->", "color": "#1a7f37", "lw": 2}), a.text(e - 2, -186, f"{e - w:.1f} mm seen (was 135.5)", color="#1a7f37", ha="right")
+            a.annotate("", (e, -165), (w + 200, -165), arrowprops={"arrowstyle": "<->", "color": "#d1242f", "lw": 2}), a.text(e + 6, -186, f"{w + 200 - e:.1f} mm not seen", color="#d1242f")
+    ax[1].set_xlabel("Z along the spindle, mm")
+    f.savefig(ROOT / "design" / "scan_reach.png")
+
+
+if __name__ == "__main__":
+    main()

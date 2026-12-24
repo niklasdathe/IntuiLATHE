@@ -10,7 +10,7 @@ from intuilathe.params import load
 
 REPLACED = ("scan_rx", "scan_tx", "scan_gland", "scan_bridge")
 FOOT_X = 230.0                                # the foot is wide enough for the electronics box
-ARM = {"x": (300.0, 323.0), "z": (-101.0, 285.5), "t": 3.0}     # sheet beside the slide that carries the cables; Z from the beam plane
+ARM = {"x": (300.0, 323.0), "z": (-115.0, 269.5), "t": 3.0}     # sheet beside the slide that carries the cables; Z from the beam plane
 COLOR = {"scan_rx": "#2f6db3", "scan_tx": "#2a8f6a", "scan_box": "#9aa3ad"}
 
 
@@ -62,5 +62,5 @@ def parts(M, zb):
     P.box([p0, M.Y_SAD, z0 + zb], [p1, y1, z1 + zb]), P.box([x0, y0, z0 + zb], [x1, y1, z1 + zb])
     y, (xa, xb), (za, zc) = M.Y_SAD, ARM["x"], ARM["z"]
     P = add("scan_cable_arm", "#8a5fb0", "machined")                       # one laser-cut sheet, screwed to the saddle under the foot's end
-    P.box([FOOT_X + 0.05, y, za + zb], [xb, y + ARM["t"], za + 26 + zb]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
+    P.box([FOOT_X + 0.05, y, za + zb], [xb, y + ARM["t"], za + 40 + zb]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
     return out

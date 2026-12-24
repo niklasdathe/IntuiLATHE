@@ -107,13 +107,13 @@ def test_x_bellows_folds_as_far_as_assumed():
 
 def test_scanner_head_is_turned_not_mirrored():
     # Reference: IntuiLATHE issue 80, corners of the electronics box in the scanner's own frame (from the CAD of IntuiSCAN): X 196.8 to 227.2,
-    # Y -35.5 to 30, Z -90.9 to 24.5. A rigid body can only be turned, so the matrix scanner -> machine must have determinant +1
+    # Y -21.2 to 44.2, Z -90.9 to 24.5. A rigid body can only be turned, so the matrix scanner -> machine must have determinant +1
     A = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]])
     assert round(np.linalg.det(A)) == 1
-    c = np.array([[196.8, -35.5, -90.9], [227.2, 30.0, 24.5]]) @ A.T
+    c = np.array([[196.8, -21.2, -90.9], [227.2, 44.2, 24.5]]) @ A.T
     box = np.array(load("scanner_head")["boxes"]["scan_box"])
     assert box[:, :2] == pytest.approx(np.sort(c, axis=0)[:, :2])
-    assert box[:, 2] == pytest.approx(np.sort(c, axis=0)[:, 2], abs=5.5)       # envelope: the lid's screws stand out 5.4 mm at one end
+    assert box[:, 2] == pytest.approx(np.sort(c, axis=0)[:, 2], abs=0.05)       # envelope: the lid's screws stand out 5.4 mm at one end
     rx, tx = (np.mean(load("scanner_head")["boxes"][k], axis=0)[0] for k in ("scan_rx", "scan_tx"))
     assert rx > 0 > tx                                                        # receiver on the side of the scanner post
     assert all(E.POCKET["x"][0] < q[0] < E.POCKET["x"][1] for q in load("scanner_head")["boxes"]["scan_rx"])
@@ -151,3 +151,22 @@ def test_one_chuck_everywhere():
     assert chuck_face_z() == b["total"] == 74.5 and a["l"] == b["body"] and a["d"] == b["d"]
     # and the tool plane still comes to 3 mm in front of its jaws, as job J4 asks (params/jobs.yaml through turret/reach.py)
     assert C.Z_RANGE[0] <= chuck_face_z() + 3.0
+
+
+def test_two_scans_cover_a_part_as_long_as_reach_and_grip():
+    # Reference: geometry. Held by g, a part of length T shows g to g + reach; turned around, T - g - reach to T - g. Nothing is hidden only
+    # if each scan reaches the free end, T <= g + reach: the end that was in the jaws is the free end of the other scan
+    reach, g = C.Z_RANGE[1] - C.M.BEAM_D - C.JAWS, 20.0
+    seen = lambda T, z: g <= z <= g + reach or T - g - reach <= z <= T - g
+    whole = lambda T: all(seen(T, z) for z in np.linspace(0, T, 401))
+    assert reach == pytest.approx(151.5)
+    assert whole(171.0) and not whole(173.0)
+    assert f"up to {int(reach + g)} mm long" in C.CLAIMS["R12"]["value"]
+
+
+def test_scanner_stays_in_front_of_the_longest_drill():
+    # Reference: turret/README.md, longest bar 90 mm in front of the disc, which lifts to turn
+    from turret import model as T
+    tip = T.D["z"][0] - T.P["lift"] - C.BAR_L
+    Q = load("scanner_head")["boxes"]
+    assert all(tip - (Q[n][1][2] - C.M.BEAM_D) >= 2.99 for n in ("scan_rx", "scan_box"))

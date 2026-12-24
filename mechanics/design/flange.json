@@ -1,0 +1,14 @@
+{
+ "tag": "calculated",
+ "torque_nm": 15.0,
+ "preload_n": 10000.0,
+ "wall_mm": 1.8,
+ "bulge_at_stud_um": 2.47,
+ "between_studs_um": 0.11,
+ "out_of_round_um": 2.38,
+ "coarser_mesh_um": 2.53,
+ "scatter": 0.3,
+ "change_after_retightening_um": 0.71,
+ "mean_shift_after_retightening_um": 0.12,
+ "worst_on_the_ring_um": 2.92
+}
