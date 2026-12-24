@@ -80,7 +80,8 @@ MOVES = {"static": STILL, "lid": STILL, "spindle": STILL, "tailstock": STILL, "c
 # parts of different groups that touch on purpose; every other contact inside the travel is a crash or a fault of the design
 CONTACTS = [("static/z_rail_1", "carriage_z/z_blocks_1", "carriages on their rail"), ("static/z_rail_2", "carriage_z/z_blocks_2", "carriages on their rail"),
             ("static/z_screw", "carriage_z/z_nut", "ball nut on its screw"), ("carriage_z/x_rail_1", "cross_slide_x/x_blocks_1", "carriages on their rail"),
-            ("carriage_z/x_rail_2", "cross_slide_x/x_blocks_2", "carriages on their rail"), ("carriage_z/x_screw", "cross_slide_x/x_nut", "ball nut on its screw")]
+            ("carriage_z/x_rail_2", "cross_slide_x/x_blocks_2", "carriages on their rail"), ("carriage_z/x_screw", "cross_slide_x/x_nut", "ball nut on its screw"),
+            ("static/cable_chain", "carriage_z/cable_shelf", "the chain's moving end is bolted to the shelf's arm; the chain is drawn as the room it takes over the whole travel")]
 
 
 def rule(name):
