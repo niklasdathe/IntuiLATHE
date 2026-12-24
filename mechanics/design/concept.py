@@ -247,7 +247,7 @@ def delta_cost_eur():
 
 X_TIP = (M.X_BORE, M.X_BACK)                  # drills reach the axis at -32, the smallest thread bar needs -33.3; at the other end the X bellows is closed
 BAR_L = 90.0                                  # holder_max.bar_out in params/turret.yaml: longest drill or boring bar in front of the disc
-SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
+SWING = {"swing": ("scan", M.plane("scan")), "swing_master": ("master", M.plane("master"))}   # indexing at X_TIP[1]
 SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
 # Mounting parts: sizes in params/bought_parts.yaml

@@ -170,3 +170,8 @@ def test_scanner_stays_in_front_of_the_longest_drill():
     tip = T.D["z"][0] - T.P["lift"] - C.BAR_L
     Q = load("scanner_head")["boxes"]
     assert all(tip - (Q[n][1][2] - C.M.BEAM_D) >= 2.99 for n in ("scan_rx", "scan_box"))
+
+
+def test_turret_swings_where_the_slide_stands():
+    # Reference: definition: the swept ring is compared with a scene, so both must stand at the same tool plane
+    assert all(z0 == C.M.plane(pose) for pose, z0 in C.SWING.values())

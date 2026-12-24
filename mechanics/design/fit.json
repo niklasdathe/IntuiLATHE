@@ -249,23 +249,23 @@
    ],
    [
     3.0,
+    "swept",
+    "scan_box"
+   ],
+   [
+    3.0,
     "turret_body",
     "x_nut"
+   ],
+   [
+    3.2,
+    "swept",
+    "scan_rx"
    ],
    [
     3.68,
     "turret_cable_motor",
     "cable_shelf"
-   ],
-   [
-    3.68,
-    "turret_cable_sensor",
-    "cable_shelf"
-   ],
-   [
-    4.67,
-    "turret_cover",
-    "lid"
    ]
   ]
  },
