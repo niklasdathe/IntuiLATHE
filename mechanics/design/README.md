@@ -120,12 +120,33 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), screwed to it through the feet, assembled and wired. The arm with the screen
-folds onto the roof. 793 x 572 mm, about 197 kg packed and 780 mm high (estimate from the CAD volumes). At each end only 4 mm are left, so the ends get film and one
-layer of cardboard, no foam. The packed machine tips at 30° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.57 g
-sideways and 0.95 g towards an end, against 0.5 and 0.8 g (EN 12195-1, unverified): little margin sideways, so the carrier must strap it. A flat drop of 76 mm (same test) gives about 20 g or 6 kN per
-foot if wood and feet give way by 4 mm (assumed). Calculated only: no tip, drop or shaking test has been made, and what 20 g do to screen arm and drives is open.
-At home: swing out the screen, fill sand and coolant.
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 572 mm, about 197 kg packed and 833 mm high
+(estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
+below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 4 mm are left, so the
+ends get film and one layer of cardboard, no foam.
+
+The packed machine tips at 27° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.84 g towards an end,
+against 0.5 and 0.8 g (EN 12195-1, unverified): almost no margin sideways, so the carrier must strap it.
+
+![Flat drop of 76 mm](packing_drop.png)
+
+Flat drop of 76 mm (the same test), peaks calculated:
+
+| | without foam | on foam | allowed |
+|---|---|---|---|
+| Machine | 40 g | 7 to 9 g | |
+| Drives | 42 to 52 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
+| Screen | arm hits the roof from 8 g on | 11 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
+| Post of the arm | 355 Nm if nothing else held the screen | 92 to 102 Nm | 290 Nm: the tube yields |
+
+- The 20 g named here before were the mean over a stop of 4 mm (assumed). If wood and feet spring instead of crushing, the peak is twice that. That is far too much for the drives, so the foam is needed.
+- "On foam" gives both ends of a range: foam as stiff as in its data sheet, and 1.5 times stiffer in a fast blow (assumed). The pads are pressed by up to 51 %; the data sheet ends at 50 %.
+- The maker of the drives names no limit for shocks. The class stands for a pulse of 11 ms; on foam it lasts about 50 ms, which makes no difference for parts that swing faster than about 100 Hz. The drives on
+  their 2 mm sheets do so at 180 to 247 Hz. Parts inside the drives are not known. Their upper screws (M4) are pulled with at most 80 N.
+- The roof takes 441 N, about 103 N/mm². The joint at the post sees 221 N/mm² in its pin and 37 N/mm² in its bushes.
+- Not in it: a drop on an edge or a corner, shaking, creep of the foam, the sheet below the post, and the machine as a flexible body. No tip, drop or shaking test has been made.
+
+At home: take off belts and foam, swing out the screen, fill sand and coolant.
 
 ## Seal
 
@@ -137,7 +158,7 @@ With 0.2 mm leaks along 5 m (assumed) instead of 2 mm gaps, the sound at 1 m fal
 
 ## Screen
 
-`python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, 32 x 3 mm tube. 4.3 kg sag 1.4 mm and swing at 13 Hz (rigid joints assumed,
+`python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, post 32 x 3 mm and links 28 x 3 mm. 4.3 kg sag 2.0 mm and swing at 11 Hz (rigid joints assumed,
 so real values are worse). The post stands behind the hinge, so the open lid clears the arm.
 
 ![Joint of the screen arm](display_joint.png)
