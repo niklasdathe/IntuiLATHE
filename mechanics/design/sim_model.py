@@ -32,7 +32,7 @@ AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in
 RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
-    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|turret_foot_bolts|pump|filter", None, None),
+    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter", None, None),
     (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|supply_5v|scanner_board|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
@@ -43,7 +43,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"motor_box_spindle|bay_(control|power)", "static", "motor_box"),
     (r"zrail0", "static", "z_rail_1"), (r"zrail1", "static", "z_rail_2"), (r"z_shoulder", "static", "z_shoulder"),
     (r"z_screw", "static", "z_screw"), (r"z_(float|fixed|lock_nut|shim.*)", "static", "z_screw_supports"), (r"z_(motor|motor_plate|coupling)", "static", "z_motor"),
-    (r"z_guard|gutter|fence", "static", "z_covers"), (r"ramp|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),
+    (r"z_guard|gutter|rail_gutter|fence", "static", "z_covers"), (r"ramp|ramp_lip.*|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),
     (r"cable_chain", "static", "cable_chain"),
     (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar", "static", "tub_handle"),
     (r"back_strip|hinge_rail|bay_door_.*|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
@@ -60,7 +60,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # Z slide
     (r"saddle", "carriage_z", "saddle"), (r"zblock0.", "carriage_z", "z_blocks_1"), (r"zblock1.", "carriage_z", "z_blocks_2"),
     (r"z_nut|z_nut_block", "carriage_z", "z_nut"), (r"scan_cable_(?!arm).*", "carriage_z", "scanner_cables"), (r"scan_.*", "carriage_z", "scanner"),
-    (r"apron|apron_lip", "carriage_z", "apron"), (r"xrail0", "carriage_z", "x_rail_1"), (r"xrail1", "carriage_z", "x_rail_2"), (r"x_shoulder", "carriage_z", "x_shoulder"),
+    (r"apron|apron_lip|apron_rim", "carriage_z", "apron"), (r"xrail0", "carriage_z", "x_rail_1"), (r"xrail1", "carriage_z", "x_rail_2"), (r"x_shoulder", "carriage_z", "x_shoulder"),
     (r"x_screw", "carriage_z", "x_screw"), (r"x_(float|float_bearing|fixed|lock_nut)", "carriage_z", "x_screw_supports"),
     (r"x_(motor|motor_bracket|belt|screw_pulley|motor_pulley)", "carriage_z", "x_motor"), (r"cable_shelf|x_motor_plate|chain_arm", "carriage_z", "cable_shelf"),
     (r"cable_clamp", "carriage_z", "cable_clamp"),

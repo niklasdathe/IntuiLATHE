@@ -160,8 +160,22 @@ Still open: preload value and how to measure it, fits (chosen, tables unverified
 ![Where it drains](flow.png)
 
 Everything that falls inside runs into the chip drawer, drips through its slots into the settling tank, over a weir through a filter to the pump. At
-5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal). 75 to 160 ml stay behind covers; most of the purple
-wedge on the left picture is under the apron, where a ramp leads the water past the headstock (right picture).
+5 l/min, round aluminium grains down to 27 µm and steel down to 13 µm settle in even flow (ideal).
+
+`python3 -m design.flow` fills the whole machine with cubes of 2 mm and lets water run over floors, down walls and under covers, with the lid open and rain on
+every surface, the hardest case. An older check saw the machine only from above, took covers for dams and missed the leaks. Calculated, not tried with water:
+
+| Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
+|---|---|---|---|---|---|
+| turning, boring | 100 % | 20 ml | 0.03 % | 0.6 % | none |
+| with tailstock | 100 % | 22 ml | 0.8 % | 0.6 % | none |
+| scanning | 100 % | 27 ml | 0.04 % | 0.6 % | 1.3 % |
+
+Before, 96.5 % came back and 80 to 150 ml stayed. Still open: with the slide pulled back for the scanner the lower ends of the X rails stick out of their bellows.
+
+What closed the leaks: a strip on the sliding cover beside the rear Z rail and a rim on its left end, slots in the foot of the fence, lips on the ramp, a rubber
+gutter at the right wall, a drip edge that reaches 27.5 mm into the drawer, a tub edge that slopes inwards, rubber stops at both ends of the drip edges, and caps on the
+sunk screws of the Z carriages. The pool in the turret enters at the bore of the ball plunger; the turret design seals it with thread sealant, the model does not show that.
 
 ## Sand
 

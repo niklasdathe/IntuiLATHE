@@ -1,8 +1,8 @@
 {
  "cut": {
-  "to_drawer_or_tank": 0.9954,
-  "out_of_machine": 0.0046,
-  "stays_ml": 16.6,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 19.6,
   "pools": [
    {
     "ml": 9.2,
@@ -24,6 +24,17 @@
     ]
    },
    {
+    "ml": 1.8,
+    "z": 19,
+    "h": 274,
+    "u": 347,
+    "beside": [
+     "rail_gutter",
+     "ramp",
+     "zrail1"
+    ]
+   },
+   {
     "ml": 1.6,
     "z": 155,
     "h": 122,
@@ -32,19 +43,28 @@
      "turret_disc",
      "turret_foot"
     ]
+   },
+   {
+    "ml": 1.2,
+    "z": 127,
+    "h": 272,
+    "u": 349,
+    "beside": [
+     "bed_sheet",
+     "zblock10"
+    ]
    }
   ],
   "touches": {
-   "Z rails": 0.01349,
-   "Z screw": 0.01349,
-   "X screw": 0.00284,
+   "Z rails": 0.00033,
+   "X screw": 0.00585,
    "belt of the X motor": 0.00118
   }
  },
  "scan": {
-  "to_drawer_or_tank": 0.9954,
-  "out_of_machine": 0.0046,
-  "stays_ml": 22.3,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 26.6,
   "pools": [
    {
     "ml": 16.2,
@@ -64,20 +84,40 @@
     "beside": [
      "z_motor_plate"
     ]
+   },
+   {
+    "ml": 3.2,
+    "z": 19,
+    "h": 274,
+    "u": 347,
+    "beside": [
+     "rail_gutter",
+     "ramp",
+     "zrail1"
+    ]
+   },
+   {
+    "ml": 1.1,
+    "z": 241,
+    "h": 272,
+    "u": 349,
+    "beside": [
+     "bed_sheet",
+     "zblock10"
+    ]
    }
   ],
   "touches": {
-   "Z rails": 0.0098,
-   "Z screw": 0.0094,
+   "Z rails": 0.00039,
    "X rails": 0.01321,
-   "X screw": 0.0026,
-   "belt of the X motor": 0.00118
+   "X screw": 0.00552,
+   "belt of the X motor": 0.00112
   }
  },
  "bore": {
-  "to_drawer_or_tank": 0.9954,
-  "out_of_machine": 0.0046,
-  "stays_ml": 17.2,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 20.2,
   "pools": [
    {
     "ml": 9.5,
@@ -99,6 +139,17 @@
     ]
    },
    {
+    "ml": 1.8,
+    "z": 19,
+    "h": 274,
+    "u": 347,
+    "beside": [
+     "rail_gutter",
+     "ramp",
+     "zrail1"
+    ]
+   },
+   {
     "ml": 1.6,
     "z": 155,
     "h": 84,
@@ -107,19 +158,28 @@
      "turret_disc",
      "turret_foot"
     ]
+   },
+   {
+    "ml": 1.2,
+    "z": 127,
+    "h": 272,
+    "u": 349,
+    "beside": [
+     "bed_sheet",
+     "zblock10"
+    ]
    }
   ],
   "touches": {
-   "Z rails": 0.01349,
-   "Z screw": 0.01349,
-   "X screw": 0.00284,
+   "Z rails": 0.00033,
+   "X screw": 0.00585,
    "belt of the X motor": 0.00118
   }
  },
  "tailstock": {
-  "to_drawer_or_tank": 0.9954,
-  "out_of_machine": 0.0046,
-  "stays_ml": 17.1,
+  "to_drawer_or_tank": 1.0,
+  "out_of_machine": 0.0,
+  "stays_ml": 21.9,
   "pools": [
    {
     "ml": 9.2,
@@ -141,6 +201,17 @@
     ]
    },
    {
+    "ml": 3.7,
+    "z": 19,
+    "h": 274,
+    "u": 347,
+    "beside": [
+     "rail_gutter",
+     "ramp",
+     "zrail1"
+    ]
+   },
+   {
     "ml": 1.6,
     "z": 315,
     "h": 122,
@@ -149,12 +220,23 @@
      "turret_disc",
      "turret_foot"
     ]
+   },
+   {
+    "ml": 1.1,
+    "z": 287,
+    "h": 272,
+    "u": 349,
+    "beside": [
+     "bed_screws",
+     "zblock10",
+     "zrail1"
+    ]
    }
   ],
   "touches": {
-   "Z rails": 0.00846,
-   "Z screw": 0.00814,
-   "X screw": 0.00284,
+   "Z rails": 0.00754,
+   "Z screw": 0.00035,
+   "X screw": 0.00585,
    "belt of the X motor": 0.00118
   }
  }
