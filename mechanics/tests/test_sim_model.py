@@ -47,3 +47,25 @@ def test_bodies_that_stand_still_are_drawn_the_same_in_every_position(scenes):
         assert (n in moves["chuck"]) == bool(dz), n           # these two differ only in Z
         assert (n in moves["bore"]) == bool(dx), n            # and these only in X and in the tool
     assert C.M.plane("bore") == C.M.plane("cut")
+
+
+def test_outlines_reach_as_far_as_geometry_says():
+    # Reference: closed form. A square 20 wide, 30 off the axis: nearest edge 20 away, moved by 5 it is 25 away; a circle about the index axis turns inside its radius.
+    square = S.M3.CrossSection.square((20, 20), True).translate((30, 0))
+    assert S.reach(square, 0) == pytest.approx(20) and S.reach(square, 5) == pytest.approx(25)
+    assert S.reach(square.translate((0, 25)), 0) == pytest.approx(np.hypot(20, 15))
+    assert S.area(np.array([(0, 0), (3, 0), (3, 2), (0, 2)], float)) == pytest.approx(6)
+    assert S.area(np.array([(0, 2), (3, 2), (3, 0), (0, 0)], float)) == pytest.approx(-6)          # a hole
+    rod = S.M3.Manifold.cylinder(10, 7, 7, 360).translate((90, 0, 0))
+    assert S.turning_radius(rod, 90) == pytest.approx(7)
+
+
+def test_outlines_hold_the_part_and_leave_out_what_never_comes_near():
+    # Reference: closed form. Disc of radius 70 about the index axis at 90, 10 thick, and a block 60 from the spindle axis at the inner end of the travel.
+    disc = S.M3.Manifold.cylinder(10, 70, 70, 720).translate((90, 0, 5))
+    far = S.M3.Manifold.cube((10, 10, 10)).translate((95.0 + S.R_WORK, 0, 0))
+    (only,) = S.clearance({("turret_disc", "disc"): [(disc, None)], ("cross_slide_x", "far"): [(far, None)]}, 90.0)
+    assert only["part"] == "turret_disc/disc" and only["turns"]
+    assert [s["z"] for s in only["slabs"]] == [[5.0, 15.0]]
+    (outline,) = only["slabs"][0]["outlines"]
+    assert np.linalg.norm(np.array(outline) - (90, 0), axis=1).max() == pytest.approx(70, abs=S.FIT)
