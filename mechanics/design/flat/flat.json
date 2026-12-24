@@ -283,7 +283,7 @@
    537.0
   ],
   "kg": 4.46,
-  "cut_m": 3.38,
+  "cut_m": 3.4,
   "openings": 6,
   "drilled": 0,
   "bends_deg": []
@@ -297,7 +297,7 @@
    537.0
   ],
   "kg": 5.2,
-  "cut_m": 2.0,
+  "cut_m": 2.02,
   "openings": 1,
   "drilled": 0,
   "bends_deg": []
@@ -371,11 +371,11 @@
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   734.7,
+   736.7,
    762.0
   ],
-  "kg": 4.94,
-  "cut_m": 4.63,
+  "kg": 4.96,
+  "cut_m": 4.64,
   "openings": 1,
   "drilled": 0,
   "bends_deg": [
@@ -422,10 +422,10 @@
   "pieces": 1,
   "blank_mm": [
    806.2,
-   272.2
+   270.2
   ],
-  "kg": 2.38,
-  "cut_m": 11.01,
+  "kg": 2.36,
+  "cut_m": 11.0,
   "openings": 75,
   "drilled": 0,
   "bends_deg": [
@@ -440,11 +440,11 @@
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   112.7,
+   123.2,
    762.0
   ],
-  "kg": 1.01,
-  "cut_m": 1.75,
+  "kg": 1.1,
+  "cut_m": 1.77,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [
@@ -652,6 +652,34 @@
   ]
  },
  {
+  "name": "ramp_lip0",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   108.0,
+   23.0
+  ],
+  "kg": 0.01,
+  "cut_m": 0.23,
+  "openings": 0,
+  "drilled": 0,
+  "bends_deg": []
+ },
+ {
+  "name": "ramp_lip1",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   82.0,
+   19.4
+  ],
+  "kg": 0.01,
+  "cut_m": 0.18,
+  "openings": 0,
+  "drilled": 0,
+  "bends_deg": []
+ },
+ {
   "name": "motor_chute",
   "thickness_mm": 1.5,
   "pieces": 1,
@@ -689,9 +717,9 @@
    35.6,
    567.0
   ],
-  "kg": 0.24,
-  "cut_m": 1.21,
-  "openings": 0,
+  "kg": 0.23,
+  "cut_m": 1.48,
+  "openings": 5,
   "drilled": 0,
   "bends_deg": [
    90
@@ -752,11 +780,11 @@
   "thickness_mm": 2,
   "pieces": 1,
   "blank_mm": [
-   216.8,
-   159.0
+   250.8,
+   439.2
   ],
-  "kg": 0.54,
-  "cut_m": 0.75,
+  "kg": 0.72,
+  "cut_m": 1.38,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [
@@ -766,6 +794,20 @@
    90,
    90
   ]
+ },
+ {
+  "name": "apron_rim",
+  "thickness_mm": 2,
+  "pieces": 1,
+  "blank_mm": [
+   206.0,
+   21.0
+  ],
+  "kg": 0.04,
+  "cut_m": 0.48,
+  "openings": 0,
+  "drilled": 0,
+  "bends_deg": []
  },
  {
   "name": "apron_end",

@@ -212,7 +212,7 @@
    "name": "IntuiSCAN on the Z saddle",
    "status": "fail",
    "mandatory": true,
-   "value": "beam 109 mm ahead of the tool, so it reaches z 226, 151.5 mm from the jaws; a part up to 172 mm long is seen whole in two scans, turned around; the ends of a longer one are not",
+   "value": "beam 109 mm ahead of the tool, so it reaches z 226, 151.5 mm from the jaws; a part up to 171 mm long is seen whole in two scans, turned around; the ends of a longer one are not",
    "evidence": "sketch"
   },
   {
@@ -220,7 +220,7 @@
    "name": "Drainage and chips",
    "status": "open",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; flow map: everything runs into the chip drawer, 80 to 160 ml stay behind the covers; splash not checked",
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked",
    "evidence": "open"
   },
   {
