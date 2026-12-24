@@ -32,7 +32,7 @@ AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in
 RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
-    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
+    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|cable_pipe.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
     (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|supply_5v|scanner_board|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
@@ -44,7 +44,8 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"zrail0", "static", "z_rail_1"), (r"zrail1", "static", "z_rail_2"), (r"z_shoulder", "static", "z_shoulder"),
     (r"z_screw", "static", "z_screw"), (r"z_(float|fixed|lock_nut|shim.*)", "static", "z_screw_supports"), (r"z_(motor|motor_plate|coupling)", "static", "z_motor"),
     (r"z_guard|gutter|rail_gutter|fence", "static", "z_covers"), (r"ramp|ramp_lip.*|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),
-    (r"chain_(left|right)\..*|chain_tray_.*|cable_pipe", "static", "cable_chain"),
+    (r"chain_(left|right)\..*", None, None),                          # roll
+    (r"chain_tray_.*", "static", "cable_chain"),
     (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar", "static", "tub_handle"),
     (r"back_strip|hinge_rail|bay_door_.*|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
     (r"seal_.*|reveal.*|tub_plinth|plinth.*|foot.*|tub_balls", "static", "seals_and_feet"),
@@ -81,8 +82,7 @@ MOVES = {"static": STILL, "lid": STILL, "spindle": STILL, "tailstock": STILL, "c
 # parts of different groups that touch on purpose; every other contact inside the travel is a crash or a fault of the design
 CONTACTS = [("static/z_rail_1", "carriage_z/z_blocks_1", "carriages on their rail"), ("static/z_rail_2", "carriage_z/z_blocks_2", "carriages on their rail"),
             ("static/z_screw", "carriage_z/z_nut", "ball nut on its screw"), ("carriage_z/x_rail_1", "cross_slide_x/x_blocks_1", "carriages on their rail"),
-            ("carriage_z/x_rail_2", "cross_slide_x/x_blocks_2", "carriages on their rail"), ("carriage_z/x_screw", "cross_slide_x/x_nut", "ball nut on its screw"),
-            ("static/cable_chain", "carriage_z/cable_shelf", "the chain's moving end is bolted to the shelf's arm; the chain is drawn as the room it takes over the whole travel")]
+            ("carriage_z/x_rail_2", "cross_slide_x/x_blocks_2", "carriages on their rail"), ("carriage_z/x_screw", "cross_slide_x/x_nut", "ball nut on its screw")]
 
 
 def rule(name):

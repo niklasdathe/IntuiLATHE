@@ -39,4 +39,4 @@ def test_drops_leave_along_the_tangent():
     p, v, w = S.spray(50.0, (0, 1), np.random.default_rng(0), spread=1.001)
     assert w == pytest.approx(18.33, abs=0.01)
     e = p[:, :2] / np.linalg.norm(p[:, :2], axis=1)[:, None]
-    assert np.abs((v[:, :2] * e).sum(1)).max() < 0.02 * w and np.cross(e, v[:, :2]).min() > 0        # the work comes up at the edge (+X)
+    assert np.abs((v[:, :2] * e).sum(1)).max() < 0.02 * w and (e[:, 0] * v[:, 1] - e[:, 1] * v[:, 0]).min() > 0        # the work comes up at the edge (+X)

@@ -28,8 +28,9 @@ LEAD = 30.0                                   # straight link before the bend st
 # end on the slide from the tool plane, end on the bed, which way the bend looks
 CHAINS = {"left": {"slide": -25.0, "bed": 215.0, "way": -1}, "right": {"slide": 75.0, "bed": 340.0, "way": 1}}
 LANE = H0 + (CH["outer"][0] - CH["inner"][0]) / 2 + 5.0        # the hose lies on the front side of the left chain
-CABLE_PIPE = {"h": 314.0, "z": 245.0, "od": 30.0}               # from the strip under the chains into the bay with the controller
-PIPE = {"od": 16.0, "z": 287.0, "path": [(309.0, 388.0), (309.0, 336.0), (150.0, 160.0), (80.0, 62.0)], "z_out": 478.0, "out": (44.5, 56.0)}
+HOLE_X = 277.5                                # middle of the openings in the bed face, between the foot of the gutter and the fold at the back
+CABLE_PIPE = {"z": (230.0, 256.0), "od": 20.0, "wall": 1.5, "h": 317.0}       # from the strip under the chains into the bay with the controller, one for each chain
+PIPE = {"od": 16.0, "z": 287.0, "path": [(294.5, 382.9), (327.0, 350.4), (150.0, 173.3), (80.0, 62.0)], "z_out": 478.0, "out": (44.5, 56.0)}
 SOCKET = {"od": 20.0, "id": 10.2, "deep": 14.0}
 NIPPLE = {"od": 10.0, "len": 15.5}
 
@@ -190,16 +191,16 @@ def tight_cables():
 
 def cut(parts):
     """Openings in the bed, the bay, the side of the tank."""
-    h, z = CABLE_PIPE["h"], CABLE_PIPE["z"]
     up = np.array(E.xy(0, 1)) - np.array(E.xy(0, 0))
     rear = np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))
     for n, p, *_ in parts:
         if n == "bed_sheet":
-            p.cyl(at(h, 340, z), [*up, 0], CABLE_PIPE["od"] + 0.2, 80, op="cut")
-            p.cyl(at(PIPE["path"][0][0], 340, PIPE["z"]), [*up, 0], PIPE["od"] + 0.2, 60, op="cut")
+            for z, d in ((PIPE["z"], PIPE["od"]), *((z, CABLE_PIPE["od"]) for z in CABLE_PIPE["z"])):
+                p.cyl([HOLE_X, M.Y_FACE - 8, z], [0, 1, 0], d + 0.2, 10, op="cut")
             p.cyl(at(40, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], SOCKET["od"] + 0.2, 20, op="cut")
         if n == "bay_control":
-            p.cyl(at(h, E.concept.BAY["control"][0][1] - 10, z), [*up, 0], CABLE_PIPE["od"] - 4, 20, op="cut")
+            for z in CABLE_PIPE["z"]:
+                p.cyl(at(CABLE_PIPE["h"], C.BAY["control"][0][1] - 10, z), [*up, 0], CABLE_PIPE["od"] - 2 * CABLE_PIPE["wall"], 20, op="cut")
         if n == "tank":
             p.cyl(at(E.TUB["h"][1] - 10, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], NIPPLE["od"] + 0.1, 20, op="cut")
 
@@ -241,10 +242,10 @@ def parts(z0, xa):
         body(f"chain_tray_{name}", "#c98b2e", [([(leg, base(leg)), (leg + 1.5, base(leg + 1.5)), (leg + 1.5, U0 - 0.1), (H0, U0 - 0.1), (H0, U0 - 1.6), (leg, U0 - 1.6)], z)])
     up = [*(np.array(E.xy(0, 1)) - np.array(E.xy(0, 0))), 0]
     rear = [*(np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))), 0]
-    q = M.Part("cable_pipe", kind="bought", color="#7d868e")
-    top = C.BAY["control"][0][1] + 0.05
-    q.cyl(at(CABLE_PIPE["h"], top, CABLE_PIPE["z"]), up, CABLE_PIPE["od"], 396.0 - top), q.cyl(at(CABLE_PIPE["h"], top - 1, CABLE_PIPE["z"]), up, CABLE_PIPE["od"] - 4, 110, op="cut")
-    out.append((q.name, q, None, "coolant"))
+    f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["control"][0][1] + 0.05                       # through the face at a right angle, then down
+    g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, CABLE_PIPE["h"] - f
+    for i, z in enumerate(CABLE_PIPE["z"]):
+        out.extend(pieces(f"cable_pipe{i}", rounded([[at(f - 10, g + 10, z), 0], [at(f + k, g - k, z), 20.0], [at(f + k, top, z), 0]], 5), CABLE_PIPE["od"], "#7d868e", "coolant"))
     pts = [at(*p, PIPE["z"]) for p in PIPE["path"]] + [at(*PIPE["path"][-1], PIPE["z_out"]), at(PIPE["out"][0] + SOCKET["deep"] + 2.6, PIPE["out"][1], PIPE["z_out"])]
     out.extend(pieces("coolant_pipe", rounded([[p, 0 if k in (0, len(pts) - 1) else 20.0 if k == len(pts) - 2 else 30.0] for k, p in enumerate(pts)], 5), PIPE["od"], "#7d868e", "coolant"))
     q = M.Part("coolant_socket", kind="machined", color="#c9a45b")
@@ -255,3 +256,51 @@ def parts(z0, xa):
     out.append((q.name, q, None, "coolant"))
     out.extend(pieces("coolant_tank_hose", tank_path(), HO["od"], blue, "coolant"))
     return out
+
+
+def results():
+    return {**working_point(), "smallest_bend_mm": {k: round(v, 1) for k, v in smallest_bends().items()}, "chain_m": {n: round(chain_len(n) * 1e-3, 3) for n in CHAINS},
+            "chain_filled_mm": fill(), "chain_inside_mm": CH["inner"], "cables_too_stiff_for_the_chain": tight_cables()}
+
+
+def main():
+    """Picture: the bodies of the line and the chains with a few around them, seen from the front right and from behind the turret."""
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    from intuilathe.figures import BG, INK, MUTED
+    from intuilathe.scene import rot_to_world
+    from turret.meshfit import triangles
+    r = results()
+    (ROOT / "design" / "coolant.json").write_text(json.dumps(r, indent=1) + "\n")
+    print(json.dumps(r, indent=1))
+    show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "cable_pipe": 1.0, "work": 1.0,
+            "chuck": 1.0, "headstock": 1.0, "pump": 1.0, "turret_cable": 1.0, "xrail": 1.0, "turret_foot": 1.0}
+    names = [p for p in E.scene("cut") if p[0].startswith(tuple(show)) and not p[0].endswith("saddle_caps")]
+    W, light = rot_to_world(45.0), np.array([0.35, -0.5, 0.8]) / np.linalg.norm([0.35, -0.5, 0.8])
+    fig = plt.figure(figsize=(12, 9.4), facecolor=BG)
+    ax = fig.add_axes((0, 0.02, 1, 0.92), projection="3d", computed_zorder=True, facecolor=(0, 0, 0, 0))
+    T_, F_ = [], []
+    for n, p, A, _ in names:
+        v, f = triangles(p, 0.1)
+        if A is not None:
+            v = v @ np.asarray(A)[:, :3].T + np.asarray(A)[:, 3]
+        t = (v @ W.T - [0, 0, E.Q.BENCH / E.R2])[f]
+        m = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        s = 0.55 + 0.45 * np.abs(m @ light) / np.maximum(np.linalg.norm(m, axis=1), 1e-9)
+        c = np.array([int((p.color if not n.startswith("coolant") else "#1d8fd1")[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+        T_.append(t), F_.append(np.clip(c * s[:, None], 0, 1))
+    t, c = np.concatenate(T_), np.concatenate(F_)
+    ax.add_collection3d(Poly3DCollection(t, facecolors=c, edgecolors="none"))
+    lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
+    ax.set(xlim=(lo[0], hi[0]), ylim=(lo[1], hi[1]), zlim=(lo[2], hi[2]))
+    ax.set_box_aspect(hi - lo, zoom=1.3), ax.view_init(22, -62), ax.set_axis_off()
+    for x, y, text in ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner\nand turret"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
+                       (0.47, 0.965, "Loop for the X travel"), (0.70, 0.50, "Pipe through the sand"), (0.77, 0.165, "Coupling that closes when\nthe tub slides in"), (0.52, 0.08, "Pump in the tank")):
+        fig.text(x, y, text, fontsize=11, color=INK)
+    fig.text(0.015, 0.02, f"Blue: coolant. {r['l_min']:.1f} l/min, jets {r['jet_m_s']:.1f} m/s, pump at {r['bar_at_the_pump']:.1f} bar (calculated)", fontsize=10, color=MUTED)
+    fig.savefig(ROOT / "design" / "coolant.png", dpi=110, facecolor=BG)
+
+
+if __name__ == "__main__":
+    main()
