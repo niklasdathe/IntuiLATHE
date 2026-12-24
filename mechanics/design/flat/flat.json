@@ -781,10 +781,10 @@
   "pieces": 1,
   "blank_mm": [
    250.8,
-   455.2
+   439.2
   ],
-  "kg": 0.88,
-  "cut_m": 4.21,
+  "kg": 0.72,
+  "cut_m": 1.38,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [
@@ -858,11 +858,11 @@
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   137.6,
-   182.6
+   105.6,
+   150.6
   ],
-  "kg": 0.26,
-  "cut_m": 0.64,
+  "kg": 0.18,
+  "cut_m": 0.51,
   "openings": 0,
   "drilled": 0,
   "bends_deg": [

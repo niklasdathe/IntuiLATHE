@@ -28,8 +28,8 @@ M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0),
                     Z_SUPPORT=(3.5, -21.5, 28.5), Z_MOTOR_Z=-124.0,          # fixed bearing and motor of Z at the headstock end
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
                     ZR_Z=(19.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(JAWS + 243.0, JAWS + 343.0), TS_TOOL=JAWS + 200.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
-                    WORK_L=200.0, Z_MIN=77.0, Z_END=17.0,
-                    BEAM_D=125.0)                    # the scanner clears a 90 mm drill while the disc turns
+                    WORK_L=200.0, Z_MIN=77.0, Z_MAX=335.0, Z_END=17.0,
+                    BEAM_D=109.0)                    # receiver and electronics box 3 mm in front of a 90 mm drill while the lifted disc turns (issue 91)
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 195 mm 248
 # from the bearing at the headstock end to the nut in the scoring pose, pair 250.
@@ -212,7 +212,7 @@ class Glued(Q.Machine):
 _MC = Glued()
 build_model, mass_structure_kg, cost = _MC.build_model, _MC.mass_structure_kg, _MC.cost
 
-Z_RANGE = (M.Z_MIN, 335.0)                       # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
+Z_RANGE = (M.Z_MIN, M.Z_MAX)                     # tool plane: scanner on the master ring; X motor 4 mm before the right wall (issue 73)
 APRON = {"x": (78.0, 284.0), "z": (-M.BEAM_D - 105, -55.0), "t": 2.0, "lip": 34.0}     # z from the tool plane
 HOOD = {"x": (110.0, 182.0), "y": M.Y_SAD + 11.0, "z": M.SAD_DZ[0]}             # the apron steps up over Z motor, coupling and bearing, all the way to the saddle
 Z_SHIM = 3.0                                  # under BK15 and BF15 (centre height 28), so the axis clears the frame of the motor
@@ -249,7 +249,7 @@ def delta_cost_eur():
 
 X_TIP = (M.X_BORE, M.X_BACK)                  # drills reach the axis at -32, the smallest thread bar needs -33.3; at the other end the X bellows is closed
 BAR_L = 90.0                                  # holder_max.bar_out in params/turret.yaml: longest drill or boring bar in front of the disc
-SWING = {"swing": ("scan", 114.0 + M.BEAM_D), "swing_master": ("master", -8.0 + M.BEAM_D)}   # indexing at X_TIP[1]
+SWING = {"swing": ("scan", M.plane("scan")), "swing_master": ("master", M.plane("master"))}   # indexing at X_TIP[1]
 SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
 # Mounting parts: sizes in params/bought_parts.yaml
@@ -462,7 +462,7 @@ def scene(pose):
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = M.plane(pose)
-    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -537,7 +537,7 @@ FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
-    "R12": {"ok": False, "value": f"beam 125 mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}; the end of a 200 mm shaft stands at {JAWS + 200:g}", "evidence": "sketch"},
+    "R12": {"ok": False, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}, {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm from the jaws; a part up to {int(Z_RANGE[1] - M.BEAM_D - JAWS + 20)} mm long is seen whole in two scans, turned around; the ends of a longer one are not", "evidence": "sketch"},
     "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; splash not checked", "evidence": "open"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
