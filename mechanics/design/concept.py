@@ -271,6 +271,13 @@ LID_X = math.sqrt(55.2**2 - M.HS_TOP ** 2)     # headstock lids reach the D110 c
 X_BELLOWS = M.FT_X[1] + M.EAR[0] + 0.5        # its fixed end from the turret axis
 
 
+def apron_rim():
+    """Outline of the strip at the left end of the apron, in X and Y."""
+    (x0, x1), (h0, h1), y, hy, t = APRON["x"], HOOD["x"], M.Y_SAD, HOOD["y"], APRON["t"]
+    up = [(x0, y + RIM), (h0 - RIM, y + RIM), (h0 - RIM, hy + RIM), (h1 + RIM, hy + RIM), (h1 + RIM, y + RIM), (x1, y + RIM)]
+    return [(x0, y - t), *up, (x1, y - t), (h1 - t, y - t), (h1 - t, hy - t), (h0 + t, hy - t), (h0 + t, y - t)]
+
+
 def bellows_room():
     """(open length, room when closed) of the bellows between saddle and bearing block, mm."""
     end = M.BED_Z[1] - 5
@@ -464,10 +471,9 @@ def scene(pose):
           B("apron_lip", (x0, top - APRON["lip"], z0 + a), (x0 + t, top - t, z0 + b), C, 1, "cover")]
     (h0, h1), hy, he = HOOD["x"], HOOD["y"], z0 + HOOD["z"]
     ap[0][1].box([h0, top - t, z0 + a], [h1, hy, he]), ap[0][1].box([h0 + t, top - t - 1, z0 + a - 1], [h1 - t, hy - t, he - t], op="cut")
-    for (xa_, xb_), y in (((x0, h0 + t), top), ((h0, h1), hy), ((h1 - t, x1), top)):                       # rim along its left end, over the hood too
-        ap[0][1].box([xa_, y - t, z0 + a - t], [xb_, y + RIM, z0 + a + 0.01])
-    for q in (h0, h1 - t):
-        ap[0][1].box([q, top - t, z0 + a - t], [q + t, hy, z0 + a + 0.01])
+    rim = M.Part("apron_rim", kind="machined", color=C)                                     # flat strip along its left end, up over the hood
+    rim.prism([0, 0, z0 + a - t - 0.02], [1, 0, 0], [0, 1, 0], apron_rim(), t)
+    ap.append((rim.name, rim, None, "cover"))
     ap[0][1].box([M.SAD_X[1] + 0.1, top - t, z0 + b - 0.01], [x1, top, z0 + 61.9]), ap[0][1].box([270.1, top - t, z0 + 61.8], [x1, top, z0 + X_MOTOR_DZ + 31])      # strip along the saddle: closes the way to the gutter
     parts = [p for p in parts if p[0] not in REPLACED + scan_head.REPLACED and not p[0].startswith(BOXED)] + scan_head.parts(M, z0 - M.BEAM_D)
     sd = M.Part("saddle", kind="machined", color=M.BLUE)

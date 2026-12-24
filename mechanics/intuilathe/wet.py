@@ -1,6 +1,6 @@
 """Where water runs and stays in a body of air with overhangs: the machine as small cubes.
 
-The height map of intuilathe/drain.py sees only the uppermost surface, so a cover with room below it looks like a dam. Here the CAD bodies fill
+A height map sees only the uppermost surface, so a cover with room below it looks like a dam. Here the CAD bodies fill
 cubes of `STEP`; water falls through air, runs on a floor to the nearest edge and fills a hollow until it finds a way out (communicating
 vessels). A cube with any solid in it counts as closed, so slits below about 2 mm do not drain; real slits that narrow hold water by its surface
 tension too (capillary length 2.7 mm). Speed, sticking drops and films are not covered.

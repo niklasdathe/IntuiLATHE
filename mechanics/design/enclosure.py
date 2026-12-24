@@ -185,12 +185,12 @@ def tub():
     dr = body("chip_drawer", METAL, [(quad(d, (a, a + T)), z), (quad((d[1] - T, d[1]), (a, BACK)), z), (quad((d[0], d[0] + T), (a, b)), z),
                                      *[(quad(d, (a, BACK)), (q, q + T)) for q in (z[0], z[1] - T)]], slots)
     front = body("tub_front", GREEN, [(quad(f, (30.0, SILL - GAP)), wide), ([(HF - T / 2, SILL - GAP - T), (HF + SILL_IN, SILL - GAP - SILL_FALL - T), (HF + SILL_IN, SILL - GAP - SILL_FALL), (HF - T / 2, SILL - GAP)], wide), (quad((HF - T / 2, HF + TOE + T), (30.0, 30.0 + T)), (Z[0] + 0.5, Z[1] - 0.5))])
-    for q in ((wide[0], Z[0] + 8), (Z[1] - 8, wide[1])):      # small tabs turned up at both ends, or the water there falls between wall and drawer
-        poly(front[1], quad((HF + SILL_IN - T, HF + SILL_IN), (SILL - GAP - SILL_FALL - T, SILL - GAP - SILL_FALL + 3.5)), q)
+    stops = body("sill_stops", BLACK, [(quad((HF + SILL_IN - 4, HF + SILL_IN), (SILL - GAP - SILL_FALL + 0.55, SILL - GAP - SILL_FALL + 4)), q)      # rubber, or the water at both ends falls between wall and drawer
+                                       for q in ((wide[0] + 0.1, Z[0] + 8), (Z[1] - 8, wide[1] - 0.1))])
     plinth = body("tub_plinth", BLACK, [(quad((HF + TOE, HF + TOE + T), (u[0] - 4, 29.99)), wide)])
     pump = body("pump", DRY, [(quad((-150, -100), (u[0] + T + 1, u[0] + 50)), (Z[1] - 95, Z[1] - 45))])
     filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 100, Z[1] - 25))])
-    return [tank, dr, front, plinth, *handle("tub", 72.0, 300.0), pump, filt]
+    return [tank, dr, front, stops, plinth, *handle("tub", 72.0, 300.0), pump, filt]
 
 
 HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
@@ -392,9 +392,11 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P.prism([251, 0, 0], [0, 0, 1], [0, 1, 0], [(out - 1, M.Y_FACE - 5), (front - T, M.Y_FACE - 5), (front - T, y1 - T * rise - drop), (out - 1, y0 - rise - drop)], 251 - x0 - T, op="cut")
     P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     f = lambda z: y0 + rise * (z - out)                          # lip along its lower side, or the water runs over it to the bearing of the Z screw
-    for x, (za, zb) in ((x0, (concept.Z_FLANGE - 10, front)), (x0 + 11, (out, concept.Z_FLANGE - 10 + T))):
-        P.prism([x + T, 0, 0], [0, 0, 1], [0, 1, 0], [(za, f(za) - T), (zb, f(zb) - T), (zb, f(zb) + RAMP_LIP), (za, f(za) + RAMP_LIP)], T)
     strip.append(("ramp", P, None, "cover"))
+    for i, (x, (za, zb)) in enumerate(((x0, (concept.Z_FLANGE - 10, front)), (x0 + 11, (out, concept.Z_FLANGE - 10)))):
+        P = M.Part(f"ramp_lip{i}", kind="machined", color=METAL)
+        P.prism([x + T, 0, 0], [0, 0, 1], [0, 1, 0], [(za, f(za) + 0.05), (zb, f(zb) + 0.05), (zb, f(zb) + RAMP_LIP), (za, f(za) + RAMP_LIP)], T)
+        strip.append((P.name, P, None, "cover"))
     P = M.Part("motor_chute", kind="machined", color=METAL)       # three-cornered sheet: lies on the face from its front end to the left wall, 20 mm up at the headstock
     (xa, xb), (za, zb), up = (HS, concept.Z_GUARD["x"][0] - 1), (Z[0], M.HS_Z[1]), 20.0
     P.prism([0, M.Y_FACE + 0.02, 0], [0, 0, 1], [1, 0, 0], [(za, xa), (zb, xa), (za, xb)], up)      # flat sheet, sealed along its three edges
@@ -423,7 +425,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         q, c = T / math.sqrt(2), T * math.tan(math.radians(22.5))                  # leg on the wall, then a bend of 45 degrees
         pts = [(zw, top), (zw + s * DRIP[1], top - DRIP[1]), (zw + s * (DRIP[1] + q), top - DRIP[1] + q), (zw + s * T, top + c), (zw + s * T, top + DRIP[0]), (zw, top + DRIP[0])]
         P.prism([*xy(h1, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], pts, h1 - h0)      # extruded towards the front
-        P.prism([*xy(h0 + T, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], [pts[0], pts[1], (zw + s * (DRIP[1] + q), top + 1.0), (zw, top + 1.0)], T)      # front end closed
+        strip.append((P.name, P, None, "cover"))
+        P = M.Part(f"drip_stop{i}", kind="bought", color=BLACK)                      # rubber in its front end
+        P.prism([*xy(h0 + 4, 0), 0], [0, 0, 1], [1 / R2, 1 / R2, 0], [(zw + s * (T + 0.05), top + c + 0.1), (zw + s * (DRIP[1] + q - 0.4), top - DRIP[1] + q + 0.6), (zw + s * (DRIP[1] + q - 0.4), top + 3), (zw + s * (T + 0.05), top + 3)], 4)
         strip.append((P.name, P, None, "cover"))
     feet = []
     for i, (h, z) in enumerate((h, z) for h in (-150.0, 70.0, 305.0) for z in (Z[0] + 25, Z[1] - 25)):
@@ -509,14 +513,14 @@ S_T = 4.0
 
 def bounds(pose):
     """Bounding box of the moving machine in (h, u, z), and its least distance from the lid slope."""
-    from intuilathe import drain
+    from intuilathe import wet
     from intuilathe.scene import OUT, rot_to_world, scene_cmds
     from intuilathe.sclib import run_script
     OUT.mkdir(exist_ok=True)
     o = str(OUT / f"ext_{pose}.obj")
     keep = [p for p in concept.scene(pose) if p[3] not in ("structure", "headstock") and p[0] not in ("fence", "bellows", "z_motor", "spindle_pulley_guard")]
     run_script(scene_cmds(keep, concept.SLANT_DEG), str(OUT / f"ext_{pose}.json"), outs=[o], extra=("--chord", "0.1", "--flat-faces", "compact"))
-    m = drain.read_obj(o)[0] @ rot_to_world(concept.SLANT_DEG)
+    m = wet.read_obj(o)[0] @ rot_to_world(concept.SLANT_DEG)
     h, u = (m[:, 0] - m[:, 1]) / R2, (m[:, 0] + m[:, 1] - Q.BENCH) / R2
     return pose, h.min() - HF, CHAIN["h"][0] - h.max(), TOP - u.max(), m[:, 2].min() - Z[0], ((SLOPE - (u - h)) / R2).min()
 
