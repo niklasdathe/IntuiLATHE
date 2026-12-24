@@ -10,7 +10,7 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share.
+end modules share. Today, with the finished turret and every opening in the model: **6.8 / 5.0 / 6.5 N/µm**, 1.3 mm chatter-free, structure 66 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
@@ -34,7 +34,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 |---|---|---|
 | Lid | window, handle | hinged at the back, opens the whole top |
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
-| Left cover, 24.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
+| Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
 | Right plate, 1.5 mm | closes the end | screws |
 | Two bays in the back wall | spindle drive; axis drives, controller, power supply, [signals and 5 V for the scanner](../docs/scanner-signals.md) | flat doors on rubber |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
@@ -49,7 +49,7 @@ through a conduit in the sand.
 
 | | first version 3 | compact | ready to go | with the finished turret |
 |---|---|---|---|---|
-| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 794 x 518 |
+| Length x depth, mm (handles add 37) | 1138 x 542 | 928 x 518 | 791 x 518 | 793 x 518 |
 | In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
 | To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 |
 | Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) |
@@ -81,6 +81,31 @@ in two of them with the ring that disc and tools sweep in a full turn while lift
 With the calculated flex of seat, disc and housing and 30 mm of free 12 x 12 shank, stiffness along Z falls to 6.0 N/µm and **misses the target of 8**.
 Later the plain shank was replaced by the calculated flex of the real tool T1, which is 2.6 times softer along Z than assumed. The disc now keeps its rim behind the tools and holds the shank 12 mm further out, which makes up for it: 6.4 / 4.6 / 5.9 N/µm.
 Bed 31 %, tool shank 17 %, seat 13 %, housing 9 % and disc 5 % of the flex in Z. The nine beds in construction-methods.md keep the assumed turret, so their comparison stays valid.
+
+## What the bed is made of
+
+![Bed and what each part is worth](bed_sweep.png)
+
+The model of the bed used to leave out the openings for sand, cables and spindle motor, the thread bars, the plates below the tailstock and most of the side walls, and it treated the
+bed as one rigid lump when it vibrates (issues 19, 122). All of that is in now, from the same numbers as the drawings. The unchanged design then gave:
+
+| Calculated | old model | same design, all parts in | changed design |
+|---|---|---|---|
+| Stiffness at the tool X / Y / Z, N/µm | 6.5 / 4.7 / 5.9 | 6.5 / 4.6 / 6.2 | **6.8 / 5.0 / 6.5** |
+| Bed's part of the flex in Z, µm/kN | 62 | 52 | 44 |
+| Chatter-free depth, mm | 1.23 | 0.95 | **1.29** |
+| Structure, kg | 58 (9 kg left out) | 68 | 66 |
+
+The headstock tilts on the 5 mm face: that alone was more than half of the bed's flex along Z. Three changes (issue 66):
+
+- **A steel bar 150 x 144 x 12 mm behind the face below the headstock**, glued like the thread bars. The four screws of the headstock now have 16 mm of thread. 2 kg.
+- **A tab on every cross plate, folded against each bar it passes.** No weight, + 5 % in Z.
+- **Side walls 2 instead of 3 mm.** 3.2 kg less, nothing gets softer.
+
+Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
+tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
+
+R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**.
 
 ## Shipping
 
@@ -179,8 +204,8 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 
 ## Sand
 
-Six plugged openings of 36 mm sit in the dry strip under the cable chain. 42 l of cavity take about 61 kg dry sand; about 1.6 l stay empty between
-the cones (35° angle of repose). Its weight moves the Z rails 1.0 µm out of plane and
+Six plugged openings of 24 mm sit in the dry strip under the cable chain. 42 l of cavity take about 61 kg dry sand; about 1.6 l stay empty between
+the cones (35° angle of repose). Its weight moves the Z rails 1.2 µm out of plane and
 0.1 µm out of parallel; the maker allows 23 and 20 µm (`python3 -m design.mounting`, sand without wall friction).
 
 ![Section](enclosure_section.png)
@@ -200,7 +225,7 @@ the cones (35° angle of repose). Its weight moves the Z rails 1.0 µm out of pl
 | Spindle bearings 32012 X | shaft shoulder at least 68, housing shoulder at least 85 mm; shaft k5 for precision spindles | back to back, 68 and 85 mm, set by a nut at the rear |
 
 All models and sizes: [bought-parts.md](../docs/bought-parts.md). Sources: HIWIN Linear Guideway Assembly Manual, HIWIN ballscrew assembly instructions, HIWIN support units, Sorotec ball screw sheet, Timken 32012X page,
-JTEKT table 9-6. Still open: preload value and run-out checks of the spindle. The window in the saddle is not in the stiffness model, the bars neither.
+JTEKT table 9-6. Still open: preload value and run-out checks of the spindle. The window in the saddle is not in the stiffness model.
 The X motor now sits beside the slide and drives by a belt.
 
 ## Vibration and sound
@@ -211,11 +236,11 @@ The X motor now sits beside the slide and drives by a belt.
 
 | | empty | 60 kg sand (mass only) |
 |---|---|---|
-| Machine rocks on its feet at | 34.5 Hz, 2070 rpm | 30.7 Hz, 1840 rpm |
-| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.34 µm | 0.52 µm |
-| Tool against work, 1 kg part 0.5 mm off centre | 1.9 µm | 2.7 µm |
-| Headstock, same part, mm/s rms | 19 | 13 |
-| Cutting force varying up to 3 times per turn, factor on the static bend | 1.34 | 1.36 |
+| Machine rocks on its feet at | 31 Hz, 1880 rpm | 28 Hz, 1700 rpm |
+| Tool against work, balanced chuck (G 6.3, 72 g mm) | 0.42 µm | 0.40 µm |
+| Tool against work, 1 kg part 0.5 mm off centre | 2.1 µm | 2.7 µm |
+| Headstock, same part, mm/s rms | 14 | 11 |
+| Cutting force varying up to 3 times per turn, factor on the static bend | 1.47 | 1.49 |
 
 Rocking carries less than 0.1 % of the flexibility between tool and work, so it shakes the bench more than the cut. Parts that are off centre need less
 than about 1700 rpm. Tub, lid, tailstock details and drive module are not in the mass; the mode falls further with them.
@@ -227,7 +252,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3458 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3463 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -261,7 +286,7 @@ What unfolding the parts showed:
 - Lid, tub and covers were priced at 2 mm but drawn in 1.5 mm; the price now follows the drawing.
 - Motor box and trays are glued only to the edge of the sheet they pass, 3 and 5 mm wide instead of 20; the stiffness falls by less than 1 %.
 - The side walls are larger than the bed, so they can not have flanges. Eight loose angles hold them.
-- The cross plate at z 274 has no room for its flange beside the bays (12 mm between them), so 200 mm of its joint to the back wall are missing. The stiffness model still counts it.
+- The cross plate at z 274 has no room for its flange beside the bays (12 mm between them), so 200 mm of its joint to the back wall are missing.
 - The opening for the spindle motor in the cross plate at z -138 reaches the fold of its front flange.
 
 ## Look

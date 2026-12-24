@@ -130,6 +130,20 @@ class Model:
         """Dense stiffness between several nodes (6 dof each), e.g. a condensed shell bed."""
         self.elems.append(("super", group, tuple(names), None, np.asarray(K, float), None))
 
+    def own_shapes(self, names, K, M, group="bed"):
+        """Adds the own vibration of a superelement (shell.own_shapes): k more unknowns, kept in nodes of six named own0, own1 ..., the last one filled up
+        with springs to ground. K (k, k), M over the dofs of `names` and then the new ones."""
+        k = len(K)
+        extra = [self.node(f"own{i}", self.nodes[names[0]]) for i in range(-(-k // 6))]
+        fill = 6 * len(extra) - k
+        Kf, Mf = np.zeros((k + fill,) * 2), np.zeros((len(M) + fill,) * 2)
+        Kf[:k, :k], Mf[:len(M), :len(M)] = K, M
+        Kf[range(k, k + fill), range(k, k + fill)] = np.trace(K) / k
+        n = 6 * len(names)
+        full = np.zeros((n + k + fill,) * 2)
+        full[n:, n:] = Kf
+        self.elems.append(("super", group, (*names, *extra), None, full, Mf))
+
     @staticmethod
     def _dofs(ix, a, b):
         n = list(a) if isinstance(a, tuple) else [a] + ([] if b is None else [b])
@@ -216,7 +230,7 @@ class Model:
     def total_mass_kg(self):
         _, M, ix = self.assemble()
         e = np.zeros(M.shape[0])
-        e[0::6] = 1.0
+        e[[i for n, i in ix.items() if not n.startswith("own")]] = 1.0
         return float(e @ M @ e) * 1e3
 
 
