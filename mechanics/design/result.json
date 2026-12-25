@@ -9,12 +9,12 @@
   "c_xx_structure": 0.0417,
   "b_lim": 1.2175,
   "f1": 23.2449,
-  "f1_cut": 180.0708,
+  "f1_cut": 180.0707,
   "mass_structure": 65.3667,
-  "cost_1": 1564.2445,
-  "cost_10": 560.8839,
-  "cost_100": 426.0793,
-  "cost_1000": 401.9251,
+  "cost_1": 1528.5003,
+  "cost_10": 542.6627,
+  "cost_100": 411.9881,
+  "cost_1000": 389.1555,
   "sides": 1.0,
   "setups": 4.0,
   "delta_eur": 284.1442
@@ -107,16 +107,16 @@
   ]
  },
  "cost_100": {
-  "material": 137.46,
-  "coating": 28.6,
+  "material": 123.46,
+  "coating": 21.45,
   "bought": 27.0,
   "one-time": 5.5,
   "cutting": 20.32,
-  "forming": 39.45,
+  "forming": 48.66,
   "assembly": 71.0,
   "inspection": 6.07,
   "machining": 25.67,
-  "overhead": 65.0
+  "overhead": 62.85
  },
  "rows": [
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.0708,
+   "value": 180.0707,
    "evidence": "calculated"
   },
   {
@@ -180,7 +180,7 @@
    "name": "Structure cost at batch 100",
    "status": "fail",
    "mandatory": false,
-   "value": 426.0793,
+   "value": 411.9881,
    "evidence": "calculated"
   },
   {
@@ -188,7 +188,7 @@
    "name": "Structure cost for one prototype",
    "status": "fail",
    "mandatory": false,
-   "value": 1564.2445,
+   "value": 1528.5003,
    "evidence": "calculated"
   },
   {

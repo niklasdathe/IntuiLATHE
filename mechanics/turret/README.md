@@ -105,8 +105,8 @@ changed size changes the sheet. Fits after ISO 286, form and position after ISO 
 
 ## Cost
 
-EUR 361 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
-minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 316 or 435. The first drawing would have cost EUR 545.
+EUR 354 per turret at 100 pieces, without VAT and without 45 minutes of assembly (**calculated** from prices read in shops and assumed machining
+minutes, no quotes). With minutes 0.7 or 1.5 times as long it is EUR 310 or 429. The first drawing would have cost EUR 539.
 
 ![Cost part by part](cost.png)
 

@@ -31,7 +31,7 @@
  },
  "chain_inside_mm": [
   20.0,
-  14.4
+  15.0
  ],
  "cables_too_stiff_for_the_chain": {},
  "bend_needed_mm": {
@@ -44,6 +44,6 @@
  },
  "scanner_cable_m": [
   1.28,
-  2.0
+  1.7
  ]
 }

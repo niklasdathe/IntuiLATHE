@@ -16,7 +16,7 @@ bought:                   # the same in both builds
   shaft_and_dog_fixings: {eur: 0.9, tag: "assumed: 4 x M4 x 14 ISO 10642, spring pin 3 x 26, spacer 40 x 45 x 1.5"}
   disc_spring: {eur: 2.5, tag: "assumed, DIN 2093 63 x 31 x 3.5"}
   rollers_3x: {eur: 0.9, tag: "assumed, DIN 6325 8 m6 x 14"}
-  ball_plungers_2x: {eur: 7.2, tag: "read: EUR 4.28 with VAT for one, M8; GN 615-M8-KS assumed the same", src: "https://www.ebay.de/itm/274313720329"}
+  ball_plungers_2x: {eur: 1.85, tag: "read: EUR 1.10 with VAT for one M8 x 16 (der-schraubenladen.de, 2026-12-25), spring force not stated there: it must push with 36 to 62 N, measure it. Was 7.2 for GN 615-M8-KS"}
   bronze_bush: {eur: 3.0, tag: assumed}
   station_board: {eur: 6.0, tag: "assumed: board, 8 Hall sensors, plug, magnet"}
   cables_and_glands: {eur: 7.0, tag: "assumed: 2 x 1.5 m chainflex CF9, 2 glands M12"}

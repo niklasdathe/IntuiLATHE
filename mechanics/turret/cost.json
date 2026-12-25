@@ -1,24 +1,24 @@
 {
  "as_drawn": {
   "total_eur": {
-   "1": 2891.6,
-   "10": 822.6,
-   "100": 545.2,
-   "1000": 497.5
+   "1": 2880.2,
+   "10": 814.7,
+   "100": 538.9,
+   "1000": 491.7
   },
   "by_group_100": {
    "disc": 58.5,
    "housing and covers": 76.0,
    "seat: rings, rollers": 34.0,
    "worm and wheel": 171.7,
-   "shaft, detent, spring, bearings": 42.7,
+   "shaft, detent, spring, bearings": 37.4,
    "motor, driver, belt": 48.1,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 95.2
+   "programs, purchasing": 94.2
   },
   "by_part_100": {
    "worm_wheel": 124.0,
-   "overhead": 83.2,
+   "overhead": 82.2,
    "turret_disc": 53.5,
    "turret_body": 41.2,
    "worm": 31.6,
@@ -32,7 +32,6 @@
    "one-time": 12.0,
    "turret_cover": 11.8,
    "motor": 9.6,
-   "ball_plungers_2x": 7.2,
    "cables_and_glands": 7.0,
    "station_board": 6.0,
    "timing_belt": 5.7,
@@ -48,6 +47,7 @@
    "thrust_washers_2x": 2.0,
    "seal_and_grease": 2.0,
    "motor_plate": 1.9,
+   "ball_plungers_2x": 1.9,
    "worm_shaft_parts": 1.5,
    "bearings_608_2x": 1.0,
    "shaft_and_dog_fixings": 0.9,
@@ -56,29 +56,29 @@
   "machining_min": 169.5,
   "read_share": 0.34,
   "total_100_if_minutes_x0.7_x1.5": [
-   495,
-   628
+   489,
+   622
   ]
  },
  "cheaper": {
   "total_eur": {
-   "1": 2553.4,
-   "10": 594.3,
-   "100": 360.7,
-   "1000": 326.6
+   "1": 2542.1,
+   "10": 586.5,
+   "100": 354.4,
+   "1000": 320.8
   },
   "by_group_100": {
    "disc": 58.5,
    "housing and covers": 65.2,
    "seat: rings, rollers": 29.2,
    "worm and wheel": 35.4,
-   "shaft, detent, spring, bearings": 42.7,
+   "shaft, detent, spring, bearings": 37.4,
    "motor, driver, belt": 43.8,
    "sensors, cables, screws": 19.0,
-   "programs, purchasing": 67.0
+   "programs, purchasing": 66.1
   },
   "by_part_100": {
-   "overhead": 55.0,
+   "overhead": 54.1,
    "turret_disc": 53.5,
    "turret_body": 41.6,
    "groove_ring": 19.2,
@@ -91,7 +91,6 @@
    "turret_cover": 11.8,
    "motor": 9.6,
    "roller_ring": 9.1,
-   "ball_plungers_2x": 7.2,
    "cables_and_glands": 7.0,
    "station_board": 6.0,
    "timing_belt": 5.7,
@@ -108,6 +107,7 @@
    "thrust_washers_2x": 2.0,
    "seal_and_grease": 2.0,
    "motor_plate": 1.9,
+   "ball_plungers_2x": 1.9,
    "worm": 1.6,
    "worm_shaft_parts": 1.5,
    "bearings_608_2x": 1.0,
@@ -116,10 +116,10 @@
    "snap_ring_and_spacers": 0.9
   },
   "machining_min": 143.0,
-  "read_share": 0.21,
+  "read_share": 0.2,
   "total_100_if_minutes_x0.7_x1.5": [
-   316,
-   435
+   310,
+   429
   ]
  },
  "assembly_eur_not_included": 30.0
