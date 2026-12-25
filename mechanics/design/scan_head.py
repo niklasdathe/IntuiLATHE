@@ -13,8 +13,30 @@ FOOT_X = 230.0                                # the foot is wide enough for the 
 ARM = {"x": (296.0, 311.0), "z": (-115.0, 269.5), "t": 5.0}     # sheet that carries the cables, the edge along which the foot slides, and the apron; Z from the beam plane
 GUIDES = ((191.0, -45.0), (222.0, -24.0))      # M6 in the saddle, z from the tool plane: shoulder screw and hand lever; the foot has slots for them and slides along the edge of the cable arm
 LONG_TIP = 33.0                               # tools may stand this far in front of the tool plane with the scanner pushed forward: 2.5 mm of air when the disc lifts
+LONG_SPOTS = (2, 1, 5)                        # places on the disc, counted in stations after the one at the work, where a longer tool passes beside the pushed scanner; most air first
+LONG_D = 16.0                                 # up to this diameter; the longest bar of the turret, 90 mm, is allowed there
 ROLLS = ("scan_cable_chain", "scan_cable_usb")          # their loops roll along when the scanner is pushed: the far end stays with the saddle, the bend moves half the way
 COLOR = {"scan_rx": "#2f6db3", "scan_tx": "#2a8f6a", "scan_box": "#9aa3ad"}
+
+
+def turn_for_scan(long, stations=8):
+    """What to do before the scanner is pushed: (station to turn to the work, stations whose tool comes out), for the stations (1 to 8) that hold a tool longer
+    than LONG_TIP. As many tools as possible stay in; without a long tool the turret may stand anywhere: (None, [])."""
+    if not long:
+        return None, []
+    def rank(k):
+        spots = [(i - k) % stations for i in sorted(set(long))]
+        kept = [LONG_SPOTS.index(s) for s in spots if s in LONG_SPOTS]
+        return -len(kept), sum(kept), k
+    k = min(range(1, stations + 1), key=rank)
+    return k, [i for i in sorted(set(long)) if (i - k) % stations not in LONG_SPOTS]
+
+
+def spot_air(M, xa, bore_r, spot):
+    """Smallest distance in X-Y from the axis of an axial tool on that place of the disc to the three housings of the scanner; turret axis at xa."""
+    a = math.pi + math.radians(45 * spot)
+    x, y = xa + bore_r * math.cos(a), bore_r * math.sin(a)
+    return min(math.hypot(max(lo[0] - x, 0, x - hi[0]), max(lo[1] - y, 0, y - hi[1])) for lo, hi in load("scanner_head")["boxes"].values())
 
 
 def rounded(path, n=9):

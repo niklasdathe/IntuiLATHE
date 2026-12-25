@@ -1,15 +1,15 @@
 {
- "total_100": 3780,
+ "total_100": 3557,
  "double_counted": 319,
  "lines": [
   [
    "lid, tub, modules, controls",
-   770,
+   593,
    "calculated"
   ],
   [
    "body: sheet, plates, headstock",
-   430,
+   426,
    "calculated"
   ],
   [
@@ -44,7 +44,7 @@
   ],
   [
    "tailstock quill centre",
-   153,
+   151,
    "assumed"
   ],
   [
@@ -66,11 +66,6 @@
    "screws supports",
    75,
    "assumed"
-  ],
-  [
-   "spindle bearings",
-   66,
-   "read"
   ],
   [
    "chuck 100",
@@ -105,6 +100,11 @@
   [
    "collet er32 flange",
    30,
+   "read"
+  ],
+  [
+   "spindle bearings",
+   26,
    "read"
   ],
   [

@@ -1,4 +1,4 @@
-"""Safety of the lathe: lock of the lid, stopping, window, brake of the X slide. python3 -m design.safety  writes design/safety.json and safety.png
+"""Safety of the lathe: latch and sensor of the lid, stopping, window, brake of the X slide. python3 -m design.safety  writes design/safety.json and safety.png
 
 Numbers from params/safety.yaml. This is a design with calculated values; it does not replace a risk assessment (ISO 12100) or a certificate.
 """
@@ -13,17 +13,22 @@ P = load("safety")
 G = 9.81
 
 
-# ---- the lock on the lid ----
+# ---- latch and sensor of the lid ----
 def lock(deg=0.0):
-    """Lock inside the right wall and its coded key on the front of the lid (envelopes)."""
+    """Latch and magnet sensor inside the right wall, striker and magnet on the front of the lid (envelopes)."""
     from . import enclosure as E
-    (l, w, t), (kw, kl, kt), at = P["lock"]["size"], P["lock_key"]["size"], P["lock_at"]
-    h, z = E.HF + at["behind_lid"], E.Z[1] - at["off_wall"]
-    mid = at["u"] + l / 2
-    body = E.body("lid_lock", "#e8b820", [(E.quad((h, h + w), (at["u"], at["u"] + l)), (z - t, z))], group="structure")
-    foot = E.body("lid_lock_plate", E.STEEL, [(E.quad((h, h + w), (at["u"], at["u"] + l)), (z + 0.02, E.Z[1] - 0.02))], group="structure")
-    key = E.body("lid_key", "#c8202a", [(E.turned(E.quad((E.HF + E.T + 0.02, E.HF + E.T + kw), (mid - kl / 2, mid + kl / 2)), deg), (z - kt, z))])
-    return [body, foot, key]
+    (l, w, t), (kw, kl, kt), at, c, g = P["lock"]["size"], P["lock_key"]["size"], P["lock_at"], P["sensor"], P["magnet"]["size"]
+    h, z, inside = E.HF + at["behind_lid"], E.Z[1] - at["off_wall"], E.HF + E.T + 0.02
+    mid, r = at["u"] + l / 2, c["u"] + c["size"][0] / 2
+    rs = inside + g[2] + c["gap"]                     # face of the sensor
+    zs = z - 1.5                                      # further from the wall than the latch, clear of the rubber
+    on_wall = lambda name, color, hh, uu, zz: E.body(name, color, [(E.quad(hh, uu), zz)], group="structure")
+    on_lid = lambda name, color, hh, uu, zz: E.body(name, color, [(E.turned(E.quad(hh, uu), deg), zz)])
+    su, sh = (c["u"], c["u"] + c["size"][0]), (rs, rs + c["size"][2])
+    return [on_wall("lid_lock", "#e8b820", (h, h + w), (at["u"], at["u"] + l), (z - t, z)), on_wall("lid_lock_plate", E.STEEL, (h, h + w), (at["u"], at["u"] + l), (z + 0.02, E.Z[1] - 0.02)),
+            on_wall("lid_sensor", "#23272a", sh, su, (zs - c["size"][1], zs)), on_wall("lid_sensor_foot", E.STEEL, sh, su, (zs + 0.02, E.Z[1] - 0.02)),
+            on_lid("lid_key", "#c8202a", (inside, E.HF + E.T + kw), (mid - kl / 2, mid + kl / 2), (z - kt, z)),
+            on_lid("lid_magnet", "#c8202a", (inside, inside + g[2]), (r - g[0] / 2, r + g[0] / 2), (zs - g[1], zs))]
 
 
 def room(poses=None):
@@ -36,8 +41,9 @@ def room(poses=None):
     from . import concept as C
     from . import enclosure as E
     from .flat import solid
-    mine, out, skipped, t = ("lid_lock", "lid_key"), {}, set(), load("turret")
-    seat = {"lid_lock": ("lid_lock_plate",), "lid_key": ("lid", "seal_wall1")}      # the key passes the rubber on the wall with 1 mm
+    mine, out, skipped, t = ("lid_lock", "lid_sensor", "lid_key", "lid_magnet"), {}, set(), load("turret")
+    # each on its foot; striker and magnet pass the rubber on the wall with 1 mm, the magnet stands near its sensor on purpose
+    seat = {"lid_lock": ("lid_lock_plate",), "lid_sensor": ("lid_sensor_foot", "lid_magnet"), "lid_key": ("lid", "seal_wall1"), "lid_magnet": ("lid", "seal_wall1", "lid_sensor")}
     for pose in poses or E.POSES:
         parts = {n: (p, a) for n, p, a, _ in E.scene(pose)}
         own = {n: solid(parts[n][0]) for n in mine}
@@ -114,10 +120,16 @@ def rate():
     return 200 / (2 * 89.11)
 
 
+def sensor_eur():
+    """Latch, magnet sensor and what belongs to them."""
+    p = P["prices"]
+    return round((p["lock"]["usd"] + p["sensor"]["usd"]) * rate() + p["lock_small"]["eur"], 1)
+
+
 def cost():
     p = P["prices"]
-    out = {"coded lock instead of a plain one": p["lock"]["eur"] - p["lock"]["was"], "safety relay": p["relay"]["eur"], "brake in the X motor": p["x_brake"]["usd"] * rate(),
-           "second contactor": p["contactor"]["eur"], "second contact in the stop button": p["stop_contact"]["eur"], "one-way screws": p["screws"]["eur"]}
+    out = {"latch and magnet sensor instead of a plain lock": sensor_eur() - p["lock"]["was"], "safety relay": p["relay"]["eur"], "brake in the X motor": p["x_brake"]["usd"] * rate(),
+           "second contactor": p["contactor"]["eur"], "second contact in the stop button": p["stop_contact"]["eur"]}
     return {k: round(v, 1) for k, v in out.items()}
 
 
@@ -129,7 +141,7 @@ def contactor_years():
 
 def report():
     return {"stop": stop_times(), "reach": reach_time(), "window": window(), "x_slide": x_slide(), "x_slide_half_friction": x_slide(50), "contactor_mttfd_years": round(contactor_years()),
-            "added_eur": cost(), "added_total_eur": round(sum(cost().values()))}
+            "sensor_eur": sensor_eur(), "added_eur": cost(), "added_total_eur": round(sum(cost().values()))}
 
 
 def picture(out=ROOT / "design" / "safety.png"):
@@ -154,7 +166,7 @@ def picture(out=ROOT / "design" / "safety.png"):
         a.annotate("", pts[-1], (pts[-1][0] - 0.01 * (pts[-1][0] - pts[-2][0]), pts[-1][1] - 0.01 * (pts[-1][1] - pts[-2][1])), arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, mutation_scale=15))
         if label:
             a.text(*at, label, fontsize=9.5, color=col, ha="center", va="center")
-    box(1, 20, 25, 15, "Lock on the lid", "coded key, one code per lock\n2 outputs: shut and locked", RED)
+    box(1, 20, 25, 15, "Latch and sensor", "contact in the latch\nand a magnet sensor", RED)
     box(1, 41, 25, 13, "Stop button", "2 opening contacts, latches", RED)
     box(39, 28, 20, 20, "Safety relay", "checks both channels\nand both contactors;\nneeds a new start", RED)
     box(72, 28, 20, 20, "Two contactors", "one behind the other\nin the mains of\nthe drives", RED)
@@ -168,7 +180,7 @@ def picture(out=ROOT / "design" / "safety.png"):
     box(72, 3, 24, 14, "Spindle drive says", "motor below 10 rpm", BAR)
     a.plot([129, 129.8, 129.8, 96], [47.5, 47.5, 10, 10], color=BAR, lw=1.4)
     way([(72, 10), (63, 10)], BAR), way([(39, 10), (13.5, 10), (13.5, 20)], BAR)
-    a.text(19, 6.6, "24 V open the lock only\nwhen both agree", fontsize=9.5, color=BAR, ha="center", va="center")
+    a.text(19, 6.6, "A pulse opens the latch only\nwhen both agree", fontsize=9.5, color=BAR, ha="center", va="center")
     a.text(1, 58.4, "Lid open or stop pressed: the drives have no mains. Red works without any software.", fontsize=13, color=INK, weight="bold")
     b.set_facecolor(BG)
     b.spines[["top", "right", "left"]].set_visible(False)

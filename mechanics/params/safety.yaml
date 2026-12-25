@@ -1,20 +1,23 @@
 # Safety of the lathe: lock of the lid, brake of the X motor, stop circuit. Read by design/safety.py. Nothing is built, measured or certified.
 # tag: read = printed in the source, chosen = ours, assumed = no source, unverified = known from the standard's title or from others, text not checked
-version: "0.1.0"
+version: "0.2.0"
 date: "2026-12-25"
-lock:                             # RFID coded, spring locks it, 24 V open it: without power the lid stays shut
-  {model: "Schmersal AZM40Z-I1 (the size drawn); any lock with the same four properties will do", size: [119.5, 40.0, 20.0], hold_n: 2000, latch_n: 40, risk_time_s: 0.2, ip: "IP66, IP67, IP69",
-   coding: "high, individual (more than 1000 codes)", pl_closed: "PL e, category 4", pl_locked: "PL d, category 2", pfh_closed: 1.1e-9, pfh_locked: 3.0e-9,
-   src: "products.schmersal.com, 103034188 and 103037333, stored copies", tag: read}
-lock_key: {size: [18.0, 40.0, 20.0], tag: "assumed, the page gives no size of the key"}
-lock_at: {u: 130.0, behind_lid: 22.0, off_wall: 4.0, tag: "chosen: 4 mm off the wall, so the key clears the rubber on it; inside the right wall behind the front of the lid, 560 mm from the chuck, seen only with the lid open"}
+lock:                             # parcel locker latch: a hook holds the lid without power, a pulse of 24 V frees it and pushes the lid ajar
+  {model: "SM7580 or alike", size: [80.0, 75.0, 13.5], hold_kg: 100, volt: 24, amp: 1.2, pulse_max_s: 5.0, contact: "reports the hook; kind of contact not stated", ip: "none stated: sits under a drip cover",
+   src: "shmilock.en.made-in-china.com, page of 2026-12-20: USD 3.85 at 100 pieces, 100 to 120 kg, 1.2 A at 24 V, energized under 5 s", tag: read}
+lock_key: {size: [18.0, 14.0, 10.0], tag: "assumed: striker on the lid, screwed; drawn up to the face of the latch"}
+lock_at: {u: 130.0, behind_lid: 22.0, off_wall: 4.0, tag: "chosen: 4 mm off the wall, so the striker clears the rubber on it; inside the right wall behind the front of the lid, 560 mm from the chuck"}
+sensor: {model: "KMS-30-HP", size: [29.0, 18.8, 6.9], u: 214.0, gap: 4.0, src: "tme.eu, reed sensors: USD 2.77 at 100 pieces, with cable", tag: "read; kind of contact and sealing not stated there"}
+magnet: {size: [20.0, 10.0, 5.0], tag: "assumed: glued into a pocket of the striker plate, so that nobody takes it along by accident"}
+version_1: {model: "Schmersal AZM40Z-I1, coded lock", eur: 192.0, tag: "until 0.1.0; dropped on 2026-12-25 because the owner wants the sensor cheap, even if it is easier to trick"}
 prices:                           # EUR without VAT at 100 pieces; exchange, freight and duty as for the servos: 200 / (2 x 89.11)
-  lock: {eur: 190.0, was: 65.0, tag: "assumed: low end of EUR 187 to 233 net read earlier for locks of Siemens and Bernstein; one coded lock (Pizzato NX, 6000 N) read at EUR 294.54 for one"}
-  relay: {eur: 56.0, tag: "USD 50.21 at 10 pieces read for a two channel safety relay (Pizzato CS AR-46V024, tme.eu); whether it takes the electronic outputs of the lock is not checked"}
+  lock: {usd: 3.85, was: 65.0, tag: "read, see lock; was 65 for a plain guard lock"}
+  sensor: {usd: 2.77, tag: "read, see sensor"}
+  lock_small: {eur: 7.0, tag: "assumed: magnet, striker, drip cover, transistor for the pulse, cable"}
+  relay: {eur: 56.0, tag: "USD 50.21 at 10 pieces read for a two channel safety relay (Pizzato CS AR-46V024, tme.eu); takes plain contacts, as latch and magnet sensor have"}
   contactor: {eur: 12.0, tag: "assumed: a second one in series, both with a mirror contact for the relay to read back"}
   stop_contact: {eur: 4.0, tag: "assumed: second opening contact and a latching head for the stop button"}
   x_brake: {usd: 20.94, tag: "read: kit A6-RS400H2B1-M17 at USD 110.05 against H2A1 at 89.11, 100 pieces (omc-stepperonline.com)"}
-  screws: {eur: 2.0, tag: "assumed: one-way screws for lock and key"}
 drive:                            # A6-RS manual and product page
   {sto: false, dynamic_brake: true, zero_speed_rpm: 10, control_supply_apart: {spindle: true, axes: false}, wait_min: 10,
    tag: "read: 'Integrated STO: No' (product page of the 400 W kit; assumed the same for 1.5 kW), section 5.3.5 stop modes, FunOUT.12 zero speed, L1C and L2C on sizes C and D only"}

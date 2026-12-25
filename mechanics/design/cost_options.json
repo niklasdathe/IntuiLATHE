@@ -1,14 +1,14 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3780,
-  "Basic lathe, own bed": 1846,
+  "Full machine now": 3557,
+  "Basic lathe, own bed": 1596,
   "Converted hobby lathe": 1224
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6700.0,
-  "Basic lathe, own bed": 3410.0,
+  "Full machine now": 6320.0,
+  "Basic lathe, own bed": 2990.0,
   "Converted hobby lathe": 2350.0
  },
  "parts_for_price": {
@@ -20,10 +20,10 @@
  "add_ons": {
   "turret": 336,
   "scanner": 340,
-  "tailstock": 183,
+  "tailstock": 181,
   "coolant with tank": 79
  },
- "basic_without_computer_and_tools": 1658,
+ "basic_without_computer_and_tools": 1408,
  "tools_side_by_side": {
   "D20": 3,
   "D40": 2,
@@ -40,18 +40,18 @@
    "coolant, tailstock, rest": 200
   },
   "Full machine now": {
-   "body and enclosure": 1200,
+   "body and enclosure": 1019,
    "slides and screws": 429,
-   "spindle and motor": 584,
+   "spindle and motor": 544,
    "axis motors and control": 535,
    "turret and tools": 471,
    "scanner": 328,
-   "coolant, tailstock, rest": 233
+   "coolant, tailstock, rest": 231
   },
   "Basic lathe, own bed": {
-   "body and enclosure": 596,
+   "body and enclosure": 386,
    "slides and screws": 271,
-   "spindle and motor": 422,
+   "spindle and motor": 382,
    "axis motors and control": 422,
    "turret and tools": 135,
    "scanner": 0,
@@ -101,11 +101,11 @@
   "Full machine now": [
    [
     "lid, tub, modules, controls",
-    770
+    593
    ],
    [
     "body: sheet, plates, headstock",
-    430
+    426
    ],
    [
     "turret 8",
@@ -133,7 +133,7 @@
    ],
    [
     "tailstock quill centre",
-    153
+    151
    ],
    [
     "spindle shaft housing",
@@ -150,10 +150,6 @@
    [
     "screws supports",
     75
-   ],
-   [
-    "spindle bearings",
-    66
    ],
    [
     "chuck 100",
@@ -184,6 +180,10 @@
     30
    ],
    [
+    "spindle bearings",
+    26
+   ],
+   [
     "spindle encoder",
     25
    ]
@@ -195,7 +195,7 @@
    ],
    [
     "hood, chip drawer, guard lock",
-    364
+    154
    ],
    [
     "saddle, metal covers",
@@ -223,7 +223,7 @@
    ],
    [
     "bearings",
-    78
+    38
    ],
    [
     "chuck",
@@ -324,14 +324,14 @@
  },
  "stiffness": {
   "finished turret": {
-   "k_xx": 7.38,
-   "k_yy": 7.26,
-   "k_zz": 7.2,
+   "k_xx": 7.42,
+   "k_yy": 7.33,
+   "k_zz": 7.47,
    "b_lim": 1.37,
    "hard_finish_um": [
-    19.18,
-    -8.36,
-    -2.36
+    19.14,
+    -8.29,
+    -2.34
    ]
   },
   "tool plate, plain screws": {

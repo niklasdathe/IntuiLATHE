@@ -161,10 +161,10 @@
    "x_axis": 101.1,
    "x_tip_slide": 11.1,
    "z_plane": 219.5,
-   "gap_mm": 10.0,
+   "gap_mm": 12.7,
    "between": [
     "turret_disc",
-    "work"
+    "tailstock"
    ],
    "in_work_mm3": 0.0
   },
@@ -281,13 +281,41 @@
    "in_work_mm3": 0.0
   },
   {
+   "job": "thin shaft",
+   "cut": "turn D6 at the tailstock end",
+   "tool": "T1",
+   "x_axis": 93.0,
+   "x_tip_slide": 3.0,
+   "z_plane": 244.5,
+   "gap_mm": 0.3,
+   "between": [
+    "tool_3_insert",
+    "tailstock"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
+   "job": "thin shaft",
+   "cut": "thread D6 at the tailstock end",
+   "tool": "T4",
+   "x_axis": 93.0,
+   "x_tip_slide": 3.0,
+   "z_plane": 244.5,
+   "gap_mm": 0.6,
+   "between": [
+    "tool_7_insert",
+    "tailstock"
+   ],
+   "in_work_mm3": 0.0
+  },
+  {
    "job": "set tools",
    "cut": "turn the bar",
    "tool": "T1",
    "x_axis": 99.7,
    "x_tip_slide": 9.7,
    "z_plane": 98.3,
-   "gap_mm": 10.0,
+   "gap_mm": 14.3,
    "between": [
     "turret_disc",
     "work"
@@ -357,7 +385,7 @@
    "x_axis": 97.4,
    "x_tip_slide": 7.4,
    "z_plane": 115.3,
-   "gap_mm": 15.1,
+   "gap_mm": 16.9,
    "between": [
     "turret_disc",
     "work"
@@ -413,7 +441,7 @@
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
    "z_plane": 126.5,
-   "gap_mm": 16.4,
+   "gap_mm": 17.3,
    "between": [
     "turret_disc",
     "work"
@@ -469,7 +497,7 @@
    "x_axis": 103.0,
    "x_tip_slide": 13.0,
    "z_plane": 126.5,
-   "gap_mm": 16.4,
+   "gap_mm": 17.3,
    "between": [
     "turret_disc",
     "work"
@@ -952,7 +980,7 @@
    "cut": "neck 30 behind a collar 40, both walls",
    "x_tip_slide": 15.0,
    "z_plane": 90.9,
-   "gap_mm": 5.0,
+   "gap_mm": 8.5,
    "between": [
     "turret_disc",
     "work"

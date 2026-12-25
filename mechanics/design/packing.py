@@ -175,7 +175,7 @@ def holders():
 
 
 def mount(length, width, screws, out, kg, size=9.0):
-    """A drive on a 2 mm sheet that rests on its four edges. Falling along the sheet, its weight in front of the sheet turns it: the upper screw pulls, the lower edge pushes.
+    """A drive on a sheet of the drive bays that rests on its four edges. Falling along the sheet, its weight in front of the sheet turns it: the upper screw pulls, the lower edge pushes.
     Returns its natural frequency in Hz and the pull of the upper screw in N for 1 g."""
     from scipy.sparse.linalg import splu
 

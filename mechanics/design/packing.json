@@ -1,18 +1,18 @@
 {
  "machine_mm": [
-  792.5,
-  571.9,
+  796.9,
+  574.1,
   633.0
  ],
  "machine_kg": 183,
  "packed_kg": 197,
  "packed_height_mm": 833,
- "room_per_end_after_hood_mm": 0.8,
- "room_per_side_after_hood_mm": 9.8,
- "cg_above_floor_mm": 455,
- "cg_off_centre_mm": 70,
+ "room_per_end_after_hood_mm": -1.5,
+ "room_per_side_after_hood_mm": 8.6,
+ "cg_above_floor_mm": 457,
+ "cg_off_centre_mm": 68,
  "tips_sideways_at_g": 0.51,
- "tips_at_deg": 26.8,
+ "tips_at_deg": 27.0,
  "tips_over_the_end_at_g": 0.84,
  "stands_the_tip_test": true,
  "stands_in_the_truck_without_straps": true,
@@ -23,22 +23,22 @@
   "roof_N_per_mm": 293,
   "post_yields_at_Nm": 290,
   "drive_mounts_hz": {
-   "axis_drive_x": 247,
-   "axis_drive_z": 235,
-   "spindle_drive": 180
+   "axis_drive_x": 160,
+   "axis_drive_z": 153,
+   "spindle_drive": 117
   },
   "no_foam": {
    "machine_g": 40.0,
    "way_mm": 4.0,
    "drives_g": {
-    "axis_drive_x": 42.0,
-    "axis_drive_z": 43.5,
-    "spindle_drive": 52.0
+    "axis_drive_x": 55.5,
+    "axis_drive_z": 56.9,
+    "spindle_drive": 63.7
    },
    "pull_on_upper_screw_N": {
-    "axis_drive_x": 157,
-    "axis_drive_z": 162,
-    "spindle_drive": 474
+    "axis_drive_x": 207,
+    "axis_drive_z": 212,
+    "spindle_drive": 581
    },
    "arm_hits_the_roof_at_g": 8.1,
    "arm_alone_would_need_Nm": 355
@@ -48,13 +48,13 @@
    "way_mm": 25.6,
    "drives_g": {
     "axis_drive_x": 7.2,
-    "axis_drive_z": 7.2,
-    "spindle_drive": 7.3
+    "axis_drive_z": 7.4,
+    "spindle_drive": 7.4
    },
    "pull_on_upper_screw_N": {
     "axis_drive_x": 27,
-    "axis_drive_z": 27,
-    "spindle_drive": 66
+    "axis_drive_z": 28,
+    "spindle_drive": 68
    },
    "foam_pressed_percent": 51,
    "screen_g": 11.1,
@@ -73,14 +73,14 @@
    "machine_g": 8.7,
    "way_mm": 19.6,
    "drives_g": {
-    "axis_drive_x": 8.8,
-    "axis_drive_z": 8.9,
-    "spindle_drive": 8.8
+    "axis_drive_x": 9.0,
+    "axis_drive_z": 9.1,
+    "spindle_drive": 9.2
    },
    "pull_on_upper_screw_N": {
-    "axis_drive_x": 33,
-    "axis_drive_z": 33,
-    "spindle_drive": 80
+    "axis_drive_x": 34,
+    "axis_drive_z": 34,
+    "spindle_drive": 84
    },
    "foam_pressed_percent": 39,
    "screen_g": 14.9,
