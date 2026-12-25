@@ -49,11 +49,23 @@ def test_hose_loop_on_the_turret():
 
 
 def test_cables_fit_the_chain():
-    # Reference: makers' bends: chainflex CF9 5 x d, LAPP UNITRONIC FD CP (TP) plus A 7.5 x d while moving. The LAPP cable needs 49.5 mm and the
-    # chain gives 38: known fault, open issue. When it is replaced this test must be changed
-    assert K.tight_cables() == {"scanner data": pytest.approx(49.5)}
-    for w, _ in K.fill().values():
-        assert w <= K.CH["inner"][0]
+    # Reference: makers' data: igus CF10.01.12 7.5 mm, 5 x d in the chain (catalogue EU2024); LAPP 0030962 4.7 mm, 7.5 x d (PRO241); CF9 5 x d;
+    # chain E2.15.20.038: 38 mm, inside 20 x 14.4. Issue 143: the cables before (6.7 and 6.6 mm, both 7.5 x d) needed 50.3 and 49.5 mm
+    c = K.P["cables"]
+    assert (c["scanner supply"]["d"], c["scanner supply"]["moving"]) == (7.5, 5.0) and (c["scanner data"]["d"], c["scanner data"]["moving"]) == (4.7, 7.5)
+    assert K.tight_cables() == {}
+    for w, h in K.fill().values():
+        assert w <= K.CH["inner"][0] and h <= K.CH["inner"][1]
+
+
+def test_scanner_cables_are_long_enough():
+    # Reference: geometry: never shorter than the straight parts of the way: along the spindle from the box to the far end of the chain and
+    # back to the board, and down from the chain to the bay (positions of the model, regression)
+    run, buy = K.scanner_cable_m()
+    head = K.load("scanner_head")["cables"]["scan_cable_chain"]["path"]
+    along = head[-1][0][2] - head[0][0][2] + K.CHAINS["right"]["bed"] - K.E.BOXES["scanner_board"][3][1]
+    down = K.MID[0] - K.E.BOXES["scanner_board"][2][1]
+    assert (along + down) * 1e-3 < run < buy - 0.2
 
 
 def test_nozzles_clear_the_turning_tools():

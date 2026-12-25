@@ -169,14 +169,15 @@ def smallest_bends():
 
 
 def fill():
-    """Room in each chain: cables lie in columns, the hose is a column of its own."""
+    """Room in each chain: cables lie in columns of two, the thickest over the thinnest; the hose is a column of its own."""
     out = {}
     for name in CHAINS:
         cs = {k: v for k, v in P["cables"].items() if v["chain"] == name}
         w = h = 0.0
         free = sorted((v["d"] * (1 + CH["gap"]["cable"]) for v in cs.values() if not v.get("hose")), reverse=True)
-        for i in range(0, len(free), 2):
-            w, h = w + free[i], max(h, sum(free[i:i + 2]))
+        for i in range((len(free) + 1) // 2):
+            j = len(free) - 1 - i
+            w, h = w + free[i], max(h, free[i] + (free[j] if j > i else 0.0))
         for v in cs.values():
             if v.get("hose"):
                 w, h = w + v["d"] * (1 + CH["gap"]["hose"]), max(h, v["d"] * (1 + CH["gap"]["hose"]))
@@ -187,6 +188,17 @@ def fill():
 def tight_cables():
     """Cables that ask for a wider bend than the chain gives: {name: mm}."""
     return {k: v["d"] * v["moving"] for k, v in P["cables"].items() if not v.get("hose") and v["d"] * v["moving"] > CH["bend"]}
+
+
+def scanner_cable_m():
+    """(run, length to buy) in m of each cable of the scanner, from its electronics box through the right chain to the board in the control bay."""
+    head = load("scanner_head")["cables"]["scan_cable_chain"]["path"]
+    (_, h, u, z), (hc, uc, _) = E.BOXES["scanner_board"], C.CONDUIT_LOW
+    za, zb = C.BAY["axes"][1][0], C.BAY["control"][1][1]
+    way = [(LANE, MID[0], CHAINS["right"]["bed"]), (CABLE_PIPE["h"], MID[0], CABLE_PIPE["z"][1]), (CABLE_PIPE["h"], C.BAY["axes"][0][1], CABLE_PIPE["z"][1]),
+           (hc, uc, za), (hc, uc, zb), (sum(h) / 2, sum(u) / 2, sum(z) / 2)]
+    run = (length(rounded(head)) + chain_len("right") + length(np.array(way, float))) * 1e-3
+    return run, math.ceil(2 * (1.1 * run + 0.2)) / 2          # a tenth of slack, 0.1 m inside at each end, next half metre
 
 
 def cut(parts):
@@ -259,7 +271,44 @@ def parts(z0, xa):
 
 def results():
     return {**working_point(), "smallest_bend_mm": {k: round(v, 1) for k, v in smallest_bends().items()}, "chain_m": {n: round(chain_len(n) * 1e-3, 3) for n in CHAINS},
-            "chain_filled_mm": fill(), "chain_inside_mm": CH["inner"], "cables_too_stiff_for_the_chain": tight_cables()}
+            "chain_filled_mm": fill(), "chain_inside_mm": CH["inner"], "cables_too_stiff_for_the_chain": tight_cables(),
+            "bend_needed_mm": {k: round(v["d"] * v["moving"], 1) for k, v in P["cables"].items() if not v.get("hose")}, "scanner_cable_m": [round(q, 2) for q in scanner_cable_m()]}
+
+
+def cable_picture():
+    """docs/figures/scanner_cables.png: section of the right chain to scale, and the bend each cable needs against the one the chain gives."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, FancyBboxPatch
+    col = {"scanner supply": "#1d6fb8", "scanner data": "#2a8f6a"}
+    cs = sorted(((k, v) for k, v in P["cables"].items() if v["chain"] == "right"), key=lambda q: -q[1]["d"])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 5.2), width_ratios=(1, 1.5))
+    (wi, hi), (wo, ho) = CH["inner"], CH["outer"]
+    a.add_patch(FancyBboxPatch((-(wo - wi) / 2, -(ho - hi) / 2), wo, ho, boxstyle="round,pad=0,rounding_size=1.5", fc="#3a4046", ec="none"))
+    a.add_patch(FancyBboxPatch((0, 0), wi, hi, boxstyle="square,pad=0", fc="white", ec="none"))
+    x = 0.0
+    for i in range((len(cs) + 1) // 2):
+        j, w = len(cs) - 1 - i, cs[i][1]["d"] * (1 + CH["gap"]["cable"])
+        for (n, c), up in ((cs[i], False), *(((cs[j], True),) if j > i else ())):
+            y = hi - c["d"] / 2 - 0.2 if up else c["d"] / 2 + 0.2
+            a.add_patch(Circle((x + w / 2, y), c["d"] / 2, fc=col.get(n, "#9aa3ad"), ec="none"))
+            a.text(x + w / 2, y, n.replace(" ", "\n") + f"\n{c['d']:g}", ha="center", va="center", color="white", fontsize=9)
+        x += w
+    a.set(xlim=(-5, 25), ylim=(-4, 18.5), aspect="equal", title=f"Section of the right chain, inside {wi:g} x {hi:g} mm")
+    a.axis("off")
+    rows = [("before: scanner supply, LAPP 0028885", 6.7 * 7.5, "#c9ced3"), ("before: scanner data, LAPP 0030919", 6.6 * 7.5, "#c9ced3"),
+            *((f"{n}, {v['d']:g} mm x {v['moving']:g}", v["d"] * v["moving"], col.get(n, "#9aa3ad")) for n, v in cs)]
+    for i, (n, r, c) in enumerate(rows):
+        b.barh(-i, r, color=c, height=0.62)
+        b.text(r - 0.6, -i, f"{r:.2f}".rstrip("0").rstrip("."), va="center", ha="right", fontsize=10, color="#222" if c == "#c9ced3" else "white")
+    b.axvline(CH["bend"], color="#b3261e", lw=1.6)
+    b.text(CH["bend"] + 0.6, 0.62, f"the chain bends at {CH['bend']:g} mm", color="#b3261e", va="bottom", fontsize=10)
+    b.set(yticks=[-i for i in range(len(rows))], yticklabels=[r[0] for r in rows], xlim=(0, 57), ylim=(-len(rows) + 0.4, 1.1), xlabel="smallest bend radius while moving, mm (makers' data)", title="Bend each cable needs")
+    b.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(ROOT / "docs" / "figures" / "scanner_cables.png", dpi=130)
+    plt.close(fig)
 
 
 def main():
@@ -268,10 +317,11 @@ def main():
     r = results()
     (ROOT / "design" / "coolant.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
+    cable_picture()
     show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "cable_pipe": 1.0, "work": 1.0,
             "chuck": 1.0, "headstock": 1.0, "pump": 1.0, "turret_cable": 1.0, "xrail": 1.0, "turret_foot": 1.0}
     names = [p for p in E.scene("cut") if p[0].startswith(tuple(show)) and not p[0].endswith("saddle_caps")]
-    texts = ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner\nand turret"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
+    texts = ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner and turret:\nbends at 38 mm, its cables need 37.5 or less"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
              (0.47, 0.965, "Loop for the X travel"), (0.70, 0.50, "Pipe through the sand"), (0.77, 0.165, "Coupling that closes when\nthe tub slides in"), (0.52, 0.08, "Pump in the tank"))
     sketch.draw(names, ROOT / "design" / "coolant.png", texts, f"Blue: coolant. {r['l_min']:.1f} l/min, jets {r['jet_m_s']:.1f} m/s, pump at {r['bar_at_the_pump']:.1f} bar (calculated)",
                 colour=lambda n, p: "#1d8fd1" if n.startswith("coolant") else p.color)

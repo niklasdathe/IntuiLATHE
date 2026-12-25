@@ -9,4 +9,4 @@ z_drive:
 spindle: {encoder: "params/spindle.yaml", to: [controller, scanner], tag: "bare line to the controller, buffered copy to the scanner"}
 board: {size: [70, 44, 16], tag: "IntuiSCAN electronics/lathe_board/design.py; height with plugs assumed"}
 supply: {model: "Mean Well RS-15-5", size: [62.5, 51, 28], volts: 5.2, range: [4.75, 5.5], amps: 3, eur: 6.72, tag: "size, range and price read: it-tronics.de 2026-12-23, EUR 8.00 with VAT; set to 5.2 V at the board; amps from memory, unverified"}
-drop_ohm: {fuse: 0.21, cable: 0.42, tag: "fuse from memory, unverified; 3 m, two cores each way, 0.14 ohm/m a core assumed"}
+drop_ohm: {fuse: 0.21, cable: 0.28, tag: "fuse from memory, unverified; 2 m of igus CF10.01.12, two cores each way, 0.138 ohm/m a core at most (read: igus data sheet CF10)"}
