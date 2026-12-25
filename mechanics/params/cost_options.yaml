@@ -31,3 +31,12 @@ market:                   # what the buyer can get instead, retail
   - {what: "Duroxen CNC lathe, campaign", usd: 799, src: "https://all3dp.com/de/4/desktop-cnc-drehmaschinen-kosten-tausende-dieses-kickstarter-modell-gibt-es-fuer-700-e/"}
   - {what: "Duroxen CNC lathe, announced shop price", usd: 1299, src: "same page: 750 W, 100 mm chuck, open-loop steppers, 45 kg, no turret, no coolant"}
   - {what: "Used Gildemeister CT 60, 1992, 6.5 t", eur_net: 3000, src: "https://www.machineseeker.ie/gildemeister-ct+60/i-21702033"}
+spindle_motors:           # kits of motor, drive and cables; what a smaller one costs in cutting (design/motor_options.py). Curve: share of the rated torque left at 6000 rpm
+  - {name: "1.5 kW, as designed", kit: A6-RS1500H2A1-M17, eur: 240, rated_nm: 4.78, peak_nm: 14.34, back_emf_v_krpm: 38.85, inertia_kgm2: 2.51e-4, frame: 100, teeth: [32, 48], at_6000: 0.5,
+     tag: "data sheet A5981 has no curve: constant power above 3000 rpm assumed; USD 240.59 at 100"}
+  - {name: "1 kW, same belt", kit: A6-RS1000H2A1-M17, eur: 133, rated_nm: 3.18, peak_nm: 11.13, back_emf_v_krpm: 33.90, inertia_kgm2: 2.23e-4, frame: 80, teeth: [32, 48], at_6000: 0.66,
+     tag: "read: data sheet A3563 with torque curve, 2.1 Nm at 6000 rpm read off the drawing; USD 133.22 at 100, 147.15 for one"}
+  - {name: "1 kW, 28 teeth", kit: A6-RS1000H2A1-M17, eur: 133, rated_nm: 3.18, peak_nm: 11.13, back_emf_v_krpm: 33.90, inertia_kgm2: 2.23e-4, frame: 80, teeth: [28, 48], at_6000: 0.66,
+     tag: "as above; pulley with 28 teeth: common size, stock not checked"}
+motor_overload:           # share of the rated load -> seconds until the drive stops the motor (Er41.0), read off figure 10-4 of the A6-RS drive manual, about 5 % reading error
+  {1.2: 230, 1.3: 80, 1.4: 40, 1.5: 30, 1.6: 20, 1.8: 15, 2.0: 11, 2.5: 5}
