@@ -1,6 +1,6 @@
 """The movable tailstock as CAD bodies. Data: params/tailstock.yaml.
 
-python3 -m tailstock.model            pictures: tailstock.png, section.png, apart.png, sizes.png
+python3 -m tailstock.model            pictures: tailstock.png, section.png, apart.png, sizes.png, scale.png
 A stack of laser-cut plates slides on a dovetail rail; a loose jaw with two levers clamps it. The quill lies on the two edges of a
 slotted tube, held down by two sprung plugs. A knob drives it; its bearing ring stands on springs, so the thrust follows the work.
 """
@@ -477,6 +477,7 @@ def pictures(only=()):
             "section": lambda: picture("section", cut_open(parts), dict(target=[352, 0, -10], yaw=0.0, pitch=0.0, distance=200, fov=0)),
             "apart": lambda: picture("apart", apart([q for q in parts if q[3] == "tailstock" and q[0] not in ("ts_rail", "ts_pads", "ts_bars", "ts_stops", "ts_rail_screws")]),
                                      dict(target=[415, -20, -40], yaw=-0.45, pitch=0.35, distance=660, fov=0), 2000, 1000)}
+    jobs["scale"] = lambda: picture("scale", [q for q in scene(244.0, e) if not q[0].startswith(("ts_cross", "ts_bars"))], dict(target=[228, -85, -80], yaw=0.35, pitch=0.35, distance=105, fov=0))
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda k: jobs[k](), [k for k in jobs if not only or k in only]))
     if not only or "sizes" in only:

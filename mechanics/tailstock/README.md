@@ -56,6 +56,9 @@ Threads are drawn plain, as in ISO 6410-1. The seal behind the snap ring is a cu
 - **Long drilled work (issue 152).** The lip that ran into the column is gone since the X slide has bellows on both sides; its frame passes the column by 3.5 mm. With the tailstock
   parked the tool plane now reaches 305 mm with a drill on the axis (it was 280), then the rear end of the turret meets the quill. The coolant tube behind the turret had to be led higher for it: it would have met the head at 288. That is enough to centre-drill work that ends 200 mm in front of the jaws.
   Longer tools are limited sooner: with the 79 mm of the drill 10.2, work may end about 139 mm in front of the jaws.
+
+![A 200 mm shaft is centre-drilled, the tailstock parked; the coolant tube (red) passes above its head](../../docs/images/issues/tailstock_long_drill.png)
+
 - **Scale (issue 153).** Lines every millimetre from 190 to 440 and a number every 10 mm, laser-engraved on top of the rail at the operator's edge. Each number stands in front of its line, so the head never covers it.
 
 ![The scale on the rail, head at 244](scale.png)
