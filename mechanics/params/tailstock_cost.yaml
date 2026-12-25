@@ -10,6 +10,7 @@ bought:
   screw and nut Tr12 x 3: {eur: 5.0, tag: "assumed: 60 mm of rolled screw, bronze nut"}
   "springs, plugs, seal, washers": {eur: 8.0, tag: "assumed: 32 disc springs, 2 brass plugs, 2 turned threaded plugs M16 x 1, lip seal, snap ring, plastic washers"}
   "screws, knob, resin": {eur: 6.0, tag: assumed}
+  scale engraved on the rail: {eur: 2.0, tag: "assumed: fibre laser, 251 lines and 26 numbers"}
 work:                     # part: [[what, process, setup_min, run_min], ...]; all assumed
   body plates: [["stack, seat, threads for levers and plugs", mill_small, 30, 14]]
   rail: [["dovetail and top, in the clamping of the Z rails", mill_small, 0, 8], [drill and counterbore, saw_drill, 5, 5]]

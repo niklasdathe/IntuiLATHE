@@ -1,10 +1,13 @@
 # The movable tailstock. One source of dimensions for tailstock/model.py, calc.py and cost.py.
 # Machine frame: x radial towards the turret, y out of the bed, z along the spindle towards the tailstock (ISO 841). mm, N.
 # Tailstock frame: x and y as the machine, z = 0 at the front of the head.
-version: "0.2.0"
+version: "0.3.0"
 travel: {front: [190.0, 440.0], tag: "front of the head. 440: parked behind the turret body, as before; 190: work that ends 147 mm from the nose, 63 mm out of the jaws"}
 rail:                     # dovetail rail 45 deg, milled from +Y in the clamping of the Z rails
   {x: [-76.0, -36.0], z: [178.0, 520.0], gap: 5.0, h: 20.0, land: 3.0, flank: 6.0, tag: "gap: water runs through under the rail, between the pads"}
+scale:                    # on top of the rail, at the operator's edge; read at the front of the head, mm from the spindle nose (issue 153)
+  {x: -75.0, line: [4.0, 5.5, 7.0], w: 0.25, digit: 3.5, stroke: 0.4, gap: 0.8,
+   tag: "lines at 1, 5 and 10 mm, numbers every 10 mm in front of their line, so the head never covers the number that is read; laser-engraved 0.1 deep after milling, below the sliding face; all sizes our choice"}
 pads: {z: [191.0, 243.0, 305.0, 355.0, 405.0, 455.0, 507.0], x: [-74.0, -38.0], l: 26.0, tag: "laser-cut 5 mm, glued and screwed, M6 in the bar behind the sheet"}
 bar: {x: [-71.0, -41.0], t: 20.0, z: [[182.0, 254.0], [297.0, 518.0]], tag: "thread bars behind the bed sheet, in two pieces: the cross plate at 274 and its glued flange stand between them"}
 plates: {z: [195.0, 360.0, 445.0], t: 3.0, right: 70.0, bay: 340.6, holes: [[-101.0, -214.0, 40.0], [-20.0, -265.0, 60.0]], tag: "extra cross plates in front of the bays, glued like the others; without them the bed gives way under the tailstock (tailstock/bed.py)"}
