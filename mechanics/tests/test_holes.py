@@ -123,3 +123,16 @@ def test_both_ends_of_the_z_travel():
                 if b.startswith(("zblock", "z_nut")):
                     assert (s[a] ^ s[b]).volume() < 1e-3, (a, b, z)
         assert C.Z_FAR - (z + M.SAD_DZ[1]) >= 2.0
+
+
+def test_hole_check_finds_a_wrong_hole():
+    """The comparison of design/hole_check.py, without SolidCraft.
+    Reference: closed form, the list itself: a hole that is left out, moved by 0.05 mm, drilled too wide or not sunk deep enough is named, nothing else."""
+    from design import hole_check as K
+    h = [H.Hole(10.0, 20.0, "M5", "pass", "a", "top", 6.0), H.Hole(30.0, 20.0, "M6", "tap", "b"), H.Hole(50.0, 20.0, "M4", "tap", "c")]
+    hole = lambda x, d, sink=None: {"center": [x, -96.0, 120.0], "axis": [0.0, -1.0, 0.0], "diameter": d} | ({"counterbore": {"diameter": 10.0, "depth": sink}} if sink else {})
+    good = [hole(10.0, 5.5, 6.0), hole(30.0, 5.0), hole(50.0, 3.3)]
+    assert K.missing(h, good, 100.0) == []
+    for i, wrong in ((0, hole(10.0, 5.5, 5.0)), (1, hole(30.05, 5.0)), (2, hole(50.0, 4.0))):
+        assert [q for q, _ in K.missing(h, good[:i] + [wrong] + good[i + 1:], 100.0)] == [h[i]]
+    assert [q for q, _ in K.missing(h, good[1:], 100.0)] == [h[0]]
