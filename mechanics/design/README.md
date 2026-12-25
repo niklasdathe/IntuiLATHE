@@ -34,8 +34,8 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 |---|---|---|
 | Lid | window, handle | hinged at the back, opens the whole top |
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
-| Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | cover slides off |
-| Right plate, 1.5 mm | closes the end | screws |
+| Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | six screws M4 with spacers, rivet nuts in the side wall |
+| Right plate, 1.5 mm | closes the end | seven screws M4, rivet nuts in the side wall |
 | Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
@@ -252,11 +252,15 @@ every surface, the hardest case. An older check saw the machine only from above,
 
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
-| turning, boring | 100 % | 20 ml | 0.03 % | 0.6 % | none |
-| with tailstock | 100 % | 22 ml | 1.3 % | 0.6 % | none |
-| scanning | 100 % | 27 ml | 0.04 % | 0.6 % | 1.3 % |
+| turning, boring | 100 % | 19 ml | under 0.01 % | 0.4 % | none |
+| with tailstock | 100 % | 22 ml | 1.2 % | 0.4 % | none |
+| scanning | 100 % | 24 ml | 0.02 % | 0.3 % | none |
 
-Before, 96.5 % came back and 80 to 150 ml stayed. Still open: with the slide pulled back for the scanner the lower ends of the X rails stick out of their bellows.
+Before, 96.5 % came back and 80 to 150 ml stayed. What is counted at the X screw runs over the housing of its bearing block BK12; screw, nut and lock nut stay dry, and so does the belt of the X motor (0.13 % before its cover). Water that drips off that cover now lands on the lower run of a plastic cable chain (0.2 %).
+
+![Slide pulled back for the scanner, before and after](../../docs/images/issues/slide_covers.png)
+
+A second bellows covers the lower ends of the X rails in every position (issue 140). A longer sheet instead would have met the column of the tailstock when the turret goes down. The bellows ends on a sheet 8.5 mm in front of the saddle and folds 5.8 : 1. Its cloth lies closer to the cut than the others and has to stand hot chips (not tried).
 
 What closed the leaks: a strip on the sliding cover beside the rear Z rail and a rim on its left end, slots in the foot of the fence, lips on the ramp, a rubber
 gutter at the right wall, a drip edge that reaches 27.5 mm into the drawer, a tub edge that slopes inwards, rubber stops at both ends of the drip edges, and caps on the
@@ -276,15 +280,16 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 - **Coupling** at the front edge of the bed: it closes when the tub slides in. The line runs empty through the pump when that stops.
 - **Two chains** igus E2.15.20 with 38 mm bend instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
   below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
-- **Open:** the scanner's data cable (LAPP) needs 49.5 mm while it moves and gets 38 (#143). The cables of the X motor and the turret between their plugs and the chains are not drawn.
+- **Cables:** all of them bear the 38 mm (params/coolant.yaml). The tightest is the scanner's supply cable, igus CF10.01.12, with 37.5 mm (#143).
+- **Open:** the cables of the X motor and the turret between their plugs and the chains are not drawn.
 
 ### Splash and thrown chips
 
 ![Splash with the lid closed](splash.png)
 
 `python3 -m design.splash`: drops leave chuck (3500 rpm, 20.5 m/s at the jaws) and work along the tangent, chips leave the edge with at most 5.8 m/s. Each flies with air drag until it hits something, then the water runs on
-as above. With the lid closed nothing leaves the machine and all water comes back to the drawer. With the tailstock 1.4 % of the drops off the chuck hit the open Z rails and the Z screw and 4 % run over the rails; 0.3 % hit the cable chains. Of the
-chips 0.25 % reach the X rails, which have wipers on their carriages. Most chips land on the sloped covers, not in the drawer: the coolant has to wash them down.
+as above. With the lid closed nothing leaves the machine and all water comes back to the drawer. With the tailstock 1.4 % of the drops off the chuck hit the open Z rails and the Z screw and 4 % run over the rails; 0.3 % hit the cable chains. No drop and
+no chip reaches the X rails since the bellows cover them. Most chips land on the sloped covers, not in the drawer: the coolant has to wash them down.
 Not in it: mist, drops that burst on a wall, long chips, and whether the window holds a thrown part (ISO 23125, needs a specialist).
 
 ## Sand
@@ -337,7 +342,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3499 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3775 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -356,7 +361,29 @@ of the model, bend allowance after DIN 6935. **For quotes only:** inner radius =
 ![Covers, tub, motor box and trays](flat/covers.png)
 ![Coolant guides, covers of the drives, left cover](flat/guides.png)
 
-The left cover is a face with a rim rolled around it, both welded. How the covers are held, and their holes, are not in the files yet (issue 130).
+The left cover is a face with a rim rolled around it, both welded.
+
+### How the covers are held
+
+One list in [`fastening.py`](fastening.py) makes the holes in the model, the holes in the cutting files, the screw heads in the overlap check and the column `held` in `flat.json`. Heads, nuts and rivet nuts
+from makers' tables, unverified. A cover that comes off for service has screws; what stays is glued.
+
+| Sheet | Held by |
+|---|---|
+| Foot of the scanner | slides to two stops: shoulder screw and hand lever M6 in slots, threads in the saddle |
+| Sliding cover (apron) | 6 M4 from the sheet for the scanner cables (5 mm, 2 M5 into the saddle), rivet nuts in the apron. The foot of the scanner slides, so nothing hangs on it (#164) |
+| Sheet for the cable chain, plate behind the X rails, frame of the lower X bellows | 2 M4 each into the saddle |
+| Shelf for the turret cables | 2 M4 into the plate behind the X rails |
+| Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
+| Cover of the X belt | 2 M5 into spacers of 30 mm that are the nuts of two motor screws |
+| Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
+| Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
+| Left cover, right plate | 6 M4 with spacers of 28 mm, 7 M4; closed rivet nuts in the side walls |
+| Fence, gutter, chute, drip edges | structural glue under foot or leg |
+| Ramp and its lips, motor chute, collar of the spindle, scanner pocket, lids of the headstock | bead of elastic sealant, can be cut open |
+
+Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner and the shelf for the turret cables had no cutting file.
+**Not designed yet** (#163): the hinge of the lid with its rail and the strip below it, and the trays and ends of the cable chains.
 
 ![Headstock with its flanges, turret foot with the X nut](screws.png)
 
@@ -386,12 +413,18 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Open
 
-- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is held at the scanner foot only, so its free end needs a second screw point.
-- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws; R12 asks for the whole part, so it still fails. Turning the shaft around for a second scan shows all of it if it is at most 171 mm long (20 mm in the jaws), or if it is thin enough (22 mm) to slide back through the chuck. A longer, thicker shaft hides the 20 mm at each end that the jaws hold, because the scanner never reaches its free end (issue 91). Joining two scans in IntuiSCAN is open.
+- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is screwed to the saddle beside the scanner's foot, so its free end needs a second screw point.
+- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws.
+- **Parts from 150 to 200 mm (#164).** Tools and scanner ride on the same slide, so taking tools out alone does not reach further. The foot of the scanner therefore has a second place, 49.5 mm nearer to the tools: loosen the hand lever, push it to the other stop, tighten. The beam then runs 59.5 mm ahead of the tool plane and reaches 201 mm from the jaws, with 40 mm and more of the first scan seen again to join both. In that place no tool may stand more than 33 mm in front of the tool plane (41 mm in front of the disc): **all drills come out first**, turning tools, boring bars and the empty drill chuck stay. 2.5 mm of air is left even if the disc lifts, but it must not take a drill back in before the scanner stands at its back stop again. The foot slides along the edge of the cable sheet; how well it comes back is not known and does not matter for the size, because every long scan finds it again from the overlap. IntuiGUI names the tools and warns before each such scan. Longer parts: turn the part around and join two scans (IntuiSCAN 191), as before.
+
+![What the scanner reaches](scan_reach.png)
+
+![Both places of the scanner on the slide, slide at its far end](scan_places.png)
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
-- Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
+- Safety: lock of the lid, stop circuit, window class and brake of the X slide are in [safety.md](../docs/safety.md), with what is still open there.
+- Tipping, how the pane is held at its edge (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
 `python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.fit`,
 `python3 -m design.flow`, `python3 -m design.splash`, `python3 -m design.coolant`, `python3 -m design.mounting`, `python3 -m design.photo export closed`

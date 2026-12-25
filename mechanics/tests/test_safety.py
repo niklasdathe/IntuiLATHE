@@ -1,0 +1,62 @@
+"""Lock of the lid, stopping, window and brake of the X slide (design/safety.py)."""
+import json
+import math
+
+import pytest
+
+from design import safety as S
+
+
+def test_committed_values_are_current():
+    # No outside reference: regression, docs/safety.md quotes design/safety.json
+    assert json.loads((S.ROOT / "design" / "safety.json").read_text()) == json.loads(json.dumps(S.report()))
+
+
+def test_a_spare_key_does_not_open_the_circuit():
+    # Reference: ISO 14119:2024 clause 3 (free sample): high-level coded means more than 1000 codes. The maker prints high and individual for this lock
+    assert "more than 1000" in S.P["lock"]["coding"] and "individual" in S.P["lock"]["coding"]
+
+
+def test_stopping_by_hand():
+    # Reference: Newton. 3500 rpm = 366.5 rad/s; chuck, shaft and rotor 0.0063 and a steel bar D100 x 100 0.0077 kg m2 (tests/test_motion.py) = 0.0140;
+    # 0.0140 x 366.5 / 0.9 Nm = 5.7 s, / 0.3 Nm = 17.1 s; energy 0.0140 x 366.5^2 / 2 = 940 J; ramp 3500 / 2000 = 1.75 s
+    q = S.stop_times()
+    assert q["inertia_kgm2"] == pytest.approx(0.0140, rel=0.01) and q["energy_j"] == pytest.approx(940, rel=0.01)
+    assert q["coasting_s"] == [6, 17] and q["braked_s"] == 1.75
+
+
+def test_the_lid_must_stay_locked():
+    # Reference: ISO 14119, guard locking where the stop takes longer than the way to the danger; speed of a hand ISO 13855 (from memory, unverified).
+    # Corner of the opening at (-246, 10) from the spindle axis, less 50 for the chuck: 196 mm / 2.0 m/s
+    q = S.reach_time()
+    assert q["way_mm"] == pytest.approx(math.hypot(246.05, 9.92) - 50, abs=1) and q["s"] == pytest.approx(0.196 / 2.0, abs=0.005)
+    assert S.stop_times()["braked_s"] > q["s"]
+
+
+def test_window_class():
+    # Reference: ISO 23125 class A1 as printed by window makers: chucks to 130 mm, 25 m/s, 0.625 kg at 32 m/s = 320 J, held by 6 mm of polycarbonate.
+    # Chuck D100 at 3500 rpm: pi x 0.1 x 58.33 = 18.3 m/s
+    q = S.window()
+    assert q["chuck_m_s"] == pytest.approx(18.3, abs=0.05) and q["shot_j"] == 320 and q["enough"]
+
+
+def test_x_slide_needs_a_brake():
+    # Reference: Newton on a 45 degree slope: 11.1 kg x 9.81 x 0.7071 = 77 N. Brake 1.27 Nm (maker) on a lead of 5 mm: 2 pi x 1.27 / 0.005 = 1596 N
+    q = S.x_slide(50)
+    assert q["pull_n"] == 77 and q["falls"] and q["brake_n"] == 1596 >= 2 * q["pull_n"]
+    from design import bought
+    assert bought.B["motor_x"]["body"] - bought.B["motor"]["body"] == pytest.approx(S.P["x_brake"]["longer_mm"])
+
+
+def test_lock_and_key_touch_nothing():
+    # No outside reference: geometry of our own model, every position of the machine, and the key while the lid opens
+    pytest.importorskip("manifold3d")
+    room, skipped = S.room(("cut", "scan_end", "tailstock", "swing"))
+    assert all(q[0] >= 2.0 for q in room.values()), room
+    assert not [n for n in skipped if n.startswith(("lid_lock", "lid_key", "lid_line", "wall", "x_", "scan"))]
+    from design import enclosure as E
+    from design.flat import solid
+    for deg in (0.5, 1, 2, 4, 8, 16, 40, 78):
+        body, foot, key = (solid(p[1]) for p in S.lock(deg))
+        near = [solid(p[1]) for p in (*E.walls(), *E.tub()[:4], *E.seals(deg)) if "balls" not in p[0]]
+        assert all((key ^ q).volume() < 1.0 for q in (body, foot, *near)), deg

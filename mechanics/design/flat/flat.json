@@ -10,11 +10,12 @@
   "kg": 22.01,
   "cut_m": 6.32,
   "openings": 13,
-  "drilled": 37,
+  "drilled": 51,
   "bends_deg": [
    45,
    135
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "saddle",
@@ -27,8 +28,9 @@
   "kg": 13.1,
   "cut_m": 1.41,
   "openings": 1,
-  "drilled": 36,
-  "bends_deg": []
+  "drilled": 46,
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "x_motor_bracket",
@@ -44,7 +46,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "z_motor_plate",
@@ -58,7 +61,8 @@
   "cut_m": 0.44,
   "openings": 1,
   "drilled": 4,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "headstock_rear",
@@ -72,7 +76,8 @@
   "cut_m": 0.71,
   "openings": 1,
   "drilled": 8,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "headstock_front",
@@ -86,7 +91,8 @@
   "cut_m": 0.57,
   "openings": 0,
   "drilled": 4,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "headstock_side",
@@ -104,7 +110,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "cross_plate_z-138",
@@ -124,7 +131,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "cross_plate_z-20",
@@ -144,7 +152,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "cross_plate_z109",
@@ -167,7 +176,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "cross_plate_z274",
@@ -190,7 +200,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "cross_plate_z530",
@@ -213,7 +224,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "tailstock_plate_z195",
@@ -230,7 +242,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "tailstock_plate_z360",
@@ -247,7 +260,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "tailstock_plate_z445",
@@ -264,7 +278,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "floor",
@@ -281,7 +296,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "wall_left",
@@ -292,10 +308,11 @@
    537.0
   ],
   "kg": 2.97,
-  "cut_m": 3.4,
-  "openings": 6,
+  "cut_m": 3.52,
+  "openings": 12,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "wall_right",
@@ -306,10 +323,11 @@
    537.0
   ],
   "kg": 3.46,
-  "cut_m": 2.02,
-  "openings": 1,
+  "cut_m": 2.15,
+  "openings": 8,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "frame"
  },
  {
   "name": "glue_angle_face",
@@ -325,7 +343,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "glue_angle_back",
@@ -341,7 +360,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "glue_angle_floor",
@@ -357,7 +377,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "glue_angle_front",
@@ -373,7 +394,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "frame"
  },
  {
   "name": "lid",
@@ -390,7 +412,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "open"
  },
  {
   "name": "tank",
@@ -409,7 +432,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "pulls out"
  },
  {
   "name": "tank_weir",
@@ -423,7 +447,8 @@
   "cut_m": 0.48,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "welded or glued to its neighbour"
  },
  {
   "name": "chip_drawer",
@@ -442,7 +467,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "pulls out"
  },
  {
   "name": "tub_front",
@@ -459,7 +485,8 @@
   "bends_deg": [
    90,
    90
-  ]
+  ],
+  "held": "pulls out"
  },
  {
   "name": "tub_plinth",
@@ -473,7 +500,8 @@
   "cut_m": 1.58,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "welded or glued to its neighbour"
  },
  {
   "name": "motor_box_lower",
@@ -493,7 +521,8 @@
    90,
    45,
    45
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "motor_box_upper",
@@ -512,7 +541,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "motor_box_end",
@@ -526,7 +556,8 @@
   "cut_m": 0.91,
   "openings": 1,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "glued into the bed"
  },
  {
   "name": "air_duct",
@@ -544,7 +575,8 @@
    135,
    90,
    135
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_control",
@@ -563,26 +595,28 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_door_control",
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   114.2,
+   124.2,
    173.2
   ],
-  "kg": 0.2,
-  "cut_m": 0.8,
-  "openings": 5,
+  "kg": 0.22,
+  "cut_m": 0.88,
+  "openings": 9,
   "drilled": 0,
   "bends_deg": [
    90,
    90,
    90,
    90
-  ]
+  ],
+  "held": "4 screws M4, on spacers"
  },
  {
   "name": "bay_axes_around",
@@ -600,7 +634,8 @@
    90,
    45,
    45
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_axes_left",
@@ -614,7 +649,8 @@
   "cut_m": 0.99,
   "openings": 2,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_axes_right",
@@ -628,26 +664,28 @@
   "cut_m": 0.91,
   "openings": 1,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_door_axes",
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   189.2,
+   199.2,
    317.2
   ],
-  "kg": 0.64,
-  "cut_m": 2.48,
-  "openings": 10,
+  "kg": 0.68,
+  "cut_m": 2.56,
+  "openings": 14,
   "drilled": 0,
   "bends_deg": [
    90,
    90,
    90,
    90
-  ]
+  ],
+  "held": "4 screws M4, on spacers"
  },
  {
   "name": "bay_power",
@@ -666,26 +704,28 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "glued into the bed"
  },
  {
   "name": "bay_door_power",
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   246.2,
+   262.2,
    321.2
   ],
-  "kg": 0.86,
-  "cut_m": 2.96,
-  "openings": 10,
+  "kg": 0.92,
+  "cut_m": 3.05,
+  "openings": 14,
   "drilled": 0,
   "bends_deg": [
    90,
    90,
    90,
    90
-  ]
+  ],
+  "held": "4 screws M4, on spacers"
  },
  {
   "name": "end_cover",
@@ -696,10 +736,11 @@
    547.0
   ],
   "kg": 2.71,
-  "cut_m": 1.88,
-  "openings": 0,
+  "cut_m": 1.98,
+  "openings": 7,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "7 screws M4, rivet nuts behind"
  },
  {
   "name": "left_cover_face",
@@ -710,10 +751,11 @@
    547.0
   ],
   "kg": 2.6,
-  "cut_m": 6.16,
-  "openings": 13,
+  "cut_m": 6.25,
+  "openings": 19,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "6 screws M4, on spacers, rivet nuts behind"
  },
  {
   "name": "left_cover_rim",
@@ -734,7 +776,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "welded or glued to its neighbour"
  },
  {
   "name": "ramp",
@@ -751,7 +794,8 @@
   "bends_deg": [
    90,
    98
-  ]
+  ],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "ramp_lip0",
@@ -765,7 +809,8 @@
   "cut_m": 0.23,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "ramp_lip1",
@@ -779,7 +824,8 @@
   "cut_m": 0.18,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "motor_chute",
@@ -793,7 +839,8 @@
   "cut_m": 0.37,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "gutter",
@@ -809,7 +856,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "glue under foot or leg"
  },
  {
   "name": "fence",
@@ -825,7 +873,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "glue under foot or leg"
  },
  {
   "name": "chute",
@@ -841,7 +890,8 @@
   "drilled": 0,
   "bends_deg": [
    118
-  ]
+  ],
+  "held": "glue under foot or leg"
  },
  {
   "name": "drip_edge",
@@ -857,7 +907,8 @@
   "drilled": 0,
   "bends_deg": [
    45
-  ]
+  ],
+  "held": "glue under foot or leg"
  },
  {
   "name": "z_guard",
@@ -865,17 +916,19 @@
   "pieces": 1,
   "blank_mm": [
    133.0,
-   173.2
+   183.9
   ],
-  "kg": 0.2,
-  "cut_m": 0.68,
-  "openings": 1,
+  "kg": 0.21,
+  "cut_m": 0.73,
+  "openings": 3,
   "drilled": 0,
   "bends_deg": [
    90,
    90,
+   90,
    90
-  ]
+  ],
+  "held": "2 screws M4"
  },
  {
   "name": "apron",
@@ -886,8 +939,8 @@
    439.2
   ],
   "kg": 0.72,
-  "cut_m": 1.38,
-  "openings": 0,
+  "cut_m": 1.49,
+  "openings": 6,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -895,7 +948,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
  },
  {
   "name": "apron_rim",
@@ -909,7 +963,8 @@
   "cut_m": 0.48,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "welded or glued to its neighbour"
  },
  {
   "name": "apron_end",
@@ -923,7 +978,8 @@
   "cut_m": 0.16,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "welded or glued to its neighbour"
  },
  {
   "name": "spindle_collar",
@@ -937,7 +993,8 @@
   "cut_m": 1.2,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "collar_roof",
@@ -953,7 +1010,8 @@
   "drilled": 0,
   "bends_deg": [
    14
-  ]
+  ],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "scan_pocket",
@@ -972,7 +1030,8 @@
    90,
    90,
    90
-  ]
+  ],
+  "held": "bead of elastic sealant along the edges"
  },
  {
   "name": "hinge_rail",
@@ -986,7 +1045,8 @@
   "cut_m": 1.64,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "open"
  },
  {
   "name": "back_strip",
@@ -1000,7 +1060,8 @@
   "cut_m": 1.78,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "open"
  },
  {
   "name": "chain_tray_left",
@@ -1016,7 +1077,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "open"
  },
  {
   "name": "chain_end_left",
@@ -1032,7 +1094,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "open"
  },
  {
   "name": "chain_tray_right",
@@ -1048,7 +1111,8 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "open"
  },
  {
   "name": "chain_end_right",
@@ -1064,21 +1128,23 @@
   "drilled": 0,
   "bends_deg": [
    90
-  ]
+  ],
+  "held": "open"
  },
  {
   "name": "scan_cable_arm",
-  "thickness_mm": 3,
+  "thickness_mm": 5,
   "pieces": 1,
   "blank_mm": [
    384.5,
    81.0
   ],
-  "kg": 0.18,
-  "cut_m": 0.93,
-  "openings": 0,
+  "kg": 0.74,
+  "cut_m": 1.05,
+  "openings": 8,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "2 screws M5; 6 screws M4 hold the sliding cover under it"
  },
  {
   "name": "chain_arm",
@@ -1089,24 +1155,26 @@
    143.0
   ],
   "kg": 0.09,
-  "cut_m": 0.41,
-  "openings": 0,
+  "cut_m": 0.51,
+  "openings": 4,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "2 screws M4"
  },
  {
-  "name": "x_motor_plate",
-  "thickness_mm": 2,
+  "name": "scan_foot",
+  "thickness_mm": 5,
   "pieces": 1,
   "blank_mm": [
-   128.0,
-   49.5
+   199.0,
+   47.0
   ],
-  "kg": 0.09,
-  "cut_m": 0.43,
-  "openings": 1,
+  "kg": 0.33,
+  "cut_m": 0.8,
+  "openings": 3,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "slides to two stops: shoulder screw and hand lever M6 in slots"
  },
  {
   "name": "x_lip",
@@ -1114,13 +1182,14 @@
   "pieces": 1,
   "blank_mm": [
    120.0,
-   76.0
+   17.0
   ],
-  "kg": 0.14,
-  "cut_m": 0.39,
-  "openings": 0,
+  "kg": 0.03,
+  "cut_m": 0.3,
+  "openings": 2,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "2 screws M3"
  },
  {
   "name": "x_lip_up",
@@ -1131,10 +1200,82 @@
    17.0
   ],
   "kg": 0.03,
-  "cut_m": 0.27,
-  "openings": 0,
+  "cut_m": 0.3,
+  "openings": 2,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "2 screws M3"
+ },
+ {
+  "name": "x_motor_plate",
+  "thickness_mm": 2,
+  "pieces": 1,
+  "blank_mm": [
+   128.0,
+   59.7
+  ],
+  "kg": 0.1,
+  "cut_m": 0.5,
+  "openings": 5,
+  "drilled": 0,
+  "bends_deg": [
+   90
+  ],
+  "held": "2 screws M4"
+ },
+ {
+  "name": "cable_shelf",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   84.1,
+   27.0
+  ],
+  "kg": 0.03,
+  "cut_m": 0.25,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
+   90
+  ],
+  "held": "2 screws M4"
+ },
+ {
+  "name": "x_frame",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   158.0,
+   70.1
+  ],
+  "kg": 0.08,
+  "cut_m": 0.53,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
+   90,
+   90
+  ],
+  "held": "2 screws M4"
+ },
+ {
+  "name": "x_belt_cover",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   207.9,
+   88.2
+  ],
+  "kg": 0.19,
+  "cut_m": 0.65,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [
+   90,
+   90,
+   90
+  ],
+  "held": "2 screws M5, on spacers"
  },
  {
   "name": "head_lid",
@@ -1148,6 +1289,7 @@
   "cut_m": 0.23,
   "openings": 0,
   "drilled": 0,
-  "bends_deg": []
+  "bends_deg": [],
+  "held": "bead of elastic sealant along the edges"
  }
 ]

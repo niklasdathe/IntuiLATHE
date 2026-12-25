@@ -31,7 +31,7 @@ M = machine.variant("design_machine", ZR_X=(92.0, 226.0), FACE_X=(-85.0, 317.0),
                     HS_T=20.0, Y_FACE=-151.0, T_SADDLE=25.0, Y_ZB=-121.0,        # with the 5 mm bed: 7.4 to 8.0 N/um in X, structure cost unchanged, saddle EUR 8.5 more
                     ZR_Z=(19.0, 547.0), TS_Z=(440.0, 540.0), TS_WORK=(JAWS + 243.0, JAWS + 343.0), TS_TOOL=JAWS + 200.0, EAR=(16.5, 17.4), XB_Z=(57.0, 141.0), FT_DZ=(40.0, 160.0),     # 2 mm behind the disc of the turret
                     WORK_L=200.0, Z_MIN=77.0, Z_MAX=335.0, Z_END=17.0,
-                    BEAM_D=109.0)                    # receiver and electronics box 3 mm in front of a 90 mm drill while the lifted disc turns (issue 91)
+                    BEAM_D=109.0, SCAN_SHIFT=49.5)  # the scanner stands so, and is pushed SCAN_SHIFT nearer to the tools for parts over 150 mm; receiver and electronics box 3 mm in front of a 90 mm drill while the lifted disc turns (issue 91)
 # SFU1605 in X instead of the shared SFU2005, whose nut does not fit between saddle and turret: nut 157 (0.8 x 196, read),
 # core D13.5 x 150 mm 200, end bearing pair 250 (assumed), in series. Z: SFU2005, nut 196, core D17.1 x 195 mm 248
 # from the bearing at the headstock end to the nut in the scoring pose, pair 250.
@@ -410,15 +410,17 @@ Z_FLANGE = -80.0                              # front face of the Z motor
 Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider at the foot for two screws
 Z_BRACKET = (-86.0, -58.0)                    # thread bar below it
 Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 18.5)}
+GUARD_FOOT = 12.0
 FENCE_X, FENCE_H, FENCE_FOOT = 66.0, 27.0, 10.0                 # upstand on the bed, passes 3 mm under the saddle
 WEEP = (20.0, 90.0, 5.0)                      # slots at the foot of the fence, length, pitch and height: what drips from the apron lands behind it
 RIM = 8.0                                     # edge turned up at the left end of the apron, or it drips on the rails that lie open there
 BELLOWS_X, BELLOWS_Y = (72.0, 251.8), (-145.0, -87.0)     # its uphill side drips behind the strip beside the uphill rail (enclosure.RAIL_GUTTER)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
-ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
+ROOF, ROOF_T, ROOF_Y = M.EAR[0] + 0.5, 2.0, M.Y_SAD + 45.5       # strips on the ears of the turret pad, over the X blocks; the bellows start at them
 
 COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wide, 270 open, assumed", 28.0),
-          ("X bellows 128 wide, 121 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
+          ("two X bellows 128 wide, 121 and 120 open, assumed", 28.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0),
+          ("hand lever and shoulder screw M6 for the foot of the scanner, assumed", 3.0)]
 
 
 def shoulder_cost():
@@ -442,6 +444,7 @@ BAR_L = 90.0                                  # holder_max.bar_out in params/tur
 SWING = {"swing": ("scan", M.plane("scan")), "swing_master": ("master", M.plane("master"))}   # indexing at X_TIP[1]
 SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
+PLATE_FOOT, PLATE_FEET = 14.0, ((134.0, 161.0),)      # its folded foot beside BK12: how far it reaches, and where along the spindle; on the other side the saddle ends at X 250
 # Mounting parts: sizes in params/bought_parts.yaml
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
 X_MOTOR_DY = 41.0                             # axis of the X motor above the saddle
@@ -503,12 +506,15 @@ def folds(name, lo, hi, axis, n, depth=4.0):
 AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "tailstock_near": 1, "chuck": 1}
 
 
+LONG_TOOLS = ("tool_6_insert",)               # the drill comes out before the scanner is pushed nearer; its chuck may stay
+
+
 def turret(pose, xa, z0, lifted=False):
     """The finished turret (turret/) in the machine frame. Its part names get the prefix turret_, tools stay tool_1 to tool_8."""
     from turret import model as T
     steps = T.STATIONS.index(AT_WORK[pose]) if pose in AT_WORK else 0
     parts = T.scene("lifted" if lifted else "clamped", steps, at=(xa, 0, z0), x_tip=xa - T.P["tip_r"])
-    return [(n if n.startswith(("turret_", "tool_")) else f"turret_{n}", p, A, "turret") for n, p, A, _ in parts]
+    return [(n if n.startswith(("turret_", "tool_")) else f"turret_{n}", p, A, "turret") for n, p, A, _ in parts if pose != "scan_long" or n not in LONG_TOOLS]
 
 
 def block_screws(xa, z0):
@@ -567,13 +573,14 @@ def mounts(z0, xa):
     (gx0, gx1), gy, (ga, gb) = Z_GUARD["x"], Z_GUARD["y"], Z_GUARD["z"]
     P.box([gx0, M.Y_FACE, ga], [gx1, gy, gb]), P.box([gx0 + 1.5, M.Y_FACE - 1, ga - 1], [gx1 - 1.5, gy - 1.5, gb - 1.5], op="cut")
     P.cyl([zs, ZS_Y, gb - 2], zx, 22, 4, op="cut")
+    P.box([gx0 - GUARD_FOOT, M.Y_FACE, ga + 5], [gx0 + 1, M.Y_FACE + 1.5, gb - 5])      # foot on its downhill side for two screws
     # X: ball bearing in a plate at the lower end, BK12 behind the rails, belt to the motor beside the slide
     zc, ex, q, bk = z0 + M.XS_DZ, (1, 0, 0), bought.B["screws"]["x"], bought.B["supports"]["BK12"]
     sho, far = X_BK - (bk["stack"] - bk["l"]), -13.0
     bought.screw(add("x_screw", "#d0d0d0", "screws"), [sho, XS_Y, zc], ex, up, q, sho - far)
     d, D, w = bought.B["bearings"]["6000ZZ"]
     P = add("x_float", "#7d868e", "screws", "machined")
-    P.box([-24, M.Y_SAD, zc - 22], [far, M.Y_SAD + 43, zc + 22]), P.cyl([-25, XS_Y, zc], ex, D - 4, 13, op="cut"), P.cyl([far - w, XS_Y, zc], ex, D, w + 1, op="cut")
+    P.box([-24, M.Y_SAD, zc - 22], [far, M.Y_SAD + 41, zc + 22]), P.cyl([-25, XS_Y, zc], ex, D - 4, 13, op="cut"), P.cyl([far - w, XS_Y, zc], ex, D, w + 1, op="cut")
     for s in (-1, 1):
         P.cyl([-18.5, M.Y_SAD - 1, zc + s * 16.0], up, holes.CORE["M5"], 13, op="cut")
     P = add("x_float_bearing", "#8e8f60", "screws")
@@ -597,7 +604,7 @@ def mounts(z0, xa):
     bought.pulley(P2, [hub, ym, zm], ex, up, m["shaft_d"])
     mid = hub + g["l"] - g["face"] / 2
     bought.belt_loop(add("x_belt", "#1b1e21", "motors"), [mid, XS_Y, zc], [mid, ym, zm], ex)
-    bought.motor(add("x_motor", "#222222", "motors"), [X_FLANGE, ym, zm], ex, up)
+    bought.motor(add("x_motor", "#222222", "motors"), [X_FLANGE, ym, zm], ex, up, {**bought.B["motor"], **bought.B["motor_x"]})      # with brake: without current the slide would only be held by friction
     y = M.Y_SAD + ARM_T + 0.1
     P = add("x_motor_bracket", "#8d959c", "motors", "machined")    # 4 mm sheet with one bend, so its radius ends below the lower screws of the motor; slots along the slide tighten the belt
     P.box([X_FLANGE + 0.1, y, zm - half], [X_FLANGE + 4, ym + half, zm + half]), P.box([X_BRACKET, y, zm - half], [X_FLANGE + 1, y + 4, zm + half])
@@ -649,11 +656,11 @@ def tailstock(pose):
 
 def scene(pose):
     """Swing positions: the disc lifted at the place where it turns; design/fit.py turns it."""
-    lifted = pose in SWING
+    lifted, shift = pose in SWING, M.SCAN_SHIFT if pose == "scan_long" else 0.0
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = M.plane(pose)
-    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "scan_long": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -666,7 +673,7 @@ def scene(pose):
     rim.prism([0, 0, z0 + a - t - 0.02], [1, 0, 0], [0, 1, 0], apron_rim(), t)
     ap.append((rim.name, rim, None, "cover"))
     ap[0][1].box([M.SAD_X[1] + 0.1, top - t, z0 + b - 0.01], [x1, top, z0 + 61.9]), ap[0][1].box([270.1, top - t, z0 + 61.8], [x1, top, z0 + X_MOTOR_DZ + 31])      # strip along the saddle: closes the way to the gutter
-    parts = [p for p in parts if p[0] not in REPLACED + scan_head.REPLACED and not p[0].startswith(BOXED)] + scan_head.parts(M, z0 - M.BEAM_D)
+    parts = [p for p in parts if p[0] not in REPLACED + scan_head.REPLACED and not p[0].startswith(BOXED)] + scan_head.parts(M, z0 - M.BEAM_D, shift)
     sd = M.Part("saddle", kind="machined", color=M.BLUE)
     sd.box([M.SAD_X[0], M.Y_ZB, z0 + M.SAD_DZ[0]], [M.SAD_X[1], M.Y_SAD, z0 + M.SAD_DZ[1]])
     sd.box([M.SAD_X[1] - 1, M.Y_ZB, z0 + 62], [270, M.Y_SAD, z0 + M.SAD_DZ[1]])               # X bearing and motor
@@ -698,7 +705,11 @@ def scene(pose):
                     q[1].box([x0 - 1, y, z - 5], [x1 + 1, M.Y_FACE, z + 5], op="cut")
                     lo, hi = sorted((z - s * w / 2, z + s * (FLANGE - w / 2)))
                     q[1].box([x0 + 1, y - w, lo], [x1 - 1, y, hi])
-    foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a), (scan_head.FOOT_X, top + 5, z0 + b + 40), "#8a5fb0", 1, "scanner")
+    foot = B("scan_foot", (HOOD["x"][1] + 1, top, z0 + a + shift), (scan_head.FOOT_X, top + 5, z0 + b + 40 + shift), "#8a5fb0", 1, "scanner")
+    for x, z in scan_head.GUIDES:                                                              # slots: their ends are the two stops
+        foot[1].box([x - 3.3, top - 1, z0 + z - M.SCAN_SHIFT + shift], [x + 3.3, top + 6, z0 + z + shift], op="cut")
+        for e in (0, -M.SCAN_SHIFT):
+            foot[1].cyl([x, top - 1, z0 + z + e + shift], [0, 1, 0], 6.6, 7, op="cut")
     fence = B("fence", (FENCE_X, M.Y_FACE, M.HS_Z[1] + 25), (FENCE_X + 1.5, M.Y_FACE + FENCE_H, M.BED_Z[1]), C, 1, "cover")
     for z in np.arange(M.BED_Z[1] - WEEP[0], M.HS_Z[1] + 45, -WEEP[1]):
         fence[1].box([FENCE_X - 1, M.Y_FACE - 1, z], [FENCE_X + 3, M.Y_FACE + WEEP[2], z + WEEP[0] + 1], op="cut")
@@ -711,6 +722,8 @@ def scene(pose):
     up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + X_BELLOWS, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
     plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, SHELF_Y, z0 + 162), "#55606b")
     plate[1].cyl([MOTOR_X - 1, XS_Y, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
+    for a, b in PLATE_FEET:
+        plate[1].box([MOTOR_X + 1, M.Y_SAD, z0 + a], [MOTOR_X + PLATE_FOOT, M.Y_SAD + 2, z0 + b])
     from turret.model import CB, P as TP
     shelf = B("cable_shelf", (CB["end"][0][0] - 14, SHELF_Y, z0 + 132), (MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159), "#55606b")     # the two moving cables of the turret roll over it
     shelf[1].box([MOTOR_X + 2, SHELF_Y - 11, z0 + 132], [MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159])       # folded down behind the motor plate
@@ -726,7 +739,7 @@ def scene(pose):
     screws = M.Part("x_block_screws", kind="bought", color="#23272a")
     for x, z in block_screws(xa, z0):
         screws.cyl([x, M.Y_XB, z], [0, 1, 0], 4, 13), screws.cyl([x, M.Y_XB + 12.05, z], [0, 1, 0], 7, 4)
-    foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1], [194.1, top + 6, z0 - M.BEAM_D - 69.9], op="cut")  # slot for the post
+    foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1 + shift], [194.1, top + 6, z0 - M.BEAM_D - 69.9 + shift], op="cut")  # slot for the post
     return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (caps.name, caps, None, "saddle"), (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
@@ -734,8 +747,8 @@ FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
-    "R12": {"ok": False, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, so it reaches z {Z_RANGE[1] - M.BEAM_D:g}, {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm from the jaws; a part up to {int(Z_RANGE[1] - M.BEAM_D - JAWS + 20)} mm long is seen whole in two scans, turned around; the ends of a longer one are not", "evidence": "sketch"},
-    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked", "evidence": "sketch"},
+    "R12": {"ok": True, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, parts up to {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm out of the jaws; up to {Z_RANGE[1] - M.BEAM_D + M.SCAN_SHIFT - JAWS:g} mm once the scanner is pushed {M.SCAN_SHIFT:g} mm nearer to the tools by hand and tools longer than {scan_head.LONG_TIP:g} mm, all drills, are out of the turret", "evidence": "sketch"},
+    "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 18 to 24 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked", "evidence": "sketch"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},
     "R16": {"ok": True, "value": "room kept free: a plate with a small milling spindle goes onto the four M8 threads of the turret foot; cutter axis 31 to 270 mm from the jaws; the head and a brake for the spindle are not designed", "evidence": "sketch"},

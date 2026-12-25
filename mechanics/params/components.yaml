@@ -38,7 +38,7 @@ bought_eur:  # excl. VAT, common to all concepts
   spindle_shaft_housing: {eur: 140, tag: "assumed; the nut KM 12 and its washer MB 12, read at USD 14.76 together (acorn-ind.co.uk), are part of this sum"}
   spindle_servo_1k5: {eur: 240, tag: "kit A6-RS1500H2A1-M17, chosen by the owner; read USD 240.59 at 100 pieces (269.53 for one), freight, duty and exchange rate assumed; was 390 assumed"}
   spindle_belt_drive: {eur: 35, tag: assumed}
-  axis_servos_2x400: {eur: 200, tag: read}
+  axis_servos_2x400: {eur: 224, tag: "read; was 200, the X motor now has a brake (params/safety.yaml)"}
   rails_z_20_500_4blocks: {eur: 35, tag: "read, USD 34.78 to 37 for 2 HGR20 500 mm and 4 HGH20CA (ebay.com 402754263172 and 363232962247), but the pages show one price for all lengths; preload ZA read only on a German offer at the same price; was 75 assumed for 600 mm"}
   rails_x_15_300_4blocks: {eur: 35, tag: "read on the same pages for HGR15 300 mm; was 50 assumed"}
   screws_supports: {eur: 75, tag: assumed}
@@ -46,7 +46,7 @@ bought_eur:  # excl. VAT, common to all concepts
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
   tailstock_quill_centre: {eur: 151, tag: "part by part in tailstock/cost.py: 181 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
   spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
-  scanner: {eur: 315, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; IntuiSCAN PR 184, EUR 157 of it assumed, with a data cable made for cable chains and its board in the cabinet; was 301, 312, 326, 363, first 445"}
+  scanner: {eur: 328, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; EUR 157 of it assumed, with its board in the cabinet and cables that bear the 38 mm chain (IntuiLATHE issue 143); was 315, 301, 312, 326, 363, first 445"}
   controller_drives_psu: {eur: 220, tag: assumed}
   cabinet_wiring_safety: {eur: 180, tag: assumed}
   enclosure_window_door: {eur: 190, tag: assumed}

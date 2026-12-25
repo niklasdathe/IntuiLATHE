@@ -18,6 +18,7 @@ from intuilathe.params import ROOT
 from . import coolant as K
 from . import concept as C
 from . import enclosure as E
+from . import fastening as N
 
 OUT = ROOT / "design" / "flat"
 RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 4: 4.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
@@ -169,7 +170,8 @@ def parts():
     split_drill(p)
     low = dict(shape=section(body, (0, C.M.Y_ZB + 8, 0), (0, 0, 1.0), X))
     split_drill(low)
-    out.append(dict(p, drill=low["drill"]))
+    blind = [q for q in p["drill"] if all(math.dist(q[:2], r[:2]) > 1 for r in low["drill"])]          # threads of the covers, from above only
+    out.append(dict(p, drill=low["drill"] + blind))
     m = solid(s["x_motor_bracket"]).transform(np.array([[-1.0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]))
     x0, y0, z0, x1, y1, z1 = m.bounding_box()
     g, lines = unfold(m, [(x1, y0 + 2), (x0 + 2, y0 + 2), (x0 + 2, y1)], (z0, z1), 4)
@@ -355,6 +357,7 @@ def cover_parts():
         if n in E.VENT["z"]:
             (va, vb), za, zb = E.VENT["u"], *E.VENT["z"][n]
             cut += [box(za - d[2], v - lo - E.VENT["slot"] / 2, zb - d[2], v - lo + E.VENT["slot"] / 2) for v in np.arange(va, vb + 1, E.VENT["pitch"])]
+        cut += [Point(z - d[2], u - lo).buffer(N.PASS["M4"] / 2, 16) for u, z in N.door_screws(n)]
         add(f"bay_door_{n}", T, g.difference(unary_union(cut)), f)
     add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
     return out
@@ -375,6 +378,16 @@ def leg(base, p, q, poly, phi, t):
     flat = Polygon([at(x, y - 2 * b + a) for x, y in leg_.exterior.coords])
     bend = Polygon([at(s0, -b - 1e-3), at(s1, -b - 1e-3), at(s1, a - b + 1e-3), at(s0, a - b + 1e-3)])
     return unary_union([base, bend, flat]), (at(s0, a / 2 - b), at(s1, a / 2 - b))
+
+
+PASS4 = N.PASS["M4"] / 2
+
+
+def foot(g, z, y, reach, t):
+    """Adds a foot to an upright sheet in (z, y): folded at its lower edge y between the two places z, `reach` long from the outside of the sheet. The rest of the edge stays."""
+    rest = g.difference(box(z[0], -1e4, z[1], y + 3 * t))
+    part, f = leg(g.intersection(box(z[0], y, z[1], 1e4)), (z[0], y), (z[1], y), [(0, 0), (z[1] - z[0], 0), (z[1] - z[0], reach), (0, reach)], 90, t)
+    return unary_union([rest, part]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), f
 
 
 def guide_parts():
@@ -460,7 +473,11 @@ def guide_parts():
     g, f = tray(zb - za, x1 - x0, (0, y1, y1, y1), T)
     grow = arc(90, RADIUS[T], T) - 2 * (RADIUS[T] + T)
     hole = Point(zb - za + grow + (C.Z_GUARD["y"] - C.ZS_Y), M.ZS_X - x0).buffer(11, 32)
-    add("z_guard", T, g.difference(hole), f)
+    b, a, w = RADIUS[T] + T, arc(90, RADIUS[T], T), C.GUARD_FOOT + T          # second bend at the foot of its downhill side, the other way round
+    y0 = b - a - (y1 - 2 * b)
+    g = g.difference(box(-1, -1e3, 1e3, y0)).union(box(5, y0 - a - (w - b), zb - za - 5, y0))
+    hole = unary_union([hole, *(Point(z - za, y0 - a - (x0 + T - N.GUARD_X - b)).buffer(N.PASS["M4"] / 2, 16) for z in N.GUARD_Z)])
+    add("z_guard", T, g.difference(hole), [*f, ((5, y0 - a / 2), (zb - za - 5, y0 - a / 2))])
     A, H, top, t = C.APRON, C.HOOD, M.Y_SAD, 2
     path = [(A["x"][0] + 1, top - A["lip"]), (A["x"][0] + 1, top - 1), (H["x"][0] + 1, top - 1), (H["x"][0] + 1, H["y"] - 1), (H["x"][1] - 1, H["y"] - 1), (H["x"][1] - 1, top - 1), (A["x"][1], top - 1)]
     m = solid(s["apron"]) + solid(s["apron_lip"])
@@ -499,8 +516,39 @@ def guide_parts():
         add(f"chain_tray_{n}", T, *strips([(w - 4.0 + T, q), (K.U0 - 0.1 - base(K.H0 + w - 4.0, M.Y_FACE), q)], T))
         q, low = zspan(f"chain_end_{n}"), K.MID[1] - K.CH["outer"][1] / 2 - 0.1
         add(f"chain_end_{n}", 2, *strips([(low - base(285.5, M.Y_SAD + C.ARM_T), q), (K.H0 + w - 285.5, q)], 2))
-    for n, t, axis in (("scan_cable_arm", 3, level), ("chain_arm", 3, level), ("x_motor_plate", 2, upright), ("x_lip", 2, level), ("x_lip_up", 2, level)):
+    for n, t, axis in (("scan_cable_arm", 5, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
         flat(n, t, axis)
+    z0, grow = M.plane("cut"), lambda t: arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t)
+    held = N.screws(z0)
+    # Plate behind the X rails: upright, with its foot on the saddle
+    g, folds, t, y = section(solid(s["x_motor_plate"]), (C.MOTOR_X + 0.5, 0, 0), (0, 0, 1.0), Y), [], 2, M.Y_SAD
+    for q in C.PLATE_FEET:
+        g, f = foot(g, [z0 + v for v in q], y, C.PLATE_FOOT, t)
+        folds.append(f)
+    g = g.difference(unary_union([Point(h.at[2], y - (h.at[0] - C.MOTOR_X) - grow(t)).buffer(PASS4, 16) for h in held if "x_motor_plate" in h.through]))
+    add("x_motor_plate", t, g, folds)
+    z = zspan("cable_shelf")
+    b = solid(s["cable_shelf"]).bounding_box()
+    g, lines = unfold(solid(s["cable_shelf"]), [(b[0], C.SHELF_Y + T / 2), (b[3] - T / 2, C.SHELF_Y + T / 2), (b[3] - T / 2, b[1])], z, T)
+    add("cable_shelf", T, g, [((x, z[0]), (x, z[1])) for x, _ in lines])
+    # Sheet in front of the lower X bellows, two feet folded back onto the saddle
+    Fr, folds = E.X_FRAME, []
+    g = section(solid(s["x_frame"]), (Fr["x"] + T / 2, 0, 0), (0, 0, 1.0), Y)
+    for q in Fr["feet"]:
+        g, f = foot(g, [z0 + v for v in q], y, Fr["foot"][1] - Fr["x"], T)
+        folds.append(f)
+    g = g.difference(unary_union([Point(h.at[2], y - (h.at[0] - Fr["x"]) - grow(T)).buffer(PASS4, 16) for h in held if "x_frame" in h.through]))
+    add("x_frame", T, g, folds)
+    # Cover of the X belt: tray without a lower wall; the upper one ends where the plate reaches up to the second screw
+    B = E.BELT_COVER
+    (x0, x1), (y0, y1), (za, zb), (ze, ye) = B["x"], B["y"], B["z"], B["ear"]
+    l, w, d, b, a = zb - za, y1 - y0, x1 - x0, RADIUS[T] + T, arc(90, RADIUS[T], T)
+    g, f = tray(l, w, (d, d, 0, d), T)
+    e = ze - za
+    g = g.difference(box(e - 1, w - b, 1e3, 1e3)).union(box(e, w - b - 1, l - b, ye - y0)).union(box(l - b - 1e-3, 0, l - b + a + d - b, ye - y0))
+    f[1], f[2] = ((f[1][0][0], 0.0), (f[1][0][0], ye - y0)), ((f[2][0][0], f[2][0][1]), (e - 1, f[2][1][1]))
+    g = g.difference(unary_union([Point(q[2] - z0 - za, q[1] - y0).buffer(N.PASS["M5"] / 2, 16) for q in E.belt_cover_screws(z0)]))
+    add("x_belt_cover", T, g, f)
     b = solid(s["head_lid0"]).bounding_box()
     add("head_lid", 2, box(0, 0, b[5] - b[2], b[3] - b[0]), n=2)
     return out
@@ -552,7 +600,7 @@ def table(ps):
         g = p["shape"]
         x0, y0, x1, y1 = g.bounds
         out.append({"name": p["name"], "thickness_mm": p["t"], "pieces": p.get("n", 1), "blank_mm": [round(x1 - x0, 1), round(y1 - y0, 1)], "kg": round(g.area * p["t"] * DENSITY, 2),
-                    "cut_m": round(g.length / 1000, 2), "openings": sum(1 for _ in rings(g)) - 1, "drilled": len(p.get("drill", ())), "bends_deg": p["bends"]})
+                    "cut_m": round(g.length / 1000, 2), "openings": sum(1 for _ in rings(g)) - 1, "drilled": len(p.get("drill", ())), "bends_deg": p["bends"], "held": N.held(p["name"])})
     return out
 
 
@@ -562,7 +610,10 @@ def figure(ps, file="flat.png"):
     from matplotlib.path import Path
 
     from intuilathe.figures import BG, INK, MUTED
-    fig, ax = plt.subplots(-(-(sum(not p["name"].startswith("glue_angle") for p in ps) + 1) // 3), 3, figsize=(14, 20), facecolor=BG)
+    n = sum(not p["name"].startswith("glue_angle") for p in ps) + 1
+    cols, size = (5, 3.9) if n > 24 else (3, 4.7)
+    rows = -(-n // cols)
+    fig, ax = plt.subplots(rows, cols, figsize=(cols * size, max(rows * size * 0.8, 6)), squeeze=False, facecolor=BG)
     for a in ax.flat:
         a.set_axis_off()
     angle = [p["name"].startswith("glue_angle") for p in ps]
@@ -581,7 +632,7 @@ def figure(ps, file="flat.png"):
         m, h = max(x1 - x0, y1 - y0) / 2 * 1.04, ((x0 + x1) / 2, (y0 + y1) / 2)
         a.set_xlim(h[0] - m, h[0] + m), a.set_ylim(h[1] - m, h[1] + m)
         a.set_aspect("equal")
-        a.set_title(f"{p['name'].replace('_', ' ')}: {p['t']} mm, {r['blank_mm'][0]:.0f} x {r['blank_mm'][1]:.0f}, {r['kg']:.1f} kg, {len(p['bends'])} bends", color=INK, fontsize=11, loc="left")
+        a.set_title(f"{p['name'].replace('_', ' ')}: {p['t']} mm, {r['blank_mm'][0]:.0f} x {r['blank_mm'][1]:.0f}, {r['kg']:.1f} kg", color=INK, fontsize=10, loc="left")
     a = ax.flat[len(rows)]                                     # the four angles below each other
     if not any(angle):
         angle = []

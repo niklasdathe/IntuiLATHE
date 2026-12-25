@@ -1,5 +1,5 @@
 # Coolant from the tank to the cutting edge, and the two cable chains (design/coolant.py). Checked: tests/test_coolant.py
-version: "0.1.0"
+version: "0.2.0"   # 0.2.0: both cables of the scanner changed, the old ones needed 49.5 and 50.3 mm (issue 143)
 pump:
   model: "DC40-2470 class: brushless centrifugal pump, 24 V, under water"
   size: [84.5, 61.8, 43.8]     # along z, h, u
@@ -33,8 +33,8 @@ chain:                         # one for the scanner and the turret, one for the
   tag: "read: tme.eu, USD 30.84 a metre at 10, sizes on the same page; exchange rate assumed"
   gap: {cable: 0.1, hose: 0.2} # free room around each, share of its diameter (igus rule, from memory: unverified)
 cables:                        # d = outer diameter, moving = smallest bend while it moves, times d
-  scanner supply: {chain: right, d: 6.7, moving: 5.0, tag: "design docs/scanner-signals.md; factor assumed as chainflex CF9"}
-  scanner data: {chain: right, d: 6.6, moving: 7.5, tag: "read: LAPP UNITRONIC FD CP (TP) plus A 2 x 2 x 0.25, artno 11139508; 4 x d only where it does not move"}
+  scanner supply: {chain: right, d: 7.5, moving: 5.0, tag: "read: igus chainflex CF10.01.12, 12 x 0.14 mm2, shielded; 5 x d for 5 million strokes, 3 x d where it does not move; 7.5 mm at most in the igus catalogue EU2024 (shop.treotham.com.au CF10_CataloguePage.pdf) and the sheet of 08/2022; the sheet of 09/2018 and tme.eu still say 8.0, which would need 40 mm: measure the delivered cable"}
+  scanner data: {chain: right, d: 4.7, moving: 7.5, tag: "read: LAPP UNITRONIC FD CP (TP) plus 1 x 2 x 0.25, 0030962, product information PRO241; 4 x d where it does not move; the dealer letronic.de says 4.9, which needs 36.8 mm"}
   turret motor: {chain: right, d: 6.0, moving: 5.0, tag: "params/turret.yaml, chainflex CF9.05.04"}
   turret sensors: {chain: right, d: 6.0, moving: 5.0, tag: "as above"}
   X motor: {chain: left, d: 6.5, moving: 5.0, tag: "read: chainflex CF9.07.05, 5 x 0.75 mm2, 6.5 mm, 5 x d (RS data sheet 0900766b805db5fa); no shield, keep it off the encoder cable or take the shielded type"}
