@@ -17,7 +17,7 @@
   "cost_1000": 405.5288,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 266.5149
+  "delta_eur": 280.5149
  },
  "flexibility_um_per_N": [
   [
@@ -68,7 +68,7 @@
   "turret disc": 0.00123,
   "headstock": 0.00111,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 3.728,
