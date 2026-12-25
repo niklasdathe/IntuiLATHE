@@ -22,7 +22,7 @@ SPACER = 8.0                                                       # width of th
 # at: point on the outside of the uppermost sheet; axis: into the material; clamp: from there to the thread, spacer included; through: parts with a pass hole;
 # into: part with the thread; how: "tap", "rivet nut" or "nut"; bite: depth of the thread or thickness of the last sheet; moves: "still", "z" (with the slide) or "x" (with the turret)
 Screw = namedtuple("Screw", "holds at axis thread clamp through into how bite moves")
-SIDE_R = ((82.0, 46.0), (290.0, 46.0), (290.0, 250.0), (262.0, 476.0), (40.0, 450.0), (-72.0, 338.0), (-160.0, 150.0))        # (h, u) of the screws in the right plate
+SIDE_R = ((82.0, 46.0), (290.0, 46.0), (290.0, 250.0), (262.0, 476.0), (40.0, 450.0), (-72.0, 338.0), (-130.0, 270.0))        # (h, u) of the screws in the right plate
 SIDE_L = ((62.0, 90.0), (296.0, 46.0), (290.0, 250.0), (140.0, 472.0), (45.0, 446.0), (-155.0, 150.0))
 GUARD_Z, GUARD_X = (-48.0, 6.0), 103.0
 DOOR = 7.0                                                         # screws of the bay doors from the edge of the opening
