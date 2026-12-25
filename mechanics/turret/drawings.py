@@ -188,7 +188,7 @@ def turret_disc():
     s = Sheet(M.disc(), "Turret disc", STEEL, NITRO, at=(105, 172), sec_x=275, move=mat(rotz(45)), notes=(
         "4 slots 12 deep across the flats and 4 bores Ø20 H7 alternate every 45°; the bores lie on Ø116 within 0.05 of C, square to A within 0.02.",
         "Slots: floor 8 ±0.05 below the front face, parallel to A within 0.02, all four at the same height within 0.03; flats 60 from the axis.",
-        "Three slots have a lug, 24 wide, 16 thick and 80 from the axis, level with the slot floor, and a wall 12 wide beside the shank, 76 from the axis. The slot for the blade has neither.",
+        "Three slots have a lug, 24 wide, 16 thick and 80 from the axis, level with the slot floor, hollowed out Ø37 about a line 92.5 from the axis in the middle plane of the station, and a wall 12 wide beside the shank, 76 from the axis. The slot for the blade has neither.",
         "4 threads M6 x 16 beside the slots, 8 threads M8 from the rim into the bores, 6 threads M5 x 9 on Ø76 in the pocket, 4 holes Ø4.5 on Ø40.")).over(d["z"][0], d["neck_z"], 73)
     s.dia(30, 73, 34, None, "od").dia(42, 47.5, 10, (0, -.1), "neck").dia(30, 44.2, 22, "H8", "pocket").dia(23, 15.01, -12, "H7", "bore", "Ø30").dia(12, 25.05, -42, "H8", "head", "Ø50")
     s.len((8, 40), (38, 72), 10).len((8, 40), (45, 46), 19).len((8, 30), (21, 22), -8).len((8, 30), (24, 36), -16, (.02, -.02))

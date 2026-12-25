@@ -47,7 +47,7 @@ Eight Hall sensors behind the shaft see a magnet on the disc side: which station
 | Clamp force | 8000 N | needed: 2969 N rough turning, 7106 N at the measured 1.5 mm peak cut (1.13 times) |
 | Drive | NEMA 17, 0.59 Nm, 128:1 | needs 0.35 Nm; 10000 N possible at friction 0.12, 8300 N at 0.16 |
 | Tool change | 7.0 s next tool, 9.9 s seven on | ramps not counted, always turns the same way |
-| Stiffness at the tool, X / Y / Z | 45 / 23 / 19 N/um | with the outside tool T1; 112 / 43 / 31 without the tool itself. A lug on the disc backs the shank out to radius 80, a wall beside it to 76 |
+| Stiffness at the tool, X / Y / Z | 43 / 23 / 17 N/um | with the outside tool T1; 112 / 43 / 31 without the tool itself. A lug on the disc backs the shank out to radius 80 (74 in the middle, where the quill of the tailstock passes), a wall beside it to 76 |
 | Stiffness of the seat | 381 radial, 762 axial N/um, 4.9e5 Nm/rad | used in the lathe model since issue 38 |
 | Mass | 8.1 kg with tools | disc steel, housing aluminium |
 | Overlaps | none | seven phases of a change, all tools in (`fit`) |
@@ -63,7 +63,7 @@ Compared for issues 60 and 74, stiffness of the whole lathe at the tool along Z,
 
 | Change | Gain along Z | Price of it | |
 |---|---|---|---|
-| Lug and wall behind the shank, out to radius 80 and 76 | 7 % | 2 EUR | done, for the tools at three of the four slots |
+| Lug and wall behind the shank, out to radius 80 and 76 | 7 %, now about 4 % | 2 EUR | done, for the tools at three of the four slots; the lugs are hollowed out where the [quill of the tailstock](../tailstock/README.md#room-for-turret-and-slide) passes, which takes 3 % back |
 | Rollers 14 instead of 10 mm long | 2.5 % | none | done; the seat is loaded less, 1750 instead of 2040 MPa at the worst |
 | Steel or cast iron instead of aluminium for the housing | 2 to 4 % | 2.2 to 2.6 kg on the X slide, dearer milling | not done |
 | Larger roller circle | not calculated | larger disc and housing; no room beside the X bellows | not done |

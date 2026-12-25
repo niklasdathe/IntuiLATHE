@@ -100,7 +100,8 @@ def test_committed_reach_check_is_clear():
     # No outside reference: regression on the committed result of `python -m turret.reach`. The jaws are a ring of the chuck's full radius
     # there; the drill chuck beside T4 passes it by 0.47 mm at M2 (closed form in test_tools)
     r = json.loads((HERE / "reach.json").read_text())
-    tight = {"M2 5 mm from the jaws": 0.4}
+    # on a 6 mm shaft T1 and T4 pass the point of the live centre, which the work itself holds in place (issue 156)
+    tight = {"M2 5 mm from the jaws": 0.4, "turn D6 at the tailstock end": 0.25, "thread D6 at the tailstock end": 0.5}
     assert [c["cut"] for c in r["cuts"] if c["gap_mm"] < tight.get(c["cut"], 2.0) or c["in_work_mm3"] > 1.0] == []
     from turret.reach import cuts
     assert [c["cut"] for c in r["cuts"]] == [c[1] for c in cuts()]

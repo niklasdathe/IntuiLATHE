@@ -1,13 +1,14 @@
 # The lathe's turret. One source for calculation, CAD, tool-change simulation and tests.
 # Frame: origin at the index axis (x, y) and the tool plane (z). -x points at the work, +y out of the bed, +z to the tailstock.
 # Every bought part and value is tagged read | calculated | assumed. Nothing is built or measured.
-version: "0.2.0"                  # 0.2.0: sizes of the real bought parts (turret_parts.yaml): belt wheel 48 for 45 teeth, 195 mm belt, ball plungers 36 N for 60 N
+version: "0.3.0"                  # 0.3.0: the lugs are hollowed out for the quill of the tailstock (issue 156). 0.2.0: sizes of the real bought parts (turret_parts.yaml): belt wheel 48 for 45 teeth, 195 mm belt, ball plungers 36 N for 60 N
 stations: 8                       # odd: outside tools (radial), even: bars and drills (parallel to Z)
 tip_r: 90.0
 disc: {d: 146.0, z: [8.0, 38.0], flat_r: 60.0, neck_r: [44.2, 47.5], neck_z: 45.0, pocket_z: 24.0, bore_r: 58.0, bore_d: 20.0,
        material: "C45, nitrocarburised"}      # steel: aluminium was 3 times softer at the tool, and threads and slots wear
 # wall_r: the wall beside the shank reaches out to here, lug_r: so does the slot floor behind it; its back at lug_z passes the X bellows while the disc turns; not in the slots `deep` (0 = station 1, the blade)
-slot: {wall_r: 76.0, lug_r: 80.0, lug_v: -24.0, lug_z: 32.0, deep: [0], floor_z: 16.0, h: 12.0, r_in: 26.0, wedge_w: 13.0, wedge_r: [33.0, 53.0], wedge_deg: 10.0, screw: M6, screw_r: 48.5, head_r: 53.0, head_v: [-16.6, 5.6]}   # head: room for deep blade heads
+# quill_d, quill_at: round hollow in the lugs, its axis this far from the index axis: the quill (d 35) passes when the tool cuts at a radius of 2 mm or more
+slot: {wall_r: 76.0, lug_r: 80.0, quill_d: 37.0, quill_at: 92.5, lug_v: -24.0, lug_z: 32.0, deep: [0], floor_z: 16.0, h: 12.0, r_in: 26.0, wedge_w: 13.0, wedge_r: [33.0, 53.0], wedge_deg: 10.0, screw: M6, screw_r: 48.5, head_r: 53.0, head_v: [-16.6, 5.6]}   # head: room for deep blade heads
 holder_max: {len: 64.0, head: 36.0, bar_out: 90.0}
 coupling:                         # three rollers in a ring of 24 V grooves: 24 is divisible by 3 rollers and by 8 stations
   rollers: 3
