@@ -287,8 +287,8 @@ def centre(q):
             lo = [0.25, min(y0, y1), 0.0] if sgn > 0 else [-d, min(y0, y1), -d]
             hi = [d, max(y0, y1), d] if sgn > 0 else [-0.25, max(y0, y1), 0.0]
             p.box(lo, hi, "cut")
-    s = sleeve(0, q["out"])
-    return [("Insert", p), s]
+    out = [("Insert", p), sleeve(0, q["out"])]
+    return out + ([bush(0, q["out"], d)] if d < 8 else [])
 
 
 def drill(q):

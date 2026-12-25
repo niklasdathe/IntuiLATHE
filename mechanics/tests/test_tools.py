@@ -104,6 +104,18 @@ def test_spotting_drill_breaks_the_edge_of_every_drilled_hole():
     assert 2 * q["hole"] > max(d["d"] for d in every_tool() if d["kind"] == "drill" and d["d"] < 10)
 
 
+def test_centre_drills_for_shafts_of_the_tailstock():
+    # Reference: DIN 333 form A as two dealers list it (pilot, shank, length: 1.6 x 4 x 35.5 and 3.15 x 8 x 50); centre holes A1.6/3.35 x 2.9 and A3.15/6.7 x 5.9 of IS 2473:1975 cl. 2.1
+    sizes = {q["d_pilot"]: (q["d_shank"], q["total_l"], *q["hole"]) for q in every_tool() if q["kind"] == "centre"}
+    assert sizes == {1.6: (4, 35.5, 3.35, 2.9), 3.15: (8, 50, 6.7, 5.9)}
+    for q in (tool("is-centre"), tool("is-centre-1.6")):
+        assert q["hole"][0] < q["d_shank"]
+        # clamped over at least 2.5 shank diameters (our own rule), the drill's other end not counted
+        far = q["pilot_l"] + (q["d_shank"] - q["d_pilot"]) / 2 / math.tan(math.radians(30)) + q["d_pilot"] / 2 / math.tan(math.radians(59))
+        assert q["total_l"] - q["out"] - far >= 2.5 * q["d_shank"]
+    assert tool("is-centre-1.6")["hole"][0] + 1 < 6 < tool("is-centre")["hole"][0] + 1        # the thinnest shaft for the tailstock is 6 mm (tailstock/README.md)
+
+
 def test_groove_bar_makes_circlip_grooves():
     # Reference: DIN 472 (values as in dealers' tables): ring for a bore of 16: groove 16.8 wide across, 1.1 long; for a bore of 68: 71 and 2.65
     q = tool("is-groove-in")
