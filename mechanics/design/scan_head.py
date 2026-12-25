@@ -10,9 +10,8 @@ from intuilathe.params import load
 
 REPLACED = ("scan_rx", "scan_tx", "scan_gland", "scan_bridge")
 FOOT_X = 230.0                                # the foot is wide enough for the electronics box
-ARM = {"x": (296.0, 311.0), "z": (-115.0, 269.5), "t": 3.0}     # sheet beside the slide that carries the cables; Z from the beam plane
+ARM = {"x": (296.0, 311.0), "z": (-115.0, 269.5), "t": 5.0}     # sheet that carries the cables, the edge along which the foot slides, and the apron; Z from the beam plane
 GUIDES = ((191.0, -45.0), (222.0, -24.0))      # M6 in the saddle, z from the tool plane: shoulder screw and hand lever; the foot has slots for them and slides along the edge of the cable arm
-ARM_SCREWS = ((237.0, -49.0), (237.0, -20.0))  # M4
 LONG_TIP = 33.0                               # tools may stand this far in front of the tool plane with the scanner pushed forward: 2.5 mm of air when the disc lifts
 ROLLS = ("scan_cable_chain", "scan_cable_usb")          # their loops roll along when the scanner is pushed: the far end stays with the saddle, the bend moves half the way
 COLOR = {"scan_rx": "#2f6db3", "scan_tx": "#2a8f6a", "scan_box": "#9aa3ad"}
@@ -72,10 +71,8 @@ def parts(M, zb, shift=0.0):
     zs = zb + shift
     P.box([p0, M.Y_SAD, z0 + zs], [p1, y1, z1 + zs]), P.box([x0, y0, z0 + zs], [x1, y1, z1 + zs])
     y, (xa, xb), (za, zc) = M.Y_SAD, ARM["x"], ARM["z"]
-    P, t = add("scan_cable_arm", "#8a5fb0", "machined"), zb + M.BEAM_D          # one laser-cut sheet, screwed to the saddle; its edge guides the foot
-    P.box([FOOT_X + 0.05, y, t - 55], [xb, y + ARM["t"], t - 15]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
-    for x, z in ARM_SCREWS:
-        P.cyl([x, y - 1, t + z], [0, 1, 0], 4.5, ARM["t"] + 2, op="cut")
+    P, t = add("scan_cable_arm", "#8a5fb0", "machined"), zb + M.BEAM_D          # one laser-cut sheet, screwed to the saddle; the apron hangs on it and its edge guides the foot; screws in design/fastening.py
+    P.box([FOOT_X + 0.05, y, zb - 104.9], [xb, y + ARM["t"], t - 15]), P.box([xa, y, za + zb], [xb, y + ARM["t"], zc + zb])
     G = add("scan_foot_clamps", "#23272a")
     for (x, z), d, h in zip(GUIDES, (10.0, 24.0), (4.0, 18.0)):
         G.cyl([x, y - 15, t + z], [0, 1, 0], 4.9, 15.1), G.cyl([x, y + 0.05, t + z], [0, 1, 0], 6.0, 5), G.cyl([x, y + 5.02, t + z], [0, 1, 0], d, h)

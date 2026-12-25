@@ -37,8 +37,8 @@ def saddle(C):
     q = K.B["supports"]["BK12"]
     out += [Hole(C.X_BK + a, M.XS_DZ + s * q["pitch"] / 2, "M6", "tap", "BK12") for a in q["holes"] for s in (-1, 1)]
     out += [Hole(-18.5, M.XS_DZ + s * 16.0, "M5", "pass", "plate of the 6000 bearing", "bottom", 6.0) for s in (-1, 1)]
-    from .scan_head import ARM_SCREWS, GUIDES
-    out += [Hole(x, dz, "M6", "tap", "scanner foot") for x, dz in GUIDES] + [Hole(x, dz, "M4", "tap", "cable arm") for x, dz in ARM_SCREWS]
+    from .scan_head import GUIDES
+    out += [Hole(x, dz, "M6", "tap", "scanner foot") for x, dz in GUIDES]
     out += [Hole(M.ZS_X + s * C.NUT_BLOCK["screw"], 87.0, "M5", "pass", "Z nut block", "top", 6.0) for s in (-1, 1)]
     return out + [Hole(C.X_BRACKET + 9.0, C.X_MOTOR_DZ + s * 20.0, "M6", "tap", "X motor bracket") for s in (-1, 1)]
 
