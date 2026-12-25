@@ -103,7 +103,7 @@
   "drill_d10": [
    -111.64,
    -55.2,
-   406.97
+   406.98
   ]
  },
  "cost_100": {
@@ -220,7 +220,7 @@
    "name": "Drainage and chips",
    "status": "pass",
    "mandatory": true,
-   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 20 to 27 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked",
+   "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 22 to 28 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked",
    "evidence": "sketch"
   },
   {
