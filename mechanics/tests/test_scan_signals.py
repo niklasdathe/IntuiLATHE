@@ -26,7 +26,7 @@ def test_drive_pins():
 def test_five_volts_reach_the_scanner():
     # Reference: Ohm's law by hand: 2 m x 0.138 ohm/m x (1/2 + 1/2) = 0.276; 5.2 - 0.6 x 0.49 = 4.906 V; needed 4.75 V (issue 125)
     from design.coolant import scanner_cable_m
-    assert S.P["drop_ohm"]["cable"] == pytest.approx(0.276, abs=0.005) and scanner_cable_m()[1] == 2.0
+    assert S.P["drop_ohm"]["cable"] == pytest.approx(0.276, abs=0.005) and scanner_cable_m()[1] == pytest.approx(1.7)      # counted with 2 m, 1.7 m are bought
     assert S.volts_at_scanner() == pytest.approx(4.906) and S.volts_at_scanner() >= S.P["needs"]["volts"]
     lo, hi = S.P["supply"]["range"]
     assert lo <= S.P["supply"]["volts"] <= min(hi, 5.25)                # 5.25 V: most for the receiver chip, TI AM26LS32A data sheet

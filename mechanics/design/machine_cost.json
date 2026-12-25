@@ -1,25 +1,25 @@
 {
- "total_100": 3584,
+ "total_100": 3492,
  "double_counted": 319,
  "lines": [
   [
    "lid, tub, modules, controls",
-   618,
+   555,
    "calculated"
   ],
   [
    "body: sheet, plates, headstock",
-   426,
+   412,
    "calculated"
   ],
   [
    "turret 8",
-   361,
+   354,
    "assumed"
   ],
   [
    "scanner",
-   328,
+   320,
    "assumed"
   ],
   [

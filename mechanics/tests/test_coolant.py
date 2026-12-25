@@ -50,7 +50,7 @@ def test_hose_loop_on_the_turret():
 
 def test_cables_fit_the_chain():
     # Reference: makers' data: igus CF10.01.12 7.5 mm, 5 x d in the chain (catalogue EU2024); LAPP 0030962 4.7 mm, 7.5 x d (PRO241); CF9 5 x d;
-    # chain E2.15.20.038: 38 mm, inside 20 x 14.4. Issue 143: the cables before (6.7 and 6.6 mm, both 7.5 x d) needed 50.3 and 49.5 mm
+    # chain 15 x 20 mm with R38 (uxcell, shop page): 38 mm, inside 20 x 15. Issue 143: the cables before (6.7 and 6.6 mm, both 7.5 x d) needed 50.3 and 49.5 mm
     c = K.P["cables"]
     assert (c["scanner supply"]["d"], c["scanner supply"]["moving"]) == (7.5, 5.0) and (c["scanner data"]["d"], c["scanner data"]["moving"]) == (4.7, 7.5)
     assert K.tight_cables() == {}

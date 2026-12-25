@@ -30,10 +30,10 @@ def test_blanks_weigh_more_than_the_finished_parts():
 
 
 def test_read_prices_name_their_page_and_leave_out_vat():
-    # Reference: UStG sec. 12 (1), 19 % VAT; prices on the pages named in the params: 6.75, 2 x 4.28 EUR
+    # Reference: UStG sec. 12 (1), 19 % VAT; prices on the pages named in the params: 6.75, 2 x 1.10 EUR
     q = load("turret_cost")
     b = q["bought"]
-    assert b["timing_belt"]["eur"] == pytest.approx(6.75 / 1.19, abs=0.01) and b["ball_plungers_2x"]["eur"] == pytest.approx(2 * 4.28 / 1.19, abs=0.01)
+    assert b["timing_belt"]["eur"] == pytest.approx(6.75 / 1.19, abs=0.01) and b["ball_plungers_2x"]["eur"] == pytest.approx(2 * 1.10 / 1.19, abs=0.01)
     for v in [*b.values(), *q["builds"]["as_drawn"].values(), *q["builds"]["cheaper"].values()]:
         assert v["tag"].startswith(("read", "assumed", "calculated"))
 

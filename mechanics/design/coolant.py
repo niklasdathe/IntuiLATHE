@@ -199,7 +199,7 @@ def scanner_cable_m():
     way = [(LANE, MID[0], CHAINS["right"]["bed"]), (CABLE_PIPE["h"], MID[0], CABLE_PIPE["z"][1]), (CABLE_PIPE["h"], C.BAY["axes"][0][1], CABLE_PIPE["z"][1]),
            (hc, uc, za), (hc, uc, zb), (sum(h) / 2, sum(u) / 2, sum(z) / 2)]
     run = (length(rounded(head)) + chain_len("right") + length(np.array(way, float))) * 1e-3
-    return run, math.ceil(2 * (1.1 * run + 0.2)) / 2          # a tenth of slack, 0.1 m inside at each end, next half metre
+    return run, math.ceil(10 * (1.1 * run + 0.2)) / 10        # a tenth of slack, 0.1 m inside at each end, cut from a reel to the next 0.1 m
 
 
 def cut(parts):

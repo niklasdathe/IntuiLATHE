@@ -299,7 +299,7 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
   away and the jet comes from above, onto the side of the edge. The tube stays 5 mm outside the circle of the turning tools.
 - **Hose** Festo PUN-H 8 x 1.25, one piece from the bed to the turret. It rolls between the two turret cables, runs over the X motor, through a chain, and through a pipe in the sand to the front of the bed. Tightest bend 21 mm, as the maker allows.
 - **Coupling** at the front edge of the bed: it closes when the tub slides in. The line runs empty through the pump when that stops.
-- **Two chains** igus E2.15.20 with 38 mm bend instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
+- **Two chains** 15 x 20 mm inside with 38 mm bend (no brand, 20 x 29 mm outside; many copies bend at 27 or 28 mm, which is too tight) instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
   below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
 - **Cables:** all of them bear the 38 mm (params/coolant.yaml). The tightest is the scanner's supply cable, igus CF10.01.12, with 37.5 mm (#143).
 - **Open:** the cables of the X motor and the turret between their plugs and the chains are not drawn.
@@ -363,7 +363,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3584 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3492 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

@@ -25,12 +25,12 @@ loop: {start: [46.0, 16.0, 143.5], end: [184.0, -38.0, 143.5], len: 172.0, tag: 
 losses: 6.0                    # sum of loss factors of bends, couplings and the T, assumed
 use: {heat_w: 1280, share: 1.0, cp: 4186.0, tag: "all of the cutting power into the water, the worst case for its temperature"}
 chain:                         # one for the scanner and the turret, one for the X motor and the hose
-  model: "igus E2.15.20.038.0"
-  inner: [20.0, 14.4]
-  outer: [27.8, 19.3]
+  model: "15 x 20 mm, bend 38 mm, no brand"
+  inner: [20.0, 15.0]
+  outer: [29.0, 20.0]
   bend: 38.0
-  eur_m: 28.0
-  tag: "read: tme.eu, USD 30.84 a metre at 10, sizes on the same page; exchange rate assumed"
+  eur_m: 17.5
+  tag: "read 2026-12-25: walmart.com, uxcell 15 x 20 mm with R38, USD 17.49 for one metre with both ends, 20 x 29 mm outside; exchange rate assumed. Many copies of this size bend at 27 or 28 mm, which is too tight: ask for R38. Was igus E2.15.20.038.0 at EUR 28 a metre, 27.8 x 19.3 mm outside; it still fits"
   gap: {cable: 0.1, hose: 0.2} # free room around each, share of its diameter (igus rule, from memory: unverified)
 cables:                        # d = outer diameter, moving = smallest bend while it moves, times d
   scanner supply: {chain: right, d: 7.5, moving: 5.0, tag: "read: igus chainflex CF10.01.12, 12 x 0.14 mm2, shielded; 5 x d for 5 million strokes, 3 x d where it does not move; 7.5 mm at most in the igus catalogue EU2024 (shop.treotham.com.au CF10_CataloguePage.pdf) and the sheet of 08/2022; the sheet of 09/2018 and tme.eu still say 8.0, which would need 40 mm: measure the delivered cable"}

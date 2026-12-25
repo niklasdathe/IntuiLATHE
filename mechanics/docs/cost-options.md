@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3584** | 1595 | 1224 |
-| Price with VAT this leads to, EUR | 7140 | **6370** | 2980 | 2350 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3492** | 1578 | 1224 |
+| Price with VAT this leads to, EUR | 7140 | **6210** | 2960 | 2350 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -79,6 +79,30 @@ All sheet steel of the machine together costs about EUR 160 (110 kg), so thinner
 | Hard finishing, upper force bound | 39 % of the torque | 52 % |
 | Roughing a D40 shaft to D25 over 150 mm | 5.0 min | 6.4 min |
 
+### Round 3 (2026-12-25): cover and controls, body, turret and scanner, EUR 92 less
+
+Asked by the owner: make all four of the biggest groups cheaper. Same machine, same functions; stiffness is unchanged, because no sheet or plate changed.
+
+![Parts that are bought cheaper, orange](figures/cheaper_parts.png)
+
+| Group | Before | Now | What changed |
+|---|---|---|---|
+| Cover and controls | 618 | **555** | touch screen at the price for 20 to 500 pieces (68 instead of 80); cable chains, fans, hand wheel and stop button without a brand (-14, -10, -14); gas springs at a read price (-3); rivets, feet and rubber profiles were counted twice (-11) |
+| Body | 426 | **412** | 0.4 instead of 0.9 kg of glue: the seams take 0.13 kg. Paint only outside, after gluing: 1.95 instead of 2.6 m². Against that, 42 and 23 bends counted from the flat patterns instead of 28 and 20 |
+| Turret | 361 | **354** | ball plungers at EUR 1.10 with VAT instead of 4.28 |
+| Scanner | 328 | **320** | cables cut from the reel, 1.7 instead of 2 m; image sensor at a cheaper dealer (30.67 instead of 33) |
+
+Check when the parts arrive: chains must bend at 38 mm (many copies: 27 or 28), fans must state 45 m³/h and 77 Pa, ball plungers must push with 36 to 62 N, the hand wheel must keep its 100 pulses in coolant mist.
+Looked up without a cheaper find: polycarbonate (16 confirmed), toothed belt wheels, glue per kg, the second scanner lens, zinc-coated instead of painted sheet (saves about 10, but zinc in cutting fluid is doubtful, unverified).
+
+What would save more, each a decision or a step of the owner:
+
+| Step | Saves about, EUR | Costs |
+|---|---|---|
+| Real quotes for the sheet set and the turret. Work, material and overhead of body, cover and turret are EUR 887, all at assumed rates | not known; a fifth less would be 175 | asking two shops |
+| Touch screen fixed to the machine instead of on a swivel arm | 35, assumed | it no longer turns towards the user or folds for shipping; it needs its own packing |
+| No hand wheel and load dial, jogging on the touch screen | 20, assumed | no feel when touching off |
+
 ### Tried and left out
 
 | Change | Saves, EUR | Costs |
@@ -92,11 +116,11 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 618, body 426, scanner 328, turret 361, slide parts 284, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
-so the full machine is still 3.5 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
+Cover and controls 555, body 412, turret 354, scanner 320, slide parts 284, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring and safety relay (178), and the EUR 71 of assembly work in the body.
 
-Extras for the basic lathe, in parts: turret 336, scanner 340, tailstock 183, coolant 78.
+Extras for the basic lathe, in parts: turret 329, scanner 332, tailstock 183, coolant 78.
 
 ## Does the basic lathe still cut everything?
 

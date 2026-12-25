@@ -366,12 +366,12 @@ class Glued(Q.Machine):
     def cost(self):
         c = M.shared_cost()
         c.ops = [o for o in c.ops if o.process != "weld"]
-        w, k, L = Q.lengths(S.path), 2 + len(S.ribs), Q.L
+        w, L = Q.lengths(S.path), Q.L
         c.laser("bed", "S235_sheet", int(S.t), w * L * 1e-6, 2 * (w + L) * 1e-3 + 1.5, 24, utilisation=0.9)
         c.op("bed", "2 folds", "brake", 20, 3.0)
         c.laser("cross plates", "S235_sheet", int(S.te), len(S.ribs) * 0.10, len(S.ribs) * 2.0, 8 * len(S.ribs), parts=len(S.ribs))
         c.laser("side walls", "S235_sheet", int(T_WALL), 2 * 0.27, 2 * 2.0, 16, parts=2)
-        c.bends("cross plates and side walls", 4 * k)
+        c.bends("cross plates and glue angles", 42)                      # counted in design/flat/flat.json
         c.bends("tabs on the bars", sum(z0 < z < z1 for z in S.ribs for _, (z0, z1), _, _ in bars()))
         c.mat("bar below the headstock", "cold_drawn_flat", 2.1)
         c.op("bar below the headstock", "saw to length, minutes assumed", "saw_drill", 0, 1.5)
@@ -380,13 +380,13 @@ class Glued(Q.Machine):
         area = sum(Polygon(o).length * (b - a) + Polygon(o).area for o, (a, b) in MOTOR_BOX.values()) * 1e-6
         area += sum(bay_area(n) for n in BAY)
         c.laser("motor box and bays", "S235_sheet", BOX_T, area, 4.4, 18, parts=3)
-        c.bends("motor box and bays", 20)
+        c.bends("motor box and bays", 23)                                # flat.json, without the doors
         c.op("bed", "blast or grind the bond areas, wipe", "assembly", 10, 8, status="awaiting trial")
         c.op("bed", "glue and rivet, face down on a flat plate; cure over night", "assembly", 15, 30, status="awaiting trial")
         c.bends("headstock", 4)                                          # flanges at the end plates; those at the bed are in the shared list
         c.op("headstock", "drill and tap 8 threads M5, minutes assumed", "saw_drill", 5, 5.0, status="awaiting trial")
         c.op("headstock", "glue and screw the four plates", "assembly", 5, 8, status="awaiting trial")
-        c.mat("glue", "epoxy_structural", 0.9)
+        c.mat("glue", "epoxy_structural", GLUE_KG)
         c.bought.append(("60 rivets, 16 screws", 6.0, "assumed"))
         c.bought.append(("thread bars 2 x 540 x 30 x 12, two pads", 9.0, "assumed"))
         c.op("bed", "align first rail with a dial gauge, second with the saddle; torque in three steps", "assembly", 5, 20, tolerance="0.02")
@@ -394,9 +394,15 @@ class Glued(Q.Machine):
         c.mat("rail shoulder", "cold_drawn_flat", 0.25)
         c.op("bed", "glue the shoulder strip before milling; mill its edge and top in the same clamping", "mill_small", 0, 3.0, "+Y", "master rail strip",
              "3 jacks + 4 toe clamps", "D16 end mill", "0.010")
-        c.coat_m2 = 2.6
+        c.coat_m2 = COAT_M2
         c.one_time += [("bending trial and glue fixture", 200.0)]
         return c
+
+
+GLUE_KG = 0.4                                    # the seams take 0.13 kg at GLUE_T; three times that for gaps, squeeze-out and mixing, assumed
+# Painted after gluing, outside only: bed, floor and walls 1.20 m2, bays and motor box from the inside 0.50 (design/flat/flat.json), headstock 0.15,
+# a twentieth more for edges. The faces towards the dry sand and the seams stay bare. Paint that cures without an oven: the glue would not stand 180 C
+COAT_M2 = 1.95
 
 
 _MC = Glued()
