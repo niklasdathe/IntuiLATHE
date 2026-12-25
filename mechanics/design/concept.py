@@ -506,15 +506,19 @@ def folds(name, lo, hi, axis, n, depth=4.0):
 AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "tailstock_near": 1, "chuck": 1}
 
 
-LONG_TOOLS = ("tool_6_insert",)               # the drill comes out before the scanner is pushed nearer; its chuck may stay
+LONG = ("scan_long", "scan_long_start")       # whole part in one go with the scanner pushed forward; the turret stands so that the drill passes beside the scanner
 
 
 def turret(pose, xa, z0, lifted=False):
     """The finished turret (turret/) in the machine frame. Its part names get the prefix turret_, tools stay tool_1 to tool_8."""
     from turret import model as T
-    steps = T.STATIONS.index(AT_WORK[pose]) if pose in AT_WORK else 0
+    if pose in LONG:
+        from .scan_head import turn_for_scan
+        steps = turn_for_scan([T.STATIONS.index(6) + 1])[0] - 1
+    else:
+        steps = T.STATIONS.index(AT_WORK[pose]) if pose in AT_WORK else 0
     parts = T.scene("lifted" if lifted else "clamped", steps, at=(xa, 0, z0), x_tip=xa - T.P["tip_r"])
-    return [(n if n.startswith(("turret_", "tool_")) else f"turret_{n}", p, A, "turret") for n, p, A, _ in parts if pose != "scan_long" or n not in LONG_TOOLS]
+    return [(n if n.startswith(("turret_", "tool_")) else f"turret_{n}", p, A, "turret") for n, p, A, _ in parts]
 
 
 def block_screws(xa, z0):
@@ -656,11 +660,11 @@ def tailstock(pose):
 
 def scene(pose):
     """Swing positions: the disc lifted at the place where it turns; design/fit.py turns it."""
-    lifted, shift = pose in SWING, M.SCAN_SHIFT if pose == "scan_long" else 0.0
+    lifted, shift = pose in SWING, M.SCAN_SHIFT if pose in LONG else 0.0
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = M.plane(pose)
-    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "scan_long": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "scan_long": X_TIP[1], "scan_long_start": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
@@ -747,7 +751,7 @@ FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{
 CLAIMS = {
     "R10": {"ok": True, "value": f"D100 x 100 in the chuck, D40 x {M.WORK_L:g} to the centre; tool plane z {Z_RANGE[0]:g} to {Z_RANGE[1]:g}, tip X {X_TIP[0]:g} to {X_TIP[1]:g}: drills reach the axis", "evidence": "sketch"},
     "R11": {"ok": True, "value": f"8-station D146 disc; a full turn with the tip at X {X_TIP[1]:g} clears everything with tools up to {BAR_L:g} mm long", "evidence": "sketch"},
-    "R12": {"ok": True, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, parts up to {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm out of the jaws; up to {Z_RANGE[1] - M.BEAM_D + M.SCAN_SHIFT - JAWS:g} mm once the scanner is pushed {M.SCAN_SHIFT:g} mm nearer to the tools by hand and tools longer than {scan_head.LONG_TIP:g} mm, all drills, are out of the turret", "evidence": "sketch"},
+    "R12": {"ok": True, "value": f"beam {M.BEAM_D:g} mm ahead of the tool, parts up to {Z_RANGE[1] - M.BEAM_D - JAWS:g} mm out of the jaws; up to {Z_RANGE[1] - M.BEAM_D + M.SCAN_SHIFT - JAWS:g} mm once the scanner is pushed {M.SCAN_SHIFT:g} mm nearer to the tools by hand, whole part in one scan; the turret first turns so that the drill passes beside the scanner", "evidence": "sketch"},
     "R13": {"ok": True, "value": "all covers slope 45 deg to the open lower edge; 3D water check: everything runs into the chip drawer, 18 to 24 ml stay behind the covers; with the lid closed no drop or chip leaves the machine, mist not checked", "evidence": "sketch"},
     "R14": {"ok": True, "value": "Z rails and screw under apron, saddle and bellows behind a fence; X rails under a lip", "evidence": "sketch"},
     "R15": {"ok": True, "value": "closed sheet body", "evidence": "sketch"},

@@ -5,11 +5,11 @@
  "metrics": {
   "k_xx": 6.99,
   "k_yy": 6.1792,
-  "k_zz": 7.0339,
+  "k_zz": 7.0338,
   "c_xx_structure": 0.0417,
   "b_lim": 1.2172,
   "f1": 23.2449,
-  "f1_cut": 180.0515,
+  "f1_cut": 180.0514,
   "mass_structure": 65.3667,
   "cost_1": 1564.2445,
   "cost_10": 560.8839,
@@ -103,7 +103,7 @@
   "drill_d10": [
    -111.65,
    -55.78,
-   407.88
+   407.89
   ]
  },
  "cost_100": {
@@ -140,7 +140,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 7.0339,
+   "value": 7.0338,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.0515,
+   "value": 180.0514,
    "evidence": "calculated"
   },
   {
@@ -212,7 +212,7 @@
    "name": "IntuiSCAN on the Z saddle",
    "status": "pass",
    "mandatory": true,
-   "value": "beam 109 mm ahead of the tool, parts up to 151.5 mm out of the jaws; up to 201 mm once the scanner is pushed 49.5 mm nearer to the tools by hand and tools longer than 33 mm, all drills, are out of the turret",
+   "value": "beam 109 mm ahead of the tool, parts up to 151.5 mm out of the jaws; up to 201 mm once the scanner is pushed 49.5 mm nearer to the tools by hand, whole part in one scan; the turret first turns so that the drill passes beside the scanner",
    "evidence": "sketch"
   },
   {
