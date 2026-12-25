@@ -2,109 +2,127 @@
  "as designed": {
   "k": [
    6.99,
+   6.18,
+   7.03
+  ],
+  "chatter_free_mm": 1.22,
+  "kg": 65.4
+ },
+ "no bar below the headstock": {
+  "k": [
+   6.79,
+   5.77,
+   6.73
+  ],
+  "chatter_free_mm": 0.87,
+  "kg": 63.4
+ },
+ "no tabs on the bars": {
+  "k": [
+   6.41,
+   5.45,
+   6.66
+  ],
+  "chatter_free_mm": 0.94,
+  "kg": 65.4
+ },
+ "sheet 4 mm": {
+  "k": [
+   6.85,
+   5.98,
+   6.44
+  ],
+  "chatter_free_mm": 1.01,
+  "kg": 60.8
+ },
+ "sheet 6 mm": {
+  "k": [
+   7.11,
+   6.35,
+   7.48
+  ],
+  "chatter_free_mm": 0.98,
+  "kg": 69.9
+ },
+ "cross plates 2 mm": {
+  "k": [
+   6.84,
+   5.99,
+   6.88
+  ],
+  "chatter_free_mm": 1.05,
+  "kg": 62.9
+ },
+ "cross plates 4 mm": {
+  "k": [
+   7.08,
+   6.3,
+   7.14
+  ],
+  "chatter_free_mm": 1.33,
+  "kg": 67.8
+ },
+ "side walls 3 mm": {
+  "k": [
+   7.0,
+   6.19,
+   7.06
+  ],
+  "chatter_free_mm": 1.13,
+  "kg": 68.5
+ },
+ "floor 1.5 mm": {
+  "k": [
+   6.98,
+   6.16,
+   7.01
+  ],
+  "chatter_free_mm": 1.05,
+  "kg": 64.5
+ },
+ "motor box and bays 2 mm": {
+  "k": [
+   6.99,
    6.19,
    7.05
   ],
   "chatter_free_mm": 1.24,
   "kg": 67.4
  },
- "no bar below the headstock": {
+ "cross plates 2, floor 1.5 mm": {
   "k": [
-   6.8,
-   5.78,
-   6.75
-  ],
-  "chatter_free_mm": 0.89,
-  "kg": 65.4
- },
- "no tabs on the bars": {
-  "k": [
-   6.42,
-   5.45,
-   6.67
+   6.83,
+   5.97,
+   6.86
   ],
   "chatter_free_mm": 0.95,
-  "kg": 67.4
- },
- "sheet 4 mm": {
-  "k": [
-   6.85,
-   5.99,
-   6.46
-  ],
-  "chatter_free_mm": 1.0,
-  "kg": 62.8
- },
- "sheet 6 mm": {
-  "k": [
-   7.11,
-   6.36,
-   7.49
-  ],
-  "chatter_free_mm": 1.02,
-  "kg": 71.9
- },
- "cross plates 2 mm": {
-  "k": [
-   6.85,
-   5.99,
-   6.89
-  ],
-  "chatter_free_mm": 1.18,
-  "kg": 64.9
- },
- "cross plates 4 mm": {
-  "k": [
-   7.08,
-   6.31,
-   7.16
-  ],
-  "chatter_free_mm": 1.34,
-  "kg": 69.8
- },
- "side walls 3 mm": {
-  "k": [
-   7.0,
-   6.2,
-   7.07
-  ],
-  "chatter_free_mm": 1.14,
-  "kg": 70.6
- },
- "floor 1.5 mm": {
-  "k": [
-   6.99,
-   6.17,
-   7.03
-  ],
-  "chatter_free_mm": 1.14,
-  "kg": 66.5
+  "kg": 62.0
  },
  "bars below the rails 16 mm": {
   "k": [
-   7.02,
-   6.21,
-   7.14
+   7.01,
+   6.2,
+   7.13
   ],
-  "chatter_free_mm": 1.23,
-  "kg": 68.5
+  "chatter_free_mm": 1.2,
+  "kg": 66.5
  },
  "without the cross plate at z 530": {
   "k": [
    6.99,
-   6.19,
-   7.04
+   6.18,
+   7.02
   ],
-  "chatter_free_mm": 1.17,
-  "kg": 65.8
+  "chatter_free_mm": 1.13,
+  "kg": 63.8
  },
  "openings closed (not possible)": {
   "k": [
-   7.18,
+   7.17,
    6.57,
    7.57
   ],
-  "chatter_free_mm": 1.74,
-  "kg": 67.0
+  "chatter_free_mm": 1.73,
+  "kg": 65.5
  }
 }

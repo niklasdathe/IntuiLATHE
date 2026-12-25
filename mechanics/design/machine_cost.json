@@ -1,5 +1,5 @@
 {
- "total_100": 3499,
+ "total_100": 3455,
  "double_counted": 387,
  "lines": [
   [
@@ -9,7 +9,7 @@
   ],
   [
    "body: sheet, plates, headstock",
-   430,
+   426,
    "calculated"
   ],
   [
@@ -68,11 +68,6 @@
    "assumed"
   ],
   [
-   "spindle bearings",
-   66,
-   "read"
-  ],
-  [
    "chuck 100",
    48,
    "read"
@@ -105,6 +100,11 @@
   [
    "collet er32 flange",
    30,
+   "read"
+  ],
+  [
+   "spindle bearings",
+   26,
    "read"
   ],
   [

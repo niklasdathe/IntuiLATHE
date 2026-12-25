@@ -278,7 +278,7 @@ def split_drill(p, d=12.0):
 
 def cover_parts():
     """Lid, tub, motor box, trays and flat covers."""
-    T, t2, Z, tub = E.T, int(C.BOX_T), E.Z, E.TUB
+    T, t2, Z, tub = E.T, C.BOX_T, E.Z, E.TUB
     s = {q[0]: q[1] for q in E.scene("cut")}
     out = []
     add = lambda name, t, g, f=(): out.append(dict(name=name, t=t, shape=g, folds=list(f), bends=[90] * len(f)))

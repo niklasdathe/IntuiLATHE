@@ -40,6 +40,6 @@ load_cases:
   hard_finish:   {Fc: 62, Ff: 30, Fp: 152, tag: "measured, X165CrV12 62 HRC, vc 120 f 0.105 ap 0.10 CBN r0.8 (CTU Prague 2013)"}
   hard_finish_hi: {Fc: 121, Ff: 60, Fp: 300, tag: "upper bound: Fc from 918(ap f)^0.44, 100Cr6 62-64 HRC (Appl. Sci. 12:11526); Fp scaled by the same factor (assumed)"}
   steel_day:     {Fc: 306, Ff: 153, Fp: 175, tag: "calculated: the most the motor holds all day on D40, 2 x 6.13 Nm / 40 mm (design/spindle_drive.py); C45 f 0.2, ap 0.65; Ff and Fp scaled from steel_rough"}
-  steel_rough:   {Fc: 350, Ff: 175, Fp: 200, tag: "Kienzle C45 ap 0.75 f 0.2 r0.8; needs 7.0 Nm on D40, the motor holds 6.13, so only as a short overload (no overload time published); Ff/Fp ratios from Gorog"}
+  steel_rough:   {Fc: 350, Ff: 175, Fp: 200, tag: "Kienzle C45 ap 0.75 f 0.2 r0.8; needs 7.0 Nm on D40, the motor holds 6.13, so only as a short overload of 1.14 times, well over 230 s by the curve in the drive manual; Ff/Fp ratios from Gorog"}
   steel_peak:    {Fc: 820, Ff: 421, Fp: 518, tag: "measured, C45 ap 1.5 f 0.2 SNMG120404 (Gorog); strength case, not a target cut: 16.4 Nm on D40, out of reach of the motor"}
   drill_d10:     {Fc: 0, Ff: 2869, Fp: 0, tag: "calculated, C45 D10 f 0.15, sharp HSS twist drill with chisel edge: 2400 N at f 0.12 by the drilling formula of Machinery's Handbook (IntuiCAM issue 488), times (0.15/0.12)^0.8; 30 % more when worn. Was 882, main edges only"}
