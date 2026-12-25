@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3468** | 1672 | 1200 |
-| Price with VAT this leads to, EUR | 7140 | **6170** | 3110 | 2310 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3468** | 1632 | 1200 |
+| Price with VAT this leads to, EUR | 7140 | **6170** | 3050 | 2310 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -136,10 +136,10 @@ It adds no parts in any version: every tool takes a light cut on a scrap bar, th
 offsets are calculated. Not tried on metal yet. It needs no spindle reversal, and no more X travel than drilling does. The ways to do it are compared in
 [tool-setting.md](tool-setting.md); a touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
 
-## From EUR 1662 to about 1000
+## From EUR 1632 to about 1000
 
-- Computer (78) and starter tools (110) as extras: **1474**.
-- Still too dear by about 460 for a price of EUR 2,000. The large blocks are bed, hood and saddle (562) and the spindle (shaft, housing, bearings: 218).
+- Computer (78) and starter tools (110) as extras: **1444**.
+- Still too dear by about 430 for a price of EUR 2,000. The large blocks are bed, hood and saddle (562) and the spindle (shaft, housing, bearings: 178).
   Both are priced at assumed German or Polish shop rates. Quotes for 100 and 1000 sets decide whether 1000 can be reached.
 
 ## Converted hobby lathe
