@@ -60,7 +60,7 @@ Asked by the owner: rails that are not from HIWIN, cheaper bearings, thinner ste
 | Cross plates of the bed, 2 instead of 3 mm | saves 7 and 2.5 kg; stiffness -2 to -3 %, chatter-free depth 1.05 instead of 1.22 mm | no |
 | Floor, 1.5 instead of 2 mm | saves 2; chatter-free depth 1.05 instead of 1.22 mm | no |
 | Lid, tank, drawer, end covers and small covers, 1 instead of 1.5 mm | saves 15 and 10 kg. A flat cover of 350 x 350 mm gives 7 instead of 2 mm under a push of 100 N; the lid is also the guard against flying parts | no |
-| Spindle motor, 1 instead of 1.5 kW | **saves 107**, see below | the owner decides |
+| Spindle motor, 1 instead of 1.5 kW | saves 107, see below | no: on 2026-12-25 the owner chose to keep 1.5 kW |
 
 All sheet steel of the machine together costs about EUR 160 (110 kg), so thinner sheet cannot save much. Plate figure: simply supported square plate, w = 0.0116 F a² / D (Timoshenko).
 
