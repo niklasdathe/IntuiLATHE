@@ -9,7 +9,7 @@
   "c_xx_structure": 0.0417,
   "b_lim": 1.2175,
   "f1": 23.2449,
-  "f1_cut": 180.0707,
+  "f1_cut": 180.0708,
   "mass_structure": 65.3667,
   "cost_1": 1564.2445,
   "cost_10": 560.8839,
@@ -68,7 +68,7 @@
   "turret disc": 0.00123,
   "headstock": 0.0011,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
   "facing": 3.328,
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 180.0707,
+   "value": 180.0708,
    "evidence": "calculated"
   },
   {
