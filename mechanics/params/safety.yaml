@@ -7,7 +7,7 @@ lock:                             # parcel locker latch: a hook holds the lid wi
    src: "shmilock.en.made-in-china.com, page of 2026-12-20: USD 3.85 at 100 pieces, 100 to 120 kg, 1.2 A at 24 V, energized under 5 s", tag: read}
 lock_key: {size: [18.0, 14.0, 10.0], tag: "assumed: striker on the lid, screwed; drawn up to the face of the latch"}
 lock_at: {u: 130.0, behind_lid: 22.0, off_wall: 4.0, tag: "chosen: 4 mm off the wall, so the striker clears the rubber on it; inside the right wall behind the front of the lid, 560 mm from the chuck"}
-sensor: {model: "KMS-30-HP", size: [29.0, 18.8, 6.9], u: 214.0, gap: 4.0, src: "tme.eu, reed sensors: USD 2.77 at 100 pieces, with cable", tag: "read; kind of contact and sealing not stated there"}
+sensor: {model: "KMS-30-HP", size: [29.0, 18.8, 6.9], u: 207.0, gap: 4.0, src: "tme.eu, reed sensors: USD 2.77 at 100 pieces, with cable", tag: "read; kind of contact and sealing not stated there"}
 magnet: {size: [20.0, 10.0, 5.0], tag: "assumed: glued into a pocket of the striker plate, so that nobody takes it along by accident"}
 version_1: {model: "Schmersal AZM40Z-I1, coded lock", eur: 192.0, tag: "until 0.1.0; dropped on 2026-12-25 because the owner wants the sensor cheap, even if it is easier to trick"}
 prices:                           # EUR without VAT at 100 pieces; exchange, freight and duty as for the servos: 200 / (2 x 89.11)
