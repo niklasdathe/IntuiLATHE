@@ -13,7 +13,7 @@ from the controller. Circuit, plugs and the tests before ordering:
 |---|---|---|---|
 | Z scale, C00.28 = 1250 (delivered: 2500) | 1 µm per count | about 1 µm | calculated |
 | Z counts at the motor's 6000 r/min | 500 000 per s | below 1 000 000 | calculated |
-| 5 V at the scanner at 0.6 A, supply set to 5.2 V | 4.82 V | 4.75 V | calculated; fuse 0.21 Ω unverified, cable 0.42 Ω assumed |
+| 5 V at the scanner at 0.6 A, supply set to 5.2 V | 4.91 V | 4.75 V | calculated; fuse 0.21 Ω unverified, cable 0.28 Ω from igus' 138 Ω/km |
 
 **Setting up:** C00.1A = 0, C00.28 = 1250, C00.2A = 0, then switch the drive off and on. Set the 5 V supply to 5.2 V with a meter at the board.
 
@@ -22,4 +22,12 @@ the spindle drive needs for cooling was not checked. The controller's own size i
 
 **Cost:** the board is in the scanner's cost. The 5 V supply is EUR 6.72 without VAT (read); the machine's cost list has no line of its own for it.
 
-**Cables in the chain:** 10 × 0.14 mm² with signals and 5 V, 6.7 mm; data cable 6.6 mm, may be bent to 4 × its diameter where it does not move (LAPP).
+**Cables in the chain** ([picture](figures/scanner_cables.png)), 2 m of each; the way measured in the model is 1.3 m:
+
+| | outside | bend it needs | the chain gives |
+|---|---|---|---|
+| igus CF10.01.12, 12 × 0.14 mm², shielded: 5 V, spindle, Z, and the USB plug's 5 V and ground | 7.5 mm | 37.5 mm (5 × d, 5 million strokes) | 38 mm |
+| LAPP UNITRONIC FD CP (TP) plus 1 × 2 × 0.25 mm² (0030962): USB data pair | 4.7 mm | 35.3 mm (7.5 × d) | 38 mm |
+
+**Measure the igus cable when it arrives.** At more than 7.6 mm it needs more than the chain gives. The makers' catalogue of 2024 says 7.5 mm at most, a sheet of 2018 said 8.0.
+The cables before (LAPP, 6.7 and 6.6 mm) needed about 50 mm ([#143](https://github.com/niklasdathe/IntuiLATHE/issues/143)).

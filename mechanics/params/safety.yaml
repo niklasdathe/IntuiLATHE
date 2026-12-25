@@ -20,7 +20,7 @@ drive:                            # A6-RS manual and product page
    tag: "read: 'Integrated STO: No' (product page of the 400 W kit; assumed the same for 1.5 kW), section 5.3.5 stop modes, FunOUT.12 zero speed, L1C and L2C on sizes C and D only"}
 stopping:
   {coast_nm: [0.3, 0.9], tag: "assumed: friction of bearings, grease and belt at the spindle when nothing brakes"}
-reach: {speed_m_s: 1.6, tag: "ISO 13855, walking and reaching towards a danger; value from memory, unverified"}
+reach: {speed_m_s: 2.0, tag: "ISO 13855, hand reaching over less than 500 mm; value from memory, unverified"}
 window:                           # ISO 23125 classes as printed by window makers (sicurtec, HEMA, bsa-kunststofftechnik); the standard's own table not read
   {sheet_mm: 6.0, chuck_to_mm: 130, class: A1, to_m_s: 25.0, shot_kg: 0.625, shot_m_s: 32.0, energy_j: 320, holds_6mm: [A1, A2, B1], change_years: {wet: 2, sealed: 5}, tag: read}
 x_brake: {model: "A6M60-400H2B1-M17", hold_nm: 1.27, longer_mm: 29.2, supply_v: 24, power_w: 7.3, tag: "read: maker's page and manual, 117.2 against 88 mm"}

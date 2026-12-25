@@ -27,7 +27,7 @@ To leave less reason for tricks (ISO 14119 clause 8), the lid opens at once when
 
 | Danger | Answer | State |
 |---|---|---|
-| Reaching into the turning chuck | Hand needs 0.12 s from the lid's edge, the spindle 1.75 s to stop, 6 to 17 s if its drive fails (friction assumed). So the lid stays locked | designed |
+| Reaching into the turning chuck | Hand needs 0.10 s from the lid's edge, the spindle 1.75 s to stop, 6 to 17 s if its drive fails (friction assumed). So the lid stays locked | designed |
 | Something starts while hands are inside | Lid not shut and locked: two contactors take the mains from all drives. The drives have no safe torque off input (maker's page), so this is the only sure way | designed |
 | X slide sinks on the 45° bed without current | 77 N pull it down, only friction holds it (100 N, assumed). New: X motor with brake, holds 1596 N. It is 29 mm longer and fits | designed |
 | Jaw or part flies out | Chuck rim at most 18.3 m/s; class A1 of ISO 23125 (to 25 m/s, 320 J) is held by 6 mm polycarbonate according to window makers. Not checked: how the pane is held at its edge | pane yes, edge open |
@@ -52,7 +52,7 @@ Parts at 100 pieces, EUR without VAT. Prices mostly assumed, see the tags in the
 | one-way screws | 2 |
 | **together** | **222** |
 
-The machine goes from 3499 to 3722. The lock is the part to get quotes for.
+The machine goes from 3552 to 3775. The lock is the part to get quotes for.
 
 ## Open
 

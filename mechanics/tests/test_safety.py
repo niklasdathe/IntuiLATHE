@@ -27,9 +27,9 @@ def test_stopping_by_hand():
 
 def test_the_lid_must_stay_locked():
     # Reference: ISO 14119, guard locking where the stop takes longer than the way to the danger; speed of a hand ISO 13855 (from memory, unverified).
-    # Corner of the opening at (-246, 10) from the spindle axis, less 50 for the chuck: 196 mm / 1.6 m/s
+    # Corner of the opening at (-246, 10) from the spindle axis, less 50 for the chuck: 196 mm / 2.0 m/s
     q = S.reach_time()
-    assert q["way_mm"] == pytest.approx(math.hypot(246.05, 9.92) - 50, abs=1) and q["s"] == pytest.approx(0.196 / 1.6, abs=0.005)
+    assert q["way_mm"] == pytest.approx(math.hypot(246.05, 9.92) - 50, abs=1) and q["s"] == pytest.approx(0.196 / 2.0, abs=0.005)
     assert S.stop_times()["braked_s"] > q["s"]
 
 

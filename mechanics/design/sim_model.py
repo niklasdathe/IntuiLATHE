@@ -33,7 +33,7 @@ AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in
 RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
-    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit.*|bay_fan_.*|bay_filter_.*|cover_filter|encoder.*|x_block_screws|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|cable_pipe.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
+    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|conduit.*|bay_fan_.*|bay_filter_.*|cover_filter|encoder.*|x_block_screws|cover_screws_.*|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|cable_pipe.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
     (r"spindle_drive|axis_drive_.*|turret_drive|power_supply|supply_5v|scanner_board|controller|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
@@ -65,7 +65,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"z_nut|z_nut_block", "carriage_z", "z_nut"), (r"scan_cable_(?!arm).*", "carriage_z", "scanner_cables"), (r"scan_.*", "carriage_z", "scanner"),
     (r"apron|apron_lip|apron_rim", "carriage_z", "apron"), (r"xrail0", "carriage_z", "x_rail_1"), (r"xrail1", "carriage_z", "x_rail_2"), (r"x_shoulder", "carriage_z", "x_shoulder"),
     (r"x_screw", "carriage_z", "x_screw"), (r"x_(float|float_bearing|fixed|lock_nut)", "carriage_z", "x_screw_supports"),
-    (r"x_(motor|motor_bracket|belt|screw_pulley|motor_pulley)", "carriage_z", "x_motor"), (r"cable_shelf|x_motor_plate|chain_arm|chain_end_.*", "carriage_z", "cable_shelf"),
+    (r"x_(motor|motor_bracket|belt|belt_cover|screw_pulley|motor_pulley)", "carriage_z", "x_motor"), (r"x_frame|cable_shelf|x_motor_plate|chain_arm|chain_end_.*", "carriage_z", "cable_shelf"),
     (r"cable_clamp", "carriage_z", "cable_clamp"),
     # X slide with the turret
     (r"xblock.0", "cross_slide_x", "x_blocks_1"), (r"xblock.1", "cross_slide_x", "x_blocks_2"), (r"x_nut|x_nut_block", "cross_slide_x", "x_nut"),
@@ -76,7 +76,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"turret_(disc|shaft|wedge.*|set_screw.*|shaft_screws)", "turret_disc", "turret_disc"),
     *((rf"tool_{k}(_.*)?", "turret_tools", f"station_{k}") for k in range(1, 9)),
     # stretched between two groups
-    (r"bellows", "bellows", "bellows_z"), (r"x_bellows", "bellows", "bellows_x"))]
+    (r"bellows", "bellows", "bellows_z"), (r"x_bellows", "bellows", "bellows_x"), (r"x_bellows_low", "bellows", "bellows_x_low"))]
 OUTSIDE = ("side_walls", "motor_box", "chip_drawer", "tub_front", "tub_handle", "covers", "drive_cover", "seals_and_feet", "display_arm", "display", "display_glass", "hand_wheel", "stop_button", "lid", "window", "lid_lock", "lid_key", "chutes",
            "z_motor", "x_motor", "scanner_cables", "tailstock_rail", "tailstock_levers", "cable_chain")
 R_WORK, SLAB, FIT = 50.0, 3.0, 0.1             # largest radius in the chuck (requirement R10); thinnest slab of an outline along Z; its outline may be off by this
@@ -241,14 +241,15 @@ def main(argv):
         color = max(solids, key=lambda s: s[0].surface_area())[1]
         parts.append({"group": group, "part": part, "color": color, "triangles": stl(folder / group / f"{part}.stl", thin)})
     bellows = []
-    for n, part, axis, fixed, moving in (("bellows", "bellows_z", 2, "static", "carriage_z"), ("x_bellows", "bellows_x", 0, "carriage_z", "cross_slide_x")):
+    for n, part, axis, fixed, moving in (("bellows", "bellows_z", 2, "static", "carriage_z"), ("x_bellows", "bellows_x", 0, "carriage_z", "cross_slide_x"),
+                                          ("x_bellows_low", "bellows_x_low", 0, "cross_slide_x", "carriage_z")):
         m, color = at["cut"][n]
-        # Z: the far end on the right wall, the near end on the saddle. X: the far end on the motor plate, the near end on the turret foot. At pose zero:
+        # Z: the far end on the right wall, the near end on the saddle. X: the far end on the motor plate, the near end on the turret foot; the lower one the other way round. At pose zero:
         far, near = m.bounding_box()[3 + axis], m.bounding_box()[axis]
         m = m.translate([-far if k == axis else 0 for k in range(3)]).scale([1 / (far - near) if k == axis else 1 for k in range(3)])
         m = m.translate((0, 0, zero[Z][2])) if axis == 0 else m
         bellows.append({"part": part, "axis": "xyz"[axis], "color": color, "triangles": stl(folder / "bellows" / f"{part}.stl", [m]),
-                        "far_in": fixed, "far_at": round(far + zero[STILL if axis == 2 else Z][axis], 3), "near_in": moving, "near_at": round(near + zero[Z if axis == 2 else XZ][axis], 3)})
+                        "far_in": fixed, "far_at": round(far + zero[STILL if axis == 2 else MOVES.get(fixed, XZ)][axis], 3), "near_in": moving, "near_at": round(near + zero[Z if axis == 2 else MOVES.get(moving, XZ)][axis], 3)})
     jaw = [np.array(s.to_mesh().vert_properties)[:, :2] for (g, p), q in sorted(groups.items()) if p.startswith("chuck_jaw") for s, _ in q]
     grip = min(float((v @ (c := v.mean(0) / np.linalg.norm(v.mean(0)))).min()) for v in jaw)
     manifest = {
