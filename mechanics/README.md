@@ -21,7 +21,7 @@ python -m pytest -q                      # reference tests
 python -m intuilathe.scorecard           # score all concepts, writes result.json
 python -m intuilathe.scene monoplate cut scan   # overlap check and renders (needs solidcraft-cli)
 python -m intuilathe.figures             # comparison chart
-python -m design.sim_model FOLDER        # meshes for the simulator and IntuiCAM (needs solidcraft-cli)
+python -m design.sim_model FOLDER        # STEP model for the simulator and IntuiCAM (needs solidcraft-cli)
 ```
 
 `solidcraft-cli` 0.72.0 (0.69 works too, but not for `turret.model exact`) is a download from the [SolidCraft releases](https://github.com/tangency-labs/solidcraft/releases);
@@ -29,13 +29,15 @@ put it on the `PATH` or name it in `SOLIDCRAFT_CLI`. The tests do not need it. [
 
 ### 3D model for the simulator and IntuiCAM
 
-`design/sim_model.py` writes the chosen lathe as one STL file per body, sorted into folders by which axis moves it, and a
-`manifest.json` with colours, travel, turret axis and the pairs that touch on purpose. Each body is meshed in three positions of the slides, and the
-export stops if one does not move with its folder. After a change to the design, write the folder
+`design/sim_model.py` writes the chosen lathe as one STEP file per part (exact surfaces, ISO 10303-242), sorted into folders by which axis moves it, and a
+`manifest.json` with colours, volumes, travel, turret axis and the pairs that touch on purpose. To check the sorting, each body is meshed in three positions
+of the slides, and the export stops if one does not move with its folder; the meshes are not kept. After a change to the design, write the folder
 [`vismach/models/intui_lathe`](https://github.com/niklasdathe/linuxcnc-lathe-sim/tree/main/vismach/models/intui_lathe) of linuxcnc-lathe-sim again;
 IntuiCAM reads it from there. A new body stops the export until it has a line in `RULES`.
 
 ![Sorted by what moves them](design/sim_model_groups.png)
+
+![The turret in the simulator, from the old STL files and from the STEP files](design/sim_model_step.png)
 
 Machine frame: origin on the spindle axis at the nose flange face, +Z to the tailstock, +X towards
 the turret (up and to the rear), +Y out of the bed towards the operator.

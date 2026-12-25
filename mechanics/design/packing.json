@@ -4,24 +4,24 @@
   574.1,
   633.0
  ],
- "machine_kg": 183,
- "packed_kg": 197,
+ "machine_kg": 186,
+ "packed_kg": 200,
  "packed_height_mm": 833,
  "room_per_end_after_hood_mm": -1.5,
  "room_per_side_after_hood_mm": 8.6,
- "cg_above_floor_mm": 457,
- "cg_off_centre_mm": 68,
- "tips_sideways_at_g": 0.51,
- "tips_at_deg": 27.0,
+ "cg_above_floor_mm": 459,
+ "cg_off_centre_mm": 70,
+ "tips_sideways_at_g": 0.5,
+ "tips_at_deg": 26.6,
  "tips_over_the_end_at_g": 0.84,
  "stands_the_tip_test": true,
  "stands_in_the_truck_without_straps": true,
  "drop_without_foam_mean_g": 20.0,
- "drop_without_foam_mean_N_per_foot": 5989,
+ "drop_without_foam_mean_N_per_foot": 6071,
  "drop": {
-  "arm_N_per_mm": 43.7,
+  "arm_N_per_mm": 38.8,
   "roof_N_per_mm": 293,
-  "post_yields_at_Nm": 290,
+  "post_yields_at_Nm": 301,
   "drive_mounts_hz": {
    "axis_drive_x": 160,
    "axis_drive_z": 153,
@@ -40,60 +40,60 @@
     "axis_drive_z": 212,
     "spindle_drive": 581
    },
-   "arm_hits_the_roof_at_g": 8.1,
-   "arm_alone_would_need_Nm": 355
+   "arm_hits_the_roof_at_g": 7.2,
+   "arm_alone_would_need_Nm": 357
   },
   "foam_x1": {
    "machine_g": 7.1,
-   "way_mm": 25.6,
+   "way_mm": 25.8,
    "drives_g": {
-    "axis_drive_x": 7.2,
-    "axis_drive_z": 7.4,
-    "spindle_drive": 7.4
+    "axis_drive_x": 7.3,
+    "axis_drive_z": 7.5,
+    "spindle_drive": 7.5
    },
    "pull_on_upper_screw_N": {
     "axis_drive_x": 27,
     "axis_drive_z": 28,
     "spindle_drive": 68
    },
-   "foam_pressed_percent": 51,
+   "foam_pressed_percent": 52,
    "screen_g": 11.1,
-   "screen_foam_pressed_percent": 10,
+   "screen_foam_pressed_percent": 11,
    "screen_moves_mm": [
-    5.8,
-    0.1
+    6.1,
+    0.0
    ],
-   "roof_N": 287,
-   "roof_MPa": 67,
-   "post_Nm": 92,
-   "pin_MPa": 198,
-   "bush_MPa": 33
+   "roof_N": 302,
+   "roof_MPa": 70,
+   "post_Nm": 87,
+   "pin_MPa": 187,
+   "bush_MPa": 31
   },
   "foam_x1.5": {
-   "machine_g": 8.7,
-   "way_mm": 19.6,
+   "machine_g": 8.6,
+   "way_mm": 19.8,
    "drives_g": {
-    "axis_drive_x": 9.0,
-    "axis_drive_z": 9.1,
-    "spindle_drive": 9.2
+    "axis_drive_x": 8.9,
+    "axis_drive_z": 9.0,
+    "spindle_drive": 9.1
    },
    "pull_on_upper_screw_N": {
-    "axis_drive_x": 34,
+    "axis_drive_x": 33,
     "axis_drive_z": 34,
-    "spindle_drive": 84
+    "spindle_drive": 83
    },
-   "foam_pressed_percent": 39,
-   "screen_g": 14.9,
-   "screen_foam_pressed_percent": 10,
+   "foam_pressed_percent": 40,
+   "screen_g": 14.8,
+   "screen_foam_pressed_percent": 11,
    "screen_moves_mm": [
-    6.4,
-    2.4
+    6.7,
+    2.7
    ],
-   "roof_N": 441,
-   "roof_MPa": 103,
-   "post_Nm": 102,
-   "pin_MPa": 221,
-   "bush_MPa": 37
+   "roof_N": 458,
+   "roof_MPa": 106,
+   "post_Nm": 95,
+   "pin_MPa": 205,
+   "bush_MPa": 34
   },
   "holds_on_foam": true
  }

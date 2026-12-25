@@ -17,11 +17,12 @@ from intuilathe.params import ROOT
 
 from . import coolant as K
 from . import concept as C
+from . import display as V
 from . import enclosure as E
 from . import fastening as N
 
 OUT = ROOT / "design" / "flat"
-RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 4: 4.0, 5: 5.0}             # inner bend radius by thickness, mm (assumed, equal to the thickness)
+RADIUS = {1.5: 1.5, 2: 2.0, 3: 3.0, 4: 4.0, 5: 5.0, 8: 8.0}     # inner bend radius by thickness, mm (assumed, equal to the thickness)
 FLANGE, RELIEF, LEAST, CORNER = C.FLANGE, 5.0, 45.0, 7.0   # glue flange outside length; its ends stand back; shorter edges get none; radius of the corner relief (assumed)
 DENSITY = 7850e-9                             # kg/mm3
 
@@ -223,13 +224,27 @@ def parts():
     out.append(dict(name="floor", t=int(S.tb), shape=g, folds=f, bends=[90] * len(f)))
     for n, z, t in (("wall_left", E.Z[0] - E.TW / 2, int(E.TW)), ("wall_right", E.Z[1] + E.TW / 2, int(E.TW))):
         g = section(solid(s[n]), (0, 0, z), X, Y).buffer(-1.0, join_style="mitre").buffer(1.0, join_style="mitre")      # without slivers under 2 mm
-        out.append(dict(name=n, t=t, shape=g, folds=[], bends=[]))
+        g, f = wall_tab(g, n, t)
+        out.append(dict(name=n, t=t, shape=g, folds=[f], bends=[90]))
     # The side walls are larger than the bed, so they can not have flanges of their own: loose angles hold them to it
     t, w = int(S.te), 2 * FLANGE - 2 * (RADIUS[int(S.te)] + S.te) + arc(90, RADIUS[int(S.te)], int(S.te))
     for n, (p, q) in zip(("face", "back", "floor", "front"), sides):
         l = math.dist(p, q) - 2 * (FLANGE + RELIEF)
         out.append(dict(name=f"glue_angle_{n}", t=t, n=2, shape=box(0, 0, l, w), folds=[((0, w / 2), (l, w / 2))], bends=[90]))
     return out
+
+
+def wall_tab(g, name, t):
+    """Tab at the upper edge of a side wall that holds a corner of the back sheet."""
+    (h0, h1), top, long = E.TAB["h"], E.TOP - E.T - 0.03, E.TAB["out"]
+    at = Polygon([E.xy(*p) for p in E.quad((h0, h1), (top - 25, top + 1))])
+    p, q = E.xy(h1, top), E.xy(h0, top)                        # the wall lies on the left of p-q
+    part, f = leg(g.intersection(at), p, q, [(0, 0), (h1 - h0, 0), (h1 - h0, long), (0, long)], 90, t)
+    e = np.subtract(q, p) / math.dist(p, q)
+    d = E.TAB["screw"] + t - 2 * (RADIUS[t] + t) + arc(90, RADIUS[t], t)
+    hole = Point(np.add(p, q) / 2 + np.array([e[1], -e[0]]) * d).buffer(N.RIVET_NUT["M4"][0] / 2, 24)
+    rest = g.difference(Polygon([E.xy(*v) for v in E.quad((h0 - 1.0, h1 + 1.0), (top - RADIUS[t] - t - 1, top + 1))]))      # notches of 1 mm beside the bend
+    return unary_union([rest, part]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre").difference(hole), f
 
 
 def tray(l, w, walls, t):
@@ -293,7 +308,8 @@ def cover_parts():
     (a, b), k = ((E.HF + 34.0, E.HF + 34.0 + E.SLOPE), (E.TOP - 26 - E.SLOPE, E.TOP - 26)), 14 / E.R2
     at = lambda p: run[:slope].sum() + float((np.array(p) - line[slope]) @ (line[slope + 1] - line[slope]) / run[slope])
     hole = box(at((b[0] - k, b[1] - k)), Z[0] + 74, at((a[0] + k, a[1] + k)), Z[1] - 74)
-    add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)), f)
+    holes = unary_union([Point(line[0][0] - h, z).buffer(d / 2, 24) for h, z, d in roof_holes("lid")])
+    add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)).difference(holes), f)
     l, w = tub["z"][1] - tub["z"][0], tub["h"][1] - tub["h"][0]
     g, f = tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T)
     on_wall = lambda side, high, t: side + arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t) + high          # place on the far wall of a tray, `high` over the outside of its floor
@@ -388,6 +404,63 @@ def foot(g, z, y, reach, t):
     rest = g.difference(box(z[0], -1e4, z[1], y + 3 * t))
     part, f = leg(g.intersection(box(z[0], y, z[1], 1e4)), (z[0], y), (z[1], y), [(0, 0), (z[1] - z[0], 0), (z[1] - z[0], reach), (0, reach)], 90, t)
     return unary_union([rest, part]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), f
+
+
+def corner(u, y):
+    """Where a level line at height u meets a line parallel to the bed at machine Y y."""
+    return (u * E.R2 + E.Q.BENCH - y, y)
+
+
+def bend_lines(g, lines):
+    """Bend lines of `unfold` over the sheet that is there."""
+    x0, y0, x1, y1 = g.bounds
+    out = []
+    for x, _ in lines:
+        c = LineString([(x, y0 - 1), (x, y1 + 1)]).intersection(g)
+        out.append(((x, c.bounds[1]), (x, c.bounds[3])))
+    return out
+
+
+def back_sheet():
+    """Up the back, rolled over R 30, forward to the hinge: x along the sheet from its lower edge, y = machine Z."""
+    T, r = E.T, E.R - E.T / 2
+    up, turn = E.TOP - E.R - E.BACK_LOW, math.pi / 2 * r
+    cx = E.BACK_H - E.R                                        # centre of the corner; the sheet runs from here to the hinge
+    g = box(0, E.Z[0], up + turn + cx - (E.HB - E.R - 13), E.Z[1])
+
+    def along(h):                                              # a point of corner or roof, seen from above
+        return up + r * math.acos(min(1.0, (h - cx) / r)) if h > cx else up + turn + cx - h
+    holes = [Point(up - (E.TOP - E.R - q), z).buffer(d / 2, 24) for q, z, d in back_holes()]
+    holes += [Point(along(h), z).buffer(d / 2, 24) for h, z, d in roof_holes("back_sheet")]
+    z, h = V.POST
+    holes.append(Polygon([(along(h + V.BRACKET["cable"] / 2 * math.cos(a)), z + V.BRACKET["cable"] / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 49)[:-1]]))
+    return (g.difference(unary_union(holes)),)
+
+
+def hu(p):
+    return (p[0] - p[1]) / E.R2, (p[0] + p[1] - E.Q.BENCH) / E.R2
+
+
+def back_holes(name="back_sheet"):
+    """Holes through the back wall of a sheet: (u, z, diameter)."""
+    return [(hu(h.at)[1], h.at[2], N.PASS[h.thread]) for h in N.screws() if name in h.through and h.axis[1] > 0]
+
+
+def roof_holes(name):
+    """Holes through the roof of a sheet: (h, z, diameter)."""
+    return [(hu(h.at)[0], h.at[2], N.PASS[h.thread]) for h in N.screws() if name in h.through and h.axis[1] < 0]
+
+
+def post_bracket():
+    B = V.BRACKET
+    t, (z0, z1) = int(B["t"]), B["z"]
+    high, deep = E.TOP + 0.05 + t - B["low"], E.BACK_H + 0.02 + t - B["front"]
+    g, f = strips([(high, (z0, z1)), (deep, (z0, z1))], t)
+    b, a = RADIUS[t] + t, arc(90, RADIUS[t], t)
+    x = high - 2 * b + a + E.BACK_H + 0.02 + t - V.POST[1]                      # the post on the leg over the roof
+    holes = [Point(u - B["low"], z).buffer(d / 2, 24) for u, z, d in back_holes("post_bracket")]
+    holes += [Point(x, V.POST[0] + q).buffer(d / 2, 24) for q, d in ((-B["post_screws"], 5.0), (0.0, B["cable"]), (B["post_screws"], 5.0))]
+    return g.difference(unary_union(holes)), f
 
 
 def guide_parts():
@@ -504,18 +577,20 @@ def guide_parts():
     add("collar_roof", T, g, [f], [round(turn)])
     (x0, x1), (y0, y1), z = E.POCKET["x"], E.POCKET["y"], E.POCKET["z"]
     add("scan_pocket", T, *tray(x1 - x0, y1 - y0, [Z[0] - E.TW - z + T] * 4, T))
-    # Rolled rail of the hinge: 13 mm of roof, a quarter turn, 6 mm of back. The rest is flat
-    l = Z[1] - Z[0]
-    add("hinge_rail", T, box(0, 0, 13 + math.pi / 2 * (E.R - T / 2) + 6, l))
-    add("back_strip", T, box(0, 0, E.TOP - E.R - 6 - 330.0, l))
+    add("back_sheet", T, *back_sheet())
+    add("post_bracket", 8, *post_bracket(), n=1)
     flat = lambda n, t, axis: (lambda b, o: add(n, t, section(solid(s[n]), [(b[k] + b[k + 3]) / 2 for k in range(3)], *o)))(solid(s[n]).bounding_box(), axis)
     level, upright = ((0, 0, 1.0), X), ((0, 0, 1.0), Y)
     for n in K.CHAINS:                                         # trays and carriers of the two cable chains
-        q, w = zspan(f"chain_tray_{n}"), K.CH["outer"][0]
-        base = lambda h, y: h + (2 * y - E.Q.BENCH) / E.R2 + 0.05                      # u of a face parallel to the bed
-        add(f"chain_tray_{n}", T, *strips([(w - 4.0 + T, q), (K.U0 - 0.1 - base(K.H0 + w - 4.0, M.Y_FACE), q)], T))
-        q, low = zspan(f"chain_end_{n}"), K.MID[1] - K.CH["outer"][1] / 2 - 0.1
-        add(f"chain_end_{n}", 2, *strips([(low - base(285.5, M.Y_SAD + C.ARM_T), q), (K.H0 + w - 285.5, q)], 2))
+        m, low = E.xy, K.MID[1] - K.CH["outer"][1] / 2 - 1.1
+        face = M.Y_FACE + 0.05 + T / 2                         # middle of the sheet on the bed, and on the sheet of the slide
+        g, lines = unfold(solid(s[f"chain_tray_{n}"]), [m(K.H0, K.U0 - 0.1 - T / 2), corner(K.U0 - 0.1 - T / 2, face), (K.TRAY_X[0], face)], zspan(f"chain_tray_{n}"), T)
+        start = lines[0][0] - arc(135, RADIUS[T], T) / 2              # between the feet the sheet ends where the fold would start
+        g = g.difference(box(start, -1e3, 1e3, 1e3).difference(unary_union([box(0, a, 1e3, b) for a, b in K.TRAY_FEET[n]])))
+        add(f"chain_tray_{n}", T, g, bend_lines(g, lines), [135])
+        face, x = M.Y_SAD + N.ARM["t"] + 0.05 + 1.0, K.END_X + K.END_FOOT - 6.5
+        g, lines = unfold(solid(s[f"chain_end_{n}"]), [m(K.H0 + K.CH["outer"][0], low), m(286.5, low), (286.5 * E.R2 + face, face), (x - K.END_FOOT, face)], zspan(f"chain_end_{n}"), 2)
+        add(f"chain_end_{n}", 2, g, bend_lines(g, lines), [90, 45])
     for n, t, axis in (("scan_cable_arm", 5, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
         flat(n, t, axis)
     z0, grow = M.plane("cut"), lambda t: arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t)

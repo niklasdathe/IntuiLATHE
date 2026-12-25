@@ -20,13 +20,16 @@ WHERE = {"lid, tub, modules, controls": 0, "body: sheet, plates, headstock": 0, 
          "spindle encoder": 2, "axis servos 2x400": 3, "controller drives psu": 3, "cabinet wiring safety": 3, "turret 8": 4, "starter tools": 4, "scanner": 5,
          "tailstock quill centre": 6, "mist filter fan": 6, "coolant pump tank filter": 6}
 HOOD = ("lid", "chip drawer")
-HOOD_BOUGHT = ("6 mm polycarbonate", "hinge", "latch of the lid", "seals")
+HOOD_BOUGHT = ("6 mm polycarbonate", "three hinges", "latch of the lid", "seals")
 
 
 def enclosure_cost(keep=None, bought=None, drop=()):
     """Enclosure price with only some parts: keep = names of made parts, bought = first words of bought ones."""
     from . import enclosure as E
     c = deepcopy(E.cost())
+    lost = [w for w in (*(bought or ()), *drop) if not any(b[0].startswith(w) for b in c.bought)]
+    if lost:
+        raise ValueError(f"no bought part of the enclosure starts with {lost}")
     c.bought = [b for b in c.bought if not b[0].startswith(tuple(drop)) and (bought is None or b[0].startswith(tuple(bought)))]
     if keep:
         share = sum(m[2] for m in c.material if m[0] in keep) / sum(m[2] for m in c.material)

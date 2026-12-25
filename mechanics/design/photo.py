@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VIEWS = {"closed": {}, "packed": {"folded": True}, "back": {}, "open": {"open_deg": 78.0}, "tailstock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "stop_button", "wall_right", "end_cover", "seal_wall1", "reveal1")}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
                                "wall_right", "bellows", "x_bellows", "x_lip", "x_lip_up", "turret_disc", "turret_body", "tool_1", "tool_2", "tool_3", "tool_4", "tool_5", "tool_6",
                                "tool_7", "tool_8", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
-                               "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "hinge_rail", "back_strip", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
+                               "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "back_sheet", "post_bracket", "hinge_fixed", "hinge_lid", "gas_springs", "gas_feet", "gas_ears", "cover_screws_lid", "cover_screws_still", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
          "lock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "stop_button", "dial_ring", "dial_face")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # camera position and target in m, focal length in mm
@@ -66,7 +66,7 @@ def export_mesh(view):
     (OUT / f"photo_{view}.json").write_text(json.dumps({"colors": {p[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18, "dial_z": 0.0, "plate": None, "slope_y": 0.0}))
 
 
-PAINT = ("bay_door_control", "bay_door_axes", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_strip", "hinge_rail")
+PAINT = ("bay_door_control", "bay_door_axes", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_sheet", "post_bracket")
 BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
 FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
