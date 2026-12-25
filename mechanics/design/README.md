@@ -276,7 +276,8 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 - **Coupling** at the front edge of the bed: it closes when the tub slides in. The line runs empty through the pump when that stops.
 - **Two chains** igus E2.15.20 with 38 mm bend instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
   below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
-- **Open:** the scanner's data cable (LAPP) needs 49.5 mm while it moves and gets 38 (#143). The cables of the X motor and the turret between their plugs and the chains are not drawn.
+- **Cables:** all of them bear the 38 mm (params/coolant.yaml). The tightest is the scanner's supply cable, igus CF10.01.12, with 37.5 mm (#143).
+- **Open:** the cables of the X motor and the turret between their plugs and the chains are not drawn.
 
 ### Splash and thrown chips
 
@@ -337,7 +338,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3499 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3512 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
