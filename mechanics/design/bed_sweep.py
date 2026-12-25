@@ -24,6 +24,10 @@ def _no_head_bar(C):
     C.bars = lambda: [b for b in all_() if b[3] != "head bar"]
 
 
+def _thin(C):
+    C.S.te, C.S.tb = 2.0, 1.5
+
+
 CASES = {
     "as designed": lambda C: None,
     "no bar below the headstock": _no_head_bar,
@@ -34,6 +38,8 @@ CASES = {
     "cross plates 4 mm": lambda C: setattr(C.S, "te", 4.0),
     "side walls 3 mm": lambda C: setattr(C, "T_WALL", 3.0),
     "floor 1.5 mm": lambda C: setattr(C.S, "tb", 1.5),
+    "motor box and bays 2 mm": lambda C: setattr(C, "BOX_T", 2.0),
+    "cross plates 2, floor 1.5 mm": _thin,
     "bars below the rails 16 mm": lambda C: _bars(C, 16.0),
     "without the cross plate at z 530": lambda C: setattr(C.S, "ribs", C.S.ribs[:-1]),
     "openings closed (not possible)": _no_openings,

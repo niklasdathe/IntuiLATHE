@@ -53,7 +53,7 @@ Parts at 100 pieces, EUR without VAT. Prices mostly assumed, see the tags in the
 | second contact in the stop button | 4 |
 | **together** | **45** |
 
-The coded lock of version 0.1 made it 222. The machine is now at 3601 instead of 3775.
+The coded lock of version 0.1 made it 222. The machine is now at 3557 instead of 3735.
 
 ## Open
 
