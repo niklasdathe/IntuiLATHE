@@ -143,10 +143,12 @@ def check_groups(at):
 
 
 def step(path, bodies):
-    """Writes bodies [(name, part, placement)] to one STEP file, their surfaces as SolidCraft has them."""
+    """Writes bodies [(name, part, placement)] to one STEP file, their surfaces as SolidCraft has them; how many solids it holds."""
     path.parent.mkdir(parents=True, exist_ok=True)
     cmds = [c for n, p, A in bodies for c in emit(p, n, A)]
     run_script(cmds, str(OUT / "sim_model" / f"{path.parent.name}_{path.stem}.json"), outs=[str(path)], extra=["--validation", "off"])
+    text = path.read_text()
+    return sum(text.count(f"{k}(") for k in ("MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS"))
 
 
 def clearance(groups, r):
@@ -239,7 +241,7 @@ def main(argv):
     parts = []
     for (group, part), solids in groups.items():
         color = max(solids, key=lambda s: s[0].surface_area())[1]
-        parts.append({"group": group, "part": part, "color": color, "bodies": len(solids), "volume": round(sum(s.volume() for s, _ in solids), 1)})
+        parts.append({"group": group, "part": part, "color": color, "volume": round(sum(s.volume() for s, _ in solids), 1)})
     bellows = []
     for n, part, axis, fixed, moving in (("bellows", "bellows_z", 2, "static", "carriage_z"), ("x_bellows", "bellows_x", 0, "carriage_z", "cross_slide_x")):
         m, color = at["cut"][n]
@@ -253,7 +255,9 @@ def main(argv):
     for g in {g for g, _ in exact}:
         shutil.rmtree(folder / g, ignore_errors=True)
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda e: step(folder / e[0][0] / f"{e[0][1]}.step", e[1]), exact.items()))
+        count = dict(zip(exact, ex.map(lambda e: step(folder / e[0][0] / f"{e[0][1]}.step", e[1]), exact.items())))
+    for p in parts:
+        p["solids"] = count[p["group"], p["part"]]
     jaw = [np.array(s.to_mesh().vert_properties)[:, :2] for (g, p), q in sorted(groups.items()) if p.startswith("chuck_jaw") for s, _ in q]
     grip = min(float((v @ (c := v.mean(0) / np.linalg.norm(v.mean(0)))).min()) for v in jaw)
     manifest = {
@@ -273,7 +277,7 @@ def main(argv):
         "running_gaps": [{"a": a, "b": b, "gap": g, "why": w} for a, b, g, w in RUNNING_GAPS],
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
-    print(len(exact), "files,", sum(p["bodies"] for p in parts), "bodies,", round(sum(f.stat().st_size for f in folder.glob("*/*.step")) / 1e6, 1), "MB")
+    print(len(exact), "files,", sum(count.values()), "solids,", round(sum(f.stat().st_size for f in folder.glob("*/*.step")) / 1e6, 1), "MB")
 
 
 if __name__ == "__main__":
