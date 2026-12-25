@@ -1,4 +1,4 @@
-"""Touch screen on a swivel arm: post on the hinge rail, one link to the right past the open lid, one to the front, screen with hand wheel, load dial and stop button.
+"""Touch screen on a swivel arm: post on a steel bracket at the back, one link to the right past the open lid, one to the front, screen with hand wheel, load dial and stop button.
 
 python3 -m design.display  prints sag, natural frequency and reach of the arm. All prices and masses assumed unless a source is named.
 """
@@ -16,12 +16,17 @@ M = E.M
 EZ, EH, EU = np.array([0, 0, 1.0]), np.array([1, -1, 0]) / E.R2, np.array([1, 1, 0]) / E.R2
 SCREEN = (344.0, 194.0)                       # visible area of a 15.6 inch 16:9 panel: 15.6 x 25.4 x 16 / sqrt(337), x 9
 CASE = (392.0, 306.0, 34.0)                   # aluminium case: width, height, depth
-POST = (520.0, E.HB - 17.0)                   # z, h: on the hinge rail, behind the open lid
-TUBE, LINK = (32.0, 3.0), (28.0, 3.0)         # post and both links, aluminium tube
+POST = (520.0, E.HB - 12.0)                   # z, h: on its bracket, behind the open lid
+# Steel bracket: up the back wall of the bed, over the back sheet, and forward over the roof. z and lower edge, thickness, front edge, screws into the bed;
+# two screws M6 beside the post hold the spacer block or, for shipping, the joint itself
+BRACKET = {"z": (440.0, 560.0), "low": 325.0, "t": 8.0, "front": 307.0, "screw_z": (455.0, 545.0), "screw_u": (340.0, 364.0), "post_screws": 26.0, "cable": 16.0}
+BLOCK = (66.0, 40.0)                          # spacer block of the post along z and h, aluminium
+STEEL_E, STEEL_YIELD = 210e3, 235.0
+TUBE, LINK = (40.0, 8.0), (28.0, 3.0)         # post (the round part of its block) and both links, aluminium
 MASS = {"screen": 1.3, "case, glass, wheel, stop button": 2.6, "computer": 0.4}
-ELBOW, WRIST = (618.0, E.HB - 17.0), (650.0, -60.0)
+ELBOW, WRIST = (618.0, E.HB - 12.0), (650.0, -60.0)
 # Folded for shipping: the same two links, screen face up in the middle of the roof (z, h). It rests on four foam pads and two belts around the machine hold it,
-# one on either side of the handle of the lid: (z0, z1), (h0, h1) of the pads, which stand on the flat of the lid and on the fixed hinge rail behind it
+# one on either side of the handle of the lid: (z0, z1), (h0, h1) of the pads, which stand on the flat of the lid and on the fixed back sheet behind it
 FOLD_WRIST, FOLD_SCREEN = (140.0, 172.0), ((E.Z[0] + E.Z[1]) / 2, 172.0)
 REST = [(z, h) for h in ((100.0, 135.0), (296.0, 324.0)) for z in ((-9.0, 26.0), (346.0, 381.0))]
 FOLD_UP = 28.0                                # links over the roof: 9 mm stay free below the joints and 1 mm above them
@@ -100,10 +105,27 @@ def rests():
     return foam + [E.body(f"pack_belt{i}", "#3c4650", [(line(0.3 + BELT["t"]), z)], [(line(0.3), (z[0] - 1, z[1] + 1))]) for i, z in enumerate(BELT["z"])]
 
 
+def bracket():
+    """Bent from 8 mm sheet; the cables go down through its middle and the back sheet."""
+    B, P = BRACKET, M.Part("post_bracket", kind="machined", color=E.GREEN)
+    back, top = E.BACK_H + 0.02, E.TOP + 0.05
+    E.poly(P, E.quad((back, back + B["t"]), (B["low"], top + B["t"])), B["z"])
+    E.poly(P, E.quad((B["front"], back + 0.01), (top, top + B["t"])), B["z"])
+    for z, d in ((POST[0] - B["post_screws"], 5.0), (POST[0], B["cable"]), (POST[0] + B["post_screws"], 5.0)):
+        P.cyl(list(at(z, POST[1], top - 1)), list(EU), d, B["t"] + 2, op="cut")
+    return ("post_bracket", P, None, "enclosure")
+
+
+def bracket_turn():
+    """rad per Nmm of the bracket under the moment of the arm around z: its upright leg bends between the upper screws and the roof; and the moment in Nm that makes it yield."""
+    b, t = BRACKET["z"][1] - BRACKET["z"][0], BRACKET["t"]
+    return (E.TOP + t - max(BRACKET["screw_u"])) / (STEEL_E * b * t**3 / 12), STEEL_YIELD * b * t**2 / 6 * 1e-3
+
+
 def parts(folded=False):
     A = M.Part("display_arm", kind="machined", color=E.STEEL)
     J = M.Part("display_joints", kind="machined", color=E.BLACK)
-    foot = at(*POST, E.TOP + 0.05)
+    foot = E.TOP + 0.1 + BRACKET["t"]
     if folded:                                                   # both links and the screen lie over the roof for shipping
         top = E.TOP + FOLD_UP
         elbow, wrist = at(*fold_elbow(), top), at(*FOLD_WRIST, top)
@@ -114,10 +136,12 @@ def parts(folded=False):
         body, back, n = screen(at(WRIST[0], WRIST[1] - 62.0, UP + 10.0), 14.0, 12.0)
     head = at(*POST, top)
     r = 22.0                                                     # hubs of 44 mm with friction discs
-    J.cyl(list(foot), list(EU), 40, 8)
     for p in (head, elbow, wrist):
         J.cyl(list(p - EU * 19), list(EU), 2 * r, 38)
-    link(A, foot + EU * 8.02, head - EU * 19.02, TUBE[0])
+    if not folded:                                               # for shipping the spacer block comes out and the joint sits on the bracket
+        w, d = BLOCK
+        A.prism(list(at(POST[0], POST[1], foot)), list(EZ), list(EH), E.rounded([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], [12.0] * 4), top - 19.05 - foot)
+        A.cyl(list(at(*POST, foot - 1)), list(EU), TUBE[0] - 2 * TUBE[1], top - foot, op="cut")
     for p, q in ((head, elbow), (elbow, wrist)):
         v = (q - p) / np.linalg.norm(q - p)
         link(A, p + v * (r + 0.05), q - v * (r + 0.05), LINK[0])
@@ -126,7 +150,7 @@ def parts(folded=False):
         v = back - n * 10.0 - wrist
         v /= np.linalg.norm(v)
         link(A, wrist + v * (r + 0.05), back - n * 10.0 - v * 9.0, 18)
-    return [("display_arm", A, None, "enclosure"), ("display_joints", J, None, "enclosure"), *body, *(rests() if folded else [])]
+    return [("display_arm", A, None, "enclosure"), ("display_joints", J, None, "enclosure"), bracket(), *body, *(rests() if folded else [])]
 
 
 def second_moment(tube):
@@ -152,16 +176,17 @@ def folded_arm():
     """The folded arm alone, without foam: stiffness at the middle of the screen in N/mm, its lever at the post and at the worst tube in mm."""
     top = FOLD_UP
     p = [(*POST, 8.0), (*POST, top), (*fold_elbow(), top), (*FOLD_WRIST, top)]
-    return 1 / compliance(p, (TUBE, LINK, LINK), (*FOLD_SCREEN, top)), math.dist(POST, FOLD_SCREEN), math.dist(fold_elbow(), FOLD_SCREEN)
+    c = compliance(p, (TUBE, LINK, LINK), (*FOLD_SCREEN, top)) + bracket_turn()[0] * (POST[1] - FOLD_SCREEN[1]) ** 2
+    return 1 / c, math.dist(POST, FOLD_SCREEN), math.dist(fold_elbow(), FOLD_SCREEN)
 
 
 def stiffness():
-    """Sag at the screen (mm) and first natural frequency (Hz) of post and links as round tubes in bending and torsion."""
+    """Sag at the screen (mm) and first natural frequency (Hz) of bracket, post and links, the last two as round tubes in bending and torsion."""
     post = UP - E.TOP
     v = [WRIST[k] - ELBOW[k] for k in (0, 1)]
     far = 1 + 60.0 / math.dist(ELBOW, WRIST)                     # the screen hangs 60 mm in front of the last joint
     end = (ELBOW[0] + v[0] * far, ELBOW[1] + v[1] * far, post)
-    c = compliance([(*POST, 0.0), (*POST, post), (*ELBOW, post), end], (TUBE, LINK, LINK), end)
+    c = compliance([(*POST, BRACKET["t"]), (*POST, post), (*ELBOW, post), end], (TUBE, LINK, LINK), end) + bracket_turn()[0] * (POST[1] - end[1]) ** 2
     m = sum(MASS.values())
     return m * 9.81 * c, math.sqrt(1 / (c * m * 1e-3)) / (2 * math.pi), m
 

@@ -217,6 +217,39 @@ def cut(parts):
             p.cyl(at(E.TUB["h"][1] - 10, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], NIPPLE["od"] + 0.1, 20, op="cut")
 
 
+TRAY_FEET = {"left": ((90.0, 116.0), (138.0, 164.0)), "right": ((362.0, 388.0), (426.0, 452.0))}      # along the spindle, clear of the sand plugs
+TRAY_X = (270.3, 274.5)                          # machine X of the end of these feet and of their screws: uphill of the foot of the gutter, and the screwdriver passes in front of the chain
+END_Z = {"left": (-52.0, -26.0), "right": (76.0, 102.0)}      # ends of the chains on the slide, from the tool plane
+END_FEET = {"left": (-52.0, -26.0), "right": (57.0, 74.0)}      # their feet; the right one stands beside the cover of the X belt
+END_FOOT = 17.0                                  # foot of the chain ends on the sheet that carries them
+
+
+def on_face(x, y):
+    """(h, u) of a point of the machine."""
+    return (x - y) / E.R2, (x + y - E.Q.BENCH) / E.R2
+
+
+END_X = 287.5 * E.R2 + M.Y_SAD + C.ARM_T + 0.05 - END_FOOT + 6.5      # machine X of the screws in it
+
+
+def tray(t=1.5):
+    """Sections of a tray in (h, u): the shelf over its whole length, and shelf, fold and foot in one. The foot lies on the bed."""
+    top, y = U0 - 0.1, M.Y_FACE + 0.05
+    x = top * E.R2 + E.Q.BENCH - y                      # where the face of the bed meets the top of the tray
+    tip = on_face(x, y)[0]
+    foot = [(H0, top), (tip, top), on_face(TRAY_X[0], y), on_face(TRAY_X[0], y + t), on_face((top - t) * E.R2 + E.Q.BENCH - y - t, y + t), (H0, top - t)]
+    end = tip - 2 * t / math.tan(math.radians(22.5))    # start of the fold, inner radius t
+    return E.quad((H0, end), (top - t, top)), E.rounded(foot, [0, 2 * t, 0, 0, t, 0])
+
+
+def lying(h_back, h_front, y, t, reach):
+    """Section of a foot folded downhill from an upright leg between h_front and h_back: starts at the back of the leg, ends at its front."""
+    y = y + 0.05
+    x = h_back * E.R2 + y                                # back of the leg meets the bed
+    x1 = h_front * E.R2 + y + t                          # front of the leg meets the top of the foot
+    return [on_face(x, y), on_face(x - reach, y), on_face(x - reach, y + t), on_face(x1, y + t)]
+
+
 def parts(z0, xa):
     """Bodies in the machine frame for the slide at z0 and the turret axis at xa."""
     out = []
@@ -242,16 +275,22 @@ def parts(z0, xa):
         out.append((q.name, q, None, "coolant"))
     foot = lambda h: h + (2 * (M.Y_SAD + C.ARM_T) - E.Q.BENCH) / E.R2 + 0.05
     # carriers of the moving ends on the sheet beside the slide
-    for name, (za, zb) in (("left", (-52.0, -26.0)), ("right", (76.0, 102.0))):
-        low = MID[1] - CH["outer"][1] / 2 - 0.1
-        body(f"chain_end_{name}", "#8a5fb0", [([(285.5, foot(285.5)), (287.5, foot(287.5)), (287.5, low), (285.5, low)], (z0 + za, z0 + zb)), (E.quad((285.5, H0 + CH["outer"][0]), (low - 2, low)), (z0 + za, z0 + zb))])
-    leg = H0 + CH["outer"][0] - 4.0                                # clear of the sand plugs
-    # trays: a leg on the bed at the back, the fixed run lies on them; they come off to fill the sand
+    for name, (za, zb) in END_Z.items():
+        low, (fa, fb) = MID[1] - CH["outer"][1] / 2 - 0.1, END_FEET[name]
+        x, y, x_top = lying(287.5, 285.5, M.Y_SAD + C.ARM_T, 2.0, END_FOOT), low - 2, H0 + CH["outer"][0]
+        head = [(287.5, y), (x_top, y), (x_top, low), (285.5, low)]
+        if (fa, fb) == (za, zb):
+            runs = [([*x, *head[::-1]], (za, zb))]
+        else:                                                       # the foot beside the head: leg over both
+            leg = [x[0], x[3], (285.5, low), (287.5, low)]
+            runs = [([*x, *leg[2:]], (fa, fb)), (leg, (fb, za)), ([x[0], x[3], *head[::-1]], (za, zb))]
+        body(f"chain_end_{name}", "#8a5fb0", [(p, (z0 + a, z0 + b)) for p, (a, b) in runs])
+    # trays: the fixed run lies on them. Folded back at the rear edge, so that they stand on the bed with two feet beside the sand plugs; they come off to fill the sand
     for name in CHAINS:
         _, b, c = chain(name, C.Z_RANGE[1] if name == "right" else C.Z_RANGE[0])
         z = tuple(sorted((b, c)))
-        base = lambda h: h + (2 * M.Y_FACE - E.Q.BENCH) / E.R2 + 0.05
-        body(f"chain_tray_{name}", "#c98b2e", [([(leg, base(leg)), (leg + 1.5, base(leg + 1.5)), (leg + 1.5, U0 - 0.1), (H0, U0 - 0.1), (H0, U0 - 1.6), (leg, U0 - 1.6)], z)])
+        shelf, foot = tray()
+        body(f"chain_tray_{name}", "#c98b2e", [(shelf, z), *[(foot, q) for q in TRAY_FEET[name]]])
     rear = [*(np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))), 0]
     f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["axes"][0][1] + 0.05                       # through the face at a right angle, then down
     g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, CABLE_PIPE["h"] - f

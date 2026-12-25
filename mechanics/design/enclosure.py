@@ -32,6 +32,8 @@ SILL = 118.0                                  # lower edge of the lid, upper edg
 CAP_L, CAP_R, GAP_R = 25.5, 1.5, 1.5                      # depth of the left cover over belt and scanner pocket; thickness of the flat right one and of the foam behind it
 PLATE = {"u": (176.0, 222.0), "z": (Z[0] + 24.0, Z[0] + 148.0)}                  # name plate on the front of the lid
 GAP, HEM = 4.0, 12.0                          # one shadow gap between all outer panels; edges folded back, so the sheet looks solid
+BACK_LOW, BACK_H = 330.0, HB + 0.2            # lower edge of the back sheet, on the back wall of the bed, and its outside
+LID = {"kg": 6.7, "at": (-21.0, 353.0)}      # with window and handle, mass and centre (h, u) of the solids of `lid`, balls and frame added; checked in tests/test_lid.py
 SILL_IN, SILL_FALL = 22.5, 3.0                # upper edge of the tub front: width inwards and its fall, so that drops run into the drawer with the lid open too
 TOE = 18.0                                    # the plinth stands back, the body seems to float
 R, BOT = 30.0, -4.7                          # outer corner radius and lower edge of the profile
@@ -104,8 +106,17 @@ def lid_line(inset=0.0):
     return [(HB - R - 14, TOP - inset), *p[i:], (HF + inset, SILL)]
 
 
+# Lid: three pieces of rolled hinge (Pinet, steel, 25 mm wide open, 1 mm thick, read at rs-online.com; knuckle of 4.5 mm assumed) on the roof, riveted to lid and back sheet.
+# Between them there is room for belts and foam of the packed machine. Two gas springs 15/6, 285 mm long, stroke 110, 100 N (sizes read at kaufland.de) end the way of the lid.
+HINGE = {"pieces": ((-175.0, -35.0), (116.0, 256.0), (405.0, 545.0)), "h": HB - R - 13.5, "u": TOP + 2.27, "knuckle": 4.5, "leaf": (12.5, 1.0), "rivets": (16.0, 52.0, 88.0, 124.0), "row": 7.5}
+OPEN_DEG = 78.0
+SPRING = {"long": 285.0, "stroke": 110.0, "N": 100.0, "rise": 1.27, "tube": 15.0, "rod": 6.0, "eye": (16.0, 10.0, 8.0), "wall": 18.0, "foot": ((-36.0, 18.0), (-20.5, 4.5)), "foot_screws": ((-31.0, 13.0), (-15.5, -0.5)),
+          "on_wall": ((131.6, 308.4), (32.0, 408.0)), "on_lid": ((215.0, 466.0), (195.0, 474.0))}      # (h, u) of the pins, left and right; foot: plate around the pin, machine X and Y from it, and its screws; rise: force when pushed in, share (assumed)
+TAB = {"h": (HB - R - 11.5, HB - R - 0.6), "out": 16.0, "screw": 9.5}      # of each side wall, folded inwards under the back sheet
+
+
 def turned(pts, deg):
-    a, ho, uo = math.radians(deg), HB - R - 14, TOP
+    a, ho, uo = math.radians(deg), HINGE["h"], HINGE["u"]
     return [(ho + (h - ho) * math.cos(a) + (u - uo) * math.sin(a), uo - (h - ho) * math.sin(a) + (u - uo) * math.cos(a)) for h, u in pts]
 
 
@@ -137,7 +148,7 @@ LIP, BULB = 27.5, 7.0                         # drip lip of the lid behind the f
 
 
 def seals(deg=0.0):
-    """EPDM profiles pushed on or glued: around the opening of the lid on both walls, on the tub, under the hinge joint, between tub and walls."""
+    """EPDM profiles pushed on or glued: around the opening of the lid on both walls, on the tub, under the hinge joint (glued to the back sheet and over the rivets, the lid closes on it), between tub and walls."""
     out = []
     keep = Polygon([(HF - 1, SILL + T), (HB - R - 26, SILL + T), (HB - R - 26, TOP + 1), (HF - 1, TOP + 1)])
     strip = Polygon(profile(T + 0.03)).difference(Polygon(profile(T + BULB))).intersection(keep)
@@ -145,7 +156,7 @@ def seals(deg=0.0):
     for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] + 3), (Z[1] - 3, Z[1] + TW - 0.1))):
         out.append(body(f"seal_wall{i}", BLACK, [(list(strip.exterior.coords)[:-1], z)]))
     out.append(body("seal_tub", BLACK, [(turned(quad((HF + 2, HF + HEM - 0.5), (SILL - GAP + 0.02, SILL - 0.02)), deg), (Z[0] - TW, Z[1] + TW))]))      # sits on the lid, so nothing stands on the tub when it is open
-    out.append(body("seal_hinge", BLACK, [(quad((HB - R - 25, HB - R - 13.1), (TOP - T - 4, TOP - T - 0.03)), (Z[0] + 3.1, Z[1] - 3.1))]))
+    out.append(body("seal_hinge", BLACK, [(quad((HB - R - 25, HB - R - 1.5), (TOP - T - 4, TOP - T - 0.03)), (Z[0] + 16.5, Z[1] - 16.5))]))
     for i, z in enumerate(((Z[0] - TW + 0.1, Z[0] - 0.1), (Z[1] + 0.1, Z[1] + TW - 0.1))):
         out.append(body(f"seal_front{i}", BLACK, [(quad((HF + 0.03, HF + 8.9), (32.0, SILL - GAP - T - 1.5)), z)]))
     return out
@@ -171,6 +182,71 @@ def lid(deg=0.0):
     round_hole(F[1], turned([(a[0] + 2 * k, a[1] + 2 * k), (b[0] - 2 * k, b[1] - 2 * k)], deg), (w[0] + 28, w[1] - 28), 14.0)
     N = body("name_plate", STEEL, [(turned(quad((HF - 1.6, HF - 0.01), PLATE["u"]), deg), PLATE["z"])])
     return [L, G, F, N, *handle("lid", SILL + 36, 300.0, deg)]
+
+
+def hinges(deg=0.0):
+    """Leaves and knuckles; the pin is the pivot of the lid."""
+    ho, uo, (w, t), r = HINGE["h"], HINGE["u"], HINGE["leaf"], HINGE["knuckle"] / 2
+    lo = uo - r
+    A, B = M.Part("hinge_fixed", kind="bought", color=STEEL), M.Part("hinge_lid", kind="bought", color=STEEL)
+    for a, b in HINGE["pieces"]:
+        poly(A, quad((ho + r + 0.03, ho + w), (lo, lo + t)), (a, b))
+        A.cyl([*xy(ho, uo), a], [0, 0, 1], 2 * r, b - a)
+        poly(B, turned(quad((ho - w, ho - r - 0.03), (lo, lo + t)), deg), (a, b))
+    return [(A.name, A, None, "enclosure"), (B.name, B, None, "enclosure")]
+
+
+def spring_ends(deg=0.0):
+    """Pins of both gas springs: [(on the wall, on the lid, z, +1 or -1 = away from the wall)]."""
+    return [(np.array(a), np.array(turned([b], deg)[0]), z, d) for a, b, z, d in zip(SPRING["on_wall"], SPRING["on_lid"], (Z[0] + SPRING["wall"], Z[1] - SPRING["wall"]), (1, -1))]
+
+
+def gas_springs(deg=0.0):
+    """Two gas springs with eyes, rod down; a foot of 5 mm steel with a pin on each wall, an ear with a pin under the lid."""
+    S, F, H = (M.Part(n, kind=k, color=c) for n, k, c in (("gas_springs", "bought", BLACK), ("gas_feet", "machined", METAL), ("gas_ears", "machined", METAL)))
+    D, wide, hole = SPRING["eye"]
+    both = lambda z, d, a, b: tuple(sorted((z + d * a, z + d * b)))
+    for (a, b, z, d), (hb, ub) in zip(spring_ends(deg), SPRING["on_lid"]):
+        e = (b - a) / np.linalg.norm(b - a)
+        full, tube = np.linalg.norm(b - a), SPRING["long"] - SPRING["stroke"] - 2 * 22.0
+        at = lambda s: [*xy(*(a + e * s)), z]
+        v = [*(np.array(xy(*b)) - np.array(xy(*a))) / full, 0]
+        for q in (a, b):
+            S.cyl([*xy(*q), z - wide / 2], [0, 0, 1], D, wide)
+        S.cyl(at(D / 2 - 1), v, SPRING["rod"], full - 22.0 - tube)
+        S.cyl(at(full - 22.0 - tube), v, SPRING["tube"], tube), S.cyl(at(full - 22.5), v, 10.0, 22.5 - D / 2 + 1)
+        for q in (a, b):
+            S.cyl([*xy(*q), z - wide / 2 - 1], [0, 0, 1], hole + 0.1, wide + 2, op="cut")
+        # foot: plate on the wall, screwed from outside, with the welded pin
+        (x0, x1), (y0, y1), (x, y), (lo, hi) = *SPRING["foot"], xy(*a), both(z, d, 0.03 - SPRING["wall"], 5.0 - SPRING["wall"])
+        F.box([x + x0, y + y0, lo], [x + x1, y + y1, hi])
+        lo, hi = both(z, d, 4.9 - SPRING["wall"], wide / 2 + 3)
+        F.cyl([*xy(*a), lo], [0, 0, 1], hole, hi - lo)
+        # ear: plate under the roof of the lid, web beside the spring, pin towards the wall
+        r, lo, hi = 10.0, *both(z, d, -wide / 2 - 3, 9.0)
+        poly(H, turned(quad((hb - 20, hb + 20), (TOP - T - 5.0, TOP - T - 0.03)), deg), both(z, d, -5.0, 19.0))
+        poly(H, turned([(hb - r, TOP - T - 4.9), (hb - r, ub), (hb - r * 0.7, ub - r * 0.7), (hb, ub - r), (hb + r * 0.7, ub - r * 0.7), (hb + r, ub), (hb + r, TOP - T - 4.9)], deg), both(z, d, 8.5, 12.5))
+        H.cyl([*xy(*b), lo], [0, 0, 1], hole, hi - lo)
+    return [(P.name, P, None, "enclosure") for P in (S, F, H)]
+
+
+def lid_forces():
+    """Lid with its window: mass, centre, and along its way the hand force at the handle; load on the hinges. Mass and springs calculated from the drawing, force of the springs from the shop."""
+    m, h, u = LID["kg"], *LID["at"]
+    out = []
+    for deg in np.arange(0.0, OPEN_DEG + 0.1, 2.0):
+        q = turned([(h, u)], deg)[0]
+        weight, push = m * 9.81 * (HINGE["h"] - q[0]), 0.0
+        force = np.array([0.0, -m * 9.81])
+        for a, b, *_ in spring_ends(deg):
+            n = np.linalg.norm(b - a)
+            N = SPRING["N"] * (1 + (SPRING["rise"] - 1) * (SPRING["long"] - n) / SPRING["stroke"])
+            r, d = np.array([HINGE["h"], HINGE["u"]]) - a, (b - a) / n
+            push += N * (d[1] * r[0] - d[0] * r[1])
+            force += N * d
+        grip = math.dist((HF - 30.0, SILL + 36), (HINGE["h"], HINGE["u"]))
+        out.append((float(deg), float(weight), float(push), float((weight - push) / grip), float(np.hypot(*force))))
+    return out
 
 
 def tub():
@@ -338,6 +414,7 @@ def walls():
     out = []
     for name, z in (("wall_left", (Z[0] - TW, Z[0])), ("wall_right", (Z[1], Z[1] + TW))):
         P = body(name, INNER, [(profile(T), z)], [(q, (z[0] - 1, z[1] + 1)) for q in EDGE], group="structure")
+        poly(P[1], quad(TAB["h"], (TOP - T - TW - 0.03, TOP - T - 0.03)), (z[0] - TAB["out"] + TW, z[1]) if z[0] > 0 else (z[0], z[1] + TAB["out"] - TW))
         h, u, d = CONDUIT
         P[1].cyl([*xy(h, u), z[0] - 1], [0, 0, 1], d, 6, op="cut")
         if name == "wall_left":
@@ -502,9 +579,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P.prism([xa, M.Y_FACE + 0.02, zb], [*e], [*d], [(-300, -300), (300, -300), (300, 300), (-300, 300)], 60, op="cut")
     P.prism([*(np.array([xa, M.Y_FACE + 0.02, zb]) - n * (T + 60))], [*e], [*d], [(-300, -300), (300, -300), (300, 300), (-300, 300)], 60, op="cut")
     strip.append(("motor_chute", P, None, "cover"))
-    strip.append(body("back_strip", GREEN, [(quad((HB - 1.3, HB - 1.3 + T), (330.0, TOP - R - 6)), Z)]))
-    strip.append(body("hinge_rail", GREEN, [(rounded(quad((HB - R - 13, HB), (TOP - R - 6, TOP)), [0, 0, R, 0]), Z)],
-                      [(rounded(quad((HB - R - 14, HB - T), (TOP - R - 7, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
+    # one sheet from the back wall of the bed up and over the corner to the hinge
+    strip.append(body("back_sheet", GREEN, [(rounded(quad((HB - R - 13, BACK_H), (BACK_LOW, TOP)), [0, 0, R, 0]), Z)],
+                      [(rounded(quad((HB - R - 14, BACK_H - T), (BACK_LOW - 1, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
     P.box([168.0, M.Y_SAD, z0 + 162], [scan_head.ARM["x"][1], M.Y_SAD + concept.ARM_T, z0 + 184])
     P.box([concept.X_BRACKET, M.Y_SAD, z0 + 183], [270.0, M.Y_SAD + concept.ARM_T, z0 + concept.X_MOTOR_DZ + 30])      # lies under the bracket of the X motor
@@ -536,11 +613,11 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     coolant.cut(parts)
     parts += [*slide_covers(z0, xa)]
-    fastening.drill(parts, z0, xa)
-    parts += fastening.bodies(z0, xa)
+    fastening.drill(parts, z0, xa, open_deg)
+    parts += fastening.bodies(z0, xa, open_deg)
     return [p for p in parts if p[0].split(".")[0] not in hide]
 
 
@@ -582,12 +659,15 @@ def cost():
     c.bends("chip drawer", 6)
     c.laser("end covers, bay doors", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
     c.bends("end covers", 12)
-    c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
-    c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", 11)
+    c.laser("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
+    c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
     c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
     c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
+    c.laser("bracket of the screen arm", "S235_sheet", 8, 0.0244, 0.81, 7)      # flat.json; 1.5 kg
+    c.bends("bracket of the screen arm", 1)
+    c.op("feet and ears of the gas springs", "four pins of 8 mm welded to 5 mm flats, 12 threads, minutes assumed", "assembly", 0, 6.0)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
-    c.op("covers", "26 threads M3 to M5 and 20 rivet nuts, 0.3 min each, assumed", "assembly", 0, 14.0)
+    c.op("covers", "45 threads M3 to M6, 22 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 27.0)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
     c.bends("bracket of the X motor", 1)
     c.laser("plate of the Z motor", "S355_plate", 15, 0.0055, 0.5, 5)
@@ -595,8 +675,8 @@ def cost():
     c.laser("guard of the Z drive", "S235_sheet", T, 0.018, 0.7, 2)
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
-    c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("coded safety lock of the lid with one-way screws", safety.P["prices"]["lock"]["eur"] + safety.P["prices"]["screws"]["eur"], safety.P["prices"]["lock"]["tag"] + "; was 65 for a lock that any spare key opens"),
-                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("about 50 screws M3 to M5, 20 closed rivet nuts M4, 20 spacers for the covers", 6.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button with two contacts, name plate, bright handles, LED strip", 48.0 + safety.P["prices"]["stop_contact"]["eur"], "assumed; was 48"),
+    c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle", 18.0, "assumed; sizes read, prices not"), ("coded safety lock of the lid with one-way screws", safety.P["prices"]["lock"]["eur"] + safety.P["prices"]["screws"]["eur"], safety.P["prices"]["lock"]["tag"] + "; was 65 for a lock that any spare key opens"),
+                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers", 8.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button with two contacts, name plate, bright handles, LED strip", 48.0 + safety.P["prices"]["stop_contact"]["eur"], "assumed; was 48"),
                  ("two cable chains igus E2.15.20.038.0, 0.71 m, with ends; conduits", 34.0, "chain read at USD 30.84 a metre for 10 (tme.eu), ends 4 EUR each and conduits assumed; was 16 for one chain"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
@@ -639,8 +719,8 @@ FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
                                    ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
 
 
-OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate",
-           "reveal", "plinth", "foot", "back_strip", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
+OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
+           "reveal", "plinth", "foot", "back_sheet", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 
 def check(pose):

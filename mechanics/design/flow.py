@@ -18,8 +18,8 @@ from intuilathe.scene import rot_to_world
 from . import enclosure as E
 
 BENCH = E.Q.BENCH / E.R2                                      # world height of the bench plane
-LID = ("lid", "window", "window_frame", "lid_bar", "lid_balls", "name_plate", "seal_tub")
-ABOVE = ("scan_beam", "display_case", "display_glass", "display_bezel", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button")
+LID = ("lid", "window", "window_frame", "lid_bar", "lid_balls", "lid_key", "name_plate", "seal_tub", "hinge_lid", "gas_springs", "gas_ears", "cover_screws_lid")
+ABOVE = ("scan_beam", "display_case", "display_glass", "display_bezel", "display_arm", "display_joints", "post_bracket", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button")
 # must stay dry: guides, screws with their bearings, plugs and belts of the motors, the cavity with the sand, the bays and the dry room at the left end
 DRY = {"Z rails": ("zrail",), "Z screw": ("z_screw", "z_float", "z_fixed", "z_nut"), "X rails": ("xrail",), "X screw": ("x_screw", "x_float", "x_fixed", "x_nut"),
        "belt of the X motor": ("x_belt", "x_screw_pulley", "x_motor_pulley"), "coupling of the Z motor": ("z_coupling",), "cable chains": ("chain_left", "chain_right"),
