@@ -6,13 +6,13 @@
    "straight_into_drawer": 0.089,
    "out_of_machine": 0.0,
    "hits": {
-    "cable chains": 0.0032
+    "cable chains": 0.003
    },
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "cable chains": 0.0005
+     "cable chains": 0.00083
     }
    }
   },
@@ -25,9 +25,7 @@
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
-    "touches": {
-     "cable chains": 0.00017
-    }
+    "touches": {}
    }
   },
   "chips": {
@@ -58,13 +56,13 @@
    "straight_into_drawer": 0.089,
    "out_of_machine": 0.0,
    "hits": {
-    "cable chains": 0.0032
+    "cable chains": 0.003
    },
    "then": {
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "cable chains": 0.0005
+     "cable chains": 0.00083
     }
    }
   },
@@ -112,8 +110,8 @@
     "to_drawer_or_tank": 1.0,
     "out_of_machine": 0.0,
     "touches": {
-     "Z rails": 0.03917,
-     "Z screw": 0.00133,
+     "Z rails": 0.0375,
+     "Z screw": 0.00117,
      "cable chains": 0.00017
     }
    }

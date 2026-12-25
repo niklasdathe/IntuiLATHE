@@ -120,13 +120,13 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 197 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 200 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
 low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
 
-The packed machine tips at 27° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.84 g towards an end,
-against 0.5 and 0.8 g (EN 12195-1, unverified): almost no margin sideways, so the carrier must strap it.
+The packed machine tips at 26.6° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.50 g sideways and 0.84 g towards an end,
+against 0.5 and 0.8 g (EN 12195-1, unverified): no margin sideways, so the carrier must strap it.
 
 ![Flat drop of 76 mm](packing_drop.png)
 
@@ -136,30 +136,51 @@ Flat drop of 76 mm (the same test), peaks calculated:
 |---|---|---|---|
 | Machine | 40 g | 7 to 9 g | |
 | Drives | 56 to 64 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
-| Screen | arm hits the roof from 8 g on | 11 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
-| Post of the arm | 355 Nm if nothing else held the screen | 93 to 103 Nm | 290 Nm: the tube yields |
+| Screen | arm hits the roof from 7 g on | 11 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
+| Post of the arm and its bracket | 357 Nm if nothing else held the screen | 87 to 95 Nm | 301 Nm: the steel bracket yields |
 
 - The 20 g named here before were the mean over a stop of 4 mm (assumed). If wood and feet spring instead of crushing, the peak is twice that. That is far too much for the drives, so the foam is needed.
-- "On foam" gives both ends of a range: foam as stiff as in its data sheet, and 1.5 times stiffer in a fast blow (assumed). The pads are pressed by up to 51 %; the data sheet ends at 50 %.
+- "On foam" gives both ends of a range: foam as stiff as in its data sheet, and 1.5 times stiffer in a fast blow (assumed). The pads are pressed by up to 52 %; the data sheet ends at 50 %.
 - The maker of the drives names no limit for shocks. The class stands for a pulse of 11 ms; on foam it lasts about 50 ms, which makes no difference for parts that swing faster than about 100 Hz. The drives on
-  their 1.5 mm sheets do so at 117 to 160 Hz, closer to that limit than with 2 mm (180 to 247 Hz). Parts inside the drives are not known. Their upper screws (M4) are pulled with at most 85 N.
-- The roof takes 445 N, about 103 N/mm². The joint at the post sees 222 N/mm² in its pin and 37 N/mm² in its bushes.
-- Not in it: a drop on an edge or a corner, shaking, creep of the foam, the sheet below the post, and the machine as a flexible body. No tip, drop or shaking test has been made.
+  their 1.5 mm sheets do so at 117 to 160 Hz, closer to that limit than with 2 mm (180 to 247 Hz). Parts inside the drives are not known. Their upper screws (M4) are pulled with at most 83 N.
+- The roof takes 458 N, about 106 N/mm². The joint at the post sees 205 N/mm² in its pin and 34 N/mm² in its bushes.
+- Not in it: a drop on an edge or a corner, shaking, creep of the foam, and the machine as a flexible body. No tip, drop or shaking test has been made.
 
 At home: take off belts and foam, swing out the screen, fill sand and coolant.
 
 ## Seal
 
-EPDM profiles sit on the edges of both side walls under the lid, on the tub, under the hinge joint, between tub and walls, and behind the bay doors. The lower edge of the
+EPDM profiles sit on the edges of both side walls under the lid, on the tub, on the back sheet under the lid, between tub and walls, and behind the bay doors. The lower edge of the
 lid is folded inwards and drips into the chip drawer, so the tub comes out only with the lid open. Bulb 9 mm, pressed to 7 mm (assumed).
 With 0.2 mm leaks along 5 m (assumed) instead of 2 mm gaps, the sound at 1 m falls by about 4 dB.
 
 ![Back with one bay open](photo_back.png)
 
+## Lid
+
+![Lid, back sheet and cable chain trays before and after](../../docs/images/issues/lid_hinges.png)
+
+Three rolled hinges of 140 mm with four blind rivets on each side carry the lid (6.7 kg with window and handle). It opens 78°. Two gas springs of 100 N (15 mm tube, 110 mm stroke) hold it.
+All forces calculated in [`enclosure.py`](enclosure.py) (`lid_forces`), friction left out:
+
+| Lid at | Weight turns it shut with | Springs open it with | Push at the handle |
+|---|---|---|---|
+| 0°, shut | 20.6 Nm | 8.3 Nm | 20 N up |
+| 40° | 22.0 Nm | 20.3 Nm | 3 N up |
+| 72° | 15.6 Nm | 18.2 Nm | 4 N down to close |
+
+So the lid stays shut by itself, needs one hand, and rises by itself from about 52° on. Swing the screen aside before opening: between 20 and 40° the lid passes where it stands in front of the machine.
+The back of the machine is one sheet from the bays to the hinges; before it was two pieces that nothing held. Sizes of hinge and springs follow parts in shops, their prices are assumed.
+If one spring fails, the other cannot hold the lid open: check both when the lid feels heavy.
+
 ## Screen
 
-`python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, post 32 x 3 mm and links 28 x 3 mm. 4.3 kg sag 2.0 mm and swing at 11 Hz (rigid joints assumed,
+`python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, post 40 x 8 mm and links 28 x 3 mm. 4.3 kg sag 3.0 mm and swing at 9 Hz (rigid joints assumed,
 so real values are worse). The post stands behind the hinge, so the open lid clears the arm.
+
+The 1.5 mm sheet of the roof cannot carry the arm. An L of 8 mm steel (`post_bracket`) stands on it instead, held by four screws M6 through the back sheet into the 5 mm back wall of the bed.
+A block of aluminium, 66 x 40 mm, lifts the joint over the open lid; two screws M6 hold it. For shipping it comes out and the joint sits on the bracket. The bracket bends too, so the screen sags
+3.0 mm instead of the 2.0 mm calculated before with a rigid foot.
 
 ![Joint of the screen arm](display_joint.png)
 
@@ -342,7 +363,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3735 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3760 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -379,11 +400,16 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
 | Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
 | Left cover, right plate | 6 M4 with spacers of 28 mm, 7 M4; closed rivet nuts in the side walls |
+| Back sheet | 7 M4 into the back wall of the bed, 4 M6 of the bracket for the screen arm, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
+| Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; the gas springs on 2 countersunk M3 at each end |
+| Bracket of the screen arm | 4 M6 into the bed |
+| Trays of the cable chains | 2 feet with an M4 each into the bed; they come off to fill the sand |
+| Ends of the cable chains | 2 M4 each into the sheet for the scanner cables |
 | Fence, gutter, chute, drip edges | structural glue under foot or leg |
 | Ramp and its lips, motor chute, collar of the spindle, scanner pocket, lids of the headstock | bead of elastic sealant, can be cut open |
 
 Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner and the shelf for the turret cables had no cutting file.
-**Not designed yet** (#163): the hinge of the lid with its rail and the strip below it, and the trays and ends of the cable chains.
+The lock plate of the lid and the grommets of the cables still have no holes.
 
 ![Headstock with its flanges, turret foot with the X nut](screws.png)
 
@@ -409,7 +435,7 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Checks
 
-`python3 -m design.fit`: no overlaps in ten positions (turning, chucking, boring, scanning near the chuck and at the far end, reference ring, [tailstock](../tailstock/README.md) at a long and at a short shaft, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
+`python3 -m design.fit`: no overlaps in twelve positions (turning, chucking, boring, scanning near the chuck, at the far end and of long parts, reference ring, [tailstock](../tailstock/README.md) at a long and at a short shaft, turret swing at two places), all parts, meshes compared with manifold3d. Overlaps below 4 mm³ are not reported. Least room to the lid 4.7 mm. The folded screen over the roof and the open lid beside the arm are clear too (enclosure parts only).
 
 ## Open
 

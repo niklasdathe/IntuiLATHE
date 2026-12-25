@@ -40,15 +40,15 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_sheet",
-     "zblock10"
+     "zblock10",
+     "zrail1"
     ]
    }
   ],
   "touches": {
    "Z rails": 3e-05,
    "X screw": 0.00376,
-   "cable chains": 0.00235
+   "cable chains": 0.00034
   }
  },
  "scan": {
@@ -96,7 +96,7 @@
  "bore": {
   "to_drawer_or_tank": 1.0,
   "out_of_machine": 0.0,
-  "stays_ml": 18.8,
+  "stays_ml": 18.9,
   "pools": [
    {
     "ml": 9.5,
@@ -134,15 +134,15 @@
     "h": 272,
     "u": 349,
     "beside": [
-     "bed_sheet",
-     "zblock10"
+     "zblock10",
+     "zrail1"
     ]
    }
   ],
   "touches": {
    "Z rails": 3e-05,
    "X screw": 0.00376,
-   "cable chains": 0.00235
+   "cable chains": 0.00034
   }
  },
  "tailstock": {
@@ -206,7 +206,7 @@
    "Z rails": 0.01226,
    "Z screw": 0.00035,
    "X screw": 0.00376,
-   "cable chains": 0.00271
+   "cable chains": 0.00037
   }
  }
 }
