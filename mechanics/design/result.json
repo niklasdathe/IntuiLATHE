@@ -17,7 +17,7 @@
   "cost_1000": 405.5288,
   "sides": 1.0,
   "setups": 4.0,
-  "delta_eur": 266.5149
+  "delta_eur": 270.7736
  },
  "flexibility_um_per_N": [
   [
@@ -103,7 +103,7 @@
   "drill_d10": [
    -111.64,
    -55.2,
-   406.98
+   406.97
   ]
  },
  "cost_100": {
@@ -210,9 +210,9 @@
   {
    "id": "R12",
    "name": "IntuiSCAN on the Z saddle",
-   "status": "fail",
+   "status": "pass",
    "mandatory": true,
-   "value": "beam 109 mm ahead of the tool, so it reaches z 226, 151.5 mm from the jaws; a part up to 171 mm long is seen whole in two scans, turned around; the ends of a longer one are not",
+   "value": "beam 109 mm ahead of the tool, parts up to 151.5 mm out of the jaws; up to 201 mm once the scanner is pushed 49.5 mm nearer to the tools by hand and tools longer than 33 mm, all drills, are out of the turret",
    "evidence": "sketch"
   },
   {
@@ -309,8 +309,7 @@
   "R02",
   "R03",
   "R04",
-  "R07",
-  "R12"
+  "R07"
  ],
  "mandatory_open": []
 }

@@ -15,7 +15,7 @@ NOMINAL = {"M4": 4.0, "M5": 5.0, "M6": 6.0}
 
 @pytest.fixture(scope="module")
 def solids():
-    names = ("saddle", "bed_sheet", "z_", "x_", "zrail", "zblock", "xrail", "rail_bar", "screw_pad", "head_bar", "headstock", "turret_foot")
+    names = ("saddle", "bed_sheet", "z_", "x_", "zrail", "zblock", "xrail", "rail_bar", "screw_pad", "head_bar", "headstock", "turret_foot", "scan_foot", "scan_cable_arm")
     return {n: F.solid(P) for n, P, *_ in C.scene("cut") if n.startswith(names) and "bellows" not in n and "x_block_screws" != n}
 
 
@@ -56,7 +56,7 @@ def test_screws_of_the_saddle(solids):
     # Reference: the same; carriages HGH20CA have threads M5 x 6 (HIWIN HG table)
     z0 = M.Z0
     hs = H.saddle(C)
-    assert len(hs) == 36
+    assert len(hs) == 40
     for h in hs:
         inside, above = pin(h, M.Y_ZB, M.Y_SAD, z0), pin(h, M.Y_SAD, M.Y_SAD + 12, z0)
         cut = (inside ^ solids["saddle"]).volume()
@@ -67,7 +67,7 @@ def test_screws_of_the_saddle(solids):
             assert hit(H.CORE[h.thread] - 0.2) < 1e-3 and hit(NOMINAL[h.thread] + 1) > ring(h, 4), h      # over the thread, and in its middle
         else:
             assert cut == pytest.approx(ring(h, M.T_SADDLE), rel=0.05), h                       # a full thread, no other hole in the way
-            over = {"X rail": "xrail", "BK12": "x_fixed", "X motor bracket": "x_motor_bracket"}[h.why]
+            over = {"X rail": "xrail", "BK12": "x_fixed", "X motor bracket": "x_motor_bracket", "scanner foot": "scan_foot", "cable arm": "scan_cable_arm"}[h.why]
             assert (above ^ solids[over + ("0" if h.why == "X rail" and h.z < 100 else "1" if h.why == "X rail" else "")]).volume() < 1e-3, h
 
 
