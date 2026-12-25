@@ -37,7 +37,6 @@
    "out_of_machine": 0.0,
    "hits": {
     "Z rails": 0.0003,
-    "X rails": 0.0025,
     "cable chains": 0.0012
    }
   },
@@ -84,12 +83,9 @@
   "chips": {
    "speed_m_s": 5.8,
    "size_mm": 1.0,
-   "straight_into_drawer": 0.211,
+   "straight_into_drawer": 0.224,
    "out_of_machine": 0.0,
-   "hits": {
-    "X rails": 0.0007,
-    "X screw": 0.0005
-   }
+   "hits": {}
   },
   "jets": {
    "outside": {
@@ -141,7 +137,6 @@
    "out_of_machine": 0.0,
    "hits": {
     "Z rails": 0.0008,
-    "X rails": 0.0025,
     "cable chains": 0.001
    }
   },

@@ -2,7 +2,7 @@
  "cut": {
   "to_drawer_or_tank": 1.0,
   "out_of_machine": 0.0,
-  "stays_ml": 19.6,
+  "stays_ml": 19.3,
   "pools": [
    {
     "ml": 9.2,
@@ -20,7 +20,8 @@
     "h": 184,
     "u": 259,
     "beside": [
-     "z_motor_plate"
+     "bed_sheet",
+     "z_guard"
     ]
    },
    {
@@ -56,16 +57,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00035,
-   "X screw": 0.00632,
-   "belt of the X motor": 0.0013,
-   "cable chains": 8e-05
+   "Z rails": 3e-05,
+   "X screw": 0.00376,
+   "cable chains": 0.00235
   }
  },
  "scan": {
   "to_drawer_or_tank": 1.0,
   "out_of_machine": 0.0,
-  "stays_ml": 26.4,
+  "stays_ml": 26.1,
   "pools": [
    {
     "ml": 16.2,
@@ -83,7 +83,8 @@
     "h": 184,
     "u": 259,
     "beside": [
-     "z_motor_plate"
+     "bed_sheet",
+     "z_guard"
     ]
    },
    {
@@ -109,16 +110,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00041,
-   "X rails": 0.01232,
-   "X screw": 0.00611,
-   "belt of the X motor": 0.00129
+   "Z rails": 0.00017,
+   "X screw": 0.00348,
+   "cable chains": 0.00044
   }
  },
  "bore": {
   "to_drawer_or_tank": 1.0,
   "out_of_machine": 0.0,
-  "stays_ml": 20.2,
+  "stays_ml": 19.9,
   "pools": [
    {
     "ml": 9.5,
@@ -136,7 +136,8 @@
     "h": 184,
     "u": 259,
     "beside": [
-     "z_motor_plate"
+     "bed_sheet",
+     "z_guard"
     ]
    },
    {
@@ -172,16 +173,15 @@
    }
   ],
   "touches": {
-   "Z rails": 0.00035,
-   "X screw": 0.00632,
-   "belt of the X motor": 0.0013,
-   "cable chains": 8e-05
+   "Z rails": 3e-05,
+   "X screw": 0.00376,
+   "cable chains": 0.00235
   }
  },
  "tailstock": {
   "to_drawer_or_tank": 1.0,
   "out_of_machine": 0.0,
-  "stays_ml": 21.9,
+  "stays_ml": 21.6,
   "pools": [
    {
     "ml": 9.2,
@@ -199,7 +199,8 @@
     "h": 184,
     "u": 259,
     "beside": [
-     "z_motor_plate"
+     "bed_sheet",
+     "z_guard"
     ]
    },
    {
@@ -237,8 +238,8 @@
   "touches": {
    "Z rails": 0.01298,
    "Z screw": 0.00035,
-   "X screw": 0.00632,
-   "belt of the X motor": 0.0013
+   "X screw": 0.00376,
+   "cable chains": 0.00271
   }
  }
 }

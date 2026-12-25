@@ -87,7 +87,7 @@ def room(pose, lid=False, parts=None):
     out[:, :, 0] = out[0] = out[-1] = out[:, 0] = out[:, -1] = True
     near = {}
     for name, keys in DRY.items():
-        sel = np.isin(own, [i for i, q in enumerate(names) if q.startswith(keys)])
+        sel = np.isin(own, [i for i, q in enumerate(names) if q.startswith(keys) and not q.endswith("_cover")])
         b, _ = cubes(V[sel])
         g = b.copy()
         for ax in range(3):
