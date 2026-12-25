@@ -69,3 +69,11 @@ def test_outlines_hold_the_part_and_leave_out_what_never_comes_near():
     assert [s["z"] for s in only["slabs"]] == [[5.0, 15.0]]
     (outline,) = only["slabs"][0]["outlines"]
     assert np.linalg.norm(np.array(outline) - (90, 0), axis=1).max() == pytest.approx(70, abs=S.FIT)
+
+
+def test_three_jaws_make_the_chuck_jaws(scenes):
+    # No outside reference: the jaws written one by one are the body the design has.
+    one_by_one = S.Part("chuck_jaws")
+    for i in range(3):
+        S.SP.jaw(one_by_one, i)
+    assert json.dumps(one_by_one.cmds) == json.dumps(scenes["cut"]["chuck_jaws"][1].cmds)
