@@ -25,15 +25,25 @@
    13.8
   ],
   "right": [
-   14.0,
-   14.6
+   14.9,
+   13.4
   ]
  },
  "chain_inside_mm": [
   20.0,
   14.4
  ],
- "cables_too_stiff_for_the_chain": {
-  "scanner data": 49.5
- }
+ "cables_too_stiff_for_the_chain": {},
+ "bend_needed_mm": {
+  "scanner supply": 37.5,
+  "scanner data": 35.2,
+  "turret motor": 30.0,
+  "turret sensors": 30.0,
+  "X motor": 32.5,
+  "X encoder": 30.0
+ },
+ "scanner_cable_m": [
+  1.28,
+  2.0
+ ]
 }
