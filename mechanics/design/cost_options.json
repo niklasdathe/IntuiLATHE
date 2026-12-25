@@ -1,13 +1,13 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3468,
-  "Basic lathe, own bed": 1632,
+  "Full machine now": 3508,
+  "Basic lathe, own bed": 1631,
   "Converted hobby lathe": 1200
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6170.0,
+  "Full machine now": 6240.0,
   "Basic lathe, own bed": 3050.0,
   "Converted hobby lathe": 2310.0
  },
@@ -23,7 +23,7 @@
   "tailstock": 181,
   "coolant with tank": 79
  },
- "basic_without_computer_and_tools": 1444,
+ "basic_without_computer_and_tools": 1443,
  "tools_side_by_side": {
   "D20": 3,
   "D40": 2,
@@ -40,8 +40,8 @@
    "coolant, tailstock, rest": 200
   },
   "Full machine now": {
-   "body and enclosure": 1039,
-   "slides and screws": 412,
+   "body and enclosure": 1065,
+   "slides and screws": 426,
    "spindle and motor": 544,
    "axis motors and control": 443,
    "turret and tools": 471,
@@ -101,7 +101,7 @@
   "Full machine now": [
    [
     "lid, tub, modules, controls",
-    613
+    639
    ],
    [
     "body: sheet, plates, headstock",
@@ -117,7 +117,7 @@
    ],
    [
     "saddle, covers, bridge, other slide parts",
-    267
+    281
    ],
    [
     "spindle servo 1k5",
@@ -195,7 +195,7 @@
    ],
    [
     "hood, chip drawer, guard lock",
-    215
+    214
    ],
    [
     "saddle, metal covers",

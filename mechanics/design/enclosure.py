@@ -233,6 +233,7 @@ BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0
          "scanner_board": ("control", (242.0, 312.0), (107.0, 123.0), (38.0, 82.0)), "supply_5v": ("control", (250.0, 301.0), (22.0, 84.5), (9.0, 37.0))}
 BAY_FRONT = 332.0                             # h of the edge of the trays; their depth counts from here
 DOOR_H = 11.5                                 # the doors are flat pans: 346.9 at the outside, less than the hinges of the screen (348.6)
+DOOR_SIDE = 14.0                              # the doors reach this far over the left and right edge of the opening, for their screws
 FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (122.0, 41.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, inside of the doors
 VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
 
@@ -260,7 +261,7 @@ def bays():
                 P[1].cyl([*xy(h, u), z - 4], [0, 0, 1], d - 4, 8, op="cut")
         if name == "control":
             poly(P[1], concept.air_hole(), (z0 - 1, z0 + t + 1), "cut")
-        a, b = (z0 - 9, z1 + 9) if name != "power" else (z0 - 3, z1 + 9)
+        a, b = z0 - DOOR_SIDE, z1 + DOOR_SIDE
         lo, hi, o = u0 - 9, u1 + 9, back + 0.1
         D = body(f"bay_door_{name}", GREEN, [(quad((o, o + DOOR_H), (lo, hi)), (a, b))], [(quad((o - 1, o + DOOR_H - T), (lo + T, hi - T)), (a + T, b - T))])
         uf, zf = FAN["at"][name]
@@ -349,6 +350,43 @@ def walls():
     return out
 
 
+# Lower X bellows: from the strip on the ears of the turret foot to a sheet in front of the end of the saddle. The sheet stands off, so that the bellows has room
+# when the turret is all the way down; 3.5 mm to the column of the tailstock. Its roof passes over the plate of the screw's end bearing.
+X_FRAME = {"x": -32.5, "z": (35.0, 163.0), "y": M.Y_SAD + 48.5, "feet": ((20.0, 34.0), (164.0, 178.0)), "foot": (M.Y_SAD + 12.0, -8.0), "screw_x": -15.0}
+# Cover over the belt of the X motor: a tray, open towards the slide and downhill, on two spacers that are the nuts of the outer motor screws
+BELT_COVER = {"x": (concept.X_FLANGE + 4.0, concept.X_FLANGE + 35.5), "y": (M.Y_SAD + 3.4, M.Y_SAD + 65.0), "z": (74.5, concept.X_MOTOR_DZ + 31.0), "ear": (concept.X_MOTOR_DZ + 19.0, M.Y_SAD + 72.0)}
+
+
+def belt_cover_screws(z0):
+    """Points on the outside of the cover, over the two motor screws away from the belt."""
+    r = concept.bought.B["motor"]["hole_circle"] / math.sqrt(8)
+    return [(BELT_COVER["x"][1], M.Y_SAD + concept.X_MOTOR_DY + s * r, z0 + concept.X_MOTOR_DZ + r) for s in (-1, 1)]
+
+
+def x_bellows_low_room():
+    """(open length, room when closed) of the lower X bellows, mm."""
+    p = lambda x: x + M.PARTS["turret"]["tip_r"] + M.FT_X[0] - M.EAR[0] - 0.5 - X_FRAME["x"] - T
+    return p(concept.X_TIP[1]), p(concept.X_TIP[0])
+
+
+def slide_covers(z0, xa):
+    F, B, out = X_FRAME, BELT_COVER, []
+    P = M.Part("x_frame", kind="machined", color="#d08a3c")
+    P.box([F["x"], M.Y_SAD, z0 + F["z"][0]], [F["x"] + T, F["y"], z0 + F["z"][1]])
+    P.box([F["x"], M.Y_SAD, z0 + F["feet"][0][0]], [F["x"] + T, F["foot"][0], z0 + F["feet"][1][1]])
+    for a, b in F["feet"]:                                          # folded back onto the saddle beside the bellows
+        P.box([F["x"], M.Y_SAD, z0 + a], [F["foot"][1], M.Y_SAD + T, z0 + b])
+    out.append((P.name, P, None, "cover"))
+    out.append(concept.folds("x_bellows_low", (F["x"] + T, M.Y_SAD + 3.5, z0 + F["z"][0]), (xa + M.FT_X[0] - M.EAR[0] - 0.5, F["y"], z0 + F["z"][1]), 0, 8, 2.5))
+    P = M.Part("x_belt_cover", kind="machined", color="#d08a3c")
+    (x0, x1), (y0, y1), (za, zb) = B["x"], B["y"], B["z"]
+    P.box([x0, y0, z0 + za], [x1, y1, z0 + zb]), P.box([x0 - 1, y0 - 1, z0 + za + T], [x1 - T, y1 - T, z0 + zb - T], op="cut")
+    ze, ye = B["ear"]                                               # beside the pulley it reaches up to the second screw; the coolant hose passes lower over the rest
+    P.box([x1 - T, y1 - T, z0 + ze], [x1, ye, z0 + zb]), P.box([x0, y1 - T, z0 + zb - T], [x1, ye, z0 + zb]), P.box([x0 - 1, y1 - T - 1, z0 + ze], [x1 - T, y1 + 1, z0 + zb - T], op="cut")
+    out.append((P.name, P, None, "cover"))
+    return out
+
+
 def outline(name, grow=0.0):
     return list(Polygon(MOTOR_BOX[name][0]).buffer(grow, join_style="mitre").exterior.coords)[:-1]
 
@@ -393,7 +431,7 @@ DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reac
 
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
-    from . import coolant, display, scan_head
+    from . import coolant, display, fastening, scan_head
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
@@ -470,6 +508,11 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
     P.box([168.0, M.Y_SAD, z0 + 162], [scan_head.ARM["x"][1], M.Y_SAD + concept.ARM_T, z0 + 184])
     P.box([concept.X_BRACKET, M.Y_SAD, z0 + 183], [270.0, M.Y_SAD + concept.ARM_T, z0 + concept.X_MOTOR_DZ + 30])      # lies under the bracket of the X motor
+    for q in (-20.0, 20.0):                                         # slots for the two screws of the bracket, as in the bracket itself
+        x, z = concept.X_BRACKET + 9.0, z0 + concept.X_MOTOR_DZ + q
+        P.box([x - 3.3, M.Y_SAD - 1, z - 4], [x + 3.3, M.Y_SAD + concept.ARM_T + 1, z + 4], op="cut")
+        for e in (-4, 4):
+            P.cyl([x, M.Y_SAD - 1, z + e], [0, 1, 0], 6.6, concept.ARM_T + 2, op="cut")
     strip.append(("chain_arm", P, None, "cover"))
     (ha, ua), (hb, ub) = CHUTE
     strip.append(body("chute", METAL, [([(ha, ua), (hb, ub), (hb, ub - T), (ha - T, ua - T - 1), (ha - T, ua - 14), (ha, ua - 14)], (Z[0], Z[1]))]))
@@ -495,6 +538,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
     parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     coolant.cut(parts)
+    parts += [*slide_covers(z0, xa)]
+    fastening.drill(parts, z0, xa)
+    parts += fastening.bodies(z0, xa)
     return [p for p in parts if p[0].split(".")[0] not in hide]
 
 
@@ -537,6 +583,10 @@ def cost():
     c.bends("end covers", 12)
     c.laser("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
     c.bends("collar, ramp, gutter, chute, hinge rail, scanner pocket, drip edges, back strip, chain arm", 11)
+    c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
+    c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
+    c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
+    c.op("covers", "26 threads M3 to M5 and 20 rivet nuts, 0.3 min each, assumed", "assembly", 0, 14.0)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
     c.bends("bracket of the X motor", 1)
     c.laser("plate of the Z motor", "S355_plate", 15, 0.0055, 0.5, 5)
@@ -545,7 +595,7 @@ def cost():
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
-                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
+                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("about 50 screws M3 to M5, 20 closed rivet nuts M4, 20 spacers for the covers", 6.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
                  ("two cable chains igus E2.15.20.038.0, 0.71 m, with ends; conduits", 34.0, "chain read at USD 30.84 a metre for 10 (tme.eu), ends 4 EUR each and conduits assumed; was 16 for one chain"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)

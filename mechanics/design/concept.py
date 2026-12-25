@@ -410,15 +410,16 @@ Z_FLANGE = -80.0                              # front face of the Z motor
 Z_PLATE, WING = (Z_FLANGE + 0.1, Z_FLANGE + 15.1), 39.0      # its plate, wider at the foot for two screws
 Z_BRACKET = (-86.0, -58.0)                    # thread bar below it
 Z_GUARD = {"x": (109.0, 183.0), "y": M.Y_FACE + 52.5, "z": (Z_PLATE[1], 18.5)}
+GUARD_FOOT = 12.0
 FENCE_X, FENCE_H, FENCE_FOOT = 66.0, 27.0, 10.0                 # upstand on the bed, passes 3 mm under the saddle
 WEEP = (20.0, 90.0, 5.0)                      # slots at the foot of the fence, length, pitch and height: what drips from the apron lands behind it
 RIM = 8.0                                     # edge turned up at the left end of the apron, or it drips on the rails that lie open there
 BELLOWS_X, BELLOWS_Y = (72.0, 251.8), (-145.0, -87.0)     # its uphill side drips behind the strip beside the uphill rail (enclosure.RAIL_GUTTER)
 FOLD = 8.0                                    # open to closed length of the bellows (assumed)
-ROOF, ROOF_T, ROOF_Y = 76.0, 2.0, M.Y_SAD + 45.5                      # lip on the turret pad down the slope, over the X rails
+ROOF, ROOF_T, ROOF_Y = M.EAR[0] + 0.5, 2.0, M.Y_SAD + 45.5       # strips on the ears of the turret pad, over the X blocks; the bellows start at them
 
 COVERS = [("apron, 2 mm sheet with one flange, assumed", 13.0), ("bellows 178 wide, 270 open, assumed", 28.0),
-          ("X bellows 128 wide, 121 open, assumed", 14.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
+          ("two X bellows 128 wide, 121 and 120 open, assumed", 28.0), ("fence, X-rail lip and headstock lids, 2 mm, assumed", 11.0)]
 
 
 def shoulder_cost():
@@ -442,6 +443,7 @@ BAR_L = 90.0                                  # holder_max.bar_out in params/tur
 SWING = {"swing": ("scan", M.plane("scan")), "swing_master": ("master", M.plane("master"))}   # indexing at X_TIP[1]
 SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
+PLATE_FOOT, PLATE_FEET = 14.0, ((134.0, 161.0),)      # its folded foot beside BK12: how far it reaches, and where along the spindle; on the other side the saddle ends at X 250
 # Mounting parts: sizes in params/bought_parts.yaml
 ZS_Y, XS_Y = M.Y_FACE + M.ZS_H, M.Y_SAD + M.XS_H  # screw axes
 X_MOTOR_DY = 41.0                             # axis of the X motor above the saddle
@@ -567,13 +569,14 @@ def mounts(z0, xa):
     (gx0, gx1), gy, (ga, gb) = Z_GUARD["x"], Z_GUARD["y"], Z_GUARD["z"]
     P.box([gx0, M.Y_FACE, ga], [gx1, gy, gb]), P.box([gx0 + 1.5, M.Y_FACE - 1, ga - 1], [gx1 - 1.5, gy - 1.5, gb - 1.5], op="cut")
     P.cyl([zs, ZS_Y, gb - 2], zx, 22, 4, op="cut")
+    P.box([gx0 - GUARD_FOOT, M.Y_FACE, ga + 5], [gx0 + 1, M.Y_FACE + 1.5, gb - 5])      # foot on its downhill side for two screws
     # X: ball bearing in a plate at the lower end, BK12 behind the rails, belt to the motor beside the slide
     zc, ex, q, bk = z0 + M.XS_DZ, (1, 0, 0), bought.B["screws"]["x"], bought.B["supports"]["BK12"]
     sho, far = X_BK - (bk["stack"] - bk["l"]), -13.0
     bought.screw(add("x_screw", "#d0d0d0", "screws"), [sho, XS_Y, zc], ex, up, q, sho - far)
     d, D, w = bought.B["bearings"]["6000ZZ"]
     P = add("x_float", "#7d868e", "screws", "machined")
-    P.box([-24, M.Y_SAD, zc - 22], [far, M.Y_SAD + 43, zc + 22]), P.cyl([-25, XS_Y, zc], ex, D - 4, 13, op="cut"), P.cyl([far - w, XS_Y, zc], ex, D, w + 1, op="cut")
+    P.box([-24, M.Y_SAD, zc - 22], [far, M.Y_SAD + 41, zc + 22]), P.cyl([-25, XS_Y, zc], ex, D - 4, 13, op="cut"), P.cyl([far - w, XS_Y, zc], ex, D, w + 1, op="cut")
     for s in (-1, 1):
         P.cyl([-18.5, M.Y_SAD - 1, zc + s * 16.0], up, holes.CORE["M5"], 13, op="cut")
     P = add("x_float_bearing", "#8e8f60", "screws")
@@ -711,6 +714,8 @@ def scene(pose):
     up = B("x_lip_up", (xa + M.FT_X[1], ROOF_Y, z0 + M.FT_DZ[0]), (xa + X_BELLOWS, ROOF_Y + ROOF_T, z0 + M.FT_DZ[1]), C, 1, "cover")
     plate = B("x_motor_plate", (MOTOR_X, M.Y_SAD, z0 + 34), (MOTOR_X + 2, SHELF_Y, z0 + 162), "#55606b")
     plate[1].cyl([MOTOR_X - 1, XS_Y, z0 + M.XS_DZ], [1, 0, 0], 24, 4, op="cut")             # X screw passes
+    for a, b in PLATE_FEET:
+        plate[1].box([MOTOR_X + 1, M.Y_SAD, z0 + a], [MOTOR_X + PLATE_FOOT, M.Y_SAD + 2, z0 + b])
     from turret.model import CB, P as TP
     shelf = B("cable_shelf", (CB["end"][0][0] - 14, SHELF_Y, z0 + 132), (MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159), "#55606b")     # the two moving cables of the turret roll over it
     shelf[1].box([MOTOR_X + 2, SHELF_Y - 11, z0 + 132], [MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159])       # folded down behind the motor plate
