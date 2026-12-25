@@ -16,7 +16,7 @@ from . import enclosure as E
 ADJUST = {"enclosure_window_door": (0.0, "drawn and priced as lid, tub and modules"),
           "coolant_pump_tank_filter": (45.0, "tank and filter basket are priced with the tub; pump and hoses left (assumed)"),
           "controller_drives_psu": (133.0, "drives come with the motor kits; Raspberry Pi 5 2 GB 78 (read), step and input board 20, 24 V supply 20, card and cooler 8 (assumed), 5 V supply of the scanner 7 (Mean Well RS-15-5, 6.72 net, read by the scanner thread)"),
-          "cabinet_wiring_safety": (110.0, "no cabinet, the left module holds it; wiring, contactor, mains filter left (assumed)")}
+          "cabinet_wiring_safety": (110.0 + sum(load("safety")["prices"][k]["eur"] for k in ("relay", "contactor")), "no cabinet, the left module holds it; wiring, contactor, mains filter left (110 assumed), safety relay and second contactor (params/safety.yaml)")}
 SOFT = "assumed"
 
 

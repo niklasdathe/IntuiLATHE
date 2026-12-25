@@ -431,7 +431,7 @@ DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reac
 
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
-    from . import coolant, display, fastening, scan_head
+    from . import coolant, display, fastening, safety, scan_head
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
@@ -536,7 +536,7 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     coolant.cut(parts)
     parts += [*slide_covers(z0, xa)]
     fastening.drill(parts, z0, xa)
@@ -570,6 +570,7 @@ BULK = (5.0, 10.0, 40.0)                      # loose over solid volume: short, 
 
 def cost():
     """Lid, tub, end modules, covers of the electronics. Motors, drives and pump are in components.yaml."""
+    from . import safety
     c = Cost()
     L = (Z[1] - Z[0]) * 1e-3
     run = sum(math.dist(a, b) for a, b in zip(lid_line(), lid_line()[1:])) * 1e-3
@@ -594,8 +595,8 @@ def cost():
     c.laser("guard of the Z drive", "S235_sheet", T, 0.018, 0.7, 2)
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
-    c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("lid switch with guard locking, 24 V, 1300 N, USD 58 to 73 for one (read, certificate not stated); makers like Siemens or Bernstein ask EUR 187 to 233 net", 65.0, "exchange rate assumed; was 35"),
-                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("about 50 screws M3 to M5, 20 closed rivet nuts M4, 20 spacers for the covers", 6.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button, name plate, bright handles, LED strip", 48.0, "assumed"),
+    c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "assumed"), ("hinge, 2 gas springs, handle", 18.0, "assumed"), ("coded safety lock of the lid with one-way screws", safety.P["prices"]["lock"]["eur"] + safety.P["prices"]["screws"]["eur"], safety.P["prices"]["lock"]["tag"] + "; was 65 for a lock that any spare key opens"),
+                 ("seals, rivets, feet, plugs", 20.0, "assumed"), ("about 50 screws M3 to M5, 20 closed rivet nuts M4, 20 spacers for the covers", 6.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans Sunon MF60252VX, four filter mats", 27.0, "fan read at GBP 5.69 for one of the 23.5 CFM type (rs-online.com), 6.50 EUR each at 100 and mats 2 EUR each assumed; was 10 for one"), ("hand wheel with encoder, dial, stop button with two contacts, name plate, bright handles, LED strip", 48.0 + safety.P["prices"]["stop_contact"]["eur"], "assumed; was 48"),
                  ("two cable chains igus E2.15.20.038.0, 0.71 m, with ends; conduits", 34.0, "chain read at USD 30.84 a metre for 10 (tme.eu), ends 4 EUR each and conduits assumed; was 16 for one chain"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor at USD 76.99 (read 2026-12-22)", 80.0, "exchange rate, duty and freight assumed; was 150"),
                  ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
