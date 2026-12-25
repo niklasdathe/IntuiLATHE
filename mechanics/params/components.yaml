@@ -34,7 +34,7 @@ scanner:     # envelope of IntuiSCAN v3, v3 numbers from the scanner thread (Int
 bought_eur:  # excl. VAT, common to all concepts
   chuck_100: {eur: 48, tag: read}
   collet_er32_flange: {eur: 30, tag: "read, Paulimot ER32 flange D100, register 72, PCD 84, EUR 35.50 with VAT for one; holds up to 20 mm, thicker bars go in the chuck; was ER40 at 58"}
-  spindle_bearings: {eur: 66, tag: "read, 2 x SKF 32012-X at EUR 33.10 for 50 and more (123bearing), without VAT; was 68 for 32010 X with 25 on top for the larger size"}
+  spindle_bearings: {eur: 26, tag: "read, 2 x 32012-X own brand of kugellager-express at EUR 15.55 with VAT for 200 and more, 13.07 without (18.52 for one); measure the runout of each before fitting; was 66 for 2 x SKF at 33.10 (123bearing), was 68 for 32010 X with 25 on top for the larger size"}
   spindle_shaft_housing: {eur: 140, tag: "assumed; the nut KM 12 and its washer MB 12, read at USD 14.76 together (acorn-ind.co.uk), are part of this sum"}
   spindle_servo_1k5: {eur: 240, tag: "kit A6-RS1500H2A1-M17, chosen by the owner; read USD 240.59 at 100 pieces (269.53 for one), freight, duty and exchange rate assumed; was 390 assumed"}
   spindle_belt_drive: {eur: 35, tag: assumed}
@@ -44,7 +44,7 @@ bought_eur:  # excl. VAT, common to all concepts
   screws_supports: {eur: 75, tag: assumed}
   turret_8: {eur: 361, tag: "part by part in turret/cost.py (PR 87, seals, real bought parts and lugs of the disc added), cheaper build, with driver and 18 % overhead, without 45 min of assembly; a fifth read, the rest on assumed machining minutes, 313 to 432; was 420 as one guess"}
   starter_tools: {eur: 110, tag: "read: 7 holders and boring bar, parting and thread holder (params/cost_options.yaml); drills and the rest of the standard set are an extra; was 260 assumed"}
-  tailstock_quill_centre: {eur: 151, tag: "part by part in tailstock/cost.py: 181 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
+  tailstock_quill_centre: {eur: 153, tag: "part by part in tailstock/cost.py: 183 with rail and three cross plates, less the 30 for riser and sole in methods/machine.py; minutes and most prices assumed, without 40 min of assembly; was 95 as a guess"}
   spindle_encoder: {eur: 25, tag: "600 pulse encoder read at EUR 20.89 with VAT (IntuiSCAN BOM RL02), 1:1 belt with two toothed rings assumed, index from the encoder itself (params/spindle.yaml); was 35"}
   scanner: {eur: 328, tag: "part by part from the IntuiSCAN project (docs/bom/v3-cost.md), with head metal and machining, without spindle encoder; EUR 157 of it assumed, with its board in the cabinet and cables that bear the 38 mm chain (IntuiLATHE issue 143); was 315, 301, 312, 326, 363, first 445"}
   controller_drives_psu: {eur: 220, tag: assumed}

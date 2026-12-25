@@ -3,6 +3,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_cover",
     "coolant_loop.0"
@@ -20,12 +25,7 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.11"
+    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -34,6 +34,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_cover",
     "coolant_loop.0"
@@ -51,12 +56,7 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.11"
+    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -65,6 +65,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_cover",
     "coolant_loop.0"
@@ -82,12 +87,7 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.11"
+    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -96,6 +96,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -114,11 +119,6 @@
     2.0,
     "turret_disc",
     "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -127,6 +127,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -145,11 +150,6 @@
     2.0,
     "turret_disc",
     "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -158,6 +158,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -176,11 +181,37 @@
     2.0,
     "turret_disc",
     "xblock10"
+   ]
+  ],
+  "hose_beside_cables_mm": 0.5
+ },
+ "scan_long_start": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
    ],
    [
-    2.08,
+    2.0,
+    "turret_body",
+    "cable_shelf"
+   ],
+   [
+    2.0,
     "turret_cover",
-    "coolant_tube.10"
+    "coolant_loop.0"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock00"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -189,6 +220,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -207,11 +243,6 @@
     2.0,
     "turret_disc",
     "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -220,6 +251,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_cover",
     "coolant_loop.0"
@@ -237,12 +273,7 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.11"
+    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -251,6 +282,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_cover",
     "coolant_loop.0"
@@ -268,12 +304,38 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
+    "coolant_tube.29"
+   ]
+  ],
+  "hose_beside_cables_mm": 0.5
+ },
+ "drill": {
+  "overlaps_mm3": [],
+  "least_gaps_mm": [
+   [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
+    2.0,
+    "turret_cover",
+    "coolant_loop.0"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock00"
+   ],
+   [
+    2.0,
+    "turret_disc",
+    "xblock10"
    ],
    [
     2.08,
     "turret_cover",
-    "coolant_tube.11"
+    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -282,6 +344,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -294,17 +361,12 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
+    "coolant_tube.29"
    ],
    [
     2.08,
     "turret_cover",
-    "coolant_tube.11"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.12"
+    "coolant_tube.30"
    ]
   ],
   "hose_beside_cables_mm": 0.5
@@ -313,6 +375,11 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
+    1.97,
+    "turret_cover",
+    "coolant_tube.14"
+   ],
+   [
     2.0,
     "turret_body",
     "cable_shelf"
@@ -325,17 +392,12 @@
    [
     2.08,
     "turret_cover",
-    "coolant_tube.10"
+    "coolant_tube.29"
    ],
    [
     2.08,
     "turret_cover",
-    "coolant_tube.11"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.12"
+    "coolant_tube.30"
    ]
   ],
   "hose_beside_cables_mm": 0.5

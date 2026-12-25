@@ -154,3 +154,55 @@ def test_small_parts_fit_their_places():
     grip = P["bar"]["t"] + 5.3 + P["rail"]["gap"] + P["rail"]["h"] - 8                  # from under the head to the back of the bar
     s = P["bought"]["rail_screw"]
     assert s["l"] < grip and s["l"] - (grip - P["bar"]["t"]) >= 1.5 * s["d"]            # thread in the bar, not through it
+
+
+def test_quill_passes_the_hollow_in_the_lugs():
+    # Reference: geometry: two parallel cylinders keep the difference of their radii less the distance of their axes; a tool that cuts at radius r
+    # brings the index axis to r + 90 from the spindle axis
+    S, D, tip = load("turret")["slot"], load("turret")["disc"]["d"], load("turret")["tip_r"]
+    room = lambda r: S["quill_d"] / 2 - P["quill"]["d"] / 2 - abs(S["quill_at"] - tip - r)
+    assert room(2.5) == pytest.approx(1.0)                                       # concentric there, 1 mm all round
+    front = lambda r: r + tip - P["quill"]["d"] / 2 - (S["quill_at"] - S["quill_d"] / 2)          # in the middle plane, for any r above
+    assert front(3.0) >= 1.0 and 3.0 + tip - P["quill"]["d"] / 2 - D / 2 >= 1.0      # the lug and the rim of the disc behind it, D6
+    r = {q["cut"]: q for q in json.loads((ROOT / "turret" / "reach.json").read_text())["cuts"]}
+    assert all(r[f"{w} D6 at the tailstock end"]["gap_mm"] >= 0.2 for w in ("turn", "thread"))      # the tools beside the point of the centre
+
+
+def test_long_work_can_be_centre_drilled_with_the_tailstock_parked():
+    # Reference: requirement R10 (200 mm between chuck and centre) and the tool tip from the CAD: the centre drill stands 2 mm in front of such a shaft
+    from design import concept as C
+    from turret import model as TM
+    offset = -TM.tip(5)[1]
+    assert C.M.plane("drill") == pytest.approx(C.JAWS + C.M.WORK_L + offset + 2.0) and C.M.plane("drill") <= C.Z_RANGE[1]
+    fit = json.loads((ROOT / "design" / "fit.json").read_text())["drill"]
+    assert fit["overlaps_mm3"] == [] and all(g[0] >= 1.9 for g in fit["least_gaps_mm"])
+
+
+def test_nothing_on_the_slide_reaches_the_column_of_the_tailstock():
+    # Reference: geometry: with a drill on the axis the frame of the lower X bellows is what reaches furthest under the work (issue 152 was a lip that reached -66)
+    from design import enclosure as E
+    assert E.X_FRAME["x"] - P["body"]["column"][1] >= 2.0
+
+
+def test_scale_counts_millimetres_from_the_nose():
+    # Reference: IntuiCAM names the distance from the spindle nose to the front of the head in whole mm, 190 to 440 (issue 153): the line for n stands at z = n
+    q = P["scale"]
+    (a, b), marks = P["travel"]["front"], T.scale_marks()
+    lines = [m for m in marks if m[0] == q["x"]]
+    assert [round((u + v) / 2, 6) for _, _, u, v in lines] == [float(n) for n in range(round(a), round(b) + 1)]
+    assert [n % 10 == 0 for n in range(190, 441)] == [m[1] - m[0] == q["line"][2] for m in lines]
+    digits = [m for m in marks if m[0] > q["x"]]
+    assert max(m[1] for m in marks) < sum(P["rail"]["x"]) / 2 - 5.5 - 1                        # beside the counterbores, 11 mm
+    assert min(m[0] for m in marks) >= P["rail"]["x"][0] and min(m[2] for m in marks) > P["rail"]["z"][0]
+    for n in range(190, 441, 10):                                                            # each number ends in front of its own line, behind the one before
+        own = [m for m in digits if n - 10 < m[2] < n]
+        assert own and max(m[3] for m in own) < n - 0.5 and min(m[2] for m in own) > n - 10 + 0.5
+
+
+def test_coolant_tube_passes_above_the_head():
+    # Reference: geometry: with a drill on the axis the index axis stands 58 mm beside the spindle axis (turret.yaml, bore_r), so the head is a circle of 34 about (-58, 0)
+    from design import coolant
+    path, r = coolant.tube_path(0.0, 0.0), load("turret")["disc"]["bore_r"]
+    behind = [q for q in path if q[2] > load("turret")["shaft"]["end_z"] + 17]                       # behind the rear cover
+    legs = [np.linspace(a, b, 50) for a, b in zip(behind, behind[1:])]
+    assert min(math.hypot(x + r, y) for q in legs for x, y, _ in q) - coolant.P["tube"]["od"] / 2 >= P["body"]["head_r"] + 2.0

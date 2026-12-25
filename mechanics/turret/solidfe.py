@@ -181,7 +181,9 @@ def holder_flex(h, t=1, rim=RIM, wall=None):
     x = x @ A[:, :3].T + A[:, 3]
     r, fix = -x[:, 0], np.zeros((len(x), 3), bool)
     fix[(r < (wall or S["wall_r"])) & (abs(x[:, 1] - S["h"]) < .02) & (x[:, 2] > D["z"][0] - .02), 1] = True
-    fix[(r < rim) & (abs(x[:, 2] - S["floor_z"]) < .02), 2] = True
+    c = S["quill_d"] / 2                                                # the lug is hollowed out for the quill of the tailstock
+    hollow = S["quill_at"] - np.sqrt(np.maximum(c ** 2 - x[:, 1] ** 2, 0.0))
+    fix[(r < np.minimum(rim, hollow)) & (abs(x[:, 2] - S["floor_z"]) < .02), 2] = True
     fix[(r > S["wedge_r"][0]) & (r < S["wedge_r"][1]) & (abs(x[:, 1]) < .02)] = True
     tip = np.array([-P["tip_r"], 0, 0.0])
     return flexibility(x, el, fix, np.linalg.norm(x - tip, axis=1) < 8.0, tip, *STEEL)
