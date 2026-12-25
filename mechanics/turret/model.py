@@ -737,6 +737,18 @@ def fit():
     return {ph: [b for b in overlaps(scene(ph), solids) if frozenset(b[:2]) not in MEANT and not one_tool(*b[:2])] for ph in PHASES}
 
 
+def exact(phase="locked"):
+    """Unintended overlaps of one phase from the exact solids, no mesh in between: the second opinion on fit(). Needs solidcraft-cli 0.72; about a minute."""
+    from intuilathe.sclib import emit, run_script
+    cmds = [c for n, p, A, _ in scene(phase) for c in emit(p, n, A)]
+    r = run_script([*cmds, {"command": "inspect.interference", "params": {}}], str(S.OUT / f"exact_{phase}.json"), results=True)
+    r = (r["results"] if isinstance(r, dict) else r)[-1]
+    if r["pairs_not_checked"] or r["truncated"] or r["budget_exceeded"]:
+        raise RuntimeError(f"{phase}: {r['pairs_not_checked']} pairs not checked")
+    one_tool = lambda a, b: a.startswith("tool_") and a.split("_")[:2] == b.split("_")[:2]
+    return [(i["a"], i["b"], round(i["volume_mm3"], 3)) for i in r["interferences"] if frozenset((i["a"], i["b"])) not in MEANT and not one_tool(i["a"], i["b"])]
+
+
 X_, Y_ = (1, 0, 0), (0, 1, 0)
 NEG = lambda d: tuple(-q for q in d)
 # what carries a force: part, the way it is pushed, and what it has to meet
@@ -786,10 +798,13 @@ if __name__ == "__main__":
     if "fit" in sys.argv:
         for ph, bad in fit().items():
             print(f"{ph:9s} overlaps: {bad or 'none'}")
+    if "exact" in sys.argv:
+        for ph in ("locked", "turning"):
+            print(f"{ph:9s} exact overlaps: {exact(ph) or 'none'}")
     if "play" in sys.argv:
         rows = play()
         for a, b, t in rows:
             print(f"{a:18s} meets {b:16s} after {t} mm" if t else f"{a:18s} NEVER meets {b}")
         (HERE / "play.json").write_text(json.dumps(rows, indent=0).replace(",\n", ", ").replace("], [", "],\n[") + "\n")
     if "render" in sys.argv:
-        pictures([a for a in sys.argv[1:] if a not in ("fit", "render", "mass", "play")])
+        pictures([a for a in sys.argv[1:] if a not in ("fit", "exact", "render", "mass", "play")])

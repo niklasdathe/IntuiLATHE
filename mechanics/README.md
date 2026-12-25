@@ -24,7 +24,7 @@ python -m intuilathe.figures             # comparison chart
 python -m design.sim_model FOLDER        # meshes for the simulator and IntuiCAM (needs solidcraft-cli)
 ```
 
-`solidcraft-cli` 0.69 or later is a download from the [SolidCraft releases](https://github.com/tangency-labs/solidcraft/releases);
+`solidcraft-cli` 0.72.0 (0.69 works too, but not for `turret.model exact`) is a download from the [SolidCraft releases](https://github.com/tangency-labs/solidcraft/releases);
 put it on the `PATH` or name it in `SOLIDCRAFT_CLI`. The tests do not need it. [Limits we met](docs/solidcraft-limits.md).
 
 ### 3D model for the simulator and IntuiCAM
