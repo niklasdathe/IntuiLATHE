@@ -939,8 +939,8 @@
    439.2
   ],
   "kg": 0.72,
-  "cut_m": 1.51,
-  "openings": 7,
+  "cut_m": 1.49,
+  "openings": 6,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -949,7 +949,7 @@
    90,
    90
   ],
-  "held": "hangs on 7 screws M4 through the foot of the scanner and the sheet for its cables, rivet nuts in it"
+  "held": "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
  },
  {
   "name": "apron_rim",
@@ -1133,18 +1133,18 @@
  },
  {
   "name": "scan_cable_arm",
-  "thickness_mm": 3,
+  "thickness_mm": 5,
   "pieces": 1,
   "blank_mm": [
    384.5,
    81.0
   ],
-  "kg": 0.18,
-  "cut_m": 0.96,
-  "openings": 2,
+  "kg": 0.74,
+  "cut_m": 1.05,
+  "openings": 8,
   "drilled": 0,
   "bends_deg": [],
-  "held": "2 screws M4, rivet nuts behind"
+  "held": "2 screws M5; 6 screws M4 hold the sliding cover under it"
  },
  {
   "name": "chain_arm",
@@ -1169,12 +1169,12 @@
    199.0,
    47.0
   ],
-  "kg": 0.35,
-  "cut_m": 0.7,
-  "openings": 10,
+  "kg": 0.33,
+  "cut_m": 0.8,
+  "openings": 3,
   "drilled": 0,
   "bends_deg": [],
-  "held": "4 screws M5; 5 screws M4 hold the sliding cover under it"
+  "held": "slides to two stops: shoulder screw and hand lever M6 in slots"
  },
  {
   "name": "x_lip",
@@ -1264,9 +1264,9 @@
   "pieces": 1,
   "blank_mm": [
    207.9,
-   90.2
+   88.2
   ],
-  "kg": 0.2,
+  "kg": 0.19,
   "cut_m": 0.65,
   "openings": 2,
   "drilled": 0,

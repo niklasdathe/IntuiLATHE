@@ -252,9 +252,9 @@ every surface, the hardest case. An older check saw the machine only from above,
 
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
-| turning, boring | 100 % | 20 ml | under 0.01 % | 0.4 % | none |
-| with tailstock | 100 % | 22 ml | 1.3 % | 0.4 % | none |
-| scanning | 100 % | 26 ml | 0.02 % | 0.3 % | none |
+| turning, boring | 100 % | 19 ml | under 0.01 % | 0.4 % | none |
+| with tailstock | 100 % | 22 ml | 1.2 % | 0.4 % | none |
+| scanning | 100 % | 24 ml | 0.02 % | 0.3 % | none |
 
 Before, 96.5 % came back and 80 to 150 ml stayed. What is counted at the X screw runs over the housing of its bearing block BK12; screw, nut and lock nut stay dry, and so does the belt of the X motor (0.13 % before its cover). Water that drips off that cover now lands on the lower run of a plastic cable chain (0.2 %).
 
@@ -370,8 +370,8 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 
 | Sheet | Held by |
 |---|---|
-| Foot of the scanner | 4 M5 into the saddle |
-| Sliding cover (apron) | 5 M4 from the foot of the scanner and 2 from the sheet for its cables, rivet nuts in the apron |
+| Foot of the scanner | slides to two stops: shoulder screw and hand lever M6 in slots, threads in the saddle |
+| Sliding cover (apron) | 6 M4 from the sheet for the scanner cables (5 mm, 2 M5 into the saddle), rivet nuts in the apron. The foot of the scanner slides, so nothing hangs on it (#164) |
 | Sheet for the cable chain, plate behind the X rails, frame of the lower X bellows | 2 M4 each into the saddle |
 | Shelf for the turret cables | 2 M4 into the plate behind the X rails |
 | Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
@@ -413,8 +413,13 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Open
 
-- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is held at the scanner foot only, so its free end needs a second screw point.
-- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws; R12 asks for the whole part, so it still fails. Turning the shaft around for a second scan shows all of it if it is at most 171 mm long (20 mm in the jaws), or if it is thin enough (22 mm) to slide back through the chuck. A longer, thicker shaft hides the 20 mm at each end that the jaws hold, because the scanner never reaches its free end (issue 91). Joining two scans in IntuiSCAN is open.
+- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is screwed to the saddle beside the scanner's foot, so its free end needs a second screw point.
+- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws.
+- **Parts from 150 to 200 mm (#164).** Tools and scanner ride on the same slide, so taking tools out alone does not reach further. The foot of the scanner therefore has a second place, 49.5 mm nearer to the tools: loosen the hand lever, push it to the other stop, tighten. The beam then runs 59.5 mm ahead of the tool plane and reaches 201 mm from the jaws, with 40 mm and more of the first scan seen again to join both. In that place no tool may stand more than 33 mm in front of the tool plane (41 mm in front of the disc): **all drills come out first**, turning tools, boring bars and the empty drill chuck stay. 2.5 mm of air is left even if the disc lifts, but it must not take a drill back in before the scanner stands at its back stop again. The foot slides along the edge of the cable sheet; how well it comes back is not known and does not matter for the size, because every long scan finds it again from the overlap. IntuiGUI names the tools and warns before each such scan. Longer parts: turn the part around and join two scans (IntuiSCAN 191), as before.
+
+![What the scanner reaches](scan_reach.png)
+
+![Both places of the scanner on the slide, slide at its far end](scan_places.png)
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.

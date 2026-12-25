@@ -164,7 +164,33 @@ def test_two_scans_cover_a_part_as_long_as_reach_and_grip():
     whole = lambda T: all(seen(T, z) for z in np.linspace(0, T, 401))
     assert reach == pytest.approx(151.5)
     assert whole(171.0) and not whole(173.0)
-    assert f"up to {int(reach + g)} mm long" in C.CLAIMS["R12"]["value"]
+
+
+def test_scanner_in_front_sees_a_200_mm_part_and_clears_all_but_the_drills():
+    # Reference: geometry. The beam reaches the far end of the slide less its lead on the tools; requirement R12 asks for the whole 200 mm part.
+    # Tool lengths: params/tools.yaml, read from the makers
+    from design import scan_head as S
+    from tools import model as X
+    from turret import model as T
+    lead = C.M.BEAM_D - C.M.SCAN_SHIFT
+    assert C.Z_RANGE[1] - lead - C.JAWS >= C.M.WORK_L + 1.0 and C.CLAIMS["R12"]["ok"]
+    front = max(load("scanner_head")["boxes"][n][1][2] for n in ("scan_rx", "scan_box")) - lead          # nearest point of the scanner, from the tool plane
+    assert -S.LONG_TIP - T.P["lift"] - front >= 2.49                                  # even if the disc lifts
+    ids = [q["id"] for q in X.every_tool()]
+    out = {i for i in ids if -T.tip(i)[1] > S.LONG_TIP}
+    assert out == {i for i in ids if X.tool(i)["kind"] == "drill"}                      # the drills come out, everything else may stay
+    chuck = X.spec()["holding"]["chuck"]["nose_l"] - T.D["z"][0]
+    assert chuck <= S.LONG_TIP                                                        # the empty drill chuck may stay too
+
+
+def test_cable_loops_keep_their_length_when_the_scanner_is_pushed():
+    # Reference: geometry of a U-shaped loop: one end moves by s, the bend by s / 2, so one leg grows by what the other loses
+    from design import scan_head as S
+    for n in S.ROLLS:
+        c = load("scanner_head")["cables"][n]
+        L = [float(np.linalg.norm(np.diff(S.rounded(S.moved(n, c["path"], s)), axis=0), axis=1).sum()) for s in (0.0, C.M.SCAN_SHIFT)]
+        assert L[0] == pytest.approx(L[1], abs=0.01)
+        assert min(S.room(S.moved(n, c["path"], C.M.SCAN_SHIFT))) >= -1e-6
 
 
 def test_scanner_stays_in_front_of_the_longest_drill():
