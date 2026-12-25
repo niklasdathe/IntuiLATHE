@@ -12,7 +12,8 @@
 # 0.2.1 (2026-12-23): drill chuck with the 28 mm "mini" nut (ER20M); was 34 mm, which reached into the jaws beside T4 (issue 81).
 # 0.3.0 (2026-12-24): spotting drill and five small drills that 10 of 45 real test parts need (issue 157); inside grooving bar, insert for M2.5
 # and a neutral holder for the free place (issue 51). The seven tools in the turret are unchanged. A longer parting blade was checked and left out (tools/long_blade.py).
-version: "0.3.0"
+# 0.3.1 (2026-12-25): centre drill A1.6 for shafts from 6 to 8.5 mm in the tailstock (IntuiCAM issue 566), with a bush of its own.
+version: "0.3.1"
 # order round the disc, station 1 first: odd stations radial (shank 12 x 12), even ones axial (bore 20 H7); null = free.
 # The four slots hold three outside tools, so the drill chuck always has at least one of them as a neighbour. It must not be T1 or T3:
 # both go to the spindle axis, where even the 28 mm chuck is wider than the room beside the jaws. T4 stops at M2, so the chuck stands
@@ -69,6 +70,9 @@ swaps:
   - {t: 6, num: 43, id: is-drill-2.6, kind: drill, name: "Drill 2.6 mm DIN 1897, ER20 chuck", d: 2.6, total_l: 43, flute_l: 14, point: 118, out: 18, collet: "2-3", tag: "read (dealer's size table for DIN 1897); stick-out chosen", src: "https://www.ebay.de/itm/276885398922"}
   - {t: 6, num: 44, id: is-drill-7.5, kind: drill, name: "Drill 7.5 mm DIN 1897, ER20 chuck", d: 7.5, total_l: 74, flute_l: 34, point: 118, out: 38, collet: "7-8", tag: *drl, src: *zps}
   - {t: 6, num: 45, id: is-drill-7.8, kind: drill, name: "Drill 7.8 mm DIN 1897, ER20 chuck", d: 7.8, total_l: 79, flute_l: 37, point: 118, out: 41, collet: "7-8", tag: *drl, src: "https://www.hoffmann-group.com/FI/en/ravemaf/Mono-machining/HSS-drills/Stub-drill-HSS-E-N-TiN/p/113230-7%2C8"}
+  - {t: 5, num: 51, id: is-centre-1.6, kind: centre, name: "Centre drill DIN 333 A1.6 x 4", d_pilot: 1.6, d_shank: 4, total_l: 35.5, pilot_l: 2.0, out: 14,
+     hole: [3.35, 2.9],   # A1.6/3.35, IS 2473:1975 cl. 2.1; needs a face of 4.35 mm in IntuiCAM (0.5 mm left all round)
+     tag: "read (pilot 2.0 to 2.6 long: https://www.sppw.de/de/praezisionswerkzeuge-produkte/zentrierbohrer/zentrierbohrer-hss/zentrierbohrer-hss-din-333-form-a); stick-out chosen", src: &a16 "https://www.damencnc.com/en/centre-drills-din333-form-a-d1-1-6mm-d2-4-00mm-l1-35-5mm/a3781"}
   - {t: 8, num: 21, id: is-thread-m3, kind: threading_in, name: "MIR 2 L8 A60 inside threads M3 and M4", holder: "MIR 2 L8 A60", insert: "solid carbide",
      d: 3, f: 1.0, reach: 8, total_l: 39, min_bore: 2.1, pitch: [0.45, 0.7], tooth: 0.42, edge_y: 0.5, edge_z: 0.5, neck: [0.52, 2.0], gullet: 2.0, relief: 15, out: 11, tag: *mir, src: *cpt}
   - {t: 8, num: 22, id: is-thread-m5, kind: threading_in, name: "MIR 4 L15 A60 inside threads M5 and M6", holder: "MIR 4 L15 A60", insert: "solid carbide",
@@ -100,6 +104,7 @@ prices:
     - {t: T4, item: "SER1212H16 holder with ten 16ER inserts", price: 24.80, cur: USD, vat: true, src: "https://www.ebay.de/itm/163596356947"}
     - {t: "T4, M2", item: "Insert 16ER 0.4 ISO, sold in twos", price: 14.65, cur: GBP, n: 2, vat: false, src: "https://protool-ltd.co.uk/collections/carmex-thread-turning-external-inserts-iso-right-left-hand"}
     - {t: T5, item: "Centre drill DIN 333 A3.15", price: 4.11, cur: EUR, vat: false, src: "https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS"}
+    - {t: "T5, thin shafts", item: "Centre drill DIN 333 A1.6", price: 10.00, cur: EUR, vat: false, src: *a16}
     - {t: T6, item: "Drill 10.2 DIN 1897", price: 47.03, cur: EUR, vat: false, src: "https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2"}
     - {t: T6, item: "Eleven small drills DIN 1897", price: 4.0, cur: EUR, n: 11, vat: false, assumed: true}
     - {t: T6, item: "Spotting drill 10 mm, 90 deg", price: 18.15, cur: EUR, vat: false, src: "https://hoffmann-group.com/p/112000-10"}
@@ -112,7 +117,7 @@ prices:
     - {t: "T8, M20 up", item: "SIR0013M16 thread bar", price: 66.56, cur: GBP, vat: false, src: "https://www.protool-ltd.co.uk/products/sir0013m16"}
     - {t: "T5, T7, T8", item: "Split sleeve 20/8", price: 16.07, cur: GBP, n: 3, vat: false, src: "https://www.protool-ltd.co.uk/products/om20202"}
     - {t: "T8, M20 up", item: "Sleeve 20/16, taken at the price of 20/8", price: 16.07, cur: GBP, vat: false, assumed: true}
-    - {t: "T8, M3 to M10", item: "Bushes 8/3, 8/4, 8/6, turned", price: 5.0, cur: EUR, n: 3, vat: false, assumed: true}
+    - {t: "T5 and T8, M3 to M10", item: "Bushes 8/3, two 8/4, 8/6, turned", price: 5.0, cur: EUR, n: 4, vat: false, assumed: true}
 # Bought when a customer needs them, not in the sum.
   extras:
     - {t: "T2, both ways", item: "SDNCN1212H07 holder with insert (cut to length)", price: 14.50, cur: EUR, vat: true, src: "https://www.paulimot.de/en-gb/turning-tool-with-insert-12-x-12-mm-sdncn1212h07"}

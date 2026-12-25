@@ -1,7 +1,7 @@
 # The standard tool set
 
 Seven tools stay in the eight-place turret and do almost every operation. Drills and inside thread bars are swapped by
-hand to suit the hole. This is the set shipped with the lathe; everything but three small turned bushes can be bought on
+hand to suit the hole. This is the set shipped with the lathe; everything but four small turned bushes can be bought on
 its own. Data: [`params/tools.yaml`](../params/tools.yaml), each value tagged read, calculated or assumed. Nothing has
 been measured or cut with yet.
 
@@ -37,6 +37,9 @@ IntuiCAM planned 45 real parts with this set (simulated). Ten of the 14 it made 
 |---|---|---|
 | Spotting drill 10 mm, 90° | T6 | breaks the edge of drilled holes up to a mouth of 9.5 mm; needed by all ten |
 | Drills 2.0, 2.3, 2.6, 7.5, 7.8 | T6 | holes of those parts |
+| Centre drill A1.6, shank 4 mm | T5, sleeve 20/8 with a bush 8/4 | centre holes in shafts from 6 to 8 mm for the tailstock, whose ends are too small for A3.15 (since 0.3.1) |
+
+![Small centre drill](centre_small.png)
 
 Extras, not in the price of the set:
 
@@ -98,6 +101,7 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [SER1212H16 holder with ten 16ER inserts](https://www.ebay.de/itm/163596356947) | T4 | USD 24.80 | 18 |
 | [Insert 16ER 0.4 ISO, sold in twos](https://protool-ltd.co.uk/collections/carmex-thread-turning-external-inserts-iso-right-left-hand) | T4, M2 | 2 x GBP 14.65 | 34 |
 | [Centre drill DIN 333 A3.15](https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS) | T5 | EUR 4.11 | 4 |
+| [Centre drill DIN 333 A1.6](https://www.damencnc.com/en/centre-drills-din333-form-a-d1-1-6mm-d2-4-00mm-l1-35-5mm/a3781) | T5, thin shafts | EUR 10.00 | 10 |
 | [Drill 10.2 DIN 1897](https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2) | T6 | EUR 47.03 | 47 |
 | Eleven small drills DIN 1897 (assumed) | T6 | 11 x EUR 4.00 | 44 |
 | [Spotting drill 10 mm, 90 deg](https://hoffmann-group.com/p/112000-10) | T6 | EUR 18.15 | 18 |
@@ -110,8 +114,8 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [SIR0013M16 thread bar](https://www.protool-ltd.co.uk/products/sir0013m16) | T8, M20 up | GBP 66.56 | 77 |
 | [Split sleeve 20/8](https://www.protool-ltd.co.uk/products/om20202) | T5, T7, T8 | 3 x GBP 16.07 | 55 |
 | Sleeve 20/16, taken at the price of 20/8 (assumed) | T8, M20 up | GBP 16.07 | 18 |
-| Bushes 8/3, 8/4, 8/6, turned (assumed) | T8, M3 to M10 | 3 x EUR 5.00 | 15 |
-| **One set** | | | **595** |
+| Bushes 8/3, two 8/4, 8/6, turned (assumed) | T5 and T8, M3 to M10 | 4 x EUR 5.00 | 20 |
+| **One set** | | | **610** |
 | [SDNCN1212H07 holder with insert (cut to length)](https://www.paulimot.de/en-gb/turning-tool-with-insert-12-x-12-mm-sdncn1212h07) | T2, both ways | EUR 14.50 | 12 |
 | [MGR 8 grooving bar, price of the left-hand one 2 mm wide](https://www.protool-ltd.co.uk/products/mgl8b2-0l22tnx) | T8, grooves | GBP 30.93 | 36 |
 | [Insert 16ER 0.45 ISO, sold in twos](https://www.protool-ltd.co.uk/products/16er0-45isobma) | T4, M2.5 | 2 x GBP 14.65 | 34 |

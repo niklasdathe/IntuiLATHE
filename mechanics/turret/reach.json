@@ -849,6 +849,24 @@
    ]
   },
   {
+   "part": "is-centre-1.6",
+   "tool": "T5",
+   "cut": "centre hole A1.6 in a shaft D6",
+   "x_tip_slide": -32.0,
+   "z_plane": 117.6,
+   "gap_mm": 17.6,
+   "between": [
+    "turret_disc",
+    "work"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 0,
+   "then_limited_by": [
+    "tool_4_insert",
+    "chuck"
+   ]
+  },
+  {
    "part": "is-thread-m3",
    "tool": "T8",
    "cut": "thread M3 inside, 7 deep",

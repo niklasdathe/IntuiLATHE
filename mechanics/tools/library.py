@@ -90,11 +90,14 @@ def kind(q):
                                     "body_length": round(ch["nose_l"] - 20.0, 3), "adapter": None},   # IntuiCAM draws an ER20 nut 20 mm long
                            "stickout": float(q["out"]), "mount": "turret_axial", "source": f"{ch['tag']} ({ch['src']})"}}
     if k == "centre":
-        r = sl["collar_d"] / 2
+        r, bush = sl["collar_d"] / 2, hold["bush"]
+        n = bush["collar_l"] if q["d_shank"] < sl["bore"] else 0.0        # the bush's collar stands in front of the sleeve's
+        out, collars = float(q["out"] - n), [(0.0, n, bush["collar_d"] / 2)] if n else []
+        collars.append((n, n + sl["collar_l"], r))
         return {"type": "centre_drill", "hole": {"pilot_diameter": q["d_pilot"], "diameter": q["hole"][0], "depth": q["hole"][1]},
-                "shank_diameter": float(q["d_shank"]), "stickout": float(q["out"]),
-                "holder": {"kind": {"type": "custom", "segments": [{"z0": 0.0, "z1": float(sl["collar_l"]), "r0": r, "r1": r}]},
-                           "stickout": float(q["out"]), "mount": "turret_axial", "source": f"{sl['tag']} ({sl['src']})"}}
+                "shank_diameter": float(q["d_shank"]), "stickout": out,
+                "holder": {"kind": {"type": "custom", "segments": [{"z0": float(a), "z1": float(b), "r0": c, "r1": c} for a, b, c in collars]},
+                           "stickout": out, "mount": "turret_axial", "source": f"{sl['tag']} ({sl['src']})"}}
     raise ValueError(k)
 
 

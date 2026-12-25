@@ -138,7 +138,7 @@ def surroundings(m3, work, extra):
 
 # swap part: (thread, outer d of the finished thread, core hole of an inside thread); drills are not listed. ISO 261 sizes; core holes per ISO 2306
 THREADS = {"is-thread-m3": ("M3", 3.0, 2.5), "is-thread-m5": ("M5", 5.0, 4.2), "is-thread-m8": ("M8", 8.0, 6.8), "is-thread-m20": ("M20", 20.0, 17.5), "is-thread-m2": ("M2", 2.0, None), "is-thread-m2.5": ("M2.5", 2.5, None)}
-SWAP_BAR, CLEAR = {"is-thread-m20": 30.0}, 1.0   # work diameter if not 20; smallest gap wanted when looking for the shortest work
+SWAP_BAR, CLEAR = {"is-thread-m20": 30.0, "is-centre-1.6": 6.0}, 1.0   # work diameter if not 20; smallest gap wanted when looking for the shortest work
 RUN_OUT = 1.0                                  # the tooth stops this much before the end of its reach
 
 
@@ -149,6 +149,8 @@ def swap_cut(q, stick):
     if q["kind"] == "drill":
         deep = q.get("hole", q["flute_l"])
         return f"{'spot' if 'hole' in q else 'drill'} {q['d']}, {deep} deep", 0.0, f - deep, [(a, f, d, 0)]
+    if q["kind"] == "centre":                  # in the end of the thinnest shaft for the tailstock
+        return f"centre hole A{q['d_pilot']} in a shaft D{d:g}", 0.0, f - q["hole"][1], [(a, f, d, 0)]
     if q["kind"] == "grooving_in":             # a circlip groove in a bore of 16: DIN 472, d2 16.8, 1.1 wide
         z = f - q["reach"] + RUN_OUT
         return f"groove 16.8 in a bore of 16, {f - z:g} deep", 8.4, z, [(max(u, a), v, *w) for u, v, *w in ((a, z - 1, d, 0), (z - 1, z, d, 16.0), (z, z + 1.1, d, 16.82), (z + 1.1, f, d, 16.0)) if v > a]
@@ -236,7 +238,7 @@ def check_swaps(stick=35.0, only=()):
         def at_stick(p):
             what, x, z, work = swap_cut(q, p)
             at = (x + r, 0, z - zt)
-            best, hit = place(solid, base, tools, k, at, surroundings(m3, work, ""), 0.0, q["kind"] == "drill")
+            best, hit = place(solid, base, tools, k, at, surroundings(m3, work, ""), 0.0, q["kind"] in ("drill", "centre"))
             return what, at, best, hit
         what, at, best, hit = at_stick(stick)
         near = at_stick(0)[2]
