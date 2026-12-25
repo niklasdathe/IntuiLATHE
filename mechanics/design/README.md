@@ -120,7 +120,7 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 196 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 197 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
 low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
@@ -342,7 +342,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3508 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3731 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -418,7 +418,8 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
-- Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
+- Safety: lock of the lid, stop circuit, window class and brake of the X slide are in [safety.md](../docs/safety.md), with what is still open there.
+- Tipping, how the pane is held at its edge (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
 `python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.fit`,
 `python3 -m design.flow`, `python3 -m design.splash`, `python3 -m design.coolant`, `python3 -m design.mounting`, `python3 -m design.photo export closed`

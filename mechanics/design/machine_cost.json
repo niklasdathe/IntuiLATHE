@@ -1,10 +1,10 @@
 {
- "total_100": 3508,
- "double_counted": 387,
+ "total_100": 3731,
+ "double_counted": 319,
  "lines": [
   [
    "lid, tub, modules, controls",
-   639,
+   770,
    "calculated"
   ],
   [
@@ -34,8 +34,13 @@
   ],
   [
    "axis servos 2x400",
-   200,
+   224,
    "read"
+  ],
+  [
+   "cabinet wiring safety",
+   178,
+   "assumed"
   ],
   [
    "tailstock quill centre",
@@ -54,11 +59,6 @@
   ],
   [
    "starter tools",
-   110,
-   "assumed"
-  ],
-  [
-   "cabinet wiring safety",
    110,
    "assumed"
   ],
