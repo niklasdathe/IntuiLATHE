@@ -197,3 +197,12 @@ def test_scale_counts_millimetres_from_the_nose():
     for n in range(190, 441, 10):                                                            # each number ends in front of its own line, behind the one before
         own = [m for m in digits if n - 10 < m[2] < n]
         assert own and max(m[3] for m in own) < n - 0.5 and min(m[2] for m in own) > n - 10 + 0.5
+
+
+def test_coolant_tube_passes_above_the_head():
+    # Reference: geometry: with a drill on the axis the index axis stands 58 mm beside the spindle axis (turret.yaml, bore_r), so the head is a circle of 34 about (-58, 0)
+    from design import coolant
+    path, r = coolant.tube_path(0.0, 0.0), load("turret")["disc"]["bore_r"]
+    behind = [q for q in path if q[2] > load("turret")["shaft"]["end_z"] + 17]                       # behind the rear cover
+    legs = [np.linspace(a, b, 50) for a, b in zip(behind, behind[1:])]
+    assert min(math.hypot(x + r, y) for q in legs for x, y, _ in q) - coolant.P["tube"]["od"] / 2 >= P["body"]["head_r"] + 2.0

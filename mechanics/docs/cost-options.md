@@ -40,7 +40,7 @@ What changes on the machine:
 
 Safety costs EUR 222 more since 2026-12-25: a coded lock on the lid that a spare key cannot trick (190 instead of 65), a safety relay, a second contactor and a brake in the X motor. Reasons and sources: [safety.md](safety.md).
 
-The [tailstock](../tailstock/README.md) got dearer: 181 instead of 125, now that it is designed: it slides on its own rail and the bed gets three more plates below it.
+The [tailstock](../tailstock/README.md) got dearer: 183 instead of 125, now that it is designed: it slides on its own rail and the bed gets three more plates below it.
 
 The rest is better counting, not a cheaper machine: bought parts of the cover carry no shop overhead any more, like all other bought parts; scanner part by part, rail prices read, preload and bearings no longer counted twice. The computer
 was missing and is now in.
@@ -64,7 +64,7 @@ Cover and controls 770, body 430, scanner 328, turret 361, slide parts 281, spin
 so the full machine is still 3.7 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring and safety relay (178), and the EUR 71 of assembly work in the body.
 
-Extras for the basic lathe, in parts: turret 336, scanner 340, tailstock 181, coolant 79.
+Extras for the basic lathe, in parts: turret 336, scanner 340, tailstock 183, coolant 79.
 
 ## Does the basic lathe still cut everything?
 

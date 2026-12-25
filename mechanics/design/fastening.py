@@ -11,6 +11,7 @@ import numpy as np
 from . import concept as C
 from . import enclosure as E
 from .holes import CORE, PASS
+from .scan_head import ARM
 
 M = C.M
 CORE, PASS = {**CORE, "M3": 2.5}, {**PASS, "M3": 3.4}
@@ -41,12 +42,12 @@ def screws(z0=0.0, xa=0.0):
 
     def add(*a):
         out.append(Screw(*a))
-    for x, z in ((190.0, -47.0), (223.0, -47.0), (190.0, -22.0), (225.0, -20.0)):
-        add("foot of the scanner", (x, y + 5, z0 + z), dn, "M5", 5.0, ("scan_foot",), "saddle", "tap", 12.0, "z")
-    for x, z in ((223.0, -205.0), (223.0, -165.0), (190.0, -165.0), (190.0, -70.0), (223.0, -70.0)):
-        add("sliding cover", (x, y + 5, z0 + z), dn, "M4", 5.0, ("scan_foot",), "apron", "rivet nut", 2.0, "z")
-    for x in (242.0, 276.0):
-        add("sheet for the scanner cables", (x, y + t, z0 - 199.0), dn, "M4", t, ("scan_cable_arm",), "apron", "rivet nut", 2.0, "z")
+    t5 = ARM["t"]                                    # the foot of the scanner itself slides: scan_head.GUIDES
+    for z in (-49.0, -20.0):
+        add("sheet for the scanner cables", (239.5, y + t5, z0 + z), dn, "M5", t5, ("scan_cable_arm",), "saddle", "tap", 12.0, "z")
+    for x in (243.0, 274.0):
+        for z in (-200.0, -135.0, -70.0):
+            add("sliding cover", (x, y + t5, z0 + z), dn, "M4", t5, ("scan_cable_arm",), "apron", "rivet nut", 2.0, "z")
     for x in (190.0, 226.0):
         add("sheet for the cable chain", (x, y + t, z0 + 176.0), dn, "M4", t, ("chain_arm",), "saddle", "tap", 10.0, "z")
     for z in (140.5, 154.5):
@@ -94,12 +95,14 @@ def held(sheet):
     name = {"left_cover_face": "drive_cover"}.get(sheet, sheet)
     n = [s for s in screws() if name in s.through]
     if name == "scan_foot":
-        return "4 screws M5; 5 screws M4 hold the sliding cover under it"
+        return "slides to two stops: shoulder screw and hand lever M6 in slots"
+    if name == "scan_cable_arm":
+        return "2 screws M5; 6 screws M4 hold the sliding cover under it"
     if n:
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
         return f"{k} screws {n[0].thread}" + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
     if name == "apron":
-        return "hangs on 7 screws M4 through the foot of the scanner and the sheet for its cables, rivet nuts in it"
+        return "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
     for names, how, _ in GLUED:
         if name in names:
             return how

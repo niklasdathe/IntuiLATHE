@@ -76,8 +76,8 @@ def test_flat_blanks_have_the_holes_of_the_solids(flats):
     # Reference: the list of screws itself, counted by hand below: feet 2, shelf 2, frame 2, belt cover 2, guard 2, doors 4 each, right plate 7, left cover 6
     def count(n, d):
         return sum(1 for q in list(F.rings(flats[n]["shape"]))[1:] if (c := F.circle(q)) and abs(2 * c[1] - d) < 0.1)
-    for n, d, k in (("x_motor_plate", 4.5, 2), ("chain_arm", 4.5, 2), ("cable_shelf", 4.5, 2), ("x_frame", 4.5, 2), ("x_belt_cover", 5.5, 2), ("z_guard", 4.5, 2), ("x_lip", 3.4, 2), ("scan_foot", 5.5, 4), ("scan_foot", 4.5, 5),
-                    ("apron", 6.0, 7), ("end_cover", 4.5, 7), ("left_cover_face", 4.5, 6), ("wall_right", 6.0, 7), ("wall_left", 6.0, 6), *((f"bay_door_{b}", 4.5, 4) for b in C.BAY)):
+    for n, d, k in (("x_motor_plate", 4.5, 2), ("chain_arm", 4.5, 2), ("cable_shelf", 4.5, 2), ("x_frame", 4.5, 2), ("x_belt_cover", 5.5, 2), ("z_guard", 4.5, 2), ("x_lip", 3.4, 2), ("scan_cable_arm", 5.5, 2), ("scan_cable_arm", 4.5, 6),
+                    ("apron", 6.0, 6), ("end_cover", 4.5, 7), ("left_cover_face", 4.5, 6), ("wall_right", 6.0, 7), ("wall_left", 6.0, 6), *((f"bay_door_{b}", 4.5, 4) for b in C.BAY)):
         assert count(n, d) == k, n
 
 

@@ -14,7 +14,7 @@ hose:
   bend_flow: 37.0              # below this the bore flattens
   bar_max: 3.0                 # with water up to 60 deg C
   tag: "read: Festo PUN_H_F_EN.PDF 2024, resists water and may run in chains; cutting fluid with oil not stated, ask for it"
-tube: {od: 8.0, wall: 1.0, bend: 16.0, roughness_mm: 0.0015, tag: "stainless steel tube 8 x 1, bend 2 x d assumed"}
+tube: {od: 8.0, wall: 1.0, bend: 16.0, over: [[10.0, 16.0], [-30.0, 42.0]], roughness_mm: 0.0015, tag: "stainless steel tube 8 x 1, bend 2 x d assumed; over: where it climbs behind the turret (turret frame x, y), so that it passes above the head of the parked tailstock (radius 34) when long work is drilled (issue 152)"}
 nozzles:                       # turret frame: x from the index axis, y, z from the tool plane. Nothing may stand inside `clear`
   bore: 3.0
   discharge: 0.8               # short drilled bore, textbook 0.6 to 0.98 (assumed)

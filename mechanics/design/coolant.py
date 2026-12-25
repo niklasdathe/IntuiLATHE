@@ -66,8 +66,9 @@ def at(h, u, z):
 def tube_path(xa, z0):
     b, (x0, y0, z1) = P["tube"]["bend"], P["loop"]["start"]
     o, i = P["nozzles"]["outside"]["at"], P["nozzles"]["inside"]["at"]
-    pts = [[x0, y0, z1], [i[0], y0, z1], [i[0], i[1] + 4, z1], [i[0], i[1] + 4, o[2]], [o[0], i[1] + 4, o[2]], [o[0], o[1], o[2]]]
-    r = [0, b, b, b, 10.0, 0]
+    over = P["tube"]["over"]                                        # above the head of the parked tailstock
+    pts = [[x0, y0, z1], *[[x, y, z1] for x, y in over], [i[0], over[-1][1], z1], [i[0], i[1] + 4, z1], [i[0], i[1] + 4, o[2]], [o[0], i[1] + 4, o[2]], [o[0], o[1], o[2]]]
+    r = [0, b, b, b, b, b, 10.0, 0]
     return rounded([[np.add(p, [xa, 0, z0]), q] for p, q in zip(pts, r)], 6)
 
 
