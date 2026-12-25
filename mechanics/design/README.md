@@ -120,10 +120,10 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 572 mm, about 195 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 196 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
-below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 4 mm are left, so the
-ends get film and one layer of cardboard, no foam.
+below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
+low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
 
 The packed machine tips at 27° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.84 g towards an end,
 against 0.5 and 0.8 g (EN 12195-1, unverified): almost no margin sideways, so the carrier must strap it.

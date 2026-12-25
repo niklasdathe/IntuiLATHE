@@ -1,7 +1,7 @@
 """How every sheet around the working parts is held: one list for solids, cutting files, screw heads, tests and the table in design/README.md.
 
 Screws of the axis parts themselves stand in design/holes.py. A sheet that comes off for service gets screws; a sheet that stays is glued or gets a
-bead of elastic sealant and needs no hole. Sizes unverified: heads ISO 4762, countersunk ISO 7046, nuts ISO 4032; holes for blind rivet nuts from makers' tables."""
+bead of elastic sealant and needs no hole. Sizes unverified: heads M4 ISO 7380-1, M5 ISO 4762, countersunk ISO 7046, nuts ISO 4032; holes for blind rivet nuts from makers' tables."""
 from __future__ import annotations
 
 from collections import namedtuple
@@ -15,7 +15,7 @@ from .holes import CORE, PASS
 M = C.M
 CORE, PASS = {**CORE, "M3": 2.5}, {**PASS, "M3": 3.4}
 D = {"M3": 3.0, "M4": 4.0, "M5": 5.0}
-HEAD = {"M3": (6.0, 0.0), "M4": (7.0, 4.0), "M5": (8.5, 5.0)}      # diameter and height; M3 is countersunk into the 2 mm lips
+HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0)}      # diameter and height; M3 is countersunk into the 2 mm lips; M4 are low button heads: with 4 mm heads the machine is 800.5 mm long
 RIVET_NUT = {"M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
 SPACER = 8.0                                                       # width of the round spacers
 
