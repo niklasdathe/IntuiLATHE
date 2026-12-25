@@ -138,6 +138,14 @@ def lock_nut():
 STUDS = [polar(K["pcd"] / 2, 30 + 120 * i) for i in range(3)]
 
 
+def jaw(part, i):
+    """Jaw i of the chuck (0 to 2), added to `part`."""
+    x, y = polar(1, 90 + 120 * i)                                  # two steps; shape assumed, height read
+    for r0, r1, z1 in ((20.5, 34.0, K["total"]), (33.5, 48.0, K["total"] - 9)):
+        part.prism([0, 0, K["body"] + 0.05], [x, y, 0], [-y, x, 0], [(r0, -7), (r1, -7), (r1, 7), (r0, 7)], z1 - K["body"] - 0.05)
+    return part
+
+
 def chuck():
     s = G["stud"]
     c = Part("chuck", kind="bought", color="#8b9299")
@@ -150,9 +158,7 @@ def chuck():
         c.cyl([x * 40, y * 40, 20], (x, y, 0), 13, 20, op="cut")
     j = Part("chuck_jaws", kind="bought", color=GROUND)
     for i in range(3):
-        x, y = polar(1, 90 + 120 * i)                              # two steps; shape assumed, height read
-        for r0, r1, z1 in ((20.5, 34.0, K["total"]), (33.5, 48.0, K["total"] - 9)):
-            j.prism([0, 0, K["body"] + 0.05], [x, y, 0], [-y, x, 0], [(r0, -7), (r1, -7), (r1, 7), (r0, 7)], z1 - K["body"] - 0.05)
+        jaw(j, i)
     st, nu = Part("chuck_studs", kind="bought", color=GROUND), Part("chuck_nuts", kind="bought", color=DARK)
     f = G["flange"]["z"][0]
     for (x, y), i in zip(STUDS, range(3)):
