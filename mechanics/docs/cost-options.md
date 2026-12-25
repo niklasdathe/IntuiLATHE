@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3731** | 1805 | 1224 |
-| Price with VAT this leads to, EUR | 7140 | **6610** | 3340 | 2350 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3735** | 1805 | 1224 |
+| Price with VAT this leads to, EUR | 7140 | **6620** | 3340 | 2350 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -23,7 +23,7 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 |---|---|---|---|---|
 | Parts may cost, EUR | 428 | 722 | 1016 | 1311 |
 
-## Round 1 and small steps after it: EUR 532 less, then EUR 223 for safety
+## Round 1 and small steps after it: EUR 528 less, then EUR 223 for safety
 
 `python3 -m design.cost_rounds`
 
