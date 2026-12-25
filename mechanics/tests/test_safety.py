@@ -12,9 +12,16 @@ def test_committed_values_are_current():
     assert json.loads((S.ROOT / "design" / "safety.json").read_text()) == json.loads(json.dumps(S.report()))
 
 
-def test_a_spare_key_does_not_open_the_circuit():
-    # Reference: ISO 14119:2024 clause 3 (free sample): high-level coded means more than 1000 codes. The maker prints high and individual for this lock
-    assert "more than 1000" in S.P["lock"]["coding"] and "individual" in S.P["lock"]["coding"]
+def test_the_latch_holds_the_lid_and_costs_little():
+    # Reference: maker's page, 100 kg = 981 N. ISO 14119 annex I lists how hard a hand can pull; its values were not read, so no margin is claimed.
+    # Prices: (3.85 + 2.77) USD x 1.122 + 7 = 14.4 EUR
+    assert S.P["lock"]["hold_kg"] * 9.81 == pytest.approx(981, abs=1)
+    assert S.sensor_eur() == pytest.approx(14.4, abs=0.1)
+
+
+def test_latch_and_sensor_are_of_different_kinds():
+    # Reference: ISO 13849-1, diversity against one cause that fools both (clause unverified): a magnet alone moves the reed, not the hook
+    assert "hook" in S.P["lock"]["contact"] and S.P["sensor"]["model"].startswith("KMS")
 
 
 def test_stopping_by_hand():
@@ -53,10 +60,10 @@ def test_lock_and_key_touch_nothing():
     pytest.importorskip("manifold3d")
     room, skipped = S.room(("cut", "scan_end", "tailstock", "swing"))
     assert all(q[0] >= 2.0 for q in room.values()), room
-    assert not [n for n in skipped if n.startswith(("lid_lock", "lid_key", "lid_line", "wall", "x_", "scan"))]
+    assert not [n for n in skipped if n.startswith(("lid_lock", "lid_key", "lid_sensor", "lid_magnet", "lid_line", "wall", "x_", "scan"))]
     from design import enclosure as E
     from design.flat import solid
     for deg in (0.5, 1, 2, 4, 8, 16, 40, 78):
-        body, foot, key = (solid(p[1]) for p in S.lock(deg))
+        body, foot, sensor, foot2, key, magnet = (solid(p[1]) for p in S.lock(deg))
         near = [solid(p[1]) for p in (*E.walls(), *E.tub()[:4], *E.seals(deg)) if "balls" not in p[0]]
-        assert all((key ^ q).volume() < 1.0 for q in (body, foot, *near)), deg
+        assert all((m ^ q).volume() < 1.0 for m in (key, magnet) for q in (body, foot, sensor, foot2, *near)), deg
