@@ -38,7 +38,7 @@ bought_eur:  # excl. VAT, common to all concepts
   spindle_shaft_housing: {eur: 140, tag: "assumed; the nut KM 12 and its washer MB 12, read at USD 14.76 together (acorn-ind.co.uk), are part of this sum"}
   spindle_servo_1k5: {eur: 240, tag: "kit A6-RS1500H2A1-M17, chosen by the owner; read USD 240.59 at 100 pieces (269.53 for one), freight, duty and exchange rate assumed; was 390 assumed"}
   spindle_belt_drive: {eur: 35, tag: assumed}
-  axis_servos_2x400: {eur: 200, tag: read}
+  axis_servos_2x400: {eur: 224, tag: "read; was 200, the X motor now has a brake (params/safety.yaml)"}
   rails_z_20_500_4blocks: {eur: 35, tag: "read, USD 34.78 to 37 for 2 HGR20 500 mm and 4 HGH20CA (ebay.com 402754263172 and 363232962247), but the pages show one price for all lengths; preload ZA read only on a German offer at the same price; was 75 assumed for 600 mm"}
   rails_x_15_300_4blocks: {eur: 35, tag: "read on the same pages for HGR15 300 mm; was 50 assumed"}
   screws_supports: {eur: 75, tag: assumed}

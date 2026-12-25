@@ -600,7 +600,7 @@ def mounts(z0, xa):
     bought.pulley(P2, [hub, ym, zm], ex, up, m["shaft_d"])
     mid = hub + g["l"] - g["face"] / 2
     bought.belt_loop(add("x_belt", "#1b1e21", "motors"), [mid, XS_Y, zc], [mid, ym, zm], ex)
-    bought.motor(add("x_motor", "#222222", "motors"), [X_FLANGE, ym, zm], ex, up)
+    bought.motor(add("x_motor", "#222222", "motors"), [X_FLANGE, ym, zm], ex, up, {**bought.B["motor"], **bought.B["motor_x"]})      # with brake: without current the slide would only be held by friction
     y = M.Y_SAD + ARM_T + 0.1
     P = add("x_motor_bracket", "#8d959c", "motors", "machined")    # 4 mm sheet with one bend, so its radius ends below the lower screws of the motor; slots along the slide tighten the belt
     P.box([X_FLANGE + 0.1, y, zm - half], [X_FLANGE + 4, ym + half, zm + half]), P.box([X_BRACKET, y, zm - half], [X_FLANGE + 1, y + 4, zm + half])

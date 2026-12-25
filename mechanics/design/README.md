@@ -342,7 +342,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3552 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3775 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -418,7 +418,8 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
-- Tipping, lid strength against thrown parts (ISO 23125, needs a specialist), noise, mist, glue ageing.
+- Safety: lock of the lid, stop circuit, window class and brake of the X slide are in [safety.md](../docs/safety.md), with what is still open there.
+- Tipping, how the pane is held at its edge (ISO 23125, needs a specialist), noise, mist, glue ageing.
 
 `python3 -m intuilathe.scorecard design`, `python3 -m design.simulation`, `python3 -m design.fit`,
 `python3 -m design.flow`, `python3 -m design.splash`, `python3 -m design.coolant`, `python3 -m design.mounting`, `python3 -m design.photo export closed`
