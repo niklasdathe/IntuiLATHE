@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3760** | 1805 | 1224 |
-| Price with VAT this leads to, EUR | 7140 | **6660** | 3340 | 2350 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3582** | 1595 | 1224 |
+| Price with VAT this leads to, EUR | 7140 | **6360** | 2980 | 2350 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -23,7 +23,7 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 |---|---|---|---|---|
 | Parts may cost, EUR | 428 | 722 | 1016 | 1311 |
 
-## Round 1 and small steps after it: EUR 528 less, then EUR 223 for safety and EUR 25 to hold the lid
+## Round 1 and small steps after it: EUR 528 less, then EUR 45 for safety and EUR 25 to hold the lid
 
 `python3 -m design.cost_rounds`
 
@@ -38,7 +38,7 @@ What changes on the machine:
 - a cheaper build of the [turret](../turret/README.md)
 - a plain fan with a filter instead of a ready-made mist filter; whether it holds back the mist has to be tried
 
-Safety costs EUR 222 more since 2026-12-25: a coded lock on the lid that a spare key cannot trick (190 instead of 65), a safety relay, a second contactor and a brake in the X motor. Reasons and sources: [safety.md](safety.md).
+Safety costs EUR 45 more since 2026-12-25: a safety relay, a second contactor and a brake in the X motor, less a cheap latch and magnet sensor on the lid (14) instead of the plain lock (65). Reasons and sources: [safety.md](safety.md).
 
 The [tailstock](../tailstock/README.md) got dearer: 181 instead of 125, now that it is designed: it slides on its own rail and the bed gets three more plates below it.
 
@@ -92,8 +92,8 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 796, body 426, scanner 328, turret 361, slide parts 281, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
-so the full machine is still 3.7 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
+Cover and controls 618, body 426, scanner 328, turret 361, slide parts 284, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+so the full machine is still 3.5 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring and safety relay (178), and the EUR 71 of assembly work in the body.
 
 Extras for the basic lathe, in parts: turret 336, scanner 340, tailstock 181, coolant 78.

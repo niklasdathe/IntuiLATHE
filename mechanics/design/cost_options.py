@@ -20,7 +20,7 @@ WHERE = {"lid, tub, modules, controls": 0, "body: sheet, plates, headstock": 0, 
          "spindle encoder": 2, "axis servos 2x400": 3, "controller drives psu": 3, "cabinet wiring safety": 3, "turret 8": 4, "starter tools": 4, "scanner": 5,
          "tailstock quill centre": 6, "mist filter fan": 6, "coolant pump tank filter": 6}
 HOOD = ("lid", "chip drawer")
-HOOD_BOUGHT = ("6 mm polycarbonate", "three hinges", "coded safety lock", "seals")
+HOOD_BOUGHT = ("6 mm polycarbonate", "three hinges", "latch of the lid", "seals")
 
 
 def enclosure_cost(keep=None, bought=None, drop=()):

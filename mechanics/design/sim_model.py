@@ -53,7 +53,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"display_(arm|joints)|post_bracket", "static", "display_arm"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
     (r"hand_wheel|dial_.*|wheel_knob", "static", "hand_wheel"), (r"stop_button", "static", "stop_button"),
     (r"ts_(rail|pads|rail_screws|stops)", "static", "tailstock_rail"),
-    (r"lid_lock|lid_lock_plate", "static", "lid_lock"), (r"lid_key", "lid", "lid_key"),
+    (r"lid_lock|lid_lock_plate|lid_sensor|lid_sensor_foot", "static", "lid_lock"), (r"lid_key|lid_magnet", "lid", "lid_key"),
     # the lid, shut; a program runs only like this. The simulator hides it
     (r"gas_springs", None, None),                                       # they turn while the lid opens
     (r"lid|hinge_lid|gas_ears|window_frame|lid_balls|lid_bar|name_plate", "lid", "lid"), (r"window", "lid", "window"),
