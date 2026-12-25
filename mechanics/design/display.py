@@ -109,8 +109,7 @@ def bracket():
     """Bent from 8 mm sheet; the cables go down through its middle and the back sheet."""
     B, P = BRACKET, M.Part("post_bracket", kind="machined", color=E.GREEN)
     back, top = E.BACK_H + 0.02, E.TOP + 0.05
-    E.poly(P, E.quad((back, back + B["t"]), (B["low"], top + B["t"])), B["z"])
-    E.poly(P, E.quad((B["front"], back + 0.01), (top, top + B["t"])), B["z"])
+    E.poly(P, [(back, B["low"]), (back + B["t"], B["low"]), (back + B["t"], top + B["t"]), (B["front"], top + B["t"]), (B["front"], top), (back, top)], B["z"])
     for z, d in ((POST[0] - B["post_screws"], 5.0), (POST[0], B["cable"]), (POST[0] + B["post_screws"], 5.0)):
         P.cyl(list(at(z, POST[1], top - 1)), list(EU), d, B["t"] + 2, op="cut")
     return ("post_bracket", P, None, "enclosure")

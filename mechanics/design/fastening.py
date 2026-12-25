@@ -1,7 +1,7 @@
 """How every sheet around the working parts is held: one list for solids, cutting files, screw heads, tests and the table in design/README.md.
 
 Screws of the axis parts themselves stand in design/holes.py. A sheet that comes off for service gets screws; a sheet that stays is glued or gets a
-bead of elastic sealant and needs no hole. Sizes unverified: heads ISO 4762, countersunk ISO 7046, nuts ISO 4032; holes for blind rivet nuts from makers' tables."""
+bead of elastic sealant and needs no hole. Sizes unverified: heads M4 ISO 7380-1, M5 ISO 4762, countersunk ISO 7046, nuts ISO 4032; holes for blind rivet nuts from makers' tables."""
 from __future__ import annotations
 
 from collections import namedtuple
@@ -11,11 +11,12 @@ import numpy as np
 from . import concept as C
 from . import enclosure as E
 from .holes import CORE, PASS
+from .scan_head import ARM
 
 M = C.M
 CORE, PASS = {**CORE, "M3": 2.5}, {**PASS, "M3": 3.4, "3.2": 3.3}
 D = {"M3": 3.0, "M4": 4.0, "M5": 5.0, "M6": 6.0, "3.2": 3.2}      # 3.2: blind rivet ISO 15977, unverified
-HEAD = {"M3": (6.0, 0.0), "M4": (7.0, 4.0), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380)
+HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380); M4 are low button heads: with 4 mm heads the machine is 800.5 mm long
 RIVET_NUT = {"M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
 SPACER = 8.0                                                       # width of the round spacers
 
@@ -41,16 +42,15 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
     from . import display as V
     out, dn = [], (0.0, -1.0, 0.0)
     y, t = M.Y_SAD, C.ARM_T
-    t_arm = C.ARM_T
 
     def add(*a):
         out.append(Screw(*a))
-    for x, z in ((190.0, -47.0), (223.0, -47.0), (190.0, -22.0), (225.0, -20.0)):
-        add("foot of the scanner", (x, y + 5, z0 + z), dn, "M5", 5.0, ("scan_foot",), "saddle", "tap", 12.0, "z")
-    for x, z in ((223.0, -205.0), (223.0, -165.0), (190.0, -165.0), (190.0, -70.0), (223.0, -70.0)):
-        add("sliding cover", (x, y + 5, z0 + z), dn, "M4", 5.0, ("scan_foot",), "apron", "rivet nut", 2.0, "z")
-    for x in (242.0, 276.0):
-        add("sheet for the scanner cables", (x, y + t, z0 - 199.0), dn, "M4", t, ("scan_cable_arm",), "apron", "rivet nut", 2.0, "z")
+    t5 = ARM["t"]                                    # the foot of the scanner itself slides: scan_head.GUIDES
+    for z in (-49.0, -20.0):
+        add("sheet for the scanner cables", (239.5, y + t5, z0 + z), dn, "M5", t5, ("scan_cable_arm",), "saddle", "tap", 12.0, "z")
+    for x in (243.0, 274.0):
+        for z in (-200.0, -135.0, -70.0):
+            add("sliding cover", (x, y + t5, z0 + z), dn, "M4", t5, ("scan_cable_arm",), "apron", "rivet nut", 2.0, "z")
     for x in (190.0, 226.0):
         add("sheet for the cable chain", (x, y + t, z0 + 176.0), dn, "M4", t, ("chain_arm",), "saddle", "tap", 10.0, "z")
     for z in (140.5, 154.5):
@@ -107,7 +107,7 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
             add("trays of the cable chains", (K.TRAY_X[1], M.Y_FACE + 0.05 + E.T, sum(q) / 2), dn, "M4", E.T + 0.05, (f"chain_tray_{n}",), "bed_sheet", "tap", C.S.t, "still")
     for n, (za, zb) in K.END_FEET.items():
         for z in (za + 4.0, zb - 4.0):
-            add("ends of the cable chains", (K.END_X, y + t_arm + 0.05 + 2.0, z0 + z), dn, "M4", 2.05, (f"chain_end_{n}",), "scan_cable_arm", "tap", t_arm, "z")
+            add("ends of the cable chains", (K.END_X, y + t5 + 0.05 + 2.0, z0 + z), dn, "M4", 2.05, (f"chain_end_{n}",), "scan_cable_arm", "tap", t5, "z")
     return out
 
 
@@ -130,7 +130,9 @@ def held(sheet):
     name = {"left_cover_face": "drive_cover"}.get(sheet, sheet)
     n = [s for s in screws() if name in s.through]
     if name == "scan_foot":
-        return "4 screws M5; 5 screws M4 hold the sliding cover under it"
+        return "slides to two stops: shoulder screw and hand lever M6 in slots"
+    if name == "scan_cable_arm":
+        return "2 screws M5; 6 screws M4 hold the sliding cover under it"
     if name == "back_sheet":
         return "7 screws M4 into the bed, 4 screws M6 through the bracket of the screen arm, 2 screws M4 into tabs of the side walls"
     if name == "lid":
@@ -141,7 +143,7 @@ def held(sheet):
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
         return f"{k} screws {n[0].thread}" + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
     if name == "apron":
-        return "hangs on 7 screws M4 through the foot of the scanner and the sheet for its cables, rivet nuts in it"
+        return "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
     for names, how, _ in GLUED:
         if name in names:
             return how

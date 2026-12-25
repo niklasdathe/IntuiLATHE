@@ -295,7 +295,7 @@ def split_drill(p, d=12.0):
 
 def cover_parts():
     """Lid, tub, motor box, trays and flat covers."""
-    T, t2, Z, tub = E.T, int(C.BOX_T), E.Z, E.TUB
+    T, t2, Z, tub = E.T, C.BOX_T, E.Z, E.TUB
     s = {q[0]: q[1] for q in E.scene("cut")}
     out = []
     add = lambda name, t, g, f=(): out.append(dict(name=name, t=t, shape=g, folds=list(f), bends=[90] * len(f)))
@@ -588,10 +588,10 @@ def guide_parts():
         start = lines[0][0] - arc(135, RADIUS[T], T) / 2              # between the feet the sheet ends where the fold would start
         g = g.difference(box(start, -1e3, 1e3, 1e3).difference(unary_union([box(0, a, 1e3, b) for a, b in K.TRAY_FEET[n]])))
         add(f"chain_tray_{n}", T, g, bend_lines(g, lines), [135])
-        face, x = M.Y_SAD + C.ARM_T + 0.05 + 1.0, K.END_X + K.END_FOOT - 6.5
+        face, x = M.Y_SAD + N.ARM["t"] + 0.05 + 1.0, K.END_X + K.END_FOOT - 6.5
         g, lines = unfold(solid(s[f"chain_end_{n}"]), [m(K.H0 + K.CH["outer"][0], low), m(286.5, low), (286.5 * E.R2 + face, face), (x - K.END_FOOT, face)], zspan(f"chain_end_{n}"), 2)
         add(f"chain_end_{n}", 2, g, bend_lines(g, lines), [90, 45])
-    for n, t, axis in (("scan_cable_arm", 3, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
+    for n, t, axis in (("scan_cable_arm", 5, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
         flat(n, t, axis)
     z0, grow = M.plane("cut"), lambda t: arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t)
     held = N.screws(z0)

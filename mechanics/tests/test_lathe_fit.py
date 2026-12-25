@@ -164,7 +164,56 @@ def test_two_scans_cover_a_part_as_long_as_reach_and_grip():
     whole = lambda T: all(seen(T, z) for z in np.linspace(0, T, 401))
     assert reach == pytest.approx(151.5)
     assert whole(171.0) and not whole(173.0)
-    assert f"up to {int(reach + g)} mm long" in C.CLAIMS["R12"]["value"]
+
+
+def test_scanner_in_front_sees_a_200_mm_part_in_one_scan():
+    # Reference: geometry. The beam runs from the jaws to the far end of the slide's travel less its lead on the tools; requirement R12 asks for the whole
+    # 200 mm part. Tool lengths: params/tools.yaml, read from the makers
+    from design import scan_head as S
+    from tools import model as X
+    from turret import model as T
+    lead = C.M.BEAM_D - C.M.SCAN_SHIFT
+    assert C.Z_RANGE[1] - lead - C.JAWS >= C.M.WORK_L + 1.0 and C.CLAIMS["R12"]["ok"]
+    assert C.Z_RANGE[0] <= C.JAWS + lead == pytest.approx(C.M.plane("scan_long_start"))          # from the jaws on without moving the scanner
+    front = max(load("scanner_head")["boxes"][n][1][2] for n in ("scan_rx", "scan_box")) - lead          # nearest point of the scanner, from the tool plane
+    assert -S.LONG_TIP - T.P["lift"] - front >= 2.49                                  # shorter tools stand in front of it, even if the disc lifts
+    ids = [q["id"] for q in X.every_tool()]
+    assert {i for i in ids if -T.tip(i)[1] > S.LONG_TIP} == {i for i in ids if X.tool(i)["kind"] == "drill"}
+    assert {X.tool(i)["t"] for i in ids if X.tool(i)["kind"] == "drill"} == {6}          # one drill at a time, so with this set none ever comes out
+
+
+def test_long_tools_pass_beside_the_scanner_on_three_places_of_the_disc():
+    # Reference: geometry, circle against rectangles in X-Y. The bore circle and the 45 deg steps are the turret's, the housings IntuiSCAN's; 8 mm is our choice
+    from design import scan_head as S
+    from turret import model as T
+    xa = C.X_TIP[1] + T.P["tip_r"]
+    air = {k: S.spot_air(C.M, xa, T.D["bore_r"], k) - S.LONG_D / 2 for k in range(8)}
+    assert {k for k, a in air.items() if a >= 8.0} == set(S.LONG_SPOTS)
+    best = sorted(S.LONG_SPOTS, key=lambda k: -air[k])
+    assert best == list(S.LONG_SPOTS)
+
+
+def test_turret_turns_before_a_tool_comes_out():
+    # Reference: exhaustive search over the eight positions, written apart from the rule
+    from itertools import combinations
+    from design import scan_head as S
+    for n in range(1, 5):
+        for long in combinations((2, 4, 6, 8), n):                                  # the stations with bores
+            k, out = S.turn_for_scan(long)
+            most = max(sum((i - q) % 8 in S.LONG_SPOTS for i in long) for q in range(1, 9))
+            assert len(long) - len(out) == most
+            assert all((i - k) % 8 in S.LONG_SPOTS for i in long if i not in out)
+    assert S.turn_for_scan([6]) == (4, []) and S.turn_for_scan([2, 6])[1] == [] and len(S.turn_for_scan([6, 8])[1]) == 1 and S.turn_for_scan([]) == (None, [])
+
+
+def test_cable_loops_keep_their_length_when_the_scanner_is_pushed():
+    # Reference: geometry of a U-shaped loop: one end moves by s, the bend by s / 2, so one leg grows by what the other loses
+    from design import scan_head as S
+    for n in S.ROLLS:
+        c = load("scanner_head")["cables"][n]
+        L = [float(np.linalg.norm(np.diff(S.rounded(S.moved(n, c["path"], s)), axis=0), axis=1).sum()) for s in (0.0, C.M.SCAN_SHIFT)]
+        assert L[0] == pytest.approx(L[1], abs=0.01)
+        assert min(S.room(S.moved(n, c["path"], C.M.SCAN_SHIFT))) >= -1e-6
 
 
 def test_scanner_stays_in_front_of_the_longest_drill():

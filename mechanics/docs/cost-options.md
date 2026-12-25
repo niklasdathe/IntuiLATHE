@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3775** | 1845 | 1224 |
-| Price with VAT this leads to, EUR | 7140 | **6690** | 3410 | 2350 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3735** | 1805 | 1224 |
+| Price with VAT this leads to, EUR | 7140 | **6620** | 3340 | 2350 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -23,7 +23,7 @@ A selling price needs more than parts: 4 h of assembly, 30 % margin and 19 % VAT
 |---|---|---|---|---|
 | Parts may cost, EUR | 428 | 722 | 1016 | 1311 |
 
-## Round 1 and small steps after it: EUR 488 less, then EUR 222 for safety
+## Round 1 and small steps after it: EUR 528 less, then EUR 223 for safety
 
 `python3 -m design.cost_rounds`
 
@@ -47,6 +47,38 @@ was missing and is now in.
 
 Risks: the rail pages show one price for all lengths, and the preload ZA that the stiffness needs was read on one offer only. A fifth of the turret's sum is read, the rest rests on assumed machining minutes (EUR 305 to 422).
 
+### Round 2 (2026-12-25): cheaper brands, thinner steel, smaller motor
+
+Asked by the owner: rails that are not from HIWIN, cheaper bearings, thinner steel where possible.
+
+| Part | What was looked up or calculated | Taken over |
+|---|---|---|
+| Spindle bearings | own brand of kugellager-express, 32012-X: EUR 13.07 net each at 200 pieces instead of 33.10 for SKF. Runout and life not stated in detail: measure each before fitting | **yes, saves 40** |
+| Motor box, air duct and drive bays | 1.5 instead of 2 mm: 2 kg less, stiffness -0.2 %, chatter-free depth 1.22 instead of 1.24 mm. In the 76 mm drop on foam the drives feel 9.3 instead of 8.9 g | **yes, saves 4** |
+| Rails | the EUR 35 per axis are already copies in HIWIN size. The same set from vallder.com costs about 130 for both axes instead of 70 | no, more expensive |
+| Ball screws with supports | about EUR 91 for one machine at vallder.com, 75 counted here | no saving |
+| Cross plates of the bed, 2 instead of 3 mm | saves 7 and 2.5 kg; stiffness -2 to -3 %, chatter-free depth 1.05 instead of 1.22 mm | no |
+| Floor, 1.5 instead of 2 mm | saves 2; chatter-free depth 1.05 instead of 1.22 mm | no |
+| Lid, tank, drawer, end covers and small covers, 1 instead of 1.5 mm | saves 15 and 10 kg. A flat cover of 350 x 350 mm gives 7 instead of 2 mm under a push of 100 N; the lid is also the guard against flying parts | no |
+| Spindle motor, 1 instead of 1.5 kW | saves 107, see below | no: on 2026-12-25 the owner chose to keep 1.5 kW |
+
+All sheet steel of the machine together costs about EUR 160 (110 kg), so thinner sheet cannot save much. Plate figure: simply supported square plate, w = 0.0116 F a² / D (Timoshenko).
+
+![Depth of cut with a smaller motor](../design/motor_options.png)
+
+`python3 -m design.motor_options`, all **calculated**. The 1 kW kit A6-RS1000H2A1-M17 costs USD 133.22 at 100 (read). With a motor pulley of 28 instead of 32 teeth it still reaches 3500 rpm:
+
+| | 1.5 kW | 1 kW, 28 teeth |
+|---|---|---|
+| Torque at the spindle all day, Nm | 6.1 | 4.7 |
+| Depth of cut in steel at D40 / D25, mm | 0.90 / 1.25 | 0.68 / 0.98 |
+| Cast iron at D40 / D100, mm | 1.09 / 0.44 | 0.83 / 0.33 |
+| Aluminium at D40 / D100, mm | 0.92 / 0.59 | 0.80 / 0.44 |
+| 10 mm drill in steel | all day | 1.1 times the rated load: the drive allows 230 s, a 30 mm hole takes 19 s |
+| 12 mm drill in steel | 211 s allowed, 23 s needed | 21 s allowed, 23 s needed: with less feed only |
+| Hard finishing, upper force bound | 39 % of the torque | 52 % |
+| Roughing a D40 shaft to D25 over 150 mm | 5.0 min | 6.4 min |
+
 ### Tried and left out
 
 | Change | Saves, EUR | Costs |
@@ -60,7 +92,7 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 770, body 430, scanner 328, turret 361, slide parts 281, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+Cover and controls 770, body 426, scanner 328, turret 361, slide parts 281, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
 so the full machine is still 3.7 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring and safety relay (178), and the EUR 71 of assembly work in the body.
 
@@ -104,10 +136,10 @@ It adds no parts in any version: every tool takes a light cut on a scrap bar, th
 offsets are calculated. Not tried on metal yet. It needs no spindle reversal, and no more X travel than drilling does. The ways to do it are compared in
 [tool-setting.md](tool-setting.md); a touch probe would be an extra of EUR 15 to 43, before mounting and wiring.
 
-## From EUR 1662 to about 1000
+## From EUR 1805 to about 1000
 
-- Computer (78) and starter tools (110) as extras: **1474**.
-- Still too dear by about 460 for a price of EUR 2,000. The large blocks are bed, hood and saddle (562) and the spindle (shaft, housing, bearings: 218).
+- Computer (78) and starter tools (110) as extras: **1617**.
+- Still too dear by about 600 for a price of EUR 2,000. The large blocks are bed, hood and saddle (562) and the spindle (shaft, housing, bearings: 178).
   Both are priced at assumed German or Polish shop rates. Quotes for 100 and 1000 sets decide whether 1000 can be reached.
 
 ## Converted hobby lathe

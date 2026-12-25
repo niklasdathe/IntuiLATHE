@@ -49,6 +49,7 @@ BLOCK_20, BLOCK_15 = 77.5, 61.4       # length of HGH20CA and HGH15CA; the threa
 XS_DZ, ZS_X = 98.0, 137.0
 ZS_H, XS_H = 18.0, 14.0               # screw axes above bed face and saddle
 BEAM_D, SCAN_AZ = 90.0, 90.0          # scanner beam ahead of the tool plane, arms back beside the headstock
+SCAN_SHIFT = 0.0                      # how far the scanner can be pushed towards the tools
 BRIDGE_Y = 66.0                       # under side of the scanner bridge, on top of the receiver
 HS_X, HS_Z, HS_TOP = 71.0, (-138.0, -28.0), -25.0      # headstock box mid-lines, plates under the bearings
 HS_T, HS_TS, HS_R = 10.0, 5.0, 56.5   # end plates, side plates, notch radius around the D110 cartridge
@@ -244,14 +245,14 @@ def _box(name, lo, hi, color=GREY, opacity=1.0, group="structure"):
 
 def plane(pose):
     """Tool plane in the poses of the pictures and overlap checks."""
-    return {"cut": Z0, "bore": Z0, "scan": JAWS + 30.0 + BEAM_D, "scan_end": Z_MAX, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0],
+    return {"cut": Z0, "bore": Z0, "scan": JAWS + 30.0 + BEAM_D, "scan_end": Z_MAX, "scan_long": Z_MAX, "scan_long_start": JAWS + BEAM_D - SCAN_SHIFT, "master": -8.0 + BEAM_D, "tailstock": TS_TOOL, "tailstock_near": TS_NEAR + TS_TOOL - TS_WORK[0],
             "chuck": max(JAWS + 2.0, Z_MIN)}[pose]
 
 
 def moving_parts(pose):
     """Everything except the bed."""
     z0 = plane(pose)
-    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "scan_end": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_BORE, "scan": X_BACK, "scan_end": X_BACK, "scan_long": X_BACK, "scan_long_start": X_BACK, "master": X_BACK, "tailstock": 20.0, "tailstock_near": 20.0, "chuck": 20.0}[pose]
     xa = xt + PARTS["turret"]["tip_r"]
     tsz = {"tailstock": TS_WORK, "tailstock_near": (TS_NEAR, TS_NEAR + 100.0)}.get(pose, TS_Z)
     out = []

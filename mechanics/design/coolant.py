@@ -14,7 +14,7 @@ import numpy as np
 from intuilathe.params import ROOT, load
 
 from . import enclosure as E
-from .scan_head import rounded
+from .scan_head import ARM, rounded
 
 P = load("coolant")
 M, C = E.M, E.concept
@@ -229,7 +229,7 @@ def on_face(x, y):
     return (x - y) / E.R2, (x + y - E.Q.BENCH) / E.R2
 
 
-END_X = 287.5 * E.R2 + M.Y_SAD + C.ARM_T + 0.05 - END_FOOT + 6.5      # machine X of the screws in it
+END_X = 287.5 * E.R2 + M.Y_SAD + ARM["t"] + 0.05 - END_FOOT + 6.5      # machine X of the screws in it
 
 
 def tray(t=1.5):
@@ -273,11 +273,10 @@ def parts(z0, xa):
         q.cyl(o, list(d), 2 * ro, hi), q.cyl(list(np.array(o) - d), list(d), 2 * (R - uo / 2), hi + 2, op="cut")
         E.poly(q, E.quad((H0 - 2, H0 + hi + 2), (um - ro - 2, um + ro + 2)), s(c, c - w * (ro + 2)), "cut")
         out.append((q.name, q, None, "coolant"))
-    foot = lambda h: h + (2 * (M.Y_SAD + C.ARM_T) - E.Q.BENCH) / E.R2 + 0.05
     # carriers of the moving ends on the sheet beside the slide
     for name, (za, zb) in END_Z.items():
         low, (fa, fb) = MID[1] - CH["outer"][1] / 2 - 0.1, END_FEET[name]
-        x, y, x_top = lying(287.5, 285.5, M.Y_SAD + C.ARM_T, 2.0, END_FOOT), low - 2, H0 + CH["outer"][0]
+        x, y, x_top = lying(287.5, 285.5, M.Y_SAD + ARM["t"], 2.0, END_FOOT), low - 2, H0 + CH["outer"][0]
         head = [(287.5, y), (x_top, y), (x_top, low), (285.5, low)]
         if (fa, fb) == (za, zb):
             runs = [([*x, *head[::-1]], (za, zb))]

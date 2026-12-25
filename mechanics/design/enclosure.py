@@ -47,7 +47,7 @@ SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
 CONDUIT, CONDUIT_LOW = concept.CONDUIT, concept.CONDUIT_LOW
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
-POSES = ("cut", "chuck", "bore", "scan", "scan_end", "master", "tailstock", "tailstock_near", "swing", "swing_master")
+POSES = ("cut", "chuck", "bore", "scan", "scan_end", "scan_long", "scan_long_start", "master", "tailstock", "tailstock_near", "swing", "swing_master")
 
 
 def xy(h, u):
@@ -430,8 +430,8 @@ def walls():
 # Lower X bellows: from the strip on the ears of the turret foot to a sheet in front of the end of the saddle. The sheet stands off, so that the bellows has room
 # when the turret is all the way down; 3.5 mm to the column of the tailstock. Its roof passes over the plate of the screw's end bearing.
 X_FRAME = {"x": -32.5, "z": (35.0, 163.0), "y": M.Y_SAD + 48.5, "feet": ((20.0, 34.0), (164.0, 178.0)), "foot": (M.Y_SAD + 12.0, -8.0), "screw_x": -15.0}
-# Cover over the belt of the X motor: a tray, open towards the slide and downhill, on two spacers that are the nuts of the outer motor screws
-BELT_COVER = {"x": (concept.X_FLANGE + 4.0, concept.X_FLANGE + 35.5), "y": (M.Y_SAD + 3.4, M.Y_SAD + 65.0), "z": (74.5, concept.X_MOTOR_DZ + 31.0), "ear": (concept.X_MOTOR_DZ + 19.0, M.Y_SAD + 72.0)}
+# Cover over the belt of the X motor: a tray, open towards the slide and downhill, on two spacers that are the nuts of the outer motor screws; its lower edge stands 0.4 above the 5 mm sheet for the scanner cables
+BELT_COVER = {"x": (concept.X_FLANGE + 4.0, concept.X_FLANGE + 35.5), "y": (M.Y_SAD + 5.4, M.Y_SAD + 65.0), "z": (74.5, concept.X_MOTOR_DZ + 31.0), "ear": (concept.X_MOTOR_DZ + 19.0, M.Y_SAD + 72.0)}
 
 
 def belt_cover_screws(z0):

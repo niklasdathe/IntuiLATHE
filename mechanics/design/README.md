@@ -10,11 +10,11 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share. Today, with the finished turret and every opening in the model: **7.0 / 6.2 / 7.05 N/µm**, 1.2 mm chatter-free, structure 67 kg; see [below](#what-the-bed-is-made-of).
+end modules share. Today, with the finished turret and every opening in the model: **7.0 / 6.2 / 7.0 N/µm**, 1.2 mm chatter-free, structure 65 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
-| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.6 / 6.3 / 8.4 | 7.0 / 6.2 / 7.05 |
+| Stiffness at the tool X / Y / Z, N/µm | 8.0 / 7.5 / 9.3 | 7.6 / 6.3 / 8.4 | 7.0 / 6.2 / 7.0 |
 | Chatter-free depth, mm | 1.3 | 1.1 |
 | Structure, kg | 39 | 59 |
 | Structure at 100 pieces, EUR | 233 | 417 (now also back wall, floor and side walls of the enclosure) |
@@ -39,7 +39,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
 | Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
 
-The spindle motor sits in a closed 2 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
+The spindle motor sits in a closed 1.5 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
 shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
 small guard, the apron steps up over all of it. Coolant from the back runs behind the motor and then forward between motor and headstock. The bays lie
 between the cross plates, so none of them is cut. Bars pass through the left cover and the spindle (bore 27). Cables run in two chains in the dry upper corner and
@@ -53,7 +53,7 @@ through two conduits in the sand.
 | In the chuck | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 | D100 x 100 |
 | To the centre | D40 x 160 | D40 x 200 | D40 x 200 | D40 x 200 | D40 x 200 |
 | Travel of the tool plane, mm | 230 | 270 | 270 | 270 planned, 255 possible (see Open) | 258, tool plane z 77 to 335 |
-| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 | 7.2 / 5.3 / 6.0 | 7.0 / 6.2 / 7.05 |
+| Stiffness at the tool, N/µm | 8.0 / 6.9 / 9.8 | 7.9 / 6.6 / 8.9 | 7.6 / 6.3 / 8.4 | 7.2 / 5.3 / 6.0 | 7.0 / 6.2 / 7.0 |
 | Chatter-free depth, mm | 1.65 | 1.15 | 1.1 | 1.0 | 1.2 |
 
 The radial target of 11.5 N/µm is missed. Chuck joint (assumed), screw, spindle, bearings, saddle and X blocks alone give about 12 N/µm, so a stiffer bed
@@ -105,7 +105,7 @@ The headstock tilts on the 5 mm face: that alone was more than half of the bed's
 Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
 tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
 
-The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.2 / 7.05 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
+The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.2 / 7.0 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
 ## Room for a milling head
@@ -120,10 +120,10 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 572 mm, about 197 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 197 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
-below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 4 mm are left, so the
-ends get film and one layer of cardboard, no foam.
+below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
+low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
 
 The packed machine tips at 27° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.84 g towards an end,
 against 0.5 and 0.8 g (EN 12195-1, unverified): almost no margin sideways, so the carrier must strap it.
@@ -135,15 +135,15 @@ Flat drop of 76 mm (the same test), peaks calculated:
 | | without foam | on foam | allowed |
 |---|---|---|---|
 | Machine | 40 g | 7 to 9 g | |
-| Drives | 42 to 52 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
+| Drives | 56 to 64 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
 | Screen | arm hits the roof from 8 g on | 11 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
-| Post of the arm | 355 Nm if nothing else held the screen | 92 to 102 Nm | 290 Nm: the tube yields |
+| Post of the arm | 355 Nm if nothing else held the screen | 93 to 103 Nm | 290 Nm: the tube yields |
 
 - The 20 g named here before were the mean over a stop of 4 mm (assumed). If wood and feet spring instead of crushing, the peak is twice that. That is far too much for the drives, so the foam is needed.
 - "On foam" gives both ends of a range: foam as stiff as in its data sheet, and 1.5 times stiffer in a fast blow (assumed). The pads are pressed by up to 51 %; the data sheet ends at 50 %.
 - The maker of the drives names no limit for shocks. The class stands for a pulse of 11 ms; on foam it lasts about 50 ms, which makes no difference for parts that swing faster than about 100 Hz. The drives on
-  their 2 mm sheets do so at 180 to 247 Hz. Parts inside the drives are not known. Their upper screws (M4) are pulled with at most 80 N.
-- The roof takes 441 N, about 103 N/mm². The joint at the post sees 221 N/mm² in its pin and 37 N/mm² in its bushes.
+  their 1.5 mm sheets do so at 117 to 160 Hz, closer to that limit than with 2 mm (180 to 247 Hz). Parts inside the drives are not known. Their upper screws (M4) are pulled with at most 85 N.
+- The roof takes 445 N, about 103 N/mm². The joint at the post sees 222 N/mm² in its pin and 37 N/mm² in its bushes.
 - Not in it: a drop on an edge or a corner, shaking, creep of the foam, the sheet below the post, and the machine as a flexible body. No tip, drop or shaking test has been made.
 
 At home: take off belts and foam, swing out the screen, fill sand and coolant.
@@ -173,8 +173,8 @@ Not detailed: how the glass is sealed and where the cables pass from the post in
 ![What the motor can cut](spindle_drive.png)
 
 Motor A6M100-1500H2A1-M17 (1.5 kW, 4.78 Nm, chosen by the owner), toothed belt HTD 5M, 15 mm wide, 32 : 48 (45 teeth are not sold as a stock part), so 6.1 Nm at the spindle up to 2000 rpm and 1.28 kW above, with the 10 % the maker takes off for the oil seal
-(`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used: the maker gives no
-overload time. The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
+(`python3 -m design.spindle_drive`). A higher ratio would push the back-EMF at 3500 rpm over the 220 V supply. Peak torque is not used here; the drive manual
+allows 1.2 times the rated load for 230 s and 1.5 times for 30 s ([motor_options.py](motor_options.py)). The cutting force is therefore at most 307 N on 40 mm and 123 N on 100 mm. The load case `steel_rough` (7.0 Nm) is a short overload, `steel_peak` (16.4 Nm) is out of reach and stays as
 a strength case; `steel_day` is the most the motor holds all day. From standstill to 2000 rpm takes 0.23 s, to 3500 rpm 0.47 s (rotor through the belt, chuck, shaft and bar; losses not counted). In steel the motor holds 0.9 mm depth at 40 mm diameter and 0.35 mm at 100 mm (0.15 mm per turn), and drills up to 10 mm. The motor loses about
 140 W at full load (estimate), its air is described under [Heat of drives and spindle motor](#heat-of-drives-and-spindle-motor).
 
@@ -252,9 +252,9 @@ every surface, the hardest case. An older check saw the machine only from above,
 
 | Position | reaches drawer or tank | stays behind | touches the Z rails | the X screw | the X rails |
 |---|---|---|---|---|---|
-| turning, boring | 100 % | 20 ml | under 0.01 % | 0.4 % | none |
-| with tailstock | 100 % | 22 ml | 1.3 % | 0.4 % | none |
-| scanning | 100 % | 26 ml | 0.02 % | 0.3 % | none |
+| turning, boring | 100 % | 19 ml | under 0.01 % | 0.4 % | none |
+| with tailstock | 100 % | 22 ml | 1.2 % | 0.4 % | none |
+| scanning | 100 % | 24 ml | 0.02 % | 0.3 % | none |
 
 Before, 96.5 % came back and 80 to 150 ml stayed. What is counted at the X screw runs over the housing of its bearing block BK12; screw, nut and lock nut stay dry, and so does the belt of the X motor (0.13 % before its cover). Water that drips off that cover now lands on the lower run of a plastic cable chain (0.2 %).
 
@@ -342,7 +342,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3775 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3735 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -370,8 +370,8 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 
 | Sheet | Held by |
 |---|---|
-| Foot of the scanner | 4 M5 into the saddle |
-| Sliding cover (apron) | 5 M4 from the foot of the scanner and 2 from the sheet for its cables, rivet nuts in the apron |
+| Foot of the scanner | slides to two stops: shoulder screw and hand lever M6 in slots, threads in the saddle |
+| Sliding cover (apron) | 6 M4 from the sheet for the scanner cables (5 mm, 2 M5 into the saddle), rivet nuts in the apron. The foot of the scanner slides, so nothing hangs on it (#164) |
 | Sheet for the cable chain, plate behind the X rails, frame of the lower X bellows | 2 M4 each into the saddle |
 | Shelf for the turret cables | 2 M4 into the plate behind the X rails |
 | Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
@@ -413,8 +413,22 @@ The pictures are renders of the CAD bodies (`design/photo.py`); the electronics 
 
 ## Open
 
-- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is held at the scanner foot only, so its free end needs a second screw point.
-- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws; R12 asks for the whole part, so it still fails. Turning the shaft around for a second scan shows all of it if it is at most 171 mm long (20 mm in the jaws), or if it is thin enough (22 mm) to slide back through the chuck. A longer, thicker shaft hides the 20 mm at each end that the jaws hold, because the scanner never reaches its free end (issue 91). Joining two scans in IntuiSCAN is open.
+- The scanner stands as IntuiSCAN builds it, with its glands, cables and electronics box (`scan_head.py`, `params/scanner_head.yaml`). Every bend is 5 x d or more. The two outgoing glands of the box have to move to the face where the other two are: on the far face the turning boring bars would hit them. A 3 mm sheet beside the slide leads both cables to the cable chain; it is screwed to the saddle beside the scanner's foot, so its free end needs a second screw point.
+- The X motor stops the slide at the right wall: the tool plane reaches z 335. The scanner looks 109 mm ahead of it, as close as a 90 mm drill allows while the disc turns (3 mm), so it reaches 151 mm from the jaws.
+- **Parts from 150 to 200 mm (#164).** Tools and scanner ride on the same slide, so the scanner has a second place, 49.5 mm nearer to the tools: loosen the hand lever at its foot, push it to the other stop, tighten. The beam then runs 59.5 mm ahead of the tool plane and sees the whole part in one scan, from the jaws to 201 mm. Tools up to 33 mm in front of the tool plane (41 mm in front of the disc) may stand anywhere; only the drills are longer. **They stay in: the turret turns first.** On three of its eight places a tool up to 90 mm long and 16 mm thick passes beside the housings of the scanner, counted in stations after the one at the work: 2 (34 mm of air), 1 (17 mm) and 5 (8 mm). `scan_head.turn_for_scan` gives the station to turn to and what has to come out:
+
+| Long tools in | Station turned to the work | Comes out |
+|---|---|---|
+| none | any | nothing |
+| one, in station s (the Intui set: the drill in 6) | s - 2 (4) | nothing |
+| two opposite each other, s and s + 4 | s - 1 | nothing |
+| two neighbouring bores, or more than two | so that most stay | the others |
+
+  Order: turn the turret, stop the spindle, push the scanner, scan, push the scanner back, only then turn the turret again. With the scanner in front the turret must not turn while a long tool is in. In one scan the ring behind the chuck is not seen, so lengths count from the front face of the part and run-out against the spindle is not measured; who needs both scans the first 150 mm from the normal place too and joins them (`intuiscan extend`). How well the foot comes back to its stop is not known. Longer parts: turn the part around and join two scans (IntuiSCAN 191).
+
+![What the scanner reaches](scan_reach.png)
+
+![Both places of the scanner on the slide, slide at its far end](scan_places.png)
 - The tool tip travels from X -35 to 65. Drills need -32 to stand on the spindle axis, the bar for M3 threads -33.3.
 - Stiffness along Z is below the target.
 - Cutting files for version 3 (issue 27); the version 2 files were removed.
