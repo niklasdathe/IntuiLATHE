@@ -516,7 +516,7 @@ def guide_parts():
         add(f"chain_tray_{n}", T, *strips([(w - 4.0 + T, q), (K.U0 - 0.1 - base(K.H0 + w - 4.0, M.Y_FACE), q)], T))
         q, low = zspan(f"chain_end_{n}"), K.MID[1] - K.CH["outer"][1] / 2 - 0.1
         add(f"chain_end_{n}", 2, *strips([(low - base(285.5, M.Y_SAD + C.ARM_T), q), (K.H0 + w - 285.5, q)], 2))
-    for n, t, axis in (("scan_cable_arm", 3, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
+    for n, t, axis in (("scan_cable_arm", 5, level), ("chain_arm", 3, level), ("scan_foot", 5, level), ("x_lip", 2, level), ("x_lip_up", 2, level)):
         flat(n, t, axis)
     z0, grow = M.plane("cut"), lambda t: arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t)
     held = N.screws(z0)
