@@ -9,7 +9,7 @@ needed. Data: [`params/tailstock.yaml`](../params/tailstock.yaml). Everything be
 
 ## How to use it
 
-1. Push the tailstock towards the work until the quill can reach it. Its weight lets it rest against the uphill flank of the rail.
+1. Slide the tailstock to the number the program names, for example 244. The scale on the rail counts millimetres from the spindle nose; read it at the front of the head. Its weight lets it rest against the uphill flank of the rail.
 2. Turn both levers tight.
 3. Turn the knob until the bearing ring behind the body has moved 1.2 mm: the centre now pushes with about 800 N (0.55 mm: 400 N for thin work).
 4. For the next part only turn the knob back, change the work, turn it in again. The body stays clamped.
@@ -44,6 +44,25 @@ Work from 63 to 200 mm in front of the jaws can be supported. Parked at the righ
 
 Threads are drawn plain, as in ISO 6410-1. The seal behind the snap ring is a cut rubber disc, not a catalogue part.
 
+## Room for turret and slide
+
+![Before and after: a 6 mm shaft](../../docs/images/issues/tailstock_lug.png)
+
+- **Thin shafts (issue 156).** The lugs behind the outside tools reached 80 mm from the axis of the turret, so they met the quill on shafts of 15 mm or less. They now have a round
+  hollow of 37 mm where the quill passes. A 6 mm shaft can be turned and threaded up to its end: 1.3 mm to the quill, 0.3 mm between T1 and the point of the centre. Below 6 mm the tool meets
+  the centre itself, and up to about 8 mm the tool cannot start 2 mm in front of the end. The hollow costs 3 % of the lathe's stiffness along the spindle (7.05 to 6.8 N/µm).
+- **Not done, a longer centre.** 34 mm instead of 20 would also clear the lugs, but tailstock parts without bed, glue and body would give way twice as much (215 instead of 100 µm/kN) and
+  the quill would lift off its seat in `steel_rough` (-43 N instead of 39 N).
+- **Long drilled work (issue 152).** The lip that ran into the column is gone since the X slide has bellows on both sides; its frame passes the column by 3.5 mm. With the tailstock
+  parked the tool plane now reaches 305 mm with a drill on the axis (it was 280), then the rear end of the turret meets the quill. The coolant tube behind the turret had to be led higher for it: it would have met the head at 288. That is enough to centre-drill work that ends 200 mm in front of the jaws.
+  Longer tools are limited sooner: with the 79 mm of the drill 10.2, work may end about 139 mm in front of the jaws.
+
+![A 200 mm shaft is centre-drilled, the tailstock parked; the coolant tube (red) passes above its head](../../docs/images/issues/tailstock_long_drill.png)
+
+- **Scale (issue 153).** Lines every millimetre from 190 to 440 and a number every 10 mm, laser-engraved on top of the rail at the operator's edge. Each number stands in front of its line, so the head never covers it.
+
+![The scale on the rail, head at 244](scale.png)
+
 ## Results
 
 | | Value | |
@@ -75,14 +94,14 @@ end**; the program has to take that out, or the last pass is repeated.
 
 ## Cost
 
-About EUR 181 at 100 pieces, with rail and extra plates, without VAT and without 40 min of assembly (`python3 -m tailstock.cost`). The guess before was EUR 125. The body plates (47) and the rail (18)
+About EUR 183 at 100 pieces, with rail and extra plates, without VAT and without 40 min of assembly (`python3 -m tailstock.cost`). The guess before was EUR 125. The body plates (47) and the rail (18)
 are the largest parts. Minutes and nearly all prices are **assumed**, no quotes.
 
 ## Open
 
 - **10 µm after every move (R18) is not shown.** The seat is made for it, but only a trial with a dial gauge can tell.
 - Chips on the rail must be wiped off before the tailstock is moved; there is no wiper.
-- The control does not know where the tailstock stands. Collision checks need its position.
+- The control does not know where the tailstock stands; the program names the number on the scale and the operator sets it.
 - The new plates divide the space for the sand; two holes in each let it through, filling is not tried.
 
 `python3 -m tailstock.model` (pictures), `python3 -m tailstock.calc`, `python3 -m tailstock.bed`, `python3 -m tailstock.cost`

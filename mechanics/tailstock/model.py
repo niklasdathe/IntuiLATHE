@@ -1,6 +1,6 @@
 """The movable tailstock as CAD bodies. Data: params/tailstock.yaml.
 
-python3 -m tailstock.model            pictures: tailstock.png, section.png, apart.png, sizes.png
+python3 -m tailstock.model            pictures: tailstock.png, section.png, apart.png, sizes.png, scale.png
 A stack of laser-cut plates slides on a dovetail rail; a loose jaw with two levers clamps it. The quill lies on the two edges of a
 slotted tube, held down by two sprung plugs. A knob drives it; its bearing ring stands on springs, so the thrust follows the work.
 """
@@ -103,7 +103,47 @@ def rail():
         for z in P["pads"]["z"]:
             if z0 < z < z1:
                 bars.cyl([x, y - t - 1, z], [0, 1, 0], S6["d"], t + 2, op="cut")
-    return [(q.name, q, None, "tailstock") for q in (q, pads, screws, stops, bars)]
+    return [(q.name, q, None, "tailstock") for q in (q, pads, screws, stops, bars, scale())]
+
+
+SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
+
+
+def scale_marks():
+    """The scale on the rail as rectangles (x0, x1, z0, z1): a line per mm over the travel, 1, 5 and 10 mm in three lengths, and the numbers.
+    The operator looks at the rail from below (-x), the spindle on the left: digits stand on their -x side and run along +z."""
+    q, (a, b) = P["scale"], P["travel"]["front"]
+    x0, w, h, s = q["x"], q["w"], q["digit"], q["stroke"]
+    b_, out, texts = h * 0.55, [], []
+    for z in range(round(a), round(b) + 1):
+        l = q["line"][2 if z % 10 == 0 else 1 if z % 5 == 0 else 0]
+        out.append((x0, x0 + l, z - w / 2, z + w / 2))
+        if z % 10 == 0:
+            texts.append((str(z), z - 1.0 - 3 * b_ - 2 * q["gap"], x0 + q["line"][1] + 1.0))
+    for text, z, x in texts:                                      # above the short lines, up to 1 mm in front of the long one
+        for i, c in enumerate(text):
+            u = z + i * (b_ + q["gap"])
+            box_ = {"a": (h - s, h, 0, b_), "g": (h / 2 - s / 2, h / 2 + s / 2, 0, b_), "d": (0, s, 0, b_), "f": (h / 2, h, 0, s), "b": (h / 2, h, b_ - s, b_), "e": (0, h / 2, 0, s), "c": (0, h / 2, b_ - s, b_)}
+            out += [(x + p, x + r, u + v, u + t) for p, r, v, t in (box_[k] for k in SEGMENTS[c])]
+    return out
+
+
+def scale():
+    """The engraving, drawn as 0.02 mm of paint on the rail. One body: hairlines of 0.02 mm join the marks, slits as wide open the closed digits."""
+    from shapely.ops import unary_union
+    q, w, (a, b), x0 = part("ts_scale", DARK), 0.02, P["travel"]["front"], P["scale"]["x"]
+    marks = scale_marks()
+    digits = [m for m in marks if m[0] > x0]
+    foot = min(m[0] for m in digits)
+    lines = [box(x0, a, x0 + w, b)]
+    for z in range(math.ceil(a / 10) * 10, int(b) + 1, 10):               # along the foot of each number to its line
+        lines.append(box(foot, min(m[2] for m in digits if z - 10 < m[2] < z), foot + w, z))
+    g = unary_union([box(x, u, y, v) for x, y, u, v in marks] + lines)
+    for r in g.interiors:
+        x, z = r.centroid.x, r.centroid.y
+        g = g.difference(box(x, z, x + w, z + P["scale"]["digit"] * 0.55))
+    q.prism([0, RAIL_TOP + 0.02, 0], [1, 0, 0], [0, 0, 1], [tuple(c) for c in list(g.exterior.coords)[:-1]], 0.02)          # x cross z is -y
+    return q
 
 
 def bed_holes():
@@ -437,6 +477,7 @@ def pictures(only=()):
             "section": lambda: picture("section", cut_open(parts), dict(target=[352, 0, -10], yaw=0.0, pitch=0.0, distance=200, fov=0)),
             "apart": lambda: picture("apart", apart([q for q in parts if q[3] == "tailstock" and q[0] not in ("ts_rail", "ts_pads", "ts_bars", "ts_stops", "ts_rail_screws")]),
                                      dict(target=[415, -20, -40], yaw=-0.45, pitch=0.35, distance=660, fov=0), 2000, 1000)}
+    jobs["scale"] = lambda: picture("scale", [q for q in scene(244.0, e) if not q[0].startswith(("ts_cross", "ts_bars"))], dict(target=[228, -85, -80], yaw=0.35, pitch=0.35, distance=105, fov=0))
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda k: jobs[k](), [k for k in jobs if not only or k in only]))
     if not only or "sizes" in only:

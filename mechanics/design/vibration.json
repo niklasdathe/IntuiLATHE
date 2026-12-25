@@ -16,23 +16,23 @@
   "balanced": {
    "tool_um_max": 0.5,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.136,
+   "tool_um_at_mode": 0.135,
    "headstock_mm_s_rms_max": 2.13,
    "headstock_at_rpm": 1880.0
   },
   "off-centre part": {
    "tool_um_max": 2.25,
    "at_rpm": 3500.0,
-   "tool_um_at_mode": 0.894,
-   "headstock_mm_s_rms_max": 14.6,
+   "tool_um_at_mode": 0.892,
+   "headstock_mm_s_rms_max": 14.61,
    "headstock_at_rpm": 1880.0
   },
   "cutting_force": {
-   "amplification_max": 1.495,
+   "amplification_max": 1.493,
    "order": 3,
    "at_rpm": 3500.0,
-   "static_um_per_N": 0.0817,
-   "tool_um": 5.5
+   "static_um_per_N": 0.0818,
+   "tool_um": 5.49
   }
  },
  "with sand": {
@@ -59,12 +59,12 @@
   "off-centre part": {
    "tool_um_max": 3.21,
    "at_rpm": 3470.0,
-   "tool_um_at_mode": 0.679,
+   "tool_um_at_mode": 0.678,
    "headstock_mm_s_rms_max": 11.11,
    "headstock_at_rpm": 1720.0
   },
   "cutting_force": {
-   "amplification_max": 1.514,
+   "amplification_max": 1.512,
    "order": 3,
    "at_rpm": 3500.0,
    "static_um_per_N": 0.0817,

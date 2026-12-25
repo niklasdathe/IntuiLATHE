@@ -45,7 +45,7 @@ SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
 CONDUIT, CONDUIT_LOW = concept.CONDUIT, concept.CONDUIT_LOW
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
-POSES = ("cut", "chuck", "bore", "scan", "scan_end", "scan_long", "scan_long_start", "master", "tailstock", "tailstock_near", "swing", "swing_master")
+POSES = ("cut", "chuck", "bore", "scan", "scan_end", "scan_long", "scan_long_start", "master", "tailstock", "tailstock_near", "drill", "swing", "swing_master")
 
 
 def xy(h, u):

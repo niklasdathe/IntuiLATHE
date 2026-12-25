@@ -1,8 +1,8 @@
 {
  "total_eur": {
-  "1": 744,
-  "10": 249,
-  "100": 180
+  "1": 749,
+  "10": 252,
+  "100": 183
  },
  "at_100": {
   "body plates": 46.5,
@@ -22,7 +22,8 @@
   "sleeve": 3.7,
   "honed tube 45 x 35": 3.5,
   "chromed bar 35 f7": 3.5,
-  "programs, drill jig": 2.9
+  "programs, drill jig": 2.9,
+  "scale engraved on the rail": 2.4
  },
  "assembly_min": 40
 }

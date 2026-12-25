@@ -82,6 +82,7 @@ def disc():
         u, v = station_axes(i)
         if i not in SL["deep"]:
             d.prism([0, 0, zf], list(u), list(v), [(f, e), (l, e), (l, 0), (f, 0)], SL["lug_z"] - zf)
+            d.cyl(list(u * SL["quill_at"] + [0, 0, zf]), ZX, SL["quill_d"], SL["lug_z"] - zf + 1, op="cut")          # the quill of the tailstock passes here
     for i in range(0, 8, 2):
         u, v = station_axes(i)
         d.prism([0, 0, z0 - 1], list(u), list(v), [(f, -60), (l + 5, -60), (l + 5, 60), (f, 60)], zf - z0 + 1, op="cut")     # only in front of the slot floor

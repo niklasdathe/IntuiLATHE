@@ -48,7 +48,13 @@ def cuts():
         ("J3", "hard finish, 5 mm from the jaws", 1, 20, JAW + 5, [(JAW - 15, JAW + 4.9, 40.3, 0), (JAW + 4.9, f1, 39.98, 0)], ""),
         ("J4", "drill 10.2 through", 6, 0, JAW - 11, disc, "outer"), ("J4", "face after drilling, to D10", 1, 5.0, f4, disc_d, "outer"),
         ("J4", "rough outside", 1, 49.5, JAW + 3, [(JAW - 8, JAW + 2.9, 100, 0), (JAW + 2.9, f4, 98.98, 0)], "outer"),
-        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + jaw_threads() + setting() + setter()
+        ("J4", "bore 30 through", 7, 15, JAW - 9, [(JAW - 8, JAW + 2.9, 100, 29.95), (JAW + 2.9, f4, 98.98, 29.95)], "outer"),    ] + jaw_threads() + thin_shaft() + setting() + setter()
+
+
+def thin_shaft():
+    """The thinnest shaft for the tailstock, turned and threaded up to its end: the quill passes the lugs of the disc (issue 156), the tools pass the point of the centre."""
+    f, d = JAW + 170.0, 6.0
+    return [("thin shaft", f"{what} D6 at the tailstock end", t, d / 2, f, [(JAW - 15, f, d - 0.02, 0)], "tail") for what, t in (("turn", 1), ("thread", 4))]
 
 
 def jaw_threads():
@@ -121,7 +127,7 @@ def surroundings(m3, work, extra):
     if extra == "tail":                        # the bodies of tailstock/model.py, centre in the work
         from tailstock import model as K
         from .meshfit import meshes
-        outside = ("ts_plate", "ts_jaw", "ts_levers", "ts_rail", "ts_quill", "ts_cup", "ts_grip", "ts_thrust_ring")
+        outside = ("ts_plate", "ts_jaw", "ts_levers", "ts_rail", "ts_quill", "ts_centre", "ts_cup", "ts_grip", "ts_thrust_ring")
         q = [p for p in K.scene(work[-1][1] + CENTRE_OUT + K.P["quill"]["work_out"], K.P["quill"]["work_out"]) if p[0].startswith(outside)]
         solid, t = meshes(q, 0.1), m3.Manifold()
         for n, _, A, _ in q:
