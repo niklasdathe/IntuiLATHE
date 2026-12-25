@@ -1,6 +1,6 @@
-"""The lathe as meshes for the simulator (linuxcnc-lathe-sim) and IntuiCAM: python3 -m design.sim_model FOLDER
+"""The lathe as STEP files for the simulator (linuxcnc-lathe-sim) and IntuiCAM: python3 -m design.sim_model FOLDER
 
-Writes <group>/<part>.stl and manifest.json. One folder per way of moving; everything stands at pose zero, the tip of the tool at the work
+Writes <group>/<part>.step (exact surfaces, ISO 10303-242) and manifest.json. One folder per way of moving; everything stands at pose zero, the tip of the tool at the work
 on the spindle axis at the front of the jaws. Frame: ISO 841, millimetres, +Z to the tailstock, +X away from the axis to the turret,
 +Y out of the bed; x = y = 0 is the spindle axis, z = 0 the front of the jaws.
 
@@ -20,13 +20,16 @@ from pathlib import Path
 import manifold3d as M3
 import numpy as np
 
+from intuilathe.scene import OUT
+from intuilathe.sclib import Part, compose, emit, mat, rotz, run_script
 from turret import model as T
 from turret.meshfit import mesh
 
 from . import concept as C
 from . import enclosure as E
+from . import spindle as SP
 
-FINE, COARSE, THIN = 0.1, 0.3, 1 / 3           # mm: chord inside and outside the machine room; share of it that thinning the mesh may add
+FINE, COARSE = 0.1, 0.3                        # mm: chord of the meshes the export is checked with, inside and outside the machine room
 AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in the positions compared, as in concept.scene
 
 # (bodies of the scene, group, part). The first match counts; part None = left out
@@ -141,16 +144,13 @@ def check_groups(at):
     return bad
 
 
-def stl(path, solids):
-    tri = np.concatenate([np.asarray(q.vert_properties)[:, :3].astype(float)[np.asarray(q.tri_verts)] for q in (s.to_mesh() for s in solids)])
-    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-    tri = tri[(length := np.linalg.norm(n, axis=1)) > 1e-9]
-    n = n[length > 1e-9] / length[length > 1e-9, None]
-    out = np.zeros(len(tri), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
-    out["n"], out["v"] = n, tri
+def step(path, bodies):
+    """Writes bodies [(name, part, placement)] to one STEP file, their surfaces as SolidCraft has them; how many solids it holds."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(b"Intui lathe, mm".ljust(80, b" ") + np.uint32(len(tri)).tobytes() + out.tobytes())
-    return len(tri)
+    cmds = [c for n, p, A in bodies for c in emit(p, n, A)]
+    run_script(cmds, str(OUT / "sim_model" / f"{path.parent.name}_{path.stem}.json"), outs=[str(path)], extra=["--validation", "off"])
+    text = path.read_text()
+    return sum(text.count(f"{k}(") for k in ("MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS"))
 
 
 def clearance(groups, r):
@@ -220,45 +220,55 @@ def main(argv):
     zero = {STILL: (0, 0, -jaws), Z: (0, 0, -z0), XZ: (-xt, 0, -z0)}
     r = T.P["tip_r"]                                       # index axis from the tip
     turn = 45.0 * T.STATIONS.index(C.AT_WORK["cut"])        # the disc goes back until station 1 is at the work
-    groups = {}
+    scene = {n: (p, A) for n, p, A, _ in E.scene("cut")}
+    groups, exact = {}, {}
     for n, (m, color) in at["cut"].items():
         group, part = rule(n)
         if group == "bellows":
             continue
-        q = m.translate(zero[MOVES.get(group, XZ)])
+        P = mat(t=zero[MOVES.get(group, XZ)])
         if group.startswith("turret_"):
-            q = q.translate((-r, 0, 0)).rotate((0, 0, turn)).translate((r, 0, 0))
+            P = compose(mat(rotz(turn), (r, 0, 0)), compose(mat(t=(-r, 0, 0)), P))
+        q = m.transform(P)
+        body, A = scene[n]
+        A = P if A is None else compose(P, A)
         if part == "chuck_jaw":
             jaw = sorted(q.decompose(), key=lambda s: np.arctan2(*reversed(np.array(s.to_mesh().vert_properties)[:, :2].mean(0))) % (2 * np.pi))
             for k, s in enumerate(jaw):
                 groups.setdefault((group, f"{part}_{k + 1}"), []).append((s, color))
+                exact.setdefault((group, f"{part}_{k + 1}"), []).append((n, SP.jaw(Part(n, color=body.color), k), A))
         else:
             groups.setdefault((group, part), []).append((q, color))
-    for g in {g for g, _ in groups} | {"bellows"}:
-        shutil.rmtree(folder / g, ignore_errors=True)
+            exact.setdefault((group, part), []).append((n, body, A))
     parts = []
     for (group, part), solids in groups.items():
-        thin = [s.simplify(THIN * (COARSE if part in OUTSIDE else FINE)) for s, _ in solids]
         color = max(solids, key=lambda s: s[0].surface_area())[1]
-        parts.append({"group": group, "part": part, "color": color, "triangles": stl(folder / group / f"{part}.stl", thin)})
+        parts.append({"group": group, "part": part, "color": color, "volume": round(sum(s.volume() for s, _ in solids), 1)})
     bellows = []
     for n, part, axis, fixed, moving in (("bellows", "bellows_z", 2, "static", "carriage_z"), ("x_bellows", "bellows_x", 0, "carriage_z", "cross_slide_x"),
                                           ("x_bellows_low", "bellows_x_low", 0, "cross_slide_x", "carriage_z")):
         m, color = at["cut"][n]
         # Z: the far end on the right wall, the near end on the saddle. X: the far end on the motor plate, the near end on the turret foot; the lower one the other way round. At pose zero:
         far, near = m.bounding_box()[3 + axis], m.bounding_box()[axis]
-        m = m.translate([-far if k == axis else 0 for k in range(3)]).scale([1 / (far - near) if k == axis else 1 for k in range(3)])
-        m = m.translate((0, 0, zero[Z][2])) if axis == 0 else m
-        bellows.append({"part": part, "axis": "xyz"[axis], "color": color, "triangles": stl(folder / "bellows" / f"{part}.stl", [m]),
+        P = mat(t=[-far if k == axis else zero[Z][k] if axis == 0 else 0 for k in range(3)])
+        body, A = scene[n]
+        exact["bellows", part] = [(n, body, P if A is None else compose(P, A))]
+        bellows.append({"part": part, "axis": "xyz"[axis], "color": color, "length": round(far - near, 3),
                         "far_in": fixed, "far_at": round(far + zero[STILL if axis == 2 else MOVES.get(fixed, XZ)][axis], 3), "near_in": moving, "near_at": round(near + zero[Z if axis == 2 else MOVES.get(moving, XZ)][axis], 3)})
+    for g in {g for g, _ in exact}:
+        shutil.rmtree(folder / g, ignore_errors=True)
+    with ThreadPoolExecutor(4) as ex:
+        count = dict(zip(exact, ex.map(lambda e: step(folder / e[0][0] / f"{e[0][1]}.step", e[1]), exact.items())))
+    for p in parts:
+        p["solids"] = count[p["group"], p["part"]]
     jaw = [np.array(s.to_mesh().vert_properties)[:, :2] for (g, p), q in sorted(groups.items()) if p.startswith("chuck_jaw") for s, _ in q]
     grip = min(float((v @ (c := v.mean(0) / np.linalg.norm(v.mean(0)))).min()) for v in jaw)
     manifest = {
         "about": "Intui lathe, written by IntuiLATHE mechanics/design/sim_model.py. Do not edit.",
         "frame": "ISO 841, mm: z = 0 front of the chuck jaws, +Z to the tailstock, +X away from the spindle axis to the turret, +Y out of the bed; slides at pose zero, tool tip on x = 0, z = 0",
         "groups": {"static": "stands still", "lid": "stands still, shut", "spindle": "turns about Z", "tailstock": "stands still, parked", "carriage_z": "moves in Z", "cross_slide_x": "moves in X and Z",
-                   "turret_disc": "as cross_slide_x and turns about the index axis", "turret_tools": "as turret_disc, one file per station", "bellows": "stretched, see there"},
-        "chord_mm": {"machine_room": FINE, "outside": COARSE, "thinned_by": [round(THIN * c, 3) for c in (FINE, COARSE)]},
+                   "turret_disc": "as cross_slide_x and turns about the index axis", "turret_tools": "as turret_disc, one file per station", "bellows": "stretched, see there: the files have the length given, the far end at 0"},
+        "volume": f"mm3, sum over the bodies of a part, measured on meshes with a chord of {FINE} mm in the machine room and {COARSE} mm outside",
         "travel": {"x": list(C.X_TIP), "z": [round(z - jaws, 3) for z in C.Z_RANGE]},
         "turret": {"index_axis_x": r, "stations": T.STATIONS, "station_deg": -45.0, "lift_z": -T.P["lift"]},
         "jaw_grip_radius": round(grip, 3),
@@ -270,7 +280,7 @@ def main(argv):
         "running_gaps": [{"a": a, "b": b, "gap": g, "why": w} for a, b, g, w in RUNNING_GAPS],
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
-    print(len(parts), "parts,", sum(p["triangles"] for p in parts + bellows), "triangles")
+    print(len(exact), "files,", sum(count.values()), "solids,", round(sum(f.stat().st_size for f in folder.glob("*/*.step")) / 1e6, 1), "MB")
 
 
 if __name__ == "__main__":
