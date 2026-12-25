@@ -1,0 +1,119 @@
+{
+ "1.5 kW, as designed": {
+  "eur": 240,
+  "saves_eur": 0,
+  "ratio": 1.5,
+  "torque_nm": 6.13,
+  "torque_top_nm": 3.5,
+  "motor_rpm_at_top": 5250,
+  "back_emf_top_v": 204,
+  "depth_mm": {
+   "Steel C45, D40": 0.9,
+   "Steel C45, D25": 1.25,
+   "Cast iron, D40": 1.09,
+   "Cast iron, D100": 0.44,
+   "Aluminium, D40": 0.92,
+   "Aluminium, D100": 0.59
+  },
+  "drill_C45": {
+   "D8": {
+    "share_of_rated": 0.54,
+    "s_allowed": null,
+    "s_for_30_mm": 15
+   },
+   "D10": {
+    "share_of_rated": 0.84,
+    "s_allowed": null,
+    "s_for_30_mm": 19
+   },
+   "D12": {
+    "share_of_rated": 1.21,
+    "s_allowed": 211,
+    "s_for_30_mm": 23
+   }
+  },
+  "hard_finish_share": 0.39,
+  "J2_rough": {
+   "passes": 8,
+   "min": 5.0
+  }
+ },
+ "1 kW, same belt": {
+  "eur": 133,
+  "saves_eur": 107,
+  "ratio": 1.5,
+  "torque_nm": 4.08,
+  "torque_top_nm": 3.04,
+  "motor_rpm_at_top": 5250,
+  "back_emf_top_v": 178,
+  "depth_mm": {
+   "Steel C45, D40": 0.6,
+   "Steel C45, D25": 0.91,
+   "Cast iron, D40": 0.73,
+   "Cast iron, D100": 0.29,
+   "Aluminium, D40": 0.78,
+   "Aluminium, D100": 0.39
+  },
+  "drill_C45": {
+   "D8": {
+    "share_of_rated": 0.81,
+    "s_allowed": null,
+    "s_for_30_mm": 15
+   },
+   "D10": {
+    "share_of_rated": 1.26,
+    "s_allowed": 120,
+    "s_for_30_mm": 19
+   },
+   "D12": {
+    "share_of_rated": 1.82,
+    "s_allowed": 15,
+    "s_for_30_mm": 23
+   }
+  },
+  "hard_finish_share": 0.59,
+  "J2_rough": {
+   "passes": 11,
+   "min": 7.1
+  }
+ },
+ "1 kW, 28 teeth": {
+  "eur": 133,
+  "saves_eur": 107,
+  "ratio": 1.714,
+  "torque_nm": 4.66,
+  "torque_top_nm": 3.08,
+  "motor_rpm_at_top": 6000,
+  "back_emf_top_v": 203,
+  "depth_mm": {
+   "Steel C45, D40": 0.68,
+   "Steel C45, D25": 0.98,
+   "Cast iron, D40": 0.83,
+   "Cast iron, D100": 0.33,
+   "Aluminium, D40": 0.8,
+   "Aluminium, D100": 0.44
+  },
+  "drill_C45": {
+   "D8": {
+    "share_of_rated": 0.71,
+    "s_allowed": null,
+    "s_for_30_mm": 15
+   },
+   "D10": {
+    "share_of_rated": 1.1,
+    "s_allowed": 230,
+    "s_for_30_mm": 19
+   },
+   "D12": {
+    "share_of_rated": 1.59,
+    "s_allowed": 21,
+    "s_for_30_mm": 23
+   }
+  },
+  "hard_finish_share": 0.52,
+  "J2_rough": {
+   "passes": 10,
+   "min": 6.4
+  }
+ }
+}

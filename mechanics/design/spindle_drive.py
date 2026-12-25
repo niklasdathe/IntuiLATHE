@@ -1,6 +1,6 @@
 """What the spindle motor can cut. python3 -m design.spindle_drive  writes design/spindle_drive.png, spindle_drive.json
 
-Continuous limits only: the maker publishes no torque curve and no overload time, so peak torque is not used.
+Continuous limits only: the data sheet of this motor has no torque curve. How long the drive allows more than the rated torque is in design/motor_options.py.
 """
 from __future__ import annotations
 

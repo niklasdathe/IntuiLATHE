@@ -64,7 +64,7 @@ FLANGE_KG = 3.0                               # flanges of cross plates and floo
 MOTOR_XY = MX, MY = SP.MOTOR_XY             # one stock belt of 710 mm away from the spindle; the motor slides 4 mm towards it to put the belt on
 MOTOR_BOX = {"spindle": ([(MX - 58, MY - 46), (MX - 46, MY - 58), (MX + 58, MY - 58), (MX + 58, MY - 22), (MX + 150, MY - 22), (MX + 150, MY + 22), (MX + 58, MY + 22), (MX + 58, MY + 58), (MX - 58, MY + 58)],
                          (M.BED_Z[0], -22.5))}
-BOX_T = 2.0                                   # one corner of the spindle box is cut off by 12 mm: room for the fold of the cross plate at the floor
+BOX_T = 1.5                                   # one corner of the spindle box is cut off by 12 mm: room for the fold of the cross plate at the floor
 FLANGE_IN = 22.0                              # the flange of the spindle motor stands this far inside the left wall, so its shaft ends 23 mm outside
 # Bays for the electronics, open to the back: heights above the bench, along the spindle. Between the cross plates and clear of their glue flanges (20 mm).
 # "axes" is deeper: its two drives stand with their fronts to the door, and its ceiling slopes with the bed face. "control" is low, because the bed bends
@@ -379,7 +379,7 @@ class Glued(Q.Machine):
         c.bends("floor", 2)
         area = sum(Polygon(o).length * (b - a) + Polygon(o).area for o, (a, b) in MOTOR_BOX.values()) * 1e-6
         area += sum(bay_area(n) for n in BAY)
-        c.laser("motor box and bays", "S235_sheet", int(BOX_T), area, 4.4, 18, parts=3)
+        c.laser("motor box and bays", "S235_sheet", BOX_T, area, 4.4, 18, parts=3)
         c.bends("motor box and bays", 20)
         c.op("bed", "blast or grind the bond areas, wipe", "assembly", 10, 8, status="awaiting trial")
         c.op("bed", "glue and rivet, face down on a flat plate; cure over night", "assembly", 15, 30, status="awaiting trial")
