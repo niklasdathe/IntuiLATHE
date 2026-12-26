@@ -5,10 +5,10 @@ version: "0.1.0"
 date: "2026-12-26"
 computer: {model: "Raspberry Pi 5", size: [85.0, 56.0], eur: 78.0, amps: 3.0, tag: "price read (params/cost_options.yaml, 2 GB); size read; 3 A at 5 V assumed, nothing but the RS485 adapter and the scanner's data line at its USB ports"}
 board:
-  {model: "Mesa 7C81", size: [107.0, 80.0], usd: {1: 89.0, 10: 71.0, 25: 68.0, 100: 64.0}, amps: 0.2, headers: [P1, P2, P7], pi_cable_max: 63.5, firmware: "5ABOBX3",
-   src: "store.mesanet.com product 338 and mesanet.com/pdf/parallel/7c81man.pdf, read 2026-12-26", tag: "price, current without load, cable of 2.5 inch at most read; 107 mm is the DIN channel it fits, the other side is not printed: 80 assumed"}
+  {model: "Mesa 7C81", size: [107.0, 80.0, 36.0], usd: {1: 89.0, 10: 71.0, 25: 68.0, 100: 64.0}, amps: 0.2, headers: [P1, P2, P7], pi_cable_max: 63.5, firmware: "5ABOBX3",
+   src: "store.mesanet.com product 338 and mesanet.com/pdf/parallel/7c81man.pdf, read 2026-12-26", tag: "price, current without load, cable of 2.5 inch at most read; 107 mm is the DIN channel it fits, the other side is not printed: 80 assumed, 36 mm high with the Pi on it assumed"}
 interface:
-  {model: "own board, not designed yet", size: [114.0, 99.0, 22.5], amps: 0.2, eur: 18.0,
+  {model: "own board, not designed yet", size: [118.0, 64.0, 22.0], amps: 0.2, eur: 18.0,
    tag: "assumed: two layers, assembled at an online maker at 100 pieces: line drivers, optocouplers, six transistors, two small relays, filter for the 0 to 5 V, plugs"}
 adapter: {model: "USB to RS485", eur: 3.0, tag: "assumed"}
 headers: {what: "three 26-way cables from the 7C81 to the interface board", eur: 3.0, tag: "assumed"}
@@ -45,12 +45,12 @@ signals:
   - {pin: P2-12, kind: encoder, name: hand wheel B, to: "hand wheel, 5 V"}
   - {pin: P2-10, kind: in, name: hand wheel on X, to: "switch beside the hand wheel"}
   - {pin: P2-13, kind: in, name: hand wheel on Z, to: "switch beside the hand wheel"}
-  - {pin: P7-1, kind: in, name: latch closed, to: "contact of the lid latch, first channel"}
-  - {pin: P7-14, kind: in, name: magnet sensor, to: "magnet sensor of the lid, second channel"}
-  - {pin: P7-2, kind: in, name: behind the stop button, to: "first contact of the stop button, after the latch"}
-  - {pin: P7-15, kind: in, name: contactors open, to: "mirror contacts of both contactors in series"}
-  - {pin: P7-3, kind: in, name: spindle stands, to: "spindle drive, output FunOUT.12, below 10 rpm"}
-  - {pin: P7-16, kind: in, name: no alarm, to: "ALM outputs 1 and 26 of all three drives in series"}
+  - {pin: P2-2, kind: in, name: latch closed, to: "contact of the lid latch, first channel"}
+  - {pin: P2-3, kind: in, name: magnet sensor, to: "magnet sensor of the lid, second channel"}
+  - {pin: P2-4, kind: in, name: behind the stop button, to: "first contact of the stop button, after the latch"}
+  - {pin: P2-5, kind: in, name: contactors open, to: "mirror contacts of both contactors in series"}
+  - {pin: P2-6, kind: in, name: spindle stands, to: "spindle drive, output FunOUT.12, below 10 rpm"}
+  - {pin: P2-7, kind: in, name: no alarm, to: "ALM outputs 1 and 26 of all three drives in series"}
 bus: {baud: 115200, stations: {X drive: 1, Z drive: 2, spindle drive: 3, turret sensor board: 4}, plug: "CN3 and CN4: 4 = RS485+, 5 = RS485-", tag: "read: A6-RS manual; station 4 is ours, its board is not designed yet"}
 rates: {x_z_pulses_s: 333333, encoder_counts_s: 160000, board_max_hz: 1.0e+7, drive_max_pps: 4.0e+6, tag: "10 m/min at 0.5 um, 4000 rpm x 2400 counts; step generators to 10 MHz (Mesa's register map), fast input of the drive 4 Mpps (A6-RS manual)"}
 alternatives:              # prices for one / at 100, USD unless noted, read 2026-12-26

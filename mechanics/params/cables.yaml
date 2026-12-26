@@ -1,6 +1,6 @@
 # Every cable of the lathe: from, to, wires, plugs, price. Routes: design/cables.py; description: docs/cables.md. Checked: tests/test_cables.py
 # tag: read = printed in the source, chosen = ours, assumed = no source, unverified = known from memory, text not checked
-version: "0.1.0"
+version: "0.2.0"                  # 0.2.0: control around the Mesa 7C81 with its interface board (params/control.yaml), no safety relay
 fixed_bend: {times_d: 3.0, tag: "smallest bend of flexible cable up to 12 mm that does not move: DIN VDE 0298-3, unverified"}
 colours: {power: "#c4562a", signal: "#2a78d6", low: "#2f8f5b"}
 kinds:            # d in mm, usd or eur a metre at 100 m; amps = what the wires bear
@@ -18,59 +18,64 @@ kinds:            # d in mm, usd or eur a metre at 100 m; amps = what the wires 
   control: {cores: "LiYCY 14 x 0.14 mm2, shielded", d: 7.0, eur_m: 1.6, tag: "assumed"}
   low 2: {cores: "LiYY 2 x 0.75 mm2", d: 5.6, eur_m: 0.6, tag: "assumed"}
   low 4: {cores: "LiYY 4 x 0.25 mm2", d: 4.5, eur_m: 0.5, tag: "assumed"}
+  low 2 thick: {cores: "2 x 1.5 mm2", d: 6.5, eur_m: 0.9, tag: "assumed; 4 A at 5 V"}
+  low 6: {cores: "LiYY 6 x 0.25 mm2", d: 5.2, eur_m: 0.7, tag: "assumed"}
   network: {cores: "CAT 5e, 4 x 2 x AWG 26, shielded", d: 6.0, eur_m: 0.5, tag: "assumed"}
 cables:           # kind, from: [part, plug], to: [part, plug], what it is (power or signal decides on the pipes), kit: length the drive kit brings
   spindle motor: {kind: motor 1500, from: [spindle motor, "round plug, right angle"], to: [spindle drive, "U V W PE, screw"], group: power, kit: 3.0}
   spindle motor encoder: {kind: encoder motor, from: [spindle motor, "round plug, right angle"], to: [spindle drive, "CN2, hood to the side"], group: signal, kit: 3.0}
   Z motor: {kind: motor 400, from: [Z motor, "plug of the kit, right angle"], to: [Z drive, "U V W PE, plug of the drive"], group: power, kit: 3.0}
   Z motor encoder: {kind: encoder motor, from: [Z motor, "plug of the kit, right angle"], to: [Z drive, "CN2"], group: signal, kit: 3.0}
-  X motor: {kind: chain motor, from: [X motor, "plug of the kit, spliced on the slide"], to: [X drive, "U V W PE, plug of the drive; brake to the relay"], group: power, chain: left}
+  X motor: {kind: chain motor, from: [X motor, "plug of the kit, spliced on the slide"], to: [X drive, "U V W PE, plug of the drive; brake to the interface board"], group: power, chain: left}
   X motor encoder: {kind: chain encoder, from: [X motor, "plug of the kit, spliced on the slide"], to: [X drive, "CN2, cut from the kit cable"], group: signal, chain: left}
   turret motor: {kind: chain 4, from: [turret, "gland, screw terminals"], to: [turret driver, "screw terminals"], group: power, chain: right}
-  turret sensors: {kind: chain 4, from: [turret, "gland, JST-XH 4"], to: [controller, "screw terminals"], group: signal, chain: right}
+  turret driver supply: {kind: low 2, from: [24 V supply, "screw"], to: [turret driver, "screw terminals"], group: power}
+  turret driver signals: {kind: low 4, from: [interface board, "plug"], to: [turret driver, "screw terminals"], group: signal}
+  turret sensors: {kind: chain 4, from: [turret, "gland, JST-XH 4"], to: [interface board, "plug"], group: signal, chain: right}
   scanner supply: {kind: scanner supply, from: [scanner, "gland, params/scanner_signals.yaml"], to: [scanner board, "screw terminals"], group: signal, chain: right}
-  scanner data: {kind: scanner data, from: [scanner, "gland"], to: [controller, "USB, screw terminals on the board"], group: signal, chain: right}
+  scanner data: {kind: scanner data, from: [scanner, "gland"], to: [controller, "USB of the Raspberry Pi"], group: signal, chain: right}
   spindle encoder: {kind: encoder spindle, from: [spindle encoder, "fixed"], to: [scanner board, "screw terminals"], group: signal}
-  control spindle: {kind: control, from: [controller, "screw terminals"], to: [spindle drive, "CN1, D-sub HD 44, cable to the side"], group: signal}
-  control X: {kind: control, from: [controller, "screw terminals"], to: [X drive, "CN1, D-sub HD 44, cable to the side"], group: signal}
-  control Z: {kind: control, from: [controller, "screw terminals"], to: [Z drive, "CN1, D-sub HD 44, cable to the side"], group: signal}
+  control spindle: {kind: control, from: [interface board, "plug"], to: [spindle drive, "CN1, D-sub HD 44, cable to the side; bus to CN3"], group: signal}
+  control X: {kind: control, from: [interface board, "plug"], to: [X drive, "CN1, D-sub HD 44, cable to the side; bus to CN3"], group: signal}
+  control Z: {kind: control, from: [interface board, "plug"], to: [Z drive, "CN1, D-sub HD 44, cable to the side; bus to CN3"], group: signal}
   mains to the axis drives: {kind: mains small, from: [contactors, "screw"], to: [X drive, "L N PE, plug of the drive; bridged to the Z drive"], group: power}
   mains to the 24 V supply: {kind: mains small, from: [mains inlet, "flat plugs 6.3"], to: [24 V supply, "screw"], group: power}
-  supply 5 V: {kind: low 2, from: [5 V supply, "screw"], to: [scanner board, "screw terminals"], group: signal}
-  relay: {kind: control, from: [safety relay, "screw"], to: [controller, "screw terminals"], group: signal}
-  contactor coils: {kind: low 4, from: [safety relay, "screw"], to: [contactors, "screw"], group: signal}
+  supply 5 V: {kind: low 2 thick, from: [5 V supply, "screw"], to: [controller, "TB1 of the 7C81, screw"], group: signal}
+  contactor coils: {kind: low 6, from: [interface board, "plug"], to: [contactors, "screw; coils and mirror contacts"], group: signal}
   screen supply: {kind: low 2, from: [24 V supply, "screw"], to: [screen, "plug 5.5 x 2.5, fitted afterwards"], group: power}
   screen network: {kind: network, from: [controller, "RJ45"], to: [screen, "RJ45, fitted afterwards"], group: signal}
-  stop button: {kind: low 4, from: [safety relay, "screw"], to: [stop button, "screw"], group: signal}
-  pump: {kind: low 2, from: [24 V supply, "screw, through a transistor"], to: [pump, "coupling M12 behind the chip drawer"], group: power}
-  lid latch: {kind: low 4, from: [controller, "screw terminals"], to: [lid latch, "plug of the latch"], group: signal}
-  lid sensor: {kind: low 4, from: [safety relay, "screw"], to: [lid sensor, "fixed"], group: signal}
+  stop button: {kind: low 4, from: [interface board, "plug"], to: [stop button, "screw"], group: signal}
+  pump: {kind: low 2, from: [interface board, "plug"], to: [pump, "coupling M12 behind the chip drawer"], group: power}
+  lid latch: {kind: low 4, from: [interface board, "plug"], to: [lid latch, "plug of the latch"], group: signal}
+  lid sensor: {kind: low 4, from: [interface board, "plug"], to: [lid sensor, "fixed"], group: signal}
 short:            # wires inside one bay, not drawn
   - {what: "inlet, both contactors and spindle drive, 1.5 mm2", m: 2.5, eur: 1.5}
   - {what: "three fans and their plugs", m: 1.5, eur: 1.0}
   - {what: "protective earth 2.5 mm2 with ring lugs: inlet, bed, three trays and their doors, lid, slide, motor plates", m: 5.0, eur: 6.0}
+  - {what: "24 V to the interface board, 5 V and encoder signals to and from the scanner board, RS485 from the USB adapter, three 26-way cables (priced in params/control.yaml)", m: 1.2, eur: 1.0}
 boxes:            # size in mm across, and what the electronics bays did not have until 0.1.0
   turret_drive: {model: "Leadshine DM542T class", size: [118.5, 85.4, 25.75], tag: "read from the maker's STEP file on omc-stepperonline.com, 2026-12-25; was drawn 60 x 80 x 42"}
   power_supply: {model: "Mean Well LRS-100-24", size: [129.0, 97.0, 30.0], watt: 108.0, eur: 9.87, tag: "read: 129 x 97 x 30 mm, 4.5 A; EUR 11.75 with VAT at 40 pieces (buerklin.com)"}
-  safety_relay: {model: "Pizzato CS AR-46V024", size: [99.0, 114.0, 22.5], tag: "width read, height and depth unverified"}
   contactor_1: {model: "contactor 16 A, 24 V DC", size: [57.5, 73.0, 45.0], tag: "read: Siemens 3RT2018, 45 x 58 x 73 mm (rs-online.com); price of the LS GMD-16M, EUR 14.97 at 25 pieces (tme.eu)"}
   contactor_2: {model: "contactor 16 A, 24 V DC", size: [57.5, 73.0, 45.0], tag: "as above"}
   mains_inlet: {model: "Schaffner FN9222R-16-06, C20 with filter, 16 A", size: [56.5, 34.0, 60.0], eur: 10.4, tag: "read: EUR 12.38 with VAT at 60 pieces (buerklin.com); size assumed"}
-  controller: {model: "Raspberry Pi 5 with input board", size: [85.0, 56.0, 40.0], tag: "read: board 85 x 56 mm; height with cooler and input board assumed"}
+  controller: {model: "Mesa 7C81 with a Raspberry Pi 5 on it", size: [107.0, 80.0, 36.0], tag: "params/control.yaml: 107 read, the rest assumed"}
+  interface_board: {model: "own board, not designed yet", size: [118.0, 64.0, 22.0], tag: "chosen with its designer, issue 196"}
 parts_eur:        # EUR at 100 pieces without VAT
   contactor: {eur: 14.97, tag: "read, see above; the second one is priced in params/safety.yaml"}
   inlet and filter: {eur: 10.4, tag: "read"}
   mains cable: {eur: 5.0, tag: "assumed: 3 m, C19, 16 A"}
   fuses and terminals: {eur: 12.0, tag: "assumed"}
+  battery cables: {eur: 19.77, tag: "read: params/control.yaml, encoder_battery, two at USD 8.81"}
   plugs: {eur: 14.0, tag: "assumed: three D-sub HD 44 with hoods, M12 pair, JST, ferrules"}
   glands and grommets: {eur: 6.0, tag: "assumed"}
   cables counted with the turret: {eur: -5.0, tag: "params/turret_cost.yaml holds 7 EUR for its two cables and glands"}
-low_voltage:      # W at 24 V
-  controller: {w: 12.0, tag: "assumed: Raspberry Pi 5 under load through a 5 V converter"}
+low_voltage:      # W at 24 V; computer, board and scanner have their own 5 V supply (params/control.yaml)
+  interface board: {w: 2.0, tag: "assumed: small relays, inputs, turret sensor board"}
   screen: {w: 15.0, tag: "assumed: panel 15.6 inch"}
   pump: {w: 24.0, tag: "assumed, class of the pump"}
   turret motor: {w: 35.0, runs: "only while the turret turns, the pump stands then", tag: "assumed: 2 A at 24 V less than full"}
   X brake: {w: 7.3, tag: "read: params/safety.yaml"}
-  relay and contactors: {w: 8.0, tag: "assumed: 2 W relay (read), 3 W for each coil"}
+  contactors: {w: 6.0, tag: "assumed: 3 W for each coil"}
   fans: {w: 4.5, tag: "assumed: three of 1.5 W"}
   lid latch: {w: 28.8, runs: "a pulse of 5 s at most, spindle and turret stand then", tag: "read: params/safety.yaml, 1.2 A"}
