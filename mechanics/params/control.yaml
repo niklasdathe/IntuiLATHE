@@ -8,8 +8,8 @@ board:
   {model: "Mesa 7C81", size: [107.0, 80.0, 36.0], usd: {1: 89.0, 10: 71.0, 25: 68.0, 100: 64.0}, amps: 0.2, headers: [P1, P2, P7], pi_cable_max: 63.5, firmware: "5ABOBX3",
    src: "store.mesanet.com product 338 and mesanet.com/pdf/parallel/7c81man.pdf, read 2026-12-26", tag: "price, current without load, cable of 2.5 inch at most read; 107 mm is the DIN channel it fits, the other side is not printed: 80 assumed, 36 mm high with the Pi on it assumed"}
 interface:
-  {model: "own board, not designed yet", size: [118.0, 64.0, 22.0], amps: 0.2, eur: 18.0,
-   tag: "assumed: two layers, assembled at an online maker at 100 pieces: line drivers, optocouplers, seven transistors (one for the brake of X, fed from behind lid latch and stop button), two small relays, filter for the 0 to 5 V, plugs"}
+  {model: "Intui interface board 0.1", size: [118.0, 64.0, 22.0], amps: 0.2, eur: 28.0,
+   tag: "docs/interface-board.md, electronics/interface_board: about EUR 28 at 100 pieces without VAT, 15 of it read, the rest assumed, no quote; plugs: docs/interface-board-plugs.md; amps assumed"}
 adapter: {model: "USB to RS485", eur: 3.0, tag: "assumed"}
 headers: {what: "two 26-way cables from the 7C81 to the interface board", eur: 2.0, tag: "assumed"}
 cooler: {what: "active cooler and memory card for the Raspberry Pi", eur: 8.0, tag: "assumed"}
@@ -54,7 +54,7 @@ signals:
 bus: {baud: 115200, stations: {X drive: 1, Z drive: 2, spindle drive: 3, turret sensor board: 4}, plug: "CN3 and CN4: 4 = RS485+, 5 = RS485-", tag: "read: A6-RS manual; station 4 is ours, its board is not designed yet"}
 rates: {x_z_pulses_s: 333333, encoder_counts_s: 160000, board_max_hz: 1.0e+7, drive_max_pps: 4.0e+6, tag: "10 m/min at 0.5 um, 4000 rpm x 2400 counts; step generators to 10 MHz (Mesa's register map), fast input of the drive 4 Mpps (A6-RS manual)"}
 alternatives:              # prices for one / at 100, USD unless noted, read 2026-12-26
-  - {name: "Mesa 7C81 on the Pi's header", board: 64.0, interface: 18.0, network: 0.0, note: "the owner has one; network port of the Pi stays free"}
+  - {name: "Mesa 7C81 on the Pi's header", board: 64.0, interface: 28.0, network: 0.0, note: "the owner has one; network port of the Pi stays free"}
   - {name: "Mesa 7I96S on the network", board: 108.0, interface: 0.0, network: 8.0, note: "has its own 24 V terminals; second network adapter for the screen assumed 8"}
   - {name: "Mesa 7I95T on the network", board: 180.0, interface: 0.0, network: 8.0, note: "six encoders, more than needed"}
-  - {name: "W5500-EVB-Pico2 with stepper-ninja", board: 9.8, interface: 18.0, network: 8.0, note: "cheapest; its support for LinuxCNC 2.10 is called preliminary, not tried on hardware with us"}
+  - {name: "W5500-EVB-Pico2 with stepper-ninja", board: 9.8, interface: 28.0, network: 8.0, note: "cheapest; its support for LinuxCNC 2.10 is called preliminary, not tried on hardware with us"}

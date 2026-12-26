@@ -5,32 +5,32 @@ Lengths are calculated and include the part in the chain. Cables of the motor ki
 
 | Cable | From | To | Wires | d mm | Along its way m | Cut to m | Bend needed / given mm |
 |---|---|---|---|---|---|---|---|
-| spindle motor | spindle motor, round plug, right angle | spindle drive, U V W PE, screw | 4 x AWG 16, shielded | 10.1 | 0.80 | 3.0 | 30 / 31 |
-| spindle motor encoder | spindle motor, round plug, right angle | spindle drive, CN2, hood to the side | 2 pairs and supply, shielded | 6.5 | 0.70 | 3.0 | 20 / 20 |
-| Z motor | Z motor, plug of the kit, right angle | Z drive, U V W PE, plug of the drive | 4 x AWG 20 + 2 x AWG 24 | 6.5 | 1.02 | 3.0 | 20 / 21 |
-| Z motor encoder | Z motor, plug of the kit, right angle | Z drive, CN2 | 2 pairs and supply, shielded | 6.5 | 1.04 | 3.0 | 20 / 20 |
-| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the interface board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.03 | 1.3 | 21 / 22 |
-| X motor encoder (chain) | X motor, plug of the kit, spliced on the slide | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.07 | 1.4 | 20 / 20 |
-| turret motor (chain) | turret, gland, screw terminals | turret driver, screw terminals | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.08 | 1.4 | 18 / 19 |
-| turret driver supply | 24 V supply, screw | turret driver, screw terminals | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.42 | 0.7 | 20 / 21 |
+| spindle motor | spindle motor, round plug, right angle | spindle drive, U V W PE, screw | 4 x AWG 16, shielded | 10.1 | 0.76 | 3.0 | 30 / 32 |
+| spindle motor encoder | spindle motor, round plug, right angle | spindle drive, CN2, hood to the side | 2 pairs and supply, shielded | 6.5 | 0.70 | 3.0 | 20 / 21 |
+| Z motor | Z motor, plug of the kit, right angle | Z drive, U V W PE, plug of the drive | 4 x AWG 20 + 2 x AWG 24 | 6.5 | 0.97 | 3.0 | 20 / 21 |
+| Z motor encoder | Z motor, plug of the kit, right angle | Z drive, CN2 | 2 pairs and supply, shielded | 6.5 | 0.98 | 3.0 | 20 / 21 |
+| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the interface board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.02 | 1.3 | 21 / 22 |
+| X motor encoder (chain) | X motor, plug of the kit, spliced on the slide | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.05 | 1.4 | 20 / 21 |
+| turret motor (chain) | turret, gland, screw terminals | turret driver, screw terminals | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.07 | 1.4 | 18 / 19 |
+| turret driver supply | 24 V supply, screw | turret driver, screw terminals | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.43 | 0.7 | 20 / 24 |
 | turret driver signals | interface board, plug | turret driver, screw terminals | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.20 | 0.5 | 17 / 19 |
-| turret sensors (chain) | turret, gland, JST-XH 4 | interface board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.33 | 1.6 | 18 / 19 |
+| turret sensors (chain) | turret, gland, JST-XH 4 | interface board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.34 | 1.6 | 18 / 19 |
 | scanner supply (chain) | scanner, gland, params/scanner_signals.yaml | scanner board, screw terminals | igus CF10.01.12, 12 x 0.14 mm2, shielded | 7.5 | 1.40 | 1.7 | 22 / 23 |
-| scanner data (chain) | scanner, gland | controller, USB of the Raspberry Pi | LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2 | 4.7 | 1.56 | 1.9 | 14 / 15 |
-| spindle encoder | spindle encoder, fixed | scanner board, screw terminals | 5, shielded | 5.0 | 0.63 | 0.9 | 15 / 16 |
-| control spindle | interface board, plug | spindle drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.47 | 0.8 | 40 / 41 |
-| control X | interface board, plug | X drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.24 | 0.5 | 40 / 41 |
-| control Z | interface board, plug | Z drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.29 | 0.6 | 40 / 41 |
-| mains to the axis drives | contactors, screw | X drive, L N PE, plug of the drive; bridged to the Z drive | H05VV-F 3 G 0.75 mm2 | 6.5 | 0.69 | 1.0 | 20 / 26 |
-| mains to the 24 V supply | mains inlet, flat plugs 6.3 | 24 V supply, screw | H05VV-F 3 G 0.75 mm2 | 6.5 | 0.41 | 0.7 | 20 / 20 |
-| supply 5 V | 5 V supply, screw | controller, TB1 of the 7C81, screw | 2 x 1.5 mm2 | 6.5 | 0.45 | 0.8 | 20 / 21 |
-| contactor coils | interface board, plug | contactors, screw; coils and mirror contacts | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 0.37 | 0.7 | 20 / 21 |
-| screen supply | 24 V supply, screw | screen, plug 5.5 x 2.5, fitted afterwards | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.86 | 1.2 | 20 / 21 |
-| screen network | controller, RJ45 | screen, RJ45, fitted afterwards | CAT 5e, 4 x 2 x AWG 26, shielded, LAPP RJ45 PC FD P | 6.9 | 1.09 | 1.4 | 34 / 36 |
-| stop button | interface board, plug | stop button, screw | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.93 | 1.2 | 17 / 19 |
-| pump | interface board, plug | pump, coupling M12 behind the chip drawer | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 1.00 | 1.3 | 20 / 24 |
-| lid latch | interface board, plug | lid latch, plug of the latch; coupling for the sensor beside it | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 1.01 | 1.3 | 20 / 21 |
-| lid sensor | cable of the lid latch, coupling M8, 4 poles | lid sensor, fixed | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.20 | 0.5 | 17 / 74 |
+| scanner data (chain) | scanner, gland | controller, USB of the Raspberry Pi | LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2 | 4.7 | 1.55 | 1.9 | 14 / 15 |
+| spindle encoder | spindle encoder, fixed | scanner board, screw terminals | 5, shielded | 5.0 | 0.61 | 0.9 | 15 / 16 |
+| control spindle | interface board, plug | spindle drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.45 | 0.8 | 40 / 45 |
+| control X | interface board, plug | X drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.23 | 0.5 | 40 / 45 |
+| control Z | interface board, plug | Z drive, CN1, D-sub HD 44, cable to the side; bus to CN3 | LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded | 6.7 | 0.28 | 0.6 | 40 / 41 |
+| mains to the axis drives | contactors, screw | X drive, L N PE, plug of the drive; bridged to the Z drive | H05VV-F 3 G 0.75 mm2 | 6.5 | 0.68 | 1.0 | 20 / 27 |
+| mains to the 24 V supply | mains inlet, flat plugs 6.3 | 24 V supply, screw | H05VV-F 3 G 0.75 mm2 | 6.5 | 0.37 | 0.7 | 20 / 21 |
+| supply 5 V | 5 V supply, screw | controller, TB1 of the 7C81, screw | 2 x 1.5 mm2 | 6.5 | 0.45 | 0.7 | 20 / 20 |
+| contactor coils | interface board, plug | contactors, screw; coils and mirror contacts | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 0.37 | 0.7 | 20 / 22 |
+| screen supply | 24 V supply, screw | screen, plug 5.5 x 2.5, fitted afterwards | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.83 | 1.1 | 20 / 21 |
+| screen network | controller, RJ45 | screen, RJ45, fitted afterwards | CAT 5e, 4 x 2 x AWG 26, shielded, LAPP RJ45 PC FD P | 6.9 | 1.07 | 1.4 | 34 / 35 |
+| stop button | interface board, plug | stop button, screw | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.94 | 1.2 | 17 / 18 |
+| pump | interface board, plug | pump, coupling M12 behind the chip drawer | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.96 | 1.3 | 20 / 21 |
+| lid latch | interface board, plug | lid latch, plug of the latch; coupling for the sensor beside it | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 1.00 | 1.3 | 20 / 21 |
+| lid sensor | cable of the lid latch, coupling M8, 4 poles | lid sensor, fixed | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.20 | 0.5 | 17 / 42 |
 
 ## Replacing a cable
 
