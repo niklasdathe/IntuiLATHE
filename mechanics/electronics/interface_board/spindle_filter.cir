@@ -1,0 +1,16 @@
+* spindle speed: 20 kHz PWM -> two filters -> follower -> 47 ohm -> 10k
+.param d=0.5
+Vp p 0 PULSE(0 5.2 0 10n 10n {d*50u} 50u)
+R1 p a 2.2k
+C1 a 0 470n
+R2 a b 22k
+C2 b 0 47n
+R3 b 0 604k
+E1 o 0 b 0 1
+R4 o x 47
+RL x 0 10k
+.tran 0.5u 25m 0 0.5u
+.meas tran vavg avg v(x) from=20m to=25m
+.meas tran vpp pp v(x) from=20m to=25m
+.meas tran t90 when v(x)=2.247 rise=1
+.end
