@@ -18,7 +18,7 @@ NAMES = {"tailstock quill centre": "Tailstock", "turret 8": "Turret", "tool hold
          "rails z 20 600 4blocks": "Z rails", "saddle, covers, bridge, other slide parts": "Slide parts", "collet er40 flange": "Collet chuck", "mist filter fan": "Mist filter",
          "rails x 15 300 4blocks": "X rails", "spindle encoder": "Spindle encoder", "spindle bearings": "Spindle bearings", "controller drives psu": "Controller, computer",
          "body: sheet, plates, headstock": "Body",
-         "axis servos 2x400": "Axis servos", "cabinet wiring safety": "Wiring, safety relay"}
+         "axis servos 2x400": "Axis servos", "cabinet wiring safety": "Wiring, contactors"}
 
 
 def main():

@@ -9,9 +9,9 @@ board:
    src: "store.mesanet.com product 338 and mesanet.com/pdf/parallel/7c81man.pdf, read 2026-12-26", tag: "price, current without load, cable of 2.5 inch at most read; 107 mm is the DIN channel it fits, the other side is not printed: 80 assumed, 36 mm high with the Pi on it assumed"}
 interface:
   {model: "own board, not designed yet", size: [118.0, 64.0, 22.0], amps: 0.2, eur: 18.0,
-   tag: "assumed: two layers, assembled at an online maker at 100 pieces: line drivers, optocouplers, six transistors, two small relays, filter for the 0 to 5 V, plugs"}
+   tag: "assumed: two layers, assembled at an online maker at 100 pieces: line drivers, optocouplers, seven transistors (one for the brake of X, fed from behind lid latch and stop button), two small relays, filter for the 0 to 5 V, plugs"}
 adapter: {model: "USB to RS485", eur: 3.0, tag: "assumed"}
-headers: {what: "three 26-way cables from the 7C81 to the interface board", eur: 3.0, tag: "assumed"}
+headers: {what: "two 26-way cables from the 7C81 to the interface board", eur: 2.0, tag: "assumed"}
 cooler: {what: "active cooler and memory card for the Raspberry Pi", eur: 8.0, tag: "assumed"}
 encoder_battery: {what: "encoder cable with battery box for X and Z, AS7-C-ENC076-BAT-3.0", usd: 8.81, n: 2, tag: "read: omc-stepperonline.com 2026-12-26, price at quantity; comes on top of the kit's cable"}
 supply_5v: {model: "Mean Well RS-25-5", size: [78.0, 51.0, 28.0], amps: 5.0, volts: 5.2, range: [4.75, 5.5], eur_gross: 8.93, tag: "read: it-tronics.de 2026-12-26, 51 to 100 pieces with VAT; replaces the RS-15-5 of the scanner"}

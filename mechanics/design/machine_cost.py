@@ -11,13 +11,14 @@ from intuilathe.params import ROOT, load
 
 from . import cables as L
 from . import concept as C
+from . import control as B
 from . import enclosure as E
 
 # bought line -> (share that is left, why)
 ADJUST = {"enclosure_window_door": (0.0, "drawn and priced as lid, tub and modules"),
           "coolant_pump_tank_filter": (45.0, "tank and filter basket are priced with the tub; pump and hoses left (assumed)"),
-          "controller_drives_psu": (113.0 + load("cables")["boxes"]["power_supply"]["eur"], "drives come with the motor kits; Raspberry Pi 5 2 GB 78 (read), step and input board 20, 24 V supply 9.87 (Mean Well LRS-100-24, read), card and cooler 8 (assumed), 5 V supply of the scanner 7 (Mean Well RS-15-5, 6.72 net, read by the scanner thread)"),
-          "cabinet_wiring_safety": (sum(L.cost().values()) + sum(load("safety")["prices"][k]["eur"] for k in ("relay", "contactor")), "no cabinet, the left module holds it; all cables, plugs, inlet with filter and first contactor from params/cables.yaml, safety relay and second contactor (params/safety.yaml)")}
+          "controller_drives_psu": (sum(B.cost().values()), "drives come with the motor kits; Raspberry Pi 5, Mesa 7C81, interface board (assumed), both supplies: params/control.yaml"),
+          "cabinet_wiring_safety": (sum(L.cost().values()) + load("safety")["prices"]["contactor"]["eur"], "no cabinet, the left module holds it; all cables, plugs, inlet with filter and first contactor from params/cables.yaml, second contactor (params/safety.yaml), no safety relay")}
 SOFT = "assumed"
 
 

@@ -23,7 +23,7 @@ Prices of the boards are read, interface board (18) and network adapter (8) are 
 
 ## What the 7C81 means for the rest
 
-- **It has only bare 3.3 V signals.** Everything else hangs on an interface board of our own, 114 x 99 mm, which is **not designed yet**.
+- **It has only bare 3.3 V signals.** Everything else hangs on an interface board of our own, 118 x 64 mm, which is **not designed yet**.
 - **All its pins go high** before LinuxCNC runs and when its watchdog trips. So every output is on only while its pin is low: a dead computer or a pulled cable switches everything off.
 - **The Pi sits on top of it**, its cable may be 63 mm long. The outside of the board is not printed anywhere: 107 mm is read, 80 mm assumed.
 - **The board feeds the Pi** with 5 V. One Mean Well RS-25-5 (5 A) feeds both and the scanner, 4.0 A at most (the Pi's 3 A assumed), and replaces the scanner's RS-15-5. It is set to 5.2 V, which board and scanner bear.

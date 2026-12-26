@@ -27,7 +27,7 @@ The models were only used to compare and are not in the repository. Read on 2026
 | Servo drives | plugs need about 36 mm in front of the axis drives and 34 mm beside the spindle drive; the doors left 21 and 28 | doors 15 mm deeper |
 | Driver of the turret | 118.5 x 85.4 x 25.75 mm, was drawn 60 x 80 x 42 | control bay laid out again, 10 mm higher |
 | 24 V supply | was a made-up box | Mean Well LRS-100-24, 129 x 97 x 30 mm, 108 W |
-| Safety relay, two contactors, mains inlet with filter | had no place at all | in the bays "axes" and "power", inlet in the door |
+| Two contactors, mains inlet with filter | had no place at all | in the bay "power", inlet in the door |
 | Opening between the bays | one lay behind the spindle drive | four pipes, power and signals apart |
 | X motor cable | four wires; the brake needs two more | 7 x 0.5 mm2 |
 | Rails, blocks, screw bearings (HIWIN) | the maker's files need a login | not compared |
@@ -55,6 +55,6 @@ At most 100 W of 108 W are needed at once (powers partly assumed). The pump stop
 ## Open
 
 - Plugs are not drawn as bodies, only their room is kept. The plugs of the axis drives are measured on the manual's drawings.
-- Size of the safety relay, inlet and several prices are assumed, see the tags in `params/cables.yaml`.
+- Size of the interface board's plugs, inlet and several prices are assumed, see the tags in `params/cables.yaml`.
 - Clips that hold the cables in the bays are not placed.
 - The left chain's motor cables are spliced to the motor kit's plugs on the slide; the splice box is not drawn.

@@ -99,7 +99,7 @@ def picture(out=ROOT / "design" / "control.png"):
         line(92, y + 3.6, 75, y + 3.6, col, both=i != 4)
     line(13.5, 44, 13.5, 33, GREEN, both=True)
     a.text(15, 38.5, "pin header, cable of 6 cm", fontsize=8.8, color=GREEN, va="center")
-    line(26, 25, 48, 25, GREEN, "three 26-way cables", both=True)
+    line(26, 25, 48, 25, GREEN, "two 26-way cables", both=True)
     line(26, 55, 48, 55, BAR, "RS485 through USB", both=True)
     box(1, 2, 25, 9.5, "5 V supply", f"{need:.1f} of {give:.0f} A", BAR)
     line(13.5, 11.5, 13.5, 17, BAR)

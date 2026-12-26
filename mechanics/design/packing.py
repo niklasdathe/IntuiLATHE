@@ -44,7 +44,7 @@ KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_dri
       "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "conduit_control_signals": 0.05, "conduit_control_power": 0.05, "conduit_axes_signals": 0.05, "conduit_axes_power": 0.05, "x_belt": 0.05,
       "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, "display_arm": 0.8, "display_joints": 0.5,
       "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05,
-      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "scanner_board": 0.05, "safety_relay": 0.2, "contactor_1": 0.25, "contactor_2": 0.25, "mains_inlet": 0.2, "supply_5v": 0.13,
+      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "scanner_board": 0.05, "interface_board": 0.1, "contactor_1": 0.25, "contactor_2": 0.25, "mains_inlet": 0.2, "supply_5v": 0.13,
       "rail_gutter": 0.05, "sill_stops": 0.01, "drip_stop0": 0.01, "drip_stop1": 0.01, "saddle_caps": 0.01}
 
 

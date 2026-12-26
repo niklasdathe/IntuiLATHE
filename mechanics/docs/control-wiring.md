@@ -20,23 +20,23 @@ Written by `python3 -m design.control` from [`params/control.yaml`](../params/co
 | P1 pin 13 | 16 | spindle encoder index | encoder in | scanner board J2 |
 | P2 pin 1 | 19 | coolant pump | out, on while low | pump, 24 V |
 | P2 pin 14 | 20 | latch | out, on while low | coil of the lid latch, 24 V, 0.5 s |
+| P2 pin 2 | 21 | latch closed | in, low while on | contact of the lid latch, first channel |
+| P2 pin 3 | 23 | magnet sensor | in, low while on | magnet sensor of the lid, second channel |
 | P2 pin 16 | 24 | contactors | out, on while low | common return of both contactor coils |
+| P2 pin 4 | 25 | behind the stop button | in, low while on | first contact of the stop button, after the latch |
+| P2 pin 5 | 27 | contactors open | in, low while on | mirror contacts of both contactors in series |
+| P2 pin 6 | 28 | spindle stands | in, low while on | spindle drive, output FunOUT.12, below 10 rpm |
+| P2 pin 7 | 29 | no alarm | in, low while on | ALM outputs 1 and 26 of all three drives in series |
 | P2 pin 10 | 32 | hand wheel on X | in, low while on | switch beside the hand wheel |
 | P2 pin 11 | 33 | hand wheel A | encoder in | hand wheel, 5 V |
 | P2 pin 12 | 34 | hand wheel B | encoder in | hand wheel, 5 V |
 | P2 pin 13 | 35 | hand wheel on Z | in, low while on | switch beside the hand wheel |
-| P7 pin 1 | 38 | latch closed | in, low while on | contact of the lid latch, first channel |
-| P7 pin 14 | 39 | magnet sensor | in, low while on | magnet sensor of the lid, second channel |
-| P7 pin 2 | 40 | behind the stop button | in, low while on | first contact of the stop button, after the latch |
-| P7 pin 15 | 41 | contactors open | in, low while on | mirror contacts of both contactors in series |
-| P7 pin 3 | 42 | spindle stands | in, low while on | spindle drive, output FunOUT.12, below 10 rpm |
-| P7 pin 16 | 43 | no alarm | in, low while on | ALM outputs 1 and 26 of all three drives in series |
 
 Free pins:
 
 - P1: 8, 9, 15
-- P2: 2, 3, 4, 5, 6, 7, 8, 9, 15, 17
-- P7: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17
+- P2: 8, 9, 15, 17
+- P7: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 
 RS485 bus, 115200 baud, 8 data bits, no parity, one stop bit (CN3 and CN4: 4 = RS485+, 5 = RS485-):
 

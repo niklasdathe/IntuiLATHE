@@ -52,7 +52,7 @@ short:            # wires inside one bay, not drawn
   - {what: "inlet, both contactors and spindle drive, 1.5 mm2", m: 2.5, eur: 1.5}
   - {what: "three fans and their plugs", m: 1.5, eur: 1.0}
   - {what: "protective earth 2.5 mm2 with ring lugs: inlet, bed, three trays and their doors, lid, slide, motor plates", m: 5.0, eur: 6.0}
-  - {what: "24 V to the interface board, 5 V and encoder signals to and from the scanner board, RS485 from the USB adapter, three 26-way cables (priced in params/control.yaml)", m: 1.2, eur: 1.0}
+  - {what: "24 V to the interface board, 5 V and encoder signals to and from the scanner board, RS485 from the USB adapter, two 26-way cables (priced in params/control.yaml)", m: 1.2, eur: 1.0}
 boxes:            # size in mm across, and what the electronics bays did not have until 0.1.0
   turret_drive: {model: "Leadshine DM542T class", size: [118.5, 85.4, 25.75], tag: "read from the maker's STEP file on omc-stepperonline.com, 2026-12-25; was drawn 60 x 80 x 42"}
   power_supply: {model: "Mean Well LRS-100-24", size: [129.0, 97.0, 30.0], watt: 108.0, eur: 9.87, tag: "read: 129 x 97 x 30 mm, 4.5 A; EUR 11.75 with VAT at 40 pieces (buerklin.com)"}
