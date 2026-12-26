@@ -611,12 +611,12 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
     parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     parts += [*cables.pipes(), *cables.bodies(z0), *cables.straps()]
-    coolant.cut(parts), cables.cut(parts)
+    coolant.cut(parts), cables.cut(parts), display.cut(parts)
     parts += [*slide_covers(z0, xa)]
     if pose == "packed":
         parts = transport.lock(parts, z0)
     fastening.drill(parts, z0, xa, open_deg)
-    parts += fastening.bodies(z0, xa, open_deg)
+    parts += fastening.bodies(z0, xa, open_deg, folded)
     return [p for p in parts if p[0].split(".")[0] not in hide]
 
 
@@ -662,8 +662,8 @@ def cost():
     c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
     c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
     c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
-    c.laser("bracket of the screen arm", "S235_sheet", 8, 0.0244, 0.81, 7)      # flat.json; 1.5 kg
-    c.bends("bracket of the screen arm", 1)
+    c.laser("bracket of the screen", "S235_sheet", 3, 0.1057, 2.29, 14)      # flat.json
+    c.bends("bracket of the screen", 3)
     c.op("feet and ears of the gas springs", "four pins of 8 mm welded to 5 mm flats, 12 threads, minutes assumed", "assembly", 0, 6.0)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
     c.op("covers", "45 threads M3 to M6, 22 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 27.0)
@@ -675,9 +675,9 @@ def cost():
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "read at GBP 93.06 a square metre cut to size (plasticbuildingsupplies.com, 2026-12-25), 0.152 m2"), ("three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle", 15.0, "a pair of small gas springs read at EUR 13.24 with VAT (250 N; 100 N assumed the same), hinge and handle 4 assumed; was 18"), ("latch of the lid with a contact, magnet sensor", safety.sensor_eur(), "latch at USD 3.85 and sensor at USD 2.77 for 100 read (params/safety.yaml), 7 EUR for magnet, striker, cover and cable assumed; was 192 for a coded lock"),
-                 ("seals: beads of sealant, plugs", 9.0, "assumed; was 20 with rivets, feet and rubber profiles, which have their own lines"), ("about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers", 8.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats", 17.0, "fans of this size read at USD 0.70 to 1.84 each at 50 (winsinn, air flow not stated), 3 EUR each for one that states it and mats 2 EUR each assumed; was 27 with Sunon MF60252VX"), ("hand wheel with encoder, dial, stop button with two contacts, name plate, bright handles, LED strip", 34.0 + safety.P["prices"]["stop_contact"]["eur"], "hand wheel 60 mm with 100 pulses read at USD 14.20 with freight, stop button at EUR 7.83 with VAT (ebay, 2026-12-25), the rest 13 assumed; was 52"),
+                 ("seals: beads of sealant, plugs", 9.0, "assumed; was 20 with rivets, feet and rubber profiles, which have their own lines"), ("about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers", 8.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats", 17.0, "fans of this size read at USD 0.70 to 1.84 each at 50 (winsinn, air flow not stated), 3 EUR each for one that states it and mats 2 EUR each assumed; was 27 with Sunon MF60252VX"), ("hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip", 37.0 + safety.P["prices"]["stop_contact"]["eur"], "hand wheel 60 mm with 100 pulses read at USD 14.20 with freight, stop button at EUR 7.83 with VAT (ebay, 2026-12-25), axis switch EUR 3 assumed, the rest 13 assumed; was 52"),
                  ("two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits", 20.5, "chain read at USD 17.49 a metre with one pair of ends (params/coolant.yaml), second pair 2 and conduits 6 EUR assumed; was 34 with igus"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor", 68.0, "read at USD 59 each at 500 and 55 to 62 at 20 (alibaba.com, 2026-12-25); 15 % for freight and duty assumed; was 80 from a single price of USD 76.99"),
-                 ("swivel arm, case and glass seal of the screen", 55.0, "assumed"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
+                 ("case and glass seal of the screen", 20.0, "assumed; was 55 with the swivel arm"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
     return c
@@ -715,10 +715,10 @@ def bounds(pose):
 
 
 FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
-                                   ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("transport_bar", "chuck_jaws"), ("display_arm", "display_joints")]
+                                   ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("transport_bar", "chuck_jaws")]
 
 
-OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
+OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
            "reveal", "plinth", "foot", "back_sheet", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 

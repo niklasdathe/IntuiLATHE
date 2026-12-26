@@ -53,8 +53,8 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar", "static", "tub_handle"),
     (r"back_sheet|hinge_fixed|gas_feet|bay_door_.*|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
     (r"seal_.*|reveal.*|tub_plinth|plinth.*|foot.*|tub_balls", "static", "seals_and_feet"),
-    (r"display_(arm|joints)|post_bracket", "static", "display_arm"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
-    (r"hand_wheel|dial_.*|wheel_knob", "static", "hand_wheel"), (r"stop_button", "static", "stop_button"),
+    (r"display_cable\d\.\d+|post_bracket", "static", "display_bracket"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
+    (r"hand_wheel|dial_.*|wheel_knob|axis_switch", "static", "hand_wheel"), (r"stop_button", "static", "stop_button"),
     (r"ts_(rail|scale|pads|rail_screws|stops)", "static", "tailstock_rail"),
     (r"lid_lock|lid_lock_plate|lid_sensor|lid_sensor_foot", "static", "lid_lock"), (r"lid_key|lid_magnet", "lid", "lid_key"),
     # the lid, shut; a program runs only like this. The simulator hides it
@@ -81,7 +81,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     *((rf"tool_{k}(_.*)?", "turret_tools", f"station_{k}") for k in range(1, 9)),
     # stretched between two groups
     (r"bellows", "bellows", "bellows_z"), (r"x_bellows", "bellows", "bellows_x"), (r"x_bellows_low", "bellows", "bellows_x_low"))]
-OUTSIDE = ("side_walls", "motor_box", "chip_drawer", "tub_front", "tub_handle", "covers", "drive_cover", "seals_and_feet", "display_arm", "display", "display_glass", "hand_wheel", "stop_button", "lid", "window", "lid_lock", "lid_key", "chutes",
+OUTSIDE = ("side_walls", "motor_box", "chip_drawer", "tub_front", "tub_handle", "covers", "drive_cover", "seals_and_feet", "display_bracket", "display", "display_glass", "hand_wheel", "stop_button", "lid", "window", "lid_lock", "lid_key", "chutes",
            "z_motor", "x_motor", "scanner_cables", "tailstock_rail", "tailstock_levers", "cable_chain")
 R_WORK, SLAB, FIT = 50.0, 3.0, 0.1             # largest radius in the chuck (requirement R10); thinnest slab of an outline along Z; its outline may be off by this
 STILL, Z, X, XZ = (0, 0), (0, 1), (1, 0), (1, 1)

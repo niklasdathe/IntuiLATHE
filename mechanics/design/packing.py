@@ -1,6 +1,6 @@
 """The machine on a half pallet, 800 x 600 mm: python3 -m design.packing (after -m design.photo export packed)
 
-It lies on its feet, fully assembled, with the screen folded onto the roof. Under every foot a steel plate and a foam pad, with a screw through foot, pad and
+It lies on its feet, fully assembled, with the screen taken off its bracket and laid on the roof. Under every foot a steel plate and a foam pad, with a screw through foot, pad and
 deck whose head can move down below the deck. Foam under the screen, two belts around the machine hold it. One layer of cardboard as a hood.
 Writes design/packing.json and packing_drop.png. Tipping and drops are calculated; no drop, tip or vibration test has been made.
 """
@@ -19,7 +19,7 @@ from . import enclosure as E
 PALLET = (800.0, 600.0, 144.0)                # half pallet; height as for the Euro pallet of EN 13698-1 (unverified for this size)
 HOOD = 3.0                                    # single wall cardboard (assumed)
 PALLET_KG, HOOD_KG = 10.0, 4.0                # assumed
-LOOSE_KG = 9.0                                # cables, hoses, screws, tool holders, glue (assumed)
+LOOSE_KG = 11.4                               # bracket of the screen 2.4 in the chip drawer, cables, hoses, screws, tool holders, glue (assumed)
 STEEL = 7.85e-6
 TIP_DEG = 22.0                                # tip test for goods on skids, ISTA 3B, read in the public overview ista.org/docs/3Boverview.pdf
 DROP = 76.0                                   # flat drop that the same test allows instead of an impact at 1.2 m/s, read there
@@ -36,13 +36,12 @@ DAMPING = 0.03                                # of the mounts, share of critical
 # What parts are allowed: half-sine pulses in g and ms
 LIMIT = {"drive": (100 / 9.81, 11.0),         # IEC 60721-3-2 class 2M4, transport, shock 1 (read in corrigendum 2:2022). ABB names the same for a packed ACS380 drive. The maker of the A6 gives nothing.
          "panel": (50.0, 20.0)}               # AUO G156HAN02.3, 15.6 inch, section 7, not running (read); our panel is another one, so taken as typical
-ALU_YIELD = 160.0                             # N/mm2, EN AW-6060 T66 tube, EN 755-2 (unverified)
 MID = ((E.Z[0] - E.TW - E.GAP - E.CAP_L + E.Z[1] + E.TW + E.GAP_R + E.CAP_R) / 2, (E.HF - 37.0 + E.HB) / 2)      # centre of the pallet, z and h
 # bought or non-steel bodies: kg instead of volume x steel
 KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "power_supply": 0.34, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
       "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "scan_gland_tx": 0.01, "scan_box": 0.3, "scan_foot_clamps": 0.04, "scan_box_gland_rx": 0.02, "scan_box_gland_tx": 0.01, "scan_box_gland_chain": 0.02, "scan_box_gland_usb": 0.01,
       "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "conduit_control_signals": 0.05, "conduit_control_power": 0.05, "conduit_axes_signals": 0.05, "conduit_axes_power": 0.05, "x_belt": 0.05,
-      "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, "display_arm": 0.8, "display_joints": 0.5,
+      "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, 
       "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05,
       "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "scanner_board": 0.05, "interface_board": 0.1, "contactor_1": 0.25, "contactor_2": 0.25, "mains_inlet": 0.2, "supply_5v": 0.13,
       "rail_gutter": 0.05, "sill_stops": 0.01, "drip_stop0": 0.01, "drip_stop1": 0.01, "saddle_caps": 0.01}
@@ -125,7 +124,7 @@ def springy(kg, h=DROP, stop=STOP):
 
 
 def fall(kg, floor, screen=None, mounts=(), h=DROP, end=0.08, step=2e-5):
-    """Flat fall from h onto floor(way) in N, by small steps. The machine is one rigid body. screen: (kg, foam(way), N/mm of the roof, N/mm of the arm, N/mm of the belts);
+    """Flat fall from h onto floor(way) in N, by small steps. The machine is one rigid body. screen: (kg, foam(way), N/mm of the roof, N/mm of the belts);
     mounts: natural frequencies in Hz of parts on their holders. Peak g is force over weight, so 1 g is rest."""
     g = 9810.0
     w = 2 * math.pi * np.array(mounts, float)
@@ -138,13 +137,13 @@ def fall(kg, floor, screen=None, mounts=(), h=DROP, end=0.08, step=2e-5):
         a = np.full(n, g)
         a[0] -= F / kg * 1e3
         if screen:
-            m, pads, k_roof, k_arm, k_belt = screen
+            m, pads, k_roof, k_belt = screen
             q = x[1] - x[0]
             lo, hi = 0.0, max(q, 0.0)
             for _ in range(20):                                  # foam and roof one behind the other carry the same force
                 mid = (lo + hi) / 2
                 lo, hi = (lo, mid) if pads(mid) > k_roof * (q - mid) else (mid, hi)
-            S = pads(lo) + k_arm * q + k_belt * min(q, 0.0)
+            S = pads(lo) + k_belt * min(q, 0.0)
             a[1] -= S / m * 1e3
             for key, val in (("screen_g", S / m * 1e3 / g), ("screen_down_mm", q), ("screen_up_mm", -q), ("pads_mm", lo), ("roof_N", pads(lo))):
                 out[key] = max(out[key], val)
@@ -233,39 +232,30 @@ def sheet_stress(force, radius, width, t):
 def drops(kg):
     """The same flat drop without foam (stopped within STOP by a spring) and on the pads, for slow and fast foam."""
     from . import display as D
-    k_arm, lever, _ = D.folded_arm()
-    m = sum(D.MASS.values()) + (KG["display_arm"] + KG["display_joints"]) / 2        # half of the arm hangs on the screen
+    m = sum(D.MASS.values())
     area = sum((z[1] - z[0]) * (h[1] - h[0]) for z, h in D.REST)
     k_roof = roof()
     k_belt = 4 * 2000.0 * (D.BELT["z"][0][1] - D.BELT["z"][0][0]) * D.BELT["t"] / 2500.0            # four legs, polyester 2000 N/mm2 (assumed), 2.5 m around
     hold = {n: mount(*q, KG[n]) for n, q in holders().items()}
     hz = [q[0] for q in hold.values()]
-    second = D.second_moment(D.TUBE) / (D.TUBE[0] / 2)
-    yields = min(ALU_YIELD * second * 1e-3, D.bracket_turn()[1])                                    # post or its steel bracket
     cases = {"no_foam": (lambda x: max(0.0, springy(kg) * x), None)}
     for q in FAST:
         cases[f"foam_x{q:g}"] = (lambda x, q=q: foam(x, PADS * PAD[0] * PAD[1], PAD[2], q), lambda x, q=q: foam(x, area, 48.0, q))
     out, tr = {}, {}
     for n, (floor, pads) in cases.items():
-        r = fall(kg, floor, (m, pads or (lambda x: 0.0), k_roof, k_arm, k_belt if pads else 0.0), hz)
+        r = fall(kg, floor, (m, pads or (lambda x: 0.0), k_roof, k_belt if pads else 0.0), hz)
         tr[n] = r.pop("trace")
         out[n] = {"machine_g": round(r["machine_g"], 1), "way_mm": round(r["way_mm"], 1), "drives_g": {a: round(float(b), 1) for a, b in zip(hold, r["mounts_g"])},
                   "pull_on_upper_screw_N": {a: round(float(b) * hold[a][1]) for a, b in zip(hold, r["mounts_g"])}}
         if pads:
-            post = k_arm * max(r["screen_down_mm"], r["screen_up_mm"]) * lever * 1e-3
-            (do, di), (_, wide) = D.JOINT["pin"], D.JOINT["bush"]
             (h0, h1), (g0, g1) = D.REST[0][1], D.REST[2][1]
-            front = ((g0 + g1) / 2 - D.FOLD_SCREEN[1]) / ((g0 + g1 - h0 - h1) / 2) / 2                       # share of one front pad
+            front = ((g0 + g1) / 2 - D.SHIP[1]) / ((g0 + g1 - h0 - h1) / 2) / 2                       # share of one front pad
             out[n] |= {"foam_pressed_percent": round(100 * r["way_mm"] / PAD[2]), "screen_g": round(r["screen_g"], 1), "screen_foam_pressed_percent": round(100 * r["pads_mm"] / 48.0),
                        "screen_moves_mm": [round(r["screen_down_mm"], 1), round(r["screen_up_mm"], 1)], "roof_N": round(r["roof_N"]),
-                       "roof_MPa": round(sheet_stress(r["roof_N"] * front, (h1 - h0) / 2, D.E.HB - D.E.R - 14 - 86.0, D.E.T)),          # the flat of the lid begins at h 86
-                       "post_Nm": round(post), "pin_MPa": round(post * 1e3 / (math.pi / 32 * (do**4 - di**4) / do)), "bush_MPa": round(post * 1e3 / D.JOINT["span"] / (do * wide))}
-        else:                                                    # nothing under the screen: the arm bends until its joints hit the roof
-            gap = D.FOLD_UP - 19.0
-            out[n] |= {"arm_hits_the_roof_at_g": round(k_arm * gap / (m * 9.81), 1), "arm_alone_would_need_Nm": round(m * 9.81 * (1 + DROP / STOP) * lever * 1e-3)}
-    ok = all(max(out[n]["drives_g"].values()) <= LIMIT["drive"][0] and out[n]["screen_g"] <= LIMIT["panel"][0] and out[n]["post_Nm"] <= yields
-             and out[n]["foam_pressed_percent"] <= 52 and out[n]["screen_foam_pressed_percent"] <= 52 and out[n]["screen_moves_mm"][0] < D.FOLD_UP - 19.0 for n in out if n != "no_foam")
-    return {"arm_N_per_mm": round(k_arm, 1), "roof_N_per_mm": round(k_roof), "post_yields_at_Nm": round(yields), "drive_mounts_hz": {a: round(q[0]) for a, q in hold.items()}, **out, "holds_on_foam": bool(ok)}, tr
+                       "roof_MPa": round(sheet_stress(r["roof_N"] * front, (h1 - h0) / 2, D.E.HB - D.E.R - 14 - 86.0, D.E.T))}          # the flat of the lid begins at h 86
+    ok = all(max(out[n]["drives_g"].values()) <= LIMIT["drive"][0] and out[n]["screen_g"] <= LIMIT["panel"][0]
+             and out[n]["foam_pressed_percent"] <= 52 and out[n]["screen_foam_pressed_percent"] <= 52 for n in out if n != "no_foam")
+    return {"roof_N_per_mm": round(k_roof), "drive_mounts_hz": {a: round(q[0]) for a, q in hold.items()}, **out, "holds_on_foam": bool(ok)}, tr
 
 
 def results():
