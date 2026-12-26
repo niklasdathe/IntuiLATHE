@@ -179,3 +179,30 @@ def test_length_of_a_chain_cable():
     # Reference: sum by hand: its runs on slide and bed and the chain between them
     want = sum(K.length(rounded(r)) for r in Q.laid(114.5)["X motor"]) + K.chain_len("left")
     assert Q.lengths()["X motor"] * 1e3 == pytest.approx(want)
+
+
+def test_battery_boxes():
+    # Reference: IEC 60086 cell R6 (AA): 14.5 mm across, 50.5 mm long, the size of a 3.6 V cell with 2500 mAh; it has to lie in the box. A6-RS manual 11.5: 10 uA at a
+    # standstill and two years; by hand 2500 mAh / 0.01 mA = 28 years without current from the mains, so the cell's own ageing decides
+    P = Q.P["battery_boxes"]
+    size, v = P["size"], P["volts"]
+    assert size[0] >= 50.5 and size[1] >= 14.5 and size[2] >= 14.5
+    assert v["mah"] / (v["drain_ua"]["still"] * 1e-3) / 8766 == pytest.approx(28.5, abs=0.1) and v["years"] == 2
+
+
+@pytest.mark.parametrize("pose", ["chuck", "cut", "scan_end"])
+def test_battery_boxes_touch_nothing(pose):
+    # Reference: geometry of the solids: a body that stands still or rides on the slide has air around it at both ends of the travel and between them
+    from design.cable_router import solids
+    s, _ = solids(pose)
+    for n, at in (("battery_box_x", "chain_end_left"), ("battery_box_z", "wall_left")):
+        for m, k in s.items():
+            if m != n:
+                assert s[n].min_gap(k, 2.0) >= (0.09 if m == at else 1.0), (n, m)
+
+
+def test_encoder_wires_through_the_chain():
+    # Reference: A6-RS manual, figure 3-4: DATA+, DATA-, +5V, 0V go from drive to motor, BAT+ and BAT- from the box to the motor; the shield is the seventh.
+    # With the box in the bay six wires would have to pass the chain, the cable has four
+    assert KINDS["chain encoder"]["cores"].split(", ")[1].startswith("4 x")
+    assert "battery box" in CABLES["X motor encoder"]["from"][1] and "battery box" in CABLES["Z motor encoder"]["from"][1]

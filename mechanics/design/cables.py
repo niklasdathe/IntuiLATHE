@@ -133,7 +133,7 @@ def guides():
     # Past slide and chain through a slot in the right wall onto the bracket of the screen; out at the front to pump and lid
     for i, (n, goal) in enumerate({"screen supply": [(300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 100.0, 66.0)],
                                    "screen network": [(336.0, 240.0, 500.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[::-1], *behind(238.0, 32.0)],
-                                   "stop button": [(336.0, 240.0, 500.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[:0:-1], *mouth(312.0, 30.0)[::-1]]}.items()):
+                                   "screen controls": [(336.0, 240.0, 500.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[:0:-1], *mouth(312.0, 30.0)[::-1]]}.items()):
         bed[n] = [(D.BRACKET["slot"][0], D.BRACKET["slot"][1] + D.ROW[i], D.SIDE - 0.5), (284.0, D.BRACKET["slot"][1] + D.ROW[i], 545.0), (284.0, 398.0 + 5 * i, 528.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
     p0, p1 = ((*p, FLOOR_PIPE["z"]) for p in FLOOR_PIPE["path"])
     bed["pump"] = [(-98.0, 51.0, 458.0), (-98.0, 56.0, 450.0), (-40.0, 56.0, 480.0), (14.0, 57.0, 501.5), p0, p1, (p1[0] + 9, p1[1] + 6, p1[2]), (285.0, 246.0, 500.0), (300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0),
@@ -277,10 +277,14 @@ def bodies(z0):
 # Straps of hook and loop tape that hold the bundles and open by hand: name: (across which axis of the bench frame, at which mm, box of the bench frame that holds the bundle)
 STRAPS = {"floor 1": (2, 240.0, ((150, 0), (330, 46))), "floor 2": (2, 330.0, ((200, 0), (360, 60))), "floor 3": (2, 385.0, ((200, 0), (360, 60))), "floor 4": (2, 460.0, ((200, 0), (360, 60))),
           "right 1": (1, 130.0, ((320, 480), (360, 516))), "right 2": (1, 200.0, ((320, 480), (360, 516))), "drives right 1": (1, 120.0, ((275, 240), (325, 268))),
-          "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 218.0, ((275, 114), (322, 151))), "front of X drive": (1, 190.0, ((325, 114), (360, 145))),
-          "top 1": (2, 200.0, ((270, 230), (325, 290))), "top 2": (2, 318.0, ((260, 240), (330, 290))), "top 3": (2, 400.0, ((260, 240), (330, 290))), "top 4": (2, 455.0, ((260, 240), (330, 290)))}
+          "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 218.0, ((275, 114), (322, 151))), "front of X drive": (1, 160.0, ((325, 114), (360, 145))),
+          "top 1": (2, 201.0, ((270, 214), (325, 290))), "top 2": (2, 318.0, ((260, 240), (330, 290))), "top 3": (2, 400.0, ((260, 240), (330, 290))), "top 4": (2, 455.0, ((260, 240), (330, 290)))}
 PACK = 0.6                                    # part of the round around them that loose cables fill (assumed, 7 equal ones in a ring fill 0.78)
 STRAP = {"wide": 10.0, "thick": 1.4, "eur": 0.2, "tag": "class of 10 mm hook and loop cable tape, thickness and price assumed"}
+
+
+PAD = 0.1                                     # gap for the pad under a battery box, pressed flat
+BOX_Z = (264.0, 260.0)                        # (h, u) of the corner of the battery box of Z on the left wall, beside its cable
 
 
 def conduits():
@@ -323,6 +327,16 @@ def strapped(name):
                 names.append(n)
                 discs.append(MultiPoint(near).buffer(P["kinds"][P["cables"][n]["kind"]]["d"] / 2 + 0.15))
     return names, unary_union(discs).convex_hull
+
+
+def battery_boxes(z0):
+    """Battery boxes of the axis encoders, each at the motor's end of its cable, on a pad of hook and loop tape: the one of X under the shelf that carries the end of
+    the left chain, the one of Z on the left wall behind the left cover. So neither the chain nor the pipes need wires for the battery."""
+    l, w, t = P["battery_boxes"]["size"]
+    (za, zb), low = K.END_Z["left"], K.MID[1] - K.CH["outer"][1] / 2 - 0.1
+    start, top, wall = z0 + za + 8.0, low - 2.0 - PAD, E.Z[0] - E.TW - PAD
+    return [E.body("battery_box_x", "#e0b93a", [(E.quad((288.0, 288.0 + t), (top - w, top)), (start, start + l))], group="cover"),
+            E.body("battery_box_z", "#e0b93a", [(E.quad((BOX_Z[0], BOX_Z[0] + w), (BOX_Z[1], BOX_Z[1] + l)), (wall - t, wall))], group="cover")]
 
 
 def straps():
