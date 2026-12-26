@@ -27,6 +27,7 @@ def test_tip_test_of_ista_3b():
     r = P.json.loads((P.ROOT / "design" / "packing.json").read_text())
     assert r["tips_at_deg"] > 22.0 and r["stands_the_tip_test"]
     assert r["machine_mm"][0] <= 800.0 and r["machine_mm"][1] <= 600.0
+    assert r["room_per_end_after_hood_mm"] > 0 and r["room_per_side_after_hood_mm"] > 0          # with a hood of single wall cardboard, 3 mm
 
 
 def test_cables_pass_the_hole():

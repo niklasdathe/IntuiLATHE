@@ -120,10 +120,10 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 589 mm, about 200 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 589 mm, about 200 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
-below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
-low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
+below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. The screws of both end covers are
+countersunk (M3), so nothing stands out at the ends: 3.7 mm are left at each, enough for a hood of 3 mm cardboard with 0.7 mm to spare. That is tight, so the machine must stand in the middle of the pallet.
 
 The packed machine tips at 27.1° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.85 g towards an end,
 against 0.5 and 0.8 g (EN 12195-1, unverified): hardly any margin sideways, so the carrier must strap it.
@@ -137,7 +137,6 @@ Flat drop of 76 mm (the same test), peaks calculated:
 | Machine | 40 g | 7 to 9 g | |
 | Drives | 56 to 64 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
 | Screen | lies face up on foam, its load on the roof stays below 650 N | 12 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
-| Post of the arm and its bracket | 357 Nm if nothing else held the screen | 87 to 95 Nm | 301 Nm: the steel bracket yields |
 
 - The 20 g named here before were the mean over a stop of 4 mm (assumed). If wood and feet spring instead of crushing, the peak is twice that. That is far too much for the drives, so the foam is needed.
 - "On foam" gives both ends of a range: foam as stiff as in its data sheet, and 1.5 times stiffer in a fast blow (assumed). The pads are pressed by up to 52 %; the data sheet ends at 50 %.
@@ -164,7 +163,7 @@ bracket in the machine. About EUR 2.60 with paint and tag, calculated with assum
 
 ### Unpacking
 
-1. Take off hood, belts and foam, swing out the screen, open the lid (without current through the release of the latch, [safety.md](../docs/safety.md)).
+1. Take off hood, belts, screen and foam. Screw the bracket of the screen (it lies in the chip drawer) to the right side, pull the three cables out of the slot, plug them in and screw the screen on. Open the lid (without current: pull the rubber plug in the right plate and push a 5 mm pin in, [safety.md](../docs/safety.md)).
 2. **Take out the red bar before the first switching on**, a tag on the mains plug says so: open the chuck with its key, push the slide slowly to the right by hand until the bar is out of the chuck,
    loosen the two set screws of station 8 and pull the bar out to the left. The brake keeps the X slide where it is. Keep the bar for the next move.
 3. Fill sand and coolant.
@@ -423,7 +422,9 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Cover of the X belt | 2 M5 into spacers of 30 mm that are the nuts of two motor screws |
 | Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
 | Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
-| Left cover, right plate | 6 M4 with spacers of 28 mm, 7 M4; closed rivet nuts in the side walls |
+| Left cover, right plate | 6 M3 with spacers of 28 mm, 7 M3, all countersunk; closed rivet nuts in the side walls |
+| Latch of the lid, its magnet sensor | plate with 4 M3, foot with 2 M3, countersunk from outside through the right wall, hidden by the right plate |
+| Holes for cables in bare sheet (screen, spindle encoder, Z motor) | rubber strip pushed onto the edge, open so that it goes on after the cables |
 | Back sheet | 7 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
 | Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; the gas springs on 2 countersunk M3 at each end |
 | Bracket of the screen | 4 M6 into nuts in the right wall, 2 M6 into nuts in the angle that joins wall and bed; 4 M4 into the case |
@@ -433,7 +434,7 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Ramp and its lips, motor chute, collar of the spindle, scanner pocket, lids of the headstock | bead of elastic sealant, can be cut open |
 
 Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner and the shelf for the turret cables had no cutting file.
-The lock plate of the lid and the grommets of the cables still have no holes.
+The latch itself is screwed to its plate with the holes of the real part, which its maker does not show.
 
 ![Headstock with its flanges, turret foot with the X nut](screws.png)
 

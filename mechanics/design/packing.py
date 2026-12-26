@@ -65,7 +65,7 @@ def pallet():
 
 
 FEET_Z = (E.Z[0] + 25, E.Z[1] - 25)
-PAD_Z = (FEET_Z[0], FEET_Z[1] - 12.0)         # the right pads stand 12 mm off the feet, or they would hang over the end of the pallet
+PAD_Z = (FEET_Z[0], FEET_Z[1] - 15.0)         # the right pads stand 15 mm off the feet, or they would hang over the end of the pallet and the machine
 FEET_H = (-150.0, 70.0, 305.0)                # as enclosure.scene
 
 
@@ -263,7 +263,8 @@ def results():
     w, c = np.array([v[0] for v in b.values()]), np.array([v[1] for v in b.values()])
     kg = float(w.sum()) + LOOSE_KG
     cg = (w[:, None] * c).sum(axis=0) / w.sum()
-    lo, hi = np.min([v[2] for v in b.values()], axis=0), np.max([v[3] for v in b.values()], axis=0)
+    size = [v for n, v in b.items() if not n.startswith(("cable_screen_supply", "cable_screen_network", "cable_stop_button"))]      # not plugged in: their ends are pushed back into the slot
+    lo, hi = np.min([v[2] for v in size], axis=0), np.max([v[3] for v in size], axis=0)
     s = hi - lo
     up = cg[2] - lo[2] + PALLET[2] + LIFT
     off = abs(cg[1] - MID[1])

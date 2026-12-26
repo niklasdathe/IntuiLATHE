@@ -609,9 +609,9 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), safety.release_plug(), *cables.edge_strips(), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     parts += [*cables.pipes(), *cables.bodies(z0), *cables.straps()]
-    coolant.cut(parts), cables.cut(parts), display.cut(parts)
+    coolant.cut(parts), cables.cut(parts), display.cut(parts), safety.cut(parts)
     parts += [*slide_covers(z0, xa)]
     if pose == "packed":
         parts = transport.lock(parts, z0)

@@ -158,6 +158,27 @@ def pipes():
     return out + K.pieces("cable_floor_pipe", np.array([b(*p, f["z"]) for p in f["path"]], float), f["od"], "#7d868e", "coolant")
 
 
+EDGE = 1.0                                    # thickness of the rubber strip that is pushed onto the edges of the holes in the walls; open, so it goes on when the cables are through
+
+
+def edge_strips():
+    """Rubber on the edges of the three holes through which cables pass a bare sheet: the screen's slot, spindle encoder and Z motor in the left wall."""
+    out = []
+
+    def strip(name, ring, z):
+        from shapely.geometry import Polygon
+        P = M.Part(name, kind="bought", color=E.BLACK)
+        P.prism([0, 0, z[0]], [1, 0, 0], [0, 1, 0], [tuple(map(float, q)) for q in Polygon(ring).buffer(-0.05).exterior.coords[:-1]], z[1] - z[0])
+        P.prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], [tuple(map(float, q)) for q in Polygon(ring).buffer(-EDGE).exterior.coords[:-1]], z[1] - z[0] + 2, op="cut")
+        out.append((name, P, None, "enclosure"))
+    from shapely.geometry import Point
+    strip("edge_strip_screen", [E.xy(*q) for q in D.slot()], (E.Z[1] - 0.5, D.SIDE))
+    left = (E.Z[0] - E.TW - 0.5, E.Z[0] + 0.5)
+    strip("edge_strip_z_motor", list(Point(Z_PASS[:2]).buffer(Z_PASS[2] / 2, 24).exterior.coords), left)
+    strip("edge_strip_encoder", list(Point(44, SP.G["encoder_at"]["xy"][1] - 30).buffer(4.5, 16).exterior.coords), left)
+    return out
+
+
 def cut(parts):
     """Openings for the cables in bed, bay, wall, and tank."""
     up, along = np.array(b(0, 1, 0)) - np.array(b(0, 0, 0)), np.array(b(1, 0, 0)) - np.array(b(0, 0, 0))

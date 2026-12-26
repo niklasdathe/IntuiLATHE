@@ -16,8 +16,8 @@ from .scan_head import ARM
 M = C.M
 CORE, PASS = {**CORE, "M3": 2.5}, {**PASS, "M3": 3.4, "3.2": 3.3}
 D = {"M3": 3.0, "M4": 4.0, "M5": 5.0, "M6": 6.0, "3.2": 3.2}      # 3.2: blind rivet ISO 15977, unverified
-HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380); M4 are low button heads: with 4 mm heads the machine is 800.5 mm long
-RIVET_NUT = {"M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
+HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380); M4 are low button heads. Both end covers have M3: sunk into the sheet they add nothing to the length on the pallet (issue 176)
+RIVET_NUT = {"M3": (5.0, 7.0, 9.0), "M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
 SPACER = 8.0                                                       # width of the round spacers
 
 # at: point on the outside of the uppermost sheet; axis: into the material; clamp: from there to the thread, spacer included; through: parts with a pass hole;
@@ -68,9 +68,13 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
         add("cover of the Z drive", (GUARD_X, M.Y_FACE + 1.5, z), dn, "M4", 1.5, ("z_guard",), "bed_sheet", "tap", C.S.t, "still")
     zr, zl = E.Z[1] + E.TW, E.Z[0] - E.TW
     for q in SIDE_R:
-        add("right plate", (*E.xy(*q), zr + E.GAP_R + E.CAP_R), (0, 0, -1.0), "M4", E.GAP_R + E.CAP_R, ("end_cover",), "wall_right", "rivet nut", E.TW, "still")
+        add("right plate", (*E.xy(*q), zr + E.GAP_R + E.CAP_R), (0, 0, -1.0), "M3", E.GAP_R + E.CAP_R, ("end_cover",), "wall_right", "rivet nut", E.TW, "still")
     for q in SIDE_L:
-        add("left cover", (*E.xy(*q), zl - E.GAP - E.CAP_L), (0, 0, 1.0), "M4", E.GAP + E.CAP_L, ("drive_cover",), "wall_left", "rivet nut", E.TW, "still")
+        add("left cover", (*E.xy(*q), zl - E.GAP - E.CAP_L), (0, 0, 1.0), "M3", E.GAP + E.CAP_L, ("drive_cover",), "wall_left", "rivet nut", E.TW, "still")
+    from .safety import plate_screws
+    for n, what in (("lid_lock_plate", "latch of the lid"), ("lid_sensor_foot", "magnet sensor of the lid")):
+        for q in plate_screws(n):
+            add(what, (*E.xy(*q), zr), (0, 0, -1.0), "M3", E.TW + 0.03, ("wall_right",), n, "tap", 3.5, "still")
     s = 2 ** -0.5
     for n in C.BAY:
         for u, z in door_screws(n):
@@ -147,7 +151,7 @@ def held(sheet):
         return "4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed"
     if n and not name.startswith("wall"):
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
-        return f"{k} screws {n[0].thread}" + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
+        return f"{k} screws {n[0].thread}" + (", countersunk" if n[0].thread == "M3" else "") + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
     if name == "apron":
         return "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
     for names, how, _ in GLUED:

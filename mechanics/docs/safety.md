@@ -66,7 +66,7 @@ The battery lasts about two years (manual); after an empty one the lathe stays o
 | Jaw or part flies out | Chuck rim at most 18.3 m/s; class A1 of ISO 23125 (to 25 m/s, 320 J) is held by 6 mm polycarbonate according to window makers. Not checked: how the pane is held at its edge | pane yes, edge open |
 | Pane gets brittle from coolant | Change it after 2 years when wet, 5 years when sealed (advice of window makers). Date goes on the pane | instructions |
 | Emergency | Stop button with two opening contacts, one in each channel of the stop circuit | designed |
-| Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand through a hole in the right plate (not drawn yet) | designed |
+| Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand: pull the rubber plug in the right plate below the screen, push a 5 mm pin through to the latch. Only when the spindle stands still. Where the latch must be pushed is assumed, its maker shows no drawing | designed |
 | Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). Doors need a tool and a label | open |
 | Long bar whips out of the left end | Bars must not stick out of the left cover | instructions |
 | Coolant mist, oil fire | Water based coolant only, no magnesium | instructions |

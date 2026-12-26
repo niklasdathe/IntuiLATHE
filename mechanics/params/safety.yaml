@@ -6,7 +6,10 @@ lock:                             # parcel locker latch: a hook holds the lid wi
   {model: "SM7580 or alike", size: [80.0, 75.0, 13.5], hold_kg: 100, volt: 24, amp: 1.2, pulse_max_s: 5.0, contact: "reports the hook; kind of contact not stated", ip: "none stated: sits under a drip cover",
    src: "shmilock.en.made-in-china.com, page of 2026-12-20: USD 3.85 at 100 pieces, 100 to 120 kg, 1.2 A at 24 V, energized under 5 s", tag: read}
 lock_key: {size: [18.0, 14.0, 10.0], tag: "assumed: striker on the lid, screwed; drawn up to the face of the latch"}
-lock_at: {u: 130.0, behind_lid: 22.0, off_wall: 4.0, tag: "chosen: 4 mm off the wall, so the striker clears the rubber on it; inside the right wall behind the front of the lid, 560 mm from the chuck"}
+lock_at: {u: 130.0, behind_lid: 22.0, off_wall: 4.0, screws_in: 8.0, tag: "chosen: 4 mm off the wall, so the striker clears the rubber on it; inside the right wall behind the front of the lid, 560 mm from the chuck"}
+release:                          # frees the latch without current: before the first switching on and after a power cut. Pull the plug, push a 5 mm pin or screwdriver in
+  {at: [55.0, 20.0], pin: 5.0, plate: 10.0, wall: 9.0, cover: 15.0, head: [13.0, 2.6], needs_mm: 12.0,
+   tag: "chosen: from the lower front corner of the latch; its emergency release is not drawn on the maker's page, so place and kind (push from the broad side) are assumed and move with the real latch"}
 sensor: {model: "KMS-30-HP", size: [29.0, 18.8, 6.9], u: 207.0, gap: 4.0, src: "tme.eu, reed sensors: USD 2.77 at 100 pieces, with cable", tag: "read; kind of contact and sealing not stated there"}
 magnet: {size: [20.0, 10.0, 5.0], tag: "assumed: glued into a pocket of the striker plate, so that nobody takes it along by accident"}
 version_1: {model: "Schmersal AZM40Z-I1, coded lock", eur: 192.0, tag: "until 0.1.0; dropped on 2026-12-25 because the owner wants the sensor cheap, even if it is easier to trick"}
