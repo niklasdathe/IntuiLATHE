@@ -61,4 +61,4 @@ Two cheaper parts would save about EUR 6: relays EE2-24NU (0.70 instead of 2.65,
 - Rebuild: `electronics/interface_board/build.sh`. All dimensions, parts and nets are in `design.py`.
 
 Chip values come from the makers' data sheets, except the resistance of the IRLR024N (from memory, **unverified**). The first choice of optocoupler, LTV-357T, bears only 35 V and was replaced by the EL357N (80 V).
-Open: a test on the bench before the board meets a lathe, and the points listed in issue #196.
+Open: a test on the bench before the board meets a lathe (#216), quote and cheaper parts (#217), screw plugs (#218), shorts between the channels (#219), entry in the control list (#222).
