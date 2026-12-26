@@ -41,4 +41,3 @@ Prices of the boards are read, interface board (28, half of it read) and network
 
 - The interface board on the bench, before it meets a lathe (issue 216).
 - The sensor board of the turret, station 4 on the bus: two registers are proposed, the board is not designed.
-- Place for the two battery boxes of the encoder cables.

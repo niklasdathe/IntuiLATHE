@@ -1,8 +1,12 @@
 # Every cable of the lathe: from, to, wires, plugs, price. Routes: design/cables.py; description: docs/cables.md. Checked: tests/test_cables.py
 # tag: read = printed in the source, chosen = ours, assumed = no source, unverified = known from memory, text not checked
-version: "0.2.0"                  # 0.2.0: control around the Mesa 7C81 with its interface board (params/control.yaml), no safety relay
+version: "0.3.0"                  # 0.3.0: battery boxes of the axis encoders at the motor end of their cables. 0.2.0: control around the Mesa 7C81 with its interface board (params/control.yaml), no safety relay
 fixed_bend: {times_d: 3.0, tag: "smallest bend of flexible cable up to 12 mm that does not move: DIN VDE 0298-3, unverified"}
 colours: {power: "#c4562a", signal: "#2a78d6", low: "#2f8f5b"}
+battery_boxes:    # keep the position of X and Z while the drives have no power; design/cables.py draws them where the plug of the motor is near, so that the two battery wires end there
+  size: [54.5, 27.5, 20.0]
+  volts: {typical: 3.6, alarm: 3.0, drain_ua: {still: 10, turning: 80}, mah: 2500, warm_at_most_c: 40, years: 2}
+  tag: "volts and the rest read: A6-RS manual, 11.5; length and width measured on the maker's drawing A4289 against its cable of 6.5 mm (within about 3 %), depth assumed: a cell AA with 14.5 mm"
 kinds:            # d in mm, usd or eur a metre at 100 m; amps = what the wires bear
   motor 1500: {cores: "4 x AWG 16, shielded", d: 10.1, tag: "read: A6-RS manual, table of power cables; 10.1 +- 0.4. Comes with the kit, 3 m"}
   motor 400: {cores: "4 x AWG 20 + 2 x AWG 24", d: 6.5, tag: "read: same table, 6.5 +- 0.2. Comes with the kit, 3 m"}
@@ -18,6 +22,7 @@ kinds:            # d in mm, usd or eur a metre at 100 m; amps = what the wires 
   control: {cores: "LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded", d: 6.7, eur_m: 1.6, times_d: 6.0, tag: "read: LAPP main catalogue 2018/19 page 278, 6.7 mm, 6 x d where it lies still; price assumed"}
   low 2: {cores: "LAPP UNITRONIC LiYY 2 x 0.75 mm2", d: 5.1, eur_m: 0.6, times_d: 4.0, tag: "read: same catalogue page 279, 5.1 mm, 4 x d where it lies still; price assumed"}
   low 4: {cores: "LAPP UNITRONIC LiYY 4 x 0.25 mm2", d: 4.3, eur_m: 0.5, times_d: 4.0, tag: "read: same page, 4.3 mm; price assumed"}
+  low 10: {cores: "LAPP UNITRONIC LiYY 10 x 0.14 mm2", d: 5.2, eur_m: 0.9, times_d: 4.0, tag: "read: de.rs-online.com 4451424, 5.2 mm; bend as the others of its kind; price assumed. No shield: the board filters the 100 pulses of the hand wheel, and a shielded cable of 14 wires (6.7 mm, bends at 40 mm) did not fit the pipe to the screen"}
   low 2 thick: {cores: "2 x 1.5 mm2", d: 6.5, eur_m: 0.9, tag: "assumed; 4 A at 5 V"}
   low 6: {cores: "LAPP UNITRONIC LiYY 6 x 0.25 mm2", d: 5.1, eur_m: 0.7, times_d: 4.0, tag: "read: same page, 5.1 mm; price assumed"}
   network: {cores: "CAT 5e, 4 x 2 x AWG 26, shielded, LAPP RJ45 PC FD P", d: 6.9, eur_m: 0.5, bend: 34.5, tag: "read: LAPP data sheet RJ45 PC Cat.5e S-UTP FD P, 6.9 mm, 34.5 mm; price assumed"}
@@ -25,9 +30,9 @@ cables:           # kind, from: [part, plug], to: [part, plug], what it is (powe
   spindle motor: {kind: motor 1500, from: [spindle motor, "round plug, right angle"], to: [spindle drive, "U V W PE, screw"], group: power, kit: 3.0}
   spindle motor encoder: {kind: encoder motor, from: [spindle motor, "round plug, right angle"], to: [spindle drive, "CN2, hood to the side"], group: signal, kit: 3.0}
   Z motor: {kind: motor 400, from: [Z motor, "plug of the kit, right angle"], to: [Z drive, "U V W PE, plug of the drive"], group: power, kit: 3.0}
-  Z motor encoder: {kind: encoder motor, from: [Z motor, "plug of the kit, right angle"], to: [Z drive, "CN2"], group: signal, kit: 3.0}
+  Z motor encoder: {kind: encoder motor, from: [Z motor, "plug and battery box of the cable AS7-C-ENC076-BAT, joined to the kit cable behind the box"], to: [Z drive, "CN2"], group: signal, kit: 3.0}
   X motor: {kind: chain motor, from: [X motor, "plug of the kit, spliced on the slide"], to: [X drive, "U V W PE, plug of the drive; brake to the interface board"], group: power, chain: left}
-  X motor encoder: {kind: chain encoder, from: [X motor, "plug of the kit, spliced on the slide"], to: [X drive, "CN2, cut from the kit cable"], group: signal, chain: left}
+  X motor encoder: {kind: chain encoder, from: [X motor, "plug and battery box of the cable AS7-C-ENC076-BAT, joined to the chain cable behind the box"], to: [X drive, "CN2, cut from the kit cable"], group: signal, chain: left}
   turret motor: {kind: chain 4, from: [turret, "gland, screw terminals"], to: [turret driver, "screw terminals"], group: power, chain: right}
   turret driver supply: {kind: low 2, from: [24 V supply, "screw"], to: [turret driver, "screw terminals"], group: power}
   turret driver signals: {kind: low 4, from: [interface board, "plug"], to: [turret driver, "screw terminals"], group: signal}
@@ -44,7 +49,7 @@ cables:           # kind, from: [part, plug], to: [part, plug], what it is (powe
   contactor coils: {kind: low 6, from: [interface board, "plug"], to: [contactors, "screw; coils and mirror contacts"], group: signal}
   screen supply: {kind: low 2, from: [24 V supply, "screw"], to: [screen, "plug 5.5 x 2.5, fitted afterwards"], group: power}
   screen network: {kind: network, from: [controller, "RJ45"], to: [screen, "RJ45, fitted afterwards"], group: signal}
-  stop button: {kind: low 4, from: [interface board, "plug"], to: [stop button, "screw"], group: signal}
+  screen controls: {kind: low 10, from: [interface board, "plugs J11 (stop button) and J14 (hand wheel)"], to: [stop button, "solder or screw; four wires. Hand wheel four, axis switch two and the ground of the wheel"], group: signal}
   pump: {kind: low 2, from: [interface board, "plug"], to: [pump, "coupling M12 behind the chip drawer"], group: power}
   lid latch: {kind: low 6, from: [interface board, "plug"], to: [lid latch, "plug of the latch; coupling for the sensor beside it"], group: signal}
   lid sensor: {kind: low 4, from: [cable of the lid latch, "coupling M8, 4 poles"], to: [lid sensor, "fixed"], group: signal}
@@ -52,9 +57,9 @@ service:          # how a cable is put in and replaced: what has to be opened; e
   spindle motor: {open: "motor box, all three bay doors", end: "drive end, bare wires", size: 0}
   spindle motor encoder: {open: "motor box, all three bay doors", end: "drive end, its plug CN2 soldered on afterwards", size: 0}
   Z motor: {open: "left cover, motor box, doors control and axes", end: "drive end, bare wires", size: 0}
-  Z motor encoder: {open: "left cover, motor box, doors control and axes", end: "drive end with plug CN2", size: 23.0}
+  Z motor encoder: {open: "left cover (battery: this alone), motor box, doors control and axes", end: "drive end with plug CN2", size: 23.0}
   X motor: {open: "back sheet, door axes", end: "drive end, bare wires; the chain opens link by link", size: 0}
-  X motor encoder: {open: "back sheet, door axes", end: "drive end, its plug CN2 soldered on afterwards", size: 0}
+  X motor encoder: {open: "back sheet (battery: this alone), door axes", end: "drive end, its plug CN2 soldered on afterwards", size: 0}
   turret motor: {open: "back sheet, door axes", end: "driver end, bare wires; the chain opens link by link", size: 0}
   turret driver supply: {open: "doors control and axes", end: "either, bare wires", size: 0}
   turret driver signals: {open: "doors control and axes", end: "either, bare wires", size: 0}
@@ -71,12 +76,13 @@ service:          # how a cable is put in and replaced: what has to be opened; e
   contactor coils: {open: "all three bay doors", end: "either, bare wires", size: 0}
   screen supply: {open: "all three bay doors", end: "supply end, bare wires", size: 0}
   screen network: {open: "all three bay doors", end: "controller end, RJ45 fitted afterwards", size: 0}
-  stop button: {open: "all three bay doors", end: "board end, bare wires", size: 0}
+  screen controls: {open: "all three bay doors", end: "board end, bare wires", size: 0}
   pump: {open: "chip drawer, all three bay doors", end: "board end, bare wires", size: 0}
   lid latch: {open: "chip drawer, all three bay doors", end: "board end, bare wires", size: 0}
   lid sensor: {open: "lid", end: "none, unplug it at its coupling", size: 0}
 short:            # wires inside one bay, not drawn
   - {what: "inlet, both contactors and spindle drive, 1.5 mm2", m: 2.5, eur: 1.5}
+  - {what: "joints of the encoder cables of X and Z behind their battery boxes, shrink tube; hook and loop pads under the boxes", m: 0.2, eur: 1.0}
   - {what: "three fans and their plugs", m: 1.5, eur: 1.0}
   - {what: "protective earth 2.5 mm2 with ring lugs: inlet, bed, three trays and their doors, lid, slide, motor plates", m: 5.0, eur: 6.0}
   - {what: "24 V to the interface board, 5 V and encoder signals to and from the scanner board, RS485 from the USB adapter, two 26-way cables (priced in params/control.yaml)", m: 1.2, eur: 1.0}

@@ -17,7 +17,7 @@
  "stands_the_tip_test": true,
  "stands_in_the_truck_without_straps": true,
  "drop_without_foam_mean_g": 20.0,
- "drop_without_foam_mean_N_per_foot": 6085,
+ "drop_without_foam_mean_N_per_foot": 6086,
  "drop": {
   "roof_N_per_mm": 293,
   "drive_mounts_hz": {

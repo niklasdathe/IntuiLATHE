@@ -43,7 +43,7 @@
    "body and enclosure": 1043,
    "slides and screws": 432,
    "spindle and motor": 544,
-   "axis motors and control": 568,
+   "axis motors and control": 569,
    "turret and tools": 464,
    "scanner": 320,
    "coolant, tailstock, rest": 233
@@ -137,7 +137,7 @@
    ],
    [
     "cabinet wiring safety",
-    144
+    145
    ],
    [
     "spindle shaft housing",
