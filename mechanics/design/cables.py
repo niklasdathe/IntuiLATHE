@@ -261,7 +261,30 @@ STRAPS = {"floor 1": (2, 172.0, ((150, 0), (330, 46))), "floor 2": (2, 330.0, ((
           "right 1": (1, 130.0, ((320, 480), (360, 516))), "right 2": (1, 200.0, ((320, 480), (360, 516))), "drives right 1": (1, 120.0, ((275, 240), (325, 268))),
           "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 190.0, ((275, 114), (320, 145))), "front of X drive": (1, 190.0, ((325, 114), (360, 145))),
           "top 1": (2, 200.0, ((270, 230), (325, 290))), "top 2": (2, 318.0, ((260, 240), (330, 290))), "top 3": (2, 400.0, ((260, 240), (330, 290))), "top 4": (2, 455.0, ((260, 240), (330, 290)))}
+PACK = 0.6                                    # part of the round around them that loose cables fill (assumed, 7 equal ones in a ring fill 0.78)
 STRAP = {"wide": 10.0, "thick": 1.4, "eur": 0.2, "tag": "class of 10 mm hook and loop cable tape, thickness and price assumed"}
+
+
+def conduits():
+    """{(left bay, right bay, what): (bore, {cable: d})}: the pipes between the bays and what lies in them."""
+    out = {}
+    for (left, right, what), (h, u, d) in C.LINKS.items():
+        z, inside = (C.BAY[left][1][1] + C.BAY[right][1][0]) / 2, {}
+        for n, runs in _laid().items():
+            for frame, run in runs:
+                p = np.array([q[:3] for q in run])
+                for a, c in zip(p, p[1:]):
+                    if frame == "bed" and (a[2] - z) * (c[2] - z) <= 0 and a[2] != c[2]:
+                        q = a + (c - a) * (z - a[2]) / (c[2] - a[2])
+                        if math.dist(q[:2], (h, u)) < d / 2:
+                            inside[n] = P["kinds"][P["cables"][n]["kind"]]["d"]
+        out[left, right, what] = d - 4, inside
+    return out
+
+
+def room_beside(name, bore, inside):
+    """Width that is free in a pipe for a new cable while the others stay in it, mm: the others drawn together to one round bundle."""
+    return bore - math.sqrt(sum(d * d for n, d in inside.items() if n != name) / PACK)
 
 
 def strapped(name):
@@ -352,9 +375,14 @@ def main():
     (ROOT / "design" / "cables.json").write_text(json.dumps({"cables": rows, "eur": {k: round(v, 2) for k, v in cost().items()}, "24_V_W": {"needed": round(need, 1), "supply": give}}, indent=1) + "\n")
     head = "| Cable | From | To | Wires | d mm | Along its way m | Cut to m | Bend needed / given mm |\n|---|---|---|---|---|---|---|---|\n"
     body = "".join(f"| {r['cable']}{' (chain)' if r['chain'] else ''} | {r['from']} | {r['to']} | {r['wires']} | {r['d']} | {r['m']:.2f} | {r['cut_m']:.1f} | {r['bend_needed']:.0f} / {r['bend_given']:.0f} |\n" for r in rows)
+    pipes_of = {n: [f"{a} to {b_}, {w}" for (a, b_, w), (_, inside) in conduits().items() if n in inside] for n in P["cables"]}
+    straps_of = {n: [k for k in STRAPS if n in strapped(k)[0]] for n in P["cables"]}
+    care = "".join(f"| {n} | {q['open']} | {q['end']} | {'; '.join(pipes_of[n]) or 'none'} | {', '.join(straps_of[n]) or 'none'} |\n" for n, q in P["service"].items())
+    full = "".join(f"| {a} to {b_}, {w} | {bore:.0f} | {len(q)} | {100 * sum(d * d for d in q.values()) / bore**2:.0f} % | {min(room_beside(n, bore, q) for n in q):.0f} |\n" for (a, b_, w), (bore, q) in conduits().items())
     short = "".join(f"- {w['what']}: {w['m']} m\n" for w in P["short"])
     (ROOT / "docs" / "cables-list.md").write_text(f"# List of cables\n\nWritten by `python3 -m design.cables` from [`params/cables.yaml`](../params/cables.yaml) and the routes in the model; explained in [cables.md](cables.md).\n"
-                                                  f"Lengths are calculated and include the part in the chain. Cables of the motor kits are 3 m long and stay so, rolled up in the bay.\n\n{head}{body}\nShort wires inside one bay, not drawn:\n\n{short}")
+                                                  f"Lengths are calculated and include the part in the chain. Cables of the motor kits are 3 m long and stay so, rolled up in the bay.\n\n{head}{body}\n## Replacing a cable\n\nSteps: [cables.md](cables.md).\n\n| Cable | Open | End that is drawn through | Pipes between the bays | Straps |\n|---|---|---|---|---|\n{care}"
+                                                  f"\n| Pipe | Bore mm | Cables | Filled | Free for a new cable beside the others mm |\n|---|---|---|---|---|\n{full}\nShort wires inside one bay, not drawn:\n\n{short}")
     for r in rows:
         print(f"{r['cable']:26s} {r['m']:5.2f} m  bend {r['bend_given']:5.1f} of {r['bend_needed']:4.1f}")
     print({k: round(v, 1) for k, v in cost().items()}, f"{need:.0f} of {give:.0f} W at 24 V")

@@ -48,6 +48,33 @@ cables:           # kind, from: [part, plug], to: [part, plug], what it is (powe
   pump: {kind: low 2, from: [interface board, "plug"], to: [pump, "coupling M12 behind the chip drawer"], group: power}
   lid latch: {kind: low 6, from: [interface board, "plug"], to: [lid latch, "plug of the latch; coupling for the sensor beside it"], group: signal}
   lid sensor: {kind: low 4, from: [cable of the lid latch, "coupling M8, 4 poles"], to: [lid sensor, "fixed"], group: signal}
+service:          # how a cable is put in and replaced: what has to be opened; end: which one is drawn through the pipes, size: largest width of what is drawn, mm (0 = the cable itself)
+  spindle motor: {open: "motor box, all three bay doors", end: "drive end, bare wires", size: 0}
+  spindle motor encoder: {open: "motor box, all three bay doors", end: "drive end, its plug CN2 soldered on afterwards", size: 0}
+  Z motor: {open: "left cover, motor box, doors control and axes", end: "drive end, bare wires", size: 0}
+  Z motor encoder: {open: "left cover, motor box, doors control and axes", end: "drive end with plug CN2", size: 23.0}
+  X motor: {open: "back sheet, door axes", end: "drive end, bare wires; the chain opens link by link", size: 0}
+  X motor encoder: {open: "back sheet, door axes", end: "drive end, its plug CN2 soldered on afterwards", size: 0}
+  turret motor: {open: "back sheet, door axes", end: "driver end, bare wires; the chain opens link by link", size: 0}
+  turret driver supply: {open: "doors control and axes", end: "either, bare wires", size: 0}
+  turret driver signals: {open: "doors control and axes", end: "either, bare wires", size: 0}
+  turret sensors: {open: "back sheet, doors axes and control", end: "board end, bare wires", size: 0}
+  scanner supply: {open: "back sheet, doors axes and control", end: "board end, bare wires", size: 0}
+  scanner data: {open: "back sheet, doors axes and control", end: "board end, USB plug fitted afterwards", size: 0}
+  spindle encoder: {open: "left cover, motor box, door control", end: "board end, bare wires", size: 0}
+  control spindle: {open: "all three bay doors", end: "board end, bare wires", size: 0}
+  control X: {open: "doors control and axes", end: "board end, bare wires", size: 0}
+  control Z: {open: "doors control and axes", end: "board end, bare wires", size: 0}
+  mains to the axis drives: {open: "doors power and axes", end: "either, bare wires", size: 0}
+  mains to the 24 V supply: {open: "all three bay doors", end: "supply end, bare wires", size: 0}
+  supply 5 V: {open: "doors axes and control", end: "either, bare wires", size: 0}
+  contactor coils: {open: "all three bay doors", end: "either, bare wires", size: 0}
+  screen supply: {open: "all three bay doors", end: "supply end, bare wires", size: 0}
+  screen network: {open: "all three bay doors", end: "controller end, RJ45 fitted afterwards", size: 0}
+  stop button: {open: "all three bay doors", end: "board end, bare wires", size: 0}
+  pump: {open: "chip drawer, all three bay doors", end: "board end, bare wires", size: 0}
+  lid latch: {open: "chip drawer, all three bay doors", end: "board end, bare wires", size: 0}
+  lid sensor: {open: "lid", end: "none, unplug it at its coupling", size: 0}
 short:            # wires inside one bay, not drawn
   - {what: "inlet, both contactors and spindle drive, 1.5 mm2", m: 2.5, eur: 1.5}
   - {what: "three fans and their plugs", m: 1.5, eur: 1.0}

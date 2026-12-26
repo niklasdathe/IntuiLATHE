@@ -24,9 +24,10 @@ def test_every_cable_has_a_route():
 
 @pytest.mark.parametrize("name", CABLES)
 def test_bend(name):
-    # Reference: DIN VDE 0298-3, smallest bend 3 x d for flexible cable up to 12 mm that lies still (unverified: text not seen)
+    # Reference: the makers' data sheets named in params/cables.yaml (LAPP catalogue 2018/19 pages 278 and 279, Faber Kabel 030020, LAPP RJ45 PC Cat.5e);
+    # where the maker gives none (motor kits, spindle encoder, chain cables at rest): DIN VDE 0298-3, 3 x d for flexible cable up to 12 mm that lies still (unverified: text not seen)
     for run in Q.laid(0.0)[name]:
-        assert min(r for _, r in run[1:-1]) >= 3 * KINDS[CABLES[name]["kind"]]["d"] - 0.05
+        assert min(r for _, r in run[1:-1]) >= Q.bend(name) - 0.05
         # plane geometry: a bend of radius r that turns by a takes r tan(a/2) of both legs
         need = [0.0] + [r * math.tan(math.acos(np.clip((p1 - p0) @ (p2 - p1) / np.linalg.norm(p1 - p0) / np.linalg.norm(p2 - p1), -1, 1)) / 2)
                         for (p0, _), (p1, r), (p2, _) in zip(run, run[1:], run[2:])] + [0.0]
@@ -63,6 +64,45 @@ def test_pipes_are_not_overfull(lines):
     for tube in R.pipes():
         inside = [KINDS[CABLES[n]["kind"]]["d"] for n, runs in Q.guides().items() for f, q in runs if f == "bed" and R.through(q, [tube])]
         assert sum(d * d for d in inside) / (2 * tube[2]) ** 2 <= (0.40 if len(inside) > 2 else 0.53)
+
+
+def test_bends_of_the_data_sheets():
+    # Reference: LAPP UNITRONIC LiYCY 6 x d and LiYY 4 x d where they lie still (catalogue 2018/19 pages 278, 279); Faber H05VV-F 3 x d; LAPP RJ45 PC Cat.5e 34.5 mm
+    assert Q.bend("control X") == pytest.approx(6 * 6.7) and Q.bend("lid latch") == pytest.approx(4 * 5.1)
+    assert Q.bend("mains to the axis drives") == pytest.approx(3 * 6.5) and Q.bend("screen network") == 34.5
+
+
+def test_pipes_between_the_bays():
+    # Reference: US NEC chapter 9 table 1 and its note 9 (read at ecmag.com): 53, 31 and 40 % of a pipe for one, two and more cables, each cable counted as one conductor
+    for k, (bore, inside) in Q.conduits().items():
+        assert inside and sum(d * d for d in inside.values()) / bore**2 <= {1: 0.53, 2: 0.31}.get(len(inside), 0.40), k
+
+
+def test_every_cable_can_be_replaced():
+    # Reference: geometry: what is drawn through a pipe is narrower than the room that the other cables leave (their bundle counted as round, params in design/cables.py)
+    assert set(Q.P["service"]) == set(CABLES)
+    for n, c in Q.P["service"].items():
+        width = max(c["size"], KINDS[CABLES[n]["kind"]]["d"])
+        for k, (bore, inside) in Q.conduits().items():
+            if n in inside:
+                assert width <= Q.room_beside(n, bore, inside), (n, k)
+
+
+@pytest.mark.parametrize("name", Q.STRAPS)
+def test_straps_hold_bundles_and_touch_nothing_else(name):
+    # Reference: geometry of the solids: a strap goes around two cables or more and cuts none that it does not hold
+    held, hull = Q.strapped(name)
+    assert len(held) >= 2
+    axis, at, _ = Q.STRAPS[name]
+    other = [k for k in range(3) if k != axis]
+    from shapely.geometry import Point
+    for n, runs in Q._laid().items():
+        if n in held:
+            continue
+        for frame, run in runs:
+            line = R.beads(rounded([(np.array(q[:3]), q[3]) for q in run]), 1.0) if frame == "bed" else np.zeros((0, 3))
+            for p in line[np.abs(line[:, axis] - at) <= Q.STRAP["wide"] / 2]:
+                assert hull.distance(Point(p[other])) >= KINDS[CABLES[n]["kind"]]["d"] / 2 + Q.STRAP["thick"] - 0.5, n
 
 
 def test_cables_do_not_cross_each_other(lines):
