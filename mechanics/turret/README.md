@@ -122,7 +122,7 @@ The disc (EUR 54) and the housing (EUR 42) are now the largest parts. Data: [`pa
 
 ## Limits
 
-- T3 parts solid bars up to 28 mm in diameter. Thicker work is drilled first, as in J1, or cut on the saw; a longer blade would be softer and reach into the chuck.
+- T3 parts solid bars up to 28 mm in diameter. Thicker work is drilled first, as in J1, or grooved 14 mm deep and sawn; why no longer blade: [tools](../tools/README.md#why-there-is-no-longer-parting-blade).
 - The disc of J4 (D100) must be drilled before it is faced: facing to the centre puts the boring bar next to T1 into the outside jaws. Its bore needs T7 set 36 mm out instead of 32.
 - Outside threads work right up to the jaws since the drill chuck has the 28 mm nut (issue 81; the 34 mm one hit them). At M2 it passes the jaws by only 0.5 mm, at M8 by 2.4 mm.
   The jaws count as a ring of the chuck's full radius. For 1 mm of room at M2 and M2.5 the work stands 36 mm out. The neutral holder in T2 needs 16 mm. All other swap parts work at any length (`turret.reach`).
