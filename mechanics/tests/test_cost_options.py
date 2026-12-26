@@ -55,3 +55,15 @@ def test_turret_price_is_the_calculated_one():
     # No outside reference: regression, the machine uses the price that turret/cost.py adds up
     from turret.cost import cost
     assert K.load("components")["bought_eur"]["turret_8"]["eur"] == pytest.approx(cost("cheaper").total(100), abs=1)
+
+
+def test_read_sheet_prices_are_in_the_machine():
+    # Reference: prices read at kalkulator.laserteile-online.eu on 2026-12-26 (params/sheet_prices.yaml), added up by hand: 19 sheets, EUR 292.80
+    from design import machine_cost as M
+    from design import sheet_prices as S
+    r = S.table()
+    assert len(r) == 19 and sum(q[1] for q in r) == pytest.approx(292.80, abs=0.01)
+    now = {n: e for n, e, _ in M.lines()}
+    made = M.C.cost().total(100) + M.cover_cost() + sum(e for _, e in M.C.delta_cost_eur())
+    held = sum(now[n] for n in ("body: sheet, plates, headstock", "lid, tub, modules, controls", "saddle, covers, bridge, other slide parts"))
+    assert held - made == pytest.approx(292.80 - sum(q[3] for q in r), abs=0.01)

@@ -150,8 +150,10 @@ def held(sheet):
     if name == "post_bracket":
         return "4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed"
     if n and not name.startswith("wall"):
+        more = "".join(f", {sum(s.thread == t for s in n)} screws {t} of the parts that stand on it" for t in sorted({s.thread for s in n} - {n[0].thread}))
+        n = [s for s in n if s.thread == n[0].thread]
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
-        return f"{k} screws {n[0].thread}" + (", countersunk" if n[0].thread == "M3" else "") + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
+        return f"{k} screws {n[0].thread}" + (", countersunk" if n[0].thread == "M3" else "") + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "") + more
     if name == "apron":
         return "hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it"
     for names, how, _ in GLUED:

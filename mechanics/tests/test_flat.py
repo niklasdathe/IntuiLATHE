@@ -161,3 +161,28 @@ def test_brackets_and_saddle(parts):
     assert len(parts["bed"]["drill"]) == len(H.bed(C)) + len(more["bed_sheet"])
     want = sorted([round((H.CORE if h.kind == "tap" else H.PASS)[h.thread], 1) for h in H.saddle(C)] + more["saddle"])
     assert sorted(d for *_, d in parts["saddle"]["drill"]) == pytest.approx(sorted(want))
+
+
+def test_openings_keep_clear_of_the_bends():
+    # Reference: distances that a sheet metal maker's price page asks for (kalkulator.laserteile-online.eu, 2026-12-26): 5.8, 8 and 11.6 mm for 1.5, 2 and 3 mm steel; thicker: rule of thumb, 2 t.
+    # What stays closer in the cutting files is named with its reason or only lets a screw through; holes for nuts are left for the drill, counted by hand: angles 2 x 2, walls 2
+    from design import fastening as N
+    sheets = F.parts() + F.cover_parts() + F.guide_parts()
+    late = 0
+    for p in sheets:
+        q = F.after_bending(p)
+        new = q.get("drill", ())[len(p.get("drill", ())):]
+        late += p.get("n", 1) * len(new)
+        for _, at, d in F.near_bends(q):
+            assert any(p["name"].startswith(k) for k in F.MAY_DISTORT) or min(abs(d - v) for v in N.PASS.values()) < 0.1, (p["name"], at)
+        gone = sum(math.pi / 4 * d ** 2 for *_, d in new)
+        assert q["shape"].area - p["shape"].area == pytest.approx(gone, abs=0.01 * gone + 1e-6)
+    assert late == 4 + 2
+
+
+def test_near_bends_by_hand():
+    # Reference: plane geometry: hole of 4 mm with its middle 7 mm beside the bend line stands 5 mm from it, one at 8 mm stands 6 mm from it
+    from shapely.geometry import Point, box
+    p = dict(name="x", t=1.5, folds=[((0, 0), (50, 0))], bends=[90], shape=box(0, -20, 50, 40).difference(Point(10, 7).buffer(2, 32)).difference(Point(30, 8).buffer(2, 32)))
+    (d, at, w), = F.near_bends(p)
+    assert (d, *at, w) == pytest.approx((5.0, 10.0, 7.0, 4.0), abs=0.02)
