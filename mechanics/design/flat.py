@@ -1,7 +1,7 @@
 """Flat patterns of the sheet parts of body and covers, for asking shops for a price. python3 -m design.flat  writes design/flat/*.dxf, flat.json, flat.png
 
 The parts are cut open from the same solids as the pictures, so holes and openings follow the design. For quotes only, not for making parts:
-inner bend radius, bend allowance and glue flanges are not tried yet. Holes that are drilled after milling stand on their own layer, DRILL.
+inner bend radius, bend allowance and glue flanges are not tried yet. Holes that are drilled after milling or bending stand on their own layer, DRILL.
 """
 from __future__ import annotations
 
@@ -305,6 +305,36 @@ def split_drill(p, d=12.0):
         else:
             keep.append(h)
     p["shape"] = Polygon(q.exterior, keep)
+
+
+# Least distance of an opening from the bend line, mm, by thickness: read in the warnings of a sheet metal maker's price page (kalkulator.laserteile-online.eu, 2026-12-26). Thicker
+# sheets: 2 t clear of the bend itself (common rule of thumb, no standard found). Closer ones may distort when the sheet is bent.
+CLEAR = {1.5: 5.8, 2: 8.0, 3: 11.6}
+NUT_HOLES = (*(q[0] for q in N.RIVET_NUT.values()), 8.75)
+# Openings that may stay closer, and why. Screws pass everywhere: holes of N.PASS
+MAY_DISTORT = {("cross_plate_", "tailstock_plate_"): "passage for cables, hoses or sand, nothing fits into it; the plate is glued by its flanges",
+               ("x_motor_bracket",): "register of the motor and slots stand 5 mm beside the bend, 1.2 t; a first part has to show whether they stay round",
+               ("bay_control",): "way of the air, behind the door", ("fence",): "slots for run-off, nothing fits into them"}
+
+
+def near_bends(p):
+    """[(distance, centre, diameter or None)] of the openings that stand too close to a bend of the sheet."""
+    from shapely.geometry import LineString
+    need, out = CLEAR.get(p["t"], arc(max(p["bends"], default=0), RADIUS.get(p["t"], 0.0), p["t"]) / 2 + 2 * p["t"]) if p["folds"] else 0.0, []
+    for q in p["shape"].interiors:
+        d = min((Polygon(q).distance(LineString(f)) for f in p["folds"]), default=need)
+        if d < need - 0.05:
+            c = circle(np.array(q.coords)[:-1])
+            out.append((d, tuple(map(float, c[0])) if c else tuple(q.centroid.coords[0]), round(2 * c[1], 2) if c else None))
+    return out
+
+
+def after_bending(p):
+    """The sheet for its cutting file: holes for rivet and clinch nuts too close to a bend are not cut but drilled after bending, they go to the layer DRILL. A hole that only lets a screw through
+    may get a little oval; to drill all 44 of them would cost EUR 10 per machine."""
+    late = [(*c, d) for _, c, d in near_bends(p) if d and min(abs(d - q) for q in NUT_HOLES) < 0.1]
+    fill = [Polygon(q) for q in p["shape"].interiors if any(math.dist(Polygon(q).centroid.coords[0], v[:2]) < 0.1 for v in late)]
+    return dict(p, shape=unary_union([p["shape"], *fill]), drill=[*p.get("drill", ()), *late])
 
 
 def cover_parts():
@@ -767,14 +797,14 @@ def figure(ps, file="flat.png"):
         a.set_xlim(-10, 420), a.set_ylim(-300, 130)
         a.set_aspect("equal")
         a.set_title("angles that hold the side walls: 3 mm, two of each", color=INK, fontsize=11, loc="left")
-    fig.text(0.01, 0.008, "Flat patterns for quotes, each at its own scale. Red: bend lines. Blue: drilled after milling. Bend radii and glue flanges are assumed.", color=MUTED)
+    fig.text(0.01, 0.008, "Flat patterns for quotes, each at its own scale. Red: bend lines. Blue: drilled after milling or bending. Bend radii and glue flanges are assumed.", color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     fig.savefig(OUT / file, dpi=110)
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    body, covers, guides = parts(), cover_parts(), guide_parts()
+    body, covers, guides = ([after_bending(p) for p in ps] for ps in (parts(), cover_parts(), guide_parts()))
     ps = body + covers + guides
     for p in ps:
         (OUT / f"{p['name']}_{p['t']}mm.dxf").write_text(dxf(p))

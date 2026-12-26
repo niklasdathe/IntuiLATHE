@@ -308,9 +308,9 @@
    537.0
   ],
   "kg": 2.98,
-  "cut_m": 3.49,
-  "openings": 16,
-  "drilled": 0,
+  "cut_m": 3.47,
+  "openings": 15,
+  "drilled": 1,
   "bends_deg": [
    90
   ],
@@ -324,10 +324,10 @@
    703.8,
    537.0
   ],
-  "kg": 3.46,
-  "cut_m": 2.45,
-  "openings": 26,
-  "drilled": 0,
+  "kg": 3.47,
+  "cut_m": 2.43,
+  "openings": 25,
+  "drilled": 1,
   "bends_deg": [
    90
   ],
@@ -342,9 +342,9 @@
    34.2
   ],
   "kg": 0.28,
-  "cut_m": 0.83,
-  "openings": 2,
-  "drilled": 0,
+  "cut_m": 0.77,
+  "openings": 0,
+  "drilled": 2,
   "bends_deg": [
    90
   ],
@@ -747,7 +747,7 @@
   "openings": 15,
   "drilled": 0,
   "bends_deg": [],
-  "held": "13 screws M3, countersunk, rivet nuts behind"
+  "held": "7 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it"
  },
  {
   "name": "left_cover_face",

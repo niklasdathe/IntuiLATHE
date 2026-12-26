@@ -1,6 +1,7 @@
 """Every euro of the whole machine at 100 pieces, largest first. python3 -m design.machine_cost  writes design/machine_cost.png, machine_cost.json
 
-Bought parts come from params/components.yaml, made parts from the cost model. Lines that the model now draws itself
+Bought parts come from params/components.yaml, made parts from the cost model. Nineteen sheets
+have prices read at an online maker (design/sheet_prices.py); the lines of the made parts hold them. Lines that the model now draws itself
 (enclosure, tank and filter) and drives that come with the motor kits are taken out of the bought list, so nothing counts twice.
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ from . import cables as L
 from . import concept as C
 from . import control as B
 from . import enclosure as E
+from . import sheet_prices as S
 
 # bought line -> (share that is left, why)
 ADJUST = {"enclosure_window_door": (0.0, "drawn and priced as lid, tub and modules"),
@@ -32,8 +34,8 @@ def cover_cost(n=100):
 def lines(n=100):
     b = load("components")["bought_eur"]
     out = [(k.replace("_", " "), ADJUST.get(k, (v["eur"],))[0], "assumed" if k in ADJUST or SOFT in v["tag"] or "predicted" in v["tag"] else "read") for k, v in b.items()]
-    out += [("body: sheet, plates, headstock", C.cost().total(n), "calculated"), ("lid, tub, modules, controls", cover_cost(n), "calculated"),
-            ("saddle, covers, bridge, other slide parts", sum(e for _, e in C.delta_cost_eur()), "calculated")]
+    out += [("body: sheet, plates, headstock", C.cost().total(n) + S.dearer("body"), "calculated"), ("lid, tub, modules, controls", cover_cost(n) + S.dearer("cover"), "calculated"),
+            ("saddle, covers, bridge, other slide parts", sum(e for _, e in C.delta_cost_eur()) + S.dearer("slide"), "calculated")]
     return sorted((q for q in out if q[1] > 0), key=lambda q: -q[1])
 
 
@@ -59,11 +61,11 @@ def main():
     a.tick_params(length=0)
     for i, q in zip(y, r):
         a.text(q[1] + 5, i, f"{q[1]:.0f}", va="center", color=INK)
-    for k, n in (("read", "price read"), ("calculated", "calculated with assumed shop rates"), ("assumed", "assumed")):
+    for k, n in (("read", "price read"), ("calculated", "calculated with assumed shop rates, 19 sheets at read prices"), ("assumed", "assumed")):
         a.barh(0, 0, color=col[k], label=n)
     a.legend(frameon=False, labelcolor=INK, loc="lower right")
     a.set_title(f"Where the money goes: {total:.0f} EUR per machine at 100 pieces, without VAT and final assembly", color=INK, loc="left")
-    fig.text(0.01, 0.01, "No quotes yet. Final assembly, testing, freight and margin on bought parts are not included.", color=MUTED)
+    fig.text(0.01, 0.01, "No written quotes yet. Final assembly, testing, freight and margin on bought parts are not included.", color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(ROOT / "design" / "machine_cost.png", dpi=130)
 
