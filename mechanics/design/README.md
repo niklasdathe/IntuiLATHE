@@ -10,7 +10,7 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share. Today, with the finished turret and every opening in the model: **7.0 / 6.1 / 6.8 N/µm**, 1.2 mm chatter-free, structure 65 kg; see [below](#what-the-bed-is-made-of).
+end modules share. Today, with the finished turret and every opening in the model: **6.9 / 6.0 / 6.8 N/µm**, 1.1 mm chatter-free, structure 65 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
@@ -105,7 +105,7 @@ The headstock tilts on the 5 mm face: that alone was more than half of the bed's
 Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
 tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
 
-The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.1 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
+The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 6.9 / 6.0 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
 ## Room for a milling head
@@ -120,7 +120,7 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 574 mm, about 200 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 797 x 589 mm, about 200 kg packed and 833 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
 low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
@@ -210,7 +210,7 @@ A block of aluminium, 66 x 40 mm, lifts the joint over the open lid; two screws 
 All three joints are the same: a hollow pin of 20 mm in two plastic bushes 28 mm apart carries the screen (19 Nm at the post, 6.8 MPa in the bushes), a friction disc under a
 disc spring only holds the arm where it was put. It moves with a push of about 9 N at the screen; the play of the bushes adds up to 1.6 mm there. Supply, network and stop
 button cables (11.8 mm as a bundle) run through the 16 mm bore and the tubes; their plugs are fitted afterwards. Calculated, with friction, play and cable sizes assumed.
-Not detailed: how the glass is sealed and where the cables pass from the post into the bay for the control.
+The way from the post into the bays goes round the end of the right cable chain and through a pipe in the bed ([cables](../docs/cables.md)). Not detailed: how the glass is sealed.
 
 ## Spindle drive
 
@@ -325,7 +325,7 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 - **Two chains** 15 x 20 mm inside with 38 mm bend (no brand, 20 x 29 mm outside; many copies bend at 27 or 28 mm, which is too tight) instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
   below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
 - **Cables:** all of them bear the 38 mm (params/coolant.yaml). The tightest is the scanner's supply cable, igus CF10.01.12, with 37.5 mm (#143).
-- **Open:** the cables of the X motor and the turret between their plugs and the chains are not drawn.
+- All cables between the plugs, through the chains and into the bays: [docs/cables.md](../docs/cables.md).
 
 ### Splash and thrown chips
 
@@ -386,7 +386,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3492 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3481 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

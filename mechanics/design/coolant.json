@@ -16,7 +16,7 @@
   "into the bed": 21.0
  },
  "chain_m": {
-  "left": 0.342,
+  "left": 0.317,
   "right": 0.367
  },
  "chain_filled_mm": {
@@ -43,7 +43,7 @@
   "X encoder": 30.0
  },
  "scanner_cable_m": [
-  1.28,
-  1.7
+  1.37,
+  1.8
  ]
 }

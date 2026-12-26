@@ -44,7 +44,7 @@ LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (SP.PM["dp"], SP.PS["dp"])          # 32 and 48 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
 SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
-CONDUIT, CONDUIT_LOW = concept.CONDUIT, concept.CONDUIT_LOW
+LINKS = concept.LINKS
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
 POSES = ("cut", "chuck", "bore", "scan", "scan_end", "scan_long", "scan_long_start", "master", "tailstock", "tailstock_near", "drill", "swing", "swing_master")
@@ -295,20 +295,21 @@ def drive():
     P.prism([0, 0, Z[0]], [1, 0, 0], [0, 1, 0], collar_roof(), zh - Z[0])
     P.prism([0, 0, Z[0] - 1], [1, 0, 0], [0, 1, 0], list(Polygon(collar()).buffer(-T).exterior.coords)[:-1], 60, op="cut")
     out = [("spindle_collar", P, None, "enclosure")]
-    h, u, _ = CONDUIT
-    return out + SP.tail() + SP.motor(z0 + concept.FLANGE_IN) + SP.encoder((z0, Z[0]), xy(h, u))
+    return out + SP.tail() + SP.motor(z0 + concept.FLANGE_IN) + SP.encoder((z0, Z[0]))
 
 
 # Electronics in the bays: (bay, h, u, z). The servo drives stand upright; the manual (2.2) asks for 50 mm free above and below, the axis drives get 21 below and 4 to 60 under the sloping ceiling, so a fan moves the air and have the sizes of its figures 2-1 and 2-4:
-# A6-400RS 40 wide, 170 high, 150 deep, front to the door; A6-1500RS 80 wide, 170 high, 182 deep, front to the right, 27 mm for its plugs. The rest assumed.
+# A6-400RS 40 wide, 170 high, 150 deep, front to the door; A6-1500RS 80 wide, 170 high, 182 deep, front to the right, 27 mm for its plugs. Sizes of the others and their sources: params/cables.yaml.
 BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0)),
-         "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (141.0, 181.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (191.0, 231.0)),
-         "controller": ("control", (188.0, 240.0), (22.0, 112.0), (40.0, 82.0)), "turret_drive": ("control", (246.0, 306.0), (22.0, 102.0), (40.0, 82.0)),
-         "power_supply": ("control", (188.0, 286.0), (127.0, 153.0), (32.0, 82.0)),
-         # the scanner's signal board between them, and its 5 V supply (params/scanner_signals.yaml)
-         "scanner_board": ("control", (242.0, 312.0), (107.0, 123.0), (38.0, 82.0)), "supply_5v": ("control", (250.0, 301.0), (22.0, 84.5), (9.0, 37.0))}
+         "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (145.0, 185.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (195.0, 235.0)),
+         # Raspberry Pi with the input board on it; the driver of the turret stands flat on its narrow side, and the first 18 mm behind the air duct stay free for the cables
+         "controller": ("control", (275.0, 331.0), (20.0, 105.0), (8.0, 48.0)), "turret_drive": ("control", (186.0, 271.4), (22.0, 140.5), (24.0, 49.75)),
+         "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (52.0, 82.0)),
+         "scanner_board": ("control", (284.0, 354.0), (22.0, 66.0), (62.0, 78.0)), "supply_5v": ("axes", (215.0, 266.0), (165.0, 227.5), (238.4, 266.4)),
+         "safety_relay": ("axes", (215.0, 329.0), (60.0, 159.0), (243.9, 266.4)),
+         "contactor_1": ("power", (245.5, 318.5), (16.0, 61.0), (398.5, 456.0)), "contactor_2": ("power", (245.5, 318.5), (16.0, 61.0), (456.5, 514.0))}
 BAY_FRONT = 332.0                             # h of the edge of the trays; their depth counts from here
-DOOR_H = 11.5                                 # the doors are flat pans: 346.9 at the outside, less than the hinges of the screen (348.6)
+DOOR_H = 26.5                                 # depth of the doors, 361.9 at the outside: the plugs of the axis drives need 36 mm before their fronts, the encoder plug of the spindle drive 34 (docs/cables.md)
 DOOR_SIDE = 14.0                              # the doors reach this far over the left and right edge of the opening, for their screws
 FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (122.0, 41.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, inside of the doors
 VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
@@ -323,18 +324,20 @@ def bay_shape(name, inside=False):
     return list(p.exterior.coords)[:-1]
 
 
+def pipe_ends(name):
+    """Cable pipes that end at a bay: [((h, u, d), at its right end)]."""
+    return [(q, name == a) for (a, b, _), q in LINKS.items() if name in (a, b)]
+
+
 def bays():
     """Trays for the electronics, open to the back, each with a door on a rubber seal; fans in the doors, and the way of the air from the motor box."""
     out = [body(n, DRY, [(quad(h, u), z)], group="drive") for n, (_, h, u, z) in BOXES.items()]
     back = HB - 1.3                                                  # outside of the back wall
     rear, t = [1 / R2, -1 / R2, 0], concept.BOX_T
-    lines = {"control": (CONDUIT_LOW,), "axes": (CONDUIT, CONDUIT_LOW), "power": (CONDUIT,)}
     for name, ((u0, u1), (z0, z1)) in concept.BAY.items():
         P = body(f"bay_{name}", INNER, [(bay_shape(name), (z0, z1))], [(bay_shape(name, True), (z0 + t, z1 - t))], group="structure")
-        for h, u, d in lines[name]:
-            ends = {"control": (z1,), "axes": (z0, z1) if u == CONDUIT[1] else (z0,), "power": (z0, z1)}[name]
-            for z in ends:
-                P[1].cyl([*xy(h, u), z - 4], [0, 0, 1], d - 4, 8, op="cut")
+        for (h, u, d), right in pipe_ends(name):
+            P[1].cyl([*xy(h, u), (z1 if right else z0) - 4], [0, 0, 1], d - 4, 8, op="cut")
         if name == "control":
             poly(P[1], concept.air_hole(), (z0 - 1, z0 + t + 1), "cut")
         a, b = z0 - DOOR_SIDE, z1 + DOOR_SIDE
@@ -415,14 +418,11 @@ def walls():
     for name, z in (("wall_left", (Z[0] - TW, Z[0])), ("wall_right", (Z[1], Z[1] + TW))):
         P = body(name, INNER, [(profile(T), z)], [(q, (z[0] - 1, z[1] + 1)) for q in EDGE], group="structure")
         poly(P[1], quad(TAB["h"], (TOP - T - TW - 0.03, TOP - T - 0.03)), (z[0] - TAB["out"] + TW, z[1]) if z[0] > 0 else (z[0], z[1] + TAB["out"] - TW))
-        h, u, d = CONDUIT
-        P[1].cyl([*xy(h, u), z[0] - 1], [0, 0, 1], d, 6, op="cut")
         if name == "wall_left":
             P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
             P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
             P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle", -BOX_T), TW + 2, op="cut")
             P[1].cyl([44, SP.G["encoder_at"]["xy"][1] - 30, z[0] - 1], [0, 0, 1], 9, 6, op="cut")          # cable of the spindle encoder, grommet
-            P[1].cyl([M.ZS_X, M.Y_FACE + 46, z[0] - 1], [0, 0, 1], 32, 6, op="cut")          # plugs of the Z motor pass, rubber gland
         out.append(P)
     return out
 
@@ -507,11 +507,13 @@ RAMP_UP = (0.5, 27.0)                         # height of the ramp over the bed 
 DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reach and drop of the lip
 
 
+PLUG_ROOM = 17.0                              # opening of the ramp at the plugs of the Z motor: the encoder cable leaves between plug and lip
+
+
 def scene(pose, open_deg=0.0, hide=(), folded=False):
-    from . import coolant, display, fastening, safety, scan_head, transport
+    from . import cables, coolant, display, fastening, safety, scan_head, transport
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
-    ho, uo, dc = CONDUIT
     for n, P, *_ in parts:
         if n == "bed_sheet":
             for (u0, u1), (z0b, z1b) in concept.BAY.values():
@@ -534,16 +536,10 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         P.cyl([SAND_X, M.Y_FACE - 5.9, z], [0, 1, 0], SAND_D - 0.2, 6)
         P.cyl([SAND_X, M.Y_FACE + 0.05, z], [0, 1, 0], SAND_D + 4, 3)
         strip.append((P.name, P, None, "enclosure"))
-    P = M.Part("conduit", kind="bought", color="#7d868e")
-    b = concept.BAY                                             # three pieces: left end, between the bays, right end
-    for lo, hi in ((Z[0] - TW, b["axes"][1][0]), (b["axes"][1][1], b["power"][1][0]), (b["power"][1][1], Z[1] + TW)):
-        P.cyl([*xy(ho, uo), lo + 0.05], [0, 0, 1], dc - 0.2, hi - lo - 0.1)
-    P.cyl([*xy(ho, uo), Z[0] - TW - 1], [0, 0, 1], dc - 4, Z[1] - Z[0] + 2 * TW + 2, op="cut")
-    strip.append(("conduit", P, None, "enclosure"))
-    P, (hl, ul, dl) = M.Part("conduit_low", kind="bought", color="#7d868e"), CONDUIT_LOW
-    lo, hi = b["control"][1][1], b["axes"][1][0]
-    P.cyl([*xy(hl, ul), lo + 0.05], [0, 0, 1], dl - 0.2, hi - lo - 0.1), P.cyl([*xy(hl, ul), lo - 1], [0, 0, 1], dl - 4, hi - lo + 2, op="cut")
-    strip.append(("conduit_low", P, None, "enclosure"))
+    for (left, right, what), (h, u, d) in LINKS.items():
+        P, lo, hi = M.Part(f"conduit_{left}_{what}", kind="bought", color="#7d868e"), concept.BAY[left][1][1], concept.BAY[right][1][0]
+        P.cyl([*xy(h, u), lo + 0.05], [0, 0, 1], d - 0.2, hi - lo - 0.1), P.cyl([*xy(h, u), lo - 1], [0, 0, 1], d - 4, hi - lo + 2, op="cut")
+        strip.append((P.name, P, None, "enclosure"))
     P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 9 mm downhill to the left
     (ga, gb), (g0, g1) = GUTTER["z"], GUTTER["x"]
     P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(ga, g0), (gb, g1), (gb, g1 + T), (ga, g0 + T)], GUTTER["up"])
@@ -561,10 +557,10 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     drop = T * math.hypot(1, rise)                                # one sheet: top, leg at the bearing, leg along the motor
     P.prism([250, 0, 0], [0, 0, 1], [0, 1, 0], [(out, M.Y_FACE), (front, M.Y_FACE), (front, y1), (out, y0)], 250 - x0)
     P.prism([251, 0, 0], [0, 0, 1], [0, 1, 0], [(out - 1, M.Y_FACE - 5), (front - T, M.Y_FACE - 5), (front - T, y1 - T * rise - drop), (out - 1, y0 - rise - drop)], 251 - x0 - T, op="cut")
-    P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + 11, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
+    P.box([x0 - 1, M.Y_FACE - 1, out - 1], [x0 + PLUG_ROOM, M.Y_FACE + 30, concept.Z_FLANGE - 10], op="cut")      # room for the plugs of the motor
     f = lambda z: y0 + rise * (z - out)                          # lip along its lower side, or the water runs over it to the bearing of the Z screw
     strip.append(("ramp", P, None, "cover"))
-    for i, (x, (za, zb)) in enumerate(((x0, (concept.Z_FLANGE - 10, front)), (x0 + 11, (out, concept.Z_FLANGE - 10)))):
+    for i, (x, (za, zb)) in enumerate(((x0, (concept.Z_FLANGE - 10, front)), (x0 + PLUG_ROOM, (out, concept.Z_FLANGE - 10)))):
         P = M.Part(f"ramp_lip{i}", kind="machined", color=METAL)
         P.prism([x + T, 0, 0], [0, 0, 1], [0, 1, 0], [(za, f(za) + 0.05), (zb, f(zb) + 0.05), (zb, f(zb) + RAMP_LIP), (za, f(za) + RAMP_LIP)], T)
         strip.append((P.name, P, None, "cover"))
@@ -614,7 +610,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
     parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
-    coolant.cut(parts)
+    parts += [*cables.pipes(), *cables.bodies(z0)]
+    coolant.cut(parts), cables.cut(parts)
     parts += [*slide_covers(z0, xa)]
     if pose == "packed":
         parts = transport.lock(parts, z0)
