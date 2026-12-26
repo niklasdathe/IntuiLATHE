@@ -96,12 +96,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.29,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.9,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -127,12 +127,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.3,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.9,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -158,12 +158,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.3,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.9,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -189,12 +189,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.29,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.9,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -220,12 +220,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.3,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.89,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -344,12 +344,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.29,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.9,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],
@@ -375,12 +375,12 @@
   "overlaps_mm3": [],
   "least_gaps_mm": [
    [
-    0.3,
+    1.79,
     "turret_cable_sensor",
     "cable_turret_sensors.0"
    ],
    [
-    0.56,
+    1.89,
     "turret_cable_sensor",
     "cable_turret_motor.0"
    ],

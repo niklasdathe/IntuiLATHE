@@ -66,6 +66,12 @@ def turning(parts):
     return out + bars
 
 
+def at_plug(q, group):
+    """Is the overlap q = (name, name, mm3) one of a cable with its plug or pipe, or with another cable? The last: tests/test_cables.py"""
+    a, b = group[q[0]], group[q[1]]
+    return "cable" in (a, b) and (a == b or any(n.startswith(AROUND) or n in PLUGS for n in q[:2]))
+
+
 def check(pose):
     """(overlaps, the five smallest [gap, turret part, lathe part], least gap between the hose and the turret cables beside it); the gaps are those of the turret."""
     parts = [p for p in E.scene(pose) if p[0] != "scan_beam"]
@@ -85,7 +91,7 @@ def check(pose):
     bad = [q for q in overlaps(mine + rest, solid) if frozenset(q[:2]) not in known and not (group[q[0]] == group[q[1]] and group[q[0]] in ("turret", "spindle"))]
     bad = [q for q in bad if q[0].split(".")[0] != q[1].split(".")[0]]              # pieces of one cable
     bad = [q for q in bad if not ("cable_clamp" in q[:2] and any(n.startswith("turret_cable") for n in q[:2]))]          # the clamp holds the cables
-    bad = [q for q in bad if not ("cable" in (group[q[0]], group[q[1]]) and (group[q[0]] == group[q[1]] or any(n.startswith(AROUND) or n in PLUGS for n in q[:2])))]          # cable on cable: tests/test_cables.py
+    bad = [q for q in bad if not at_plug(q, group)]
     gaps, side = [], []
     placed = [(n, solid[n].transform(np.asarray(A)) if A is not None else solid[n]) for n, _, A, _ in mine]
     for n, _, A, _ in rest:
