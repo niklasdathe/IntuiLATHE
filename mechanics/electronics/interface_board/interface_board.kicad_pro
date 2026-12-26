@@ -1,0 +1,174 @@
+{
+ "board": {
+  "design_settings": {
+   "rules": {
+    "min_resolved_spokes": 1,
+    "min_clearance": 0.15,
+    "min_track_width": 0.2,
+    "min_via_diameter": 0.6,
+    "min_through_hole_diameter": 0.3,
+    "min_copper_edge_clearance": 0.3,
+    "min_hole_to_hole": 0.25,
+    "min_via_annular_width": 0.13
+   }
+  }
+ },
+ "net_settings": {
+  "meta": {
+   "version": 4
+  },
+  "classes": [
+   {
+    "name": "Default",
+    "clearance": 0.2,
+    "track_width": 0.2,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 2147483647
+   },
+   {
+    "name": "W400",
+    "clearance": 0.2,
+    "track_width": 0.4,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 0
+   },
+   {
+    "name": "W500",
+    "clearance": 0.2,
+    "track_width": 0.5,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 1
+   },
+   {
+    "name": "W600",
+    "clearance": 0.2,
+    "track_width": 0.6,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 2
+   },
+   {
+    "name": "W1200",
+    "clearance": 0.2,
+    "track_width": 1.2,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 3
+   },
+   {
+    "name": "W1600",
+    "clearance": 0.2,
+    "track_width": 1.6,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "diff_pair_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "diff_pair_via_gap": 0.25,
+    "priority": 4
+   }
+  ],
+  "netclass_patterns": [
+   {
+    "netclass": "W1600",
+    "pattern": "/V24IN"
+   },
+   {
+    "netclass": "W1600",
+    "pattern": "/V24"
+   },
+   {
+    "netclass": "W1200",
+    "pattern": "/V24P"
+   },
+   {
+    "netclass": "W1200",
+    "pattern": "/PUMP"
+   },
+   {
+    "netclass": "W600",
+    "pattern": "/V24C"
+   },
+   {
+    "netclass": "W600",
+    "pattern": "/LCOIL"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/K1P"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/K2P"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/KCOM"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/BRAKE"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/+5V"
+   },
+   {
+    "netclass": "W400",
+    "pattern": "/+5V_X"
+   },
+   {
+    "netclass": "W500",
+    "pattern": "/CHASSIS"
+   },
+   {
+    "netclass": "W400",
+    "pattern": "GND"
+   },
+   {
+    "netclass": "W400",
+    "pattern": "/0V24"
+   }
+  ]
+ },
+ "meta": {
+  "filename": "interface_board.kicad_pro",
+  "version": 3
+ },
+ "schematic": {},
+ "sheets": [
+  [
+   "e0bce4ce-eb03-54f4-b75e-a63e44c344ff",
+   "Root"
+  ]
+ ]
+}
