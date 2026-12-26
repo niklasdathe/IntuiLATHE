@@ -33,8 +33,8 @@ def test_plates_of_the_model_have_the_openings_that_are_cut(solids):
         cut = F.section(next(s for n, s in solids.items() if n.startswith("rib") and n.endswith(f"_{z:g}")), (0, 0, z), X, Y)
         inner = max(getattr(cut, "geoms", [cut]), key=lambda g: g.area)
         model = [p for p in PANELS if p.name == "plate" and abs(p.pts[0][2] - z) < 0.1]
-        a, b = sorted(ring(h) for p in model for h in p.holes), sorted(Polygon(i).area for i in inner.interiors)
-        assert len(a) == len(b) >= 2 and a == pytest.approx(b, rel=0.05), z
+        a, b = sorted(ring(h) for p in model for h in p.holes), sorted(q for i in inner.interiors if (q := Polygon(i).area) > 340)          # the model leaves out cable holes up to 20 mm (concept.py)
+        assert len(a) == len(b) >= 1 and a == pytest.approx(b, rel=0.05), z
         assert -0.02 < area("plate", z) / inner.area - 1 < 0.08, z
 
 

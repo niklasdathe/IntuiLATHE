@@ -26,12 +26,9 @@ JOINED = ("cable_", "spindle_drive", "axis_drive", "turret_drive", "turret_body"
 CAMS = {"transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((-0.15, 1.75, 1.05), (0.13, 0.17, 0.22), 58), "cables": ((-0.75, 1.75, 1.05), (0.2, 0.06, 0.24), 48), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
-def export(view):
-    from design import packing
-    from design import enclosure as E
-    from intuilathe.scene import OUT, scene_cmds
-    from intuilathe.sclib import run_script
-    OUT.mkdir(exist_ok=True)
+def shown(view):
+    """Bodies of a view."""
+    from design import enclosure as E, packing
     parts = E.scene({"tailstock": "tailstock", "packed": "packed", "transport": "packed"}.get(view, "cut"), **VIEWS[view])
     if view == "mounts":
         parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
@@ -39,6 +36,18 @@ def export(view):
         parts += [*packing.cushions(), packing.pallet()]
     if view == "back":
         parts = [p for p in parts if p[0] not in ("bay_door_power", "bay_door_axes", "bay_fan_power", "bay_fan_axes", "bay_filter_power", "bay_filter_axes")]
+    if view in ("bays", "cables"):
+        parts = [p for p in parts if (p[0].startswith(JOINED) if view == "cables" else not p[0].startswith(OPEN))]
+    return parts
+
+
+def export(view):
+    from design import packing
+    from design import enclosure as E
+    from intuilathe.scene import OUT, scene_cmds
+    from intuilathe.sclib import run_script
+    OUT.mkdir(exist_ok=True)
+    parts = shown(view)
     run_script(scene_cmds(parts, 45.0), str(OUT / f"photo_{view}_cad.json"), outs=[str(OUT / f"photo_{view}.obj")], extra=("--chord", "0.05", "--flat-faces", "compact"))
     h, (u0, u1), (z0, z1) = E.HF - 1.8, E.PLATE["u"], E.PLATE["z"]
     foot, head = E.turned([(h, u0), (h, u1)], VIEWS[view].get("open_deg", 0.0))
@@ -49,24 +58,27 @@ def export(view):
 
 
 def export_mesh(view):
-    """The same without solidcraft-cli: bodies meshed with manifold3d. Balls, springs and turned rings of small parts are missing."""
+    """The same, much faster: every body meshed by itself, most of them with manifold3d, balls, springs and turned rings with SolidCraft."""
     import manifold3d as m3
     import numpy as np
 
-    from design import enclosure as E
+    from design import enclosure as E, fit
     from design.flat import solid
     from intuilathe.scene import OUT, rot_to_world
     OUT.mkdir(exist_ok=True)
-    R, n, lines, parts = np.asarray(rot_to_world(45.0)), 1, [], E.scene("cut", **VIEWS[view])
-    if view in ("bays", "cables"):
-        parts = [p for p in parts if (p[0].startswith(JOINED) if view == "cables" else not p[0].startswith(OPEN))]
-    for name, P, A, _ in parts:
+    R, n, lines, parts, shapes, odd = np.asarray(rot_to_world(45.0)), 1, [], shown(view), {}, []
+    for part in parts:
         try:
-            s = solid(P, 128) if A is None else solid(P, 128).transform(np.asarray(A)[:3])
+            shapes[part[0]] = solid(part[1], 128)
         except (ValueError, m3.ManifoldError):
-            continue
+            odd.append(part)
+    shapes |= fit.meshes(odd)
+    for name, _, A, _ in parts:
+        s = shapes[name]
+        if A is not None:
+            s = s.transform(np.asarray(A)[:3])
         q = s.to_mesh()
-        v, t = np.asarray(q.vert_properties)[:, :3] @ R[:3, :3], np.asarray(q.tri_verts) + n
+        v, t = np.asarray(q.vert_properties)[:, :3] @ R[:3, :3].T, np.asarray(q.tri_verts) + n
         lines += [f"o {name}", *("v %.4f %.4f %.4f" % tuple(p) for p in v), *("f %d %d %d" % tuple(f) for f in t)]
         n += len(v)
     (OUT / f"photo_{view}.obj").write_text("\n".join(lines) + "\n")
