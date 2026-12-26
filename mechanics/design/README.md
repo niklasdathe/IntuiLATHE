@@ -125,8 +125,8 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. At each end only 1.5 mm are left beside the
 low heads of the cover screws (ISO 7380-1, 2.2 mm high; ordinary heads would stand out over the pallet), so the ends get film only: a hood of 3 mm cardboard would hang over by 1.5 mm.
 
-The packed machine tips at 26.6° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.50 g sideways and 0.84 g towards an end,
-against 0.5 and 0.8 g (EN 12195-1, unverified): no margin sideways, so the carrier must strap it.
+The packed machine tips at 27.1° sideways; the tip test for goods on skids asks for 22° (ISTA 3B, public overview). In a truck it tips at 0.51 g sideways and 0.85 g towards an end,
+against 0.5 and 0.8 g (EN 12195-1, unverified): hardly any margin sideways, so the carrier must strap it.
 
 ![Flat drop of 76 mm](packing_drop.png)
 
@@ -146,7 +146,30 @@ Flat drop of 76 mm (the same test), peaks calculated:
 - The roof takes 458 N, about 106 N/mm². The joint at the post sees 205 N/mm² in its pin and 34 N/mm² in its bushes.
 - Not in it: a drop on an edge or a corner, shaking, creep of the foam, and the machine as a flexible body. No tip, drop or shaking test has been made.
 
-At home: take off belts and foam, swing out the screen, fill sand and coolant.
+### Transport lock of the slides
+
+![Red bar between chuck and turret](photo_transport.png)
+
+A red bar of bright steel, 20 x 120 mm, stands in boring bar station 8 of the turret, and the chuck is closed on it. It ties both slides to the spindle and needs no hole, thread or
+bracket in the machine. About EUR 2.60 with paint and tag, calculated with assumed rates; packing material, so like foam and pallet not in the cost of the machine. `python3 -m design.transport`:
+
+| | load | what holds it |
+|---|---|---|
+| X slide, 11.1 kg on 45° | 660 N in the drop on foam (8.6 g) | the bar with 40 N/mm² (S235 yields at 235), bending by 0.02 mm. The brake of the X motor alone would hold too, up to 21 g |
+| Z slide, 29.3 kg, motor without brake | 230 N when the truck brakes (0.8 g); friction alone holds about 100 N (assumed) | two set screws M8 in the station, 5 Nm: 1.9 kN. Each jaw of the chuck must press with 510 N |
+
+- The clamped turret takes the load with 2.9 of its 8 kN, the front bearing of the spindle sees 1 % of its static rating.
+- Friction 0.15 between bar, jaws and screws and the 5 Nm are assumed. Without foam (40 g) the bar would hold (188 N/mm²), but the seat of the turret would open.
+- Parked for shipping: tool plane 40 mm in front of the jaws, X at -32 mm, station 8 at the work. Tool 8 and its sleeve travel in the tool box; no other part touches (checked in the CAD).
+
+### Unpacking
+
+1. Take off hood, belts and foam, swing out the screen, open the lid (without current through the release of the latch, [safety.md](../docs/safety.md)).
+2. **Take out the red bar before the first switching on**, a tag on the mains plug says so: open the chuck with its key, push the slide slowly to the right by hand until the bar is out of the chuck,
+   loosen the two set screws of station 8 and pull the bar out to the left. The brake keeps the X slide where it is. Keep the bar for the next move.
+3. Fill sand and coolant.
+
+To move the lathe again: turn station 8 to the spindle axis, put the bar into it, close the chuck on it, tighten the set screws, then switch off.
 
 ## Seal
 
