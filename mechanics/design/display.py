@@ -1,4 +1,4 @@
-"""Touch screen on a swivel arm: post on a steel bracket at the back, one link to the right past the open lid, one to the front, screen with hand wheel, load dial and stop button.
+"""Touch screen on a swivel arm: post on a steel bracket at the back, one link to the right past the open lid, one to the front, screen with hand wheel, its axis switch, load dial and stop button.
 
 python3 -m design.display  prints sag, natural frequency and reach of the arm. All prices and masses assumed unless a source is named.
 """
@@ -33,6 +33,10 @@ FOLD_UP = 28.0                                # links over the roof: 9 mm stay f
 BELT = {"z": ((-8.0, 12.0), (360.0, 380.0)), "t": 1.0}
 # Swivel joint, three alike: a hollow pin in two plastic flange bushes carries the screen, a friction disc under a disc spring only holds the arm where it was put
 JOINT = {"pin": (20.0, 16.0), "bush": (23.0, 5.0), "span": 28.0, "play": 0.05, "mu": 0.15, "spring": 900.0, "disc_r": 15.5, "tag": "sizes chosen, friction, play and spring force assumed"}
+# Axis switch beside the hand wheel: 22 mm hole, three positions that stay, two closing contacts (none in the middle). A finger's width stays free to the wheel (64 mm)
+# and to the stop button (38 mm). Sizes of a usual 22 mm switch, assumed; which one is bought is open.
+# With two contact blocks it reaches further back than the case is deep (issue 209)
+SWITCH = {"x": 62.0, "bezel": 29.0, "knob": 24.0, "hole": 22.5, "behind": 45.0}
 CABLES = {"supply 24 V, 2 x 0.75 mm2": 6.0, "network": 6.0, "stop button, 2 channels": 5.0}     # outside diameters, assumed; pass through the pins and tubes, plugs are fitted afterwards
 UP = E.TOP + 62.0                             # height of the links above the bench
 
@@ -82,6 +86,10 @@ def screen(centre, turn, lean):
     K.cyl(list(pos(19, yc, 14.01)), list(n), 8, 12), K.sphere(list(pos(19, yc, 28)), 7)
     disc(R, -110, 60, 0.02, 8), disc(R, -110, 52, 3, 9, "cut"), disc(F, -110, 51.8, 3, 4)
     disc(N, 110, 24, 0.02, 10), disc(N, 110, 38, 9, 20)
+    A = new("axis_switch", E.BLACK)                              # which axis the hand wheel moves: X, off, Z from left to right (issue 209)
+    disc(A, SWITCH["x"], SWITCH["bezel"], 0.02, 3), disc(A, SWITCH["x"], SWITCH["knob"], 2, 16)
+    o = pos(SWITCH["x"], yc, 15.0 if flip else 26.0)
+    A.prism(list(o), list(right), list(up), [(-3.5, -11.0), (3.5, -11.0), (3.5, 11.0), (-3.5, 11.0)], 11.0)
     return parts, pos(0, 0, -d), n
 
 

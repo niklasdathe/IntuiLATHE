@@ -37,7 +37,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | six screws M4 with spacers, rivet nuts in the side wall |
 | Right plate, 1.5 mm | closes the end | seven screws M4, rivet nuts in the side wall |
 | Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
-| Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
+| Screen | 15.6 inch touch screen, hand wheel with a switch for its axis (X, off, Z), load dial, stop button | swings aside, folds onto the roof |
 
 The spindle motor sits in a closed 1.5 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
 shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
