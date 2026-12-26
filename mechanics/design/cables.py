@@ -256,6 +256,53 @@ def bodies(z0):
     return out
 
 
+# Straps of hook and loop tape that hold the bundles and open by hand: name: (across which axis of the bench frame, at which mm, box of the bench frame that holds the bundle)
+STRAPS = {"floor 1": (2, 172.0, ((150, 0), (330, 46))), "floor 2": (2, 330.0, ((200, 0), (360, 60))), "floor 3": (2, 385.0, ((200, 0), (360, 60))), "floor 4": (2, 440.0, ((200, 0), (360, 60))),
+          "right 1": (1, 130.0, ((320, 480), (360, 516))), "right 2": (1, 200.0, ((320, 480), (360, 516))), "drives right 1": (1, 120.0, ((275, 240), (325, 268))),
+          "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 190.0, ((275, 114), (320, 145))), "front of X drive": (1, 190.0, ((325, 114), (360, 145))),
+          "top 1": (2, 200.0, ((270, 230), (325, 290))), "top 2": (2, 318.0, ((260, 240), (330, 290))), "top 3": (2, 400.0, ((260, 240), (330, 290))), "top 4": (2, 455.0, ((260, 240), (330, 290)))}
+STRAP = {"wide": 10.0, "thick": 1.4, "eur": 0.2, "tag": "class of 10 mm hook and loop cable tape, thickness and price assumed"}
+
+
+def strapped(name):
+    """(cables in a strap, outline of the bundle in the two other axes)"""
+    from shapely.geometry import MultiPoint, Point
+    from shapely.ops import unary_union
+    axis, at_, (lo, hi) = STRAPS[name]
+    other, names, discs = [k for k in range(3) if k != axis], [], []
+    for n, runs in _laid().items():
+        for frame, run in runs:
+            if frame != "bed":
+                continue
+            line = np.array(rounded([(np.array(q[:3]), q[3]) for q in run]))
+            fine = np.concatenate([a + np.linspace(0, 1, max(2, int(np.linalg.norm(c - a)) + 1))[:, None] * (c - a) for a, c in zip(line, line[1:])])
+            near = fine[np.abs(fine[:, axis] - at_) <= STRAP["wide"] / 2 + 0.5][:, other]
+            near = near[((near >= lo) & (near <= hi)).all(1)]
+            if len(near):
+                names.append(n)
+                discs.append(MultiPoint(near).buffer(P["kinds"][P["cables"][n]["kind"]]["d"] / 2 + 0.15))
+    return names, unary_union(discs).convex_hull
+
+
+def straps():
+    out = []
+    for n, (axis, at_, _) in STRAPS.items():
+        _, hull = strapped(n)
+        p = M.Part(f"strap_{n.replace(' ', '_').lower()}", kind="bought", color="#1c1f22")
+        a = at_ - STRAP["wide"] / 2
+        corners = lambda grow: [q for q in hull.buffer(grow, quad_segs=2).simplify(0.05).exterior.coords[:-1]]
+        for grow, extra, op in ((STRAP["thick"], 0.0, None), (0.0, 1.0, "cut")):
+            if axis == 2:
+                o, e1, e2 = b(0, 0, a - extra), np.array(b(1, 0, 0)) - np.array(b(0, 0, 0)), np.array(b(0, 1, 0)) - np.array(b(0, 0, 0))
+                ring = corners(grow)
+            else:                                                  # across u: outline in (h, z)
+                o, e1, e2 = b(0, a - extra, 0), np.array([0.0, 0.0, 1.0]), np.array(b(1, 0, 0)) - np.array(b(0, 0, 0))
+                ring = [(z, h) for h, z in corners(grow)]
+            p.prism(list(map(float, o)), list(map(float, e1)), list(map(float, e2)), [(float(x), float(y)) for x, y in ring], STRAP["wide"] + 2 * extra, **({"op": op} if op else {}))
+        out.append((p.name, p, None, "cable"))
+    return out
+
+
 def lengths(z0=114.5):
     """{name: m along its route, the part in the chain included}"""
     out = {}
@@ -274,6 +321,7 @@ def cost():
     """{what: EUR at 100 pieces without VAT}: every cable that does not come with a kit or the scanner, the short wires, and the parts at the ends."""
     long = lengths()
     out = {"cables": sum(P["kinds"][c["kind"]].get("eur_m", 0.0) * (long[n] + SPARE) for n, c in P["cables"].items())}
+    out["straps"] = STRAP["eur"] * len(STRAPS)
     out["short wires"] = sum(w["eur"] for w in P["short"])
     return out | {n: v["eur"] for n, v in P["parts_eur"].items()}
 
