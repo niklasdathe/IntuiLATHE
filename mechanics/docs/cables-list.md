@@ -9,12 +9,12 @@ Lengths are calculated and include the part in the chain. Cables of the motor ki
 | spindle motor encoder | spindle motor, round plug, right angle | spindle drive, CN2, hood to the side | 2 pairs and supply, shielded | 6.5 | 0.70 | 3.0 | 20 / 21 |
 | Z motor | Z motor, plug of the kit, right angle | Z drive, U V W PE, plug of the drive | 4 x AWG 20 + 2 x AWG 24 | 6.5 | 0.97 | 3.0 | 20 / 21 |
 | Z motor encoder | Z motor, plug of the kit, right angle | Z drive, CN2 | 2 pairs and supply, shielded | 6.5 | 0.98 | 3.0 | 20 / 21 |
-| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the interface board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.02 | 1.3 | 21 / 22 |
-| X motor encoder (chain) | X motor, plug of the kit, spliced on the slide | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.05 | 1.4 | 20 / 21 |
-| turret motor (chain) | turret, gland, screw terminals | turret driver, screw terminals | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.07 | 1.4 | 18 / 19 |
+| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the interface board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.03 | 1.3 | 21 / 22 |
+| X motor encoder (chain) | X motor, plug of the kit, spliced on the slide | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.06 | 1.4 | 20 / 21 |
+| turret motor (chain) | turret, gland, screw terminals | turret driver, screw terminals | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.11 | 1.4 | 18 / 18 |
 | turret driver supply | 24 V supply, screw | turret driver, screw terminals | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.43 | 0.7 | 20 / 24 |
 | turret driver signals | interface board, plug | turret driver, screw terminals | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.20 | 0.5 | 17 / 19 |
-| turret sensors (chain) | turret, gland, JST-XH 4 | interface board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.34 | 1.6 | 18 / 19 |
+| turret sensors (chain) | turret, gland, JST-XH 4 | interface board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.36 | 1.7 | 18 / 19 |
 | scanner supply (chain) | scanner, gland, params/scanner_signals.yaml | scanner board, screw terminals | igus CF10.01.12, 12 x 0.14 mm2, shielded | 7.5 | 1.40 | 1.7 | 22 / 23 |
 | scanner data (chain) | scanner, gland | controller, USB of the Raspberry Pi | LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2 | 4.7 | 1.55 | 1.9 | 14 / 15 |
 | spindle encoder | spindle encoder, fixed | scanner board, screw terminals | 5, shielded | 5.0 | 0.61 | 0.9 | 15 / 16 |
