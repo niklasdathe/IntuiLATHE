@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3496** | 1655 | 1301 |
-| Price with VAT this leads to, EUR | 7140 | **6220** | 3090 | 2480 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3604** | 1655 | 1301 |
+| Price with VAT this leads to, EUR | 7140 | **6400** | 3090 | 2480 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -108,8 +108,11 @@ What would save more, each a decision or a step of the owner:
 Done on 2026-12-26: the touch screen is fixed to the right side instead of on a swivel arm, which saves EUR 31 (calculated; the seal around glass and case is still an assumption). It no longer
 turns, and the buyer fits it after shipping, see [design/README.md](../design/README.md#screen).
 
-**The body and cover sheets are counted too low.** An online maker with instant prices asks up to 2.4 times our figure for the large bent sheets (`params/sheet_prices.yaml`, read 2026-12-26,
-issue 212). The totals above do not hold these prices yet.
+**The body and cover sheets were counted too low.** An online maker with instant prices asks up to three times our figure
+(`params/sheet_prices.yaml`, read 2026-12-26, issue 212). Since then the full machine holds these prices for 19 sheets: EUR 106 more. For seven of them only the first price was read, the page may offer a lower one.
+The first design, the two smaller lathes and the sheets nobody asked for still stand on calculated prices, so they are likely too low as well.
+
+![Read and calculated prices of the sheets](../design/sheet_prices.png)
 
 ### Tried and left out
 

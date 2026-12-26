@@ -1,15 +1,15 @@
 {
- "total_100": 3496,
+ "total_100": 3604,
  "double_counted": 286,
  "lines": [
   [
    "lid, tub, modules, controls",
-   526,
+   568,
    "calculated"
   ],
   [
    "body: sheet, plates, headstock",
-   412,
+   475,
    "calculated"
   ],
   [
@@ -24,7 +24,7 @@
   ],
   [
    "saddle, covers, bridge, other slide parts",
-   284,
+   287,
    "calculated"
   ],
   [

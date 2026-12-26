@@ -386,7 +386,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3496 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3604 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. 19 sheets at prices read online (`python3 -m design.sheet_prices`), no written quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -400,7 +400,7 @@ height and no longer fit a pallet of 800 x 600 mm. A coupling would save about E
 ![Flat patterns](flat/flat.png)
 
 `python3 -m design.flat` writes a DXF file per sheet part to [`flat/`](flat/), with sizes, weights and bends in `flat.json` (needs `manifold3d`). Shapes come from the solids
-of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling stand on the layer DRILL.
+of the model, bend allowance after DIN 6935. **For quotes only:** inner radius = thickness, glue flanges of 20 mm and corner reliefs are assumed, holes that are drilled after milling or bending stand on the layer DRILL. Openings keep the distance from the bends that a maker asks for (5.8, 8, 11.6 mm for 1.5, 2, 3 mm steel). The exceptions stand with their reason in `MAY_DISTORT`: passages for cables, hoses and sand in the cross plates among them; holes that only let a screw through may turn a little oval.
 
 ![Covers, tub, motor box and trays](flat/covers.png)
 ![Coolant guides, covers of the drives, left cover](flat/guides.png)

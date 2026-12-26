@@ -670,6 +670,8 @@ def cost():
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
     c.bends("bracket of the X motor", 1)
     c.laser("plate of the Z motor", "S355_plate", 15, 0.0055, 0.5, 5)
+    k = 6                                                                 # flat.json: holes that design/flat.py leaves out of the laser cut, 4 in the angles and 1 in each side wall
+    c.op("sheets", f"drill {k} holes after bending, 0.3 min each, assumed", "saw_drill", 0, 0.3 * k)
     c.op("plate of the Z motor", "drill 6 holes, tap 4, minutes assumed", "saw_drill", 5, 3.0)
     c.laser("guard of the Z drive", "S235_sheet", T, 0.018, 0.7, 2)
     c.bends("guard of the Z drive", 3)
