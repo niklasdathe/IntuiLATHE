@@ -22,7 +22,7 @@ the spindle drive needs for cooling was not checked. The controller's own size i
 
 **Cost:** the board is in the scanner's cost. The 5 V supply is EUR 7.50 without VAT (read), feeds the computer too and is in the line of the controller.
 
-**Cables in the chain** ([picture](figures/scanner_cables.png)), 1.8 m of each from a reel; the way measured in the model is 1.4 m, the voltage above is counted with 2 m:
+**Cables in the chain** ([picture](figures/scanner_cables.png)), 1.7 m of each from a reel; the way measured in the model is 1.4 m, the voltage above is counted with 2 m:
 
 | | outside | bend it needs | the chain gives |
 |---|---|---|---|
