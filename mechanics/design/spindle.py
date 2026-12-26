@@ -138,10 +138,10 @@ def lock_nut():
 STUDS = [polar(K["pcd"] / 2, 30 + 120 * i) for i in range(3)]
 
 
-def jaw(part, i):
-    """Jaw i of the chuck (0 to 2), added to `part`."""
+def jaw(part, i, r=20.5):
+    """Jaw i of the chuck (0 to 2), added to `part`; r: radius that it holds."""
     x, y = polar(1, 90 + 120 * i)                                  # two steps; shape assumed, height read
-    for r0, r1, z1 in ((20.5, 34.0, K["total"]), (33.5, 48.0, K["total"] - 9)):
+    for r0, r1, z1 in ((r, r + 13.5, K["total"]), (r + 13.0, r + 27.5, K["total"] - 9)):
         part.prism([0, 0, K["body"] + 0.05], [x, y, 0], [-y, x, 0], [(r0, -7), (r1, -7), (r1, 7), (r0, 7)], z1 - K["body"] - 0.05)
     return part
 
