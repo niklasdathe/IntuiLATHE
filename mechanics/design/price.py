@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 
+from intuilathe.cost import Cost
 from intuilathe.params import ROOT, load
 
 from . import cables as L
@@ -26,9 +27,15 @@ DRIVES = ("spindle_servo_1k5", "axis_servos_2x400", "motor", "driver")
 
 
 # ---- what the machine is made of ----
+def change(key, default):
+    """A change of the design that design/savings.py tries out; none in the two prices themselves."""
+    return P.get("change", {}).get(key, default)
+
+
 def flat():
     """Every sheet of design/flat/flat.json: name, pieces, thickness, kg, metres to cut, openings, bends."""
-    return json.loads((ROOT / "design" / "flat" / "flat.json").read_text())
+    out = change("sheets_out", [])
+    return [r for r in json.loads((ROOT / "design" / "flat" / "flat.json").read_text()) if r["name"] not in out]
 
 
 def lists():
@@ -36,7 +43,8 @@ def lists():
     from methods import machine as M
     from tailstock.cost import cost as tailstock
     from turret.cost import cost as turret
-    return {"body": C.cost(), "covers": E.cost(), "slides": M.slide_cost(), "rail seats": C.shoulder_cost(), "turret": turret(), "tailstock": tailstock()}
+    out = {"body": C.cost(), "covers": E.cost(), "slides": M.slide_cost(), "rail seats": C.shoulder_cost(), "turret": turret(), "tailstock": tailstock()}
+    return out | {k: Cost() for k in change("without", [])}
 
 
 def bought():
@@ -173,7 +181,9 @@ def minutes_many():
             if o.part != "cross plates" and o.process in ("laser", "brake"):
                 t[o.process] += o.run_min * (v["laser"] if o.process == "laser" else v["brake_min_per_bend"] / laser["bend_min"])
     for _, how, run in work():
-        t[how] += run * (v["drill"] if how == "drill" else v["mill"])
+        t[how] += run * v[{"drill": "drill", "lathe": "lathe"}.get(how, "mill")]
+    for how, run in change("minutes", {}).items():                 # minutes at 100 pieces, like those of the cost lists
+        t[how] += run * v[{"drill": "drill", "lathe": "lathe"}.get(how, "mill")]
     t["paint"] = v["paint_min"]
     return t
 
@@ -181,7 +191,7 @@ def minutes_many():
 def wiring_min():
     """Minutes of wiring for one lathe at scale, from the cables, straps and loose wires in the design."""
     w = MANY["wiring"]
-    return w["min_per_cable"] * len(L.P["cables"]) + w["min_per_strap"] * len(L.STRAPS) + w["min_per_metre_loose"] * sum(s["m"] for s in L.P["short"])
+    return w.get("fixed_min", 0.0) + w["min_per_cable"] * len(L.P["cables"]) + w["min_per_strap"] * len(L.STRAPS) + w["min_per_metre_loose"] * sum(s["m"] for s in L.P["short"])
 
 
 def factory(units=None, years=None, labour=None):
@@ -189,12 +199,13 @@ def factory(units=None, years=None, labour=None):
     units, years, labour = units or MANY["units"], years or MANY["years"], labour or MANY["labour_eur_h"]["v"]
     h, q = MANY["hours"], MANY["equipment"]
     a_year = units / years
-    paid = h["shifts"] * h["h"] * h["days"]                        # hours a year that the factory is open
+    paid = h["shifts"] * h["h"] * h["days"]                        # hours a year that people work
+    runs = h.get("shifts_machines", h["shifts"]) * h["h"] * h["days"]      # hours a year that the machines run
     out, floor, people = {}, MANY["store_m2"]["v"], 0.0
     for k, t in minutes_many().items():
         m = MANY["machines"][k]
         busy = t / 60 * a_year / h["machine_share"]                # machine hours a year with stops
-        n = math.ceil(busy / paid)
+        n = math.ceil(busy / runs)
         wear = n * m["eur"] * (years / q["life_years"] + years * q["interest"] * (1 - years / q["life_years"] / 2)) / units
         staff = busy * m["people"] * labour / a_year
         floor += n * m["m2"]
@@ -219,6 +230,7 @@ def steel_many():
     rate = {"turret_body": p["alu_6082_plate"] / load("process")["material_eur_per_kg"]["alu_6082_plate"], "wheel_hub": p["bronze"] / load("turret_cost")["bronze_eur_per_kg"]}
     steel = p["bar"] / load("turret_cost")["steel_eur_per_kg"]
     bar += sum(e * (rate.get(q, steel) if tag == "material" else 0.6) for q, e, tag in c["turret"].bought if tag in ("material", "nitrocarburised"))      # furnace in full loads: 0.6, assumed
+    bar += sum(p[k] * kg for k, kg in change("kg", {}).items())
     return sheet, bar + sum(p[v["stock"]] * v["kg"] for v in P["own_parts"].values())
 
 
@@ -234,6 +246,7 @@ def at_scale(units=None, years=None, labour=None):
     for s, line, eur in bought():
         _, v, tag, _ = price_of(s, line, eur)
         out.append((group_of(s, line), line, v * buy, kind(tag, "scale")))
+    out += [(g, n, e * buy, "assumed") for n, (g, e) in change("extra", {}).items()]
     return out + [(6, "assembly and test", f["assembly_eur"] - f["wiring_eur"], "assumed"), (6, "wiring", f["wiring_eur"], "assumed"),
                   (7, "planning, purchasing, quality, repair", f["indirect"], "assumed"), (7, "hall", f["rent"], "calculated"), (7, "fixtures, test benches, CE", f["one_time"], "assumed"), (7, "packing", MANY["packing"]["eur"], "assumed")]
 

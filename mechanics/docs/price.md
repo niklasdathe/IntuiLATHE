@@ -50,6 +50,8 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 | 100,000 lathes in all | 2,000 |
 | work at EUR 20 an hour | 1,830 |
 
+How it gets cheaper: [savings.md](savings.md).
+
 ## Where the read numbers come from (2026-12-26)
 
 | | |

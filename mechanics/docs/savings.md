@@ -1,0 +1,86 @@
+# How the lathe gets cheaper at scale
+
+30,000 lathes from an own factory, EUR without VAT, on top of [price.md](price.md). **Calculated; most inputs are assumed, nothing is quoted or tried.**
+Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with `python3 -m design.savings`.
+
+| | EUR |
+|---|---|
+| Today | about 2,150 |
+| Same machine, all ten changes the buyer does not notice | about **1,725** |
+| ... built in Poland | about **1,510** |
+| ... and 100,000 of them | about **1,370** |
+| Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,370 |
+| Everything together | about 1,050 |
+
+![Savings](../design/savings.png)
+
+## What drives the price today
+
+| | EUR |
+|---|---|
+| Hands: assembly 280, wiring 120 | 400 |
+| Three servo motors with drives, turret motor | 285 |
+| Turning and milling with bars | 230 |
+| Sheet metal and paint | 225 |
+| Planning, hall, fixtures | 185 |
+| Rails, screws, bellows | 130 |
+| Computer and touch screen | 110 |
+| Scanner parts | 100 |
+| Tools, chuck, collets | 90 |
+| Packing | 40 |
+| Some 60 small bought parts | 355 |
+
+## Same machine, cheaper
+
+Alone = saved on today's lathe. In order = saved on top of the ones above it. Moulds and equipment are already taken off.
+
+| Change | Alone | In order | What it costs |
+|---|---|---|---|
+| Electronics as one unit, finished cables with plugs | 119 | 119 | two relays on a board instead of contactors need a safety check |
+| Machining around the clock, one person for eight machines | 94 | 94 | loaders and tool watch must run without people |
+| Built to snap and drop in place, scanner set and lathe tested by a bench | 91 | 81 | a pilot line must prove the minutes |
+| RK3562 computer board (USD 28 read) instead of the Raspberry Pi 5 | 43 | 43 | slower, LinuxCNC on it not tried |
+| Bare servo motors with one own drive board | 36 | 36 | a year of development; EMC and safety at 230 V |
+| Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
+| Moulded packing | 13 | 13 | nothing |
+| Turned parts on Intui lathes | 28 | 7 | nothing |
+| Turret housing die cast; disc, tailstock, spindle blank near size | 26 | 7 | stiffness of the housing to be checked |
+| 20 small sheets as three moulded parts | 17 | 7 | plastic away from hot chips |
+
+The last three shrink because the machining and assembly before them have already become cheap.
+
+## Injection moulding, casting: less than expected
+
+- Lid, tub, tank, drawer, end covers and back sheet cost together about EUR 31 a lathe as laser-cut and bent steel, without paint and fitting. Moulding all of them for free would save no more than that, and moulds for parts of 800 mm cost far more
+  than those for small ones. The lid is also the guard against flying parts, so it stays steel.
+- It pays for the small parts, and there because fewer pieces are fitted, not because plastic is cheaper.
+- The bed is EUR 26 of steel, laser and bending. A cast one weighs more and needs the same milling.
+
+## Less in the box
+
+| Sold apart | Alone | In order | What is lost |
+|---|---|---|---|
+| Scanner | 162 | 111 | measuring in the machine, setting tools by scan |
+| Turret (a plate for one to three tools instead) | 152 | 105 | eight tools by themselves, so no parts without a person |
+| Tailstock | 88 | 65 | long thin parts |
+| Starter tools | 48 | 48 | cutting out of the box |
+| Collet chuck | 14 | 14 | bars run truer in collets |
+| Hand wheel, axis switch, dial | 10 | 10 | feel when touching off |
+
+Scanner and turret are what sets this lathe apart. Leaving both out saves about 215, less than the change of place.
+
+## Rules for every new part
+
+1. Count minutes of hands first: one minute costs EUR 0.97, as much as a kilogram of steel sheet.
+2. A part that is not there costs nothing: no screw, no label, no fitting. Merge before making cheaper.
+3. One side to reach, one direction to assemble, no cable through a hole without its plug.
+4. Near size blanks; mill only seats, in one clamping.
+5. One screw size, one bearing size, the same motor twice.
+6. Boards instead of boxes: every bought box brings its own case, terminals and wires.
+
+## Looked at and left out
+
+- 1 kW instead of 1.5 kW spindle motor: about 58 less; the owner chose 1.5 kW on 2026-12-25.
+- Steppers for the axes: can not push a 10 mm drill into steel ([cost-options.md](cost-options.md)).
+- Tablet of the buyer instead of the touch screen: about 50 less; the owner keeps the screen.
+- Thinner sheet: a few euros, costs stiffness ([cost-options.md](cost-options.md)).

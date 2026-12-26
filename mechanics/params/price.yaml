@@ -48,7 +48,7 @@ scale:
     drill: {eur: 70000, people: 0.33, kw: 2, m2: 15, tag: "assumed: drilling and tapping centre"}
     paint: {eur: 300000, people: 3, kw: 250, m2: 600, tag: "used automatic lines read at EUR 145,000 to 150,000 (machineseeker.ie); twice that with washing and setting up, assumed"}
   speed:                                    # minutes at scale against the minutes for 100 pieces in the cost lists
-    {laser: 0.6, mill: 0.6, drill: 0.5, brake_min_per_bend: 0.25, brake_min_per_sheet: 0.33, paint_min: 4.0, powder_eur_m2: 1.2, tag: "assumed: 6 kW laser, robot, several parts in one clamping"}
+    {laser: 0.6, mill: 0.6, lathe: 0.6, drill: 0.5, brake_min_per_bend: 0.25, brake_min_per_sheet: 0.33, paint_min: 4.0, powder_eur_m2: 1.2, tag: "assumed: 6 kW laser, robot, several parts in one clamping"}
   assembly_min:                             # one person, at scale, all assumed
     glue and rivet the body: 40
     headstock, align and pour: 25

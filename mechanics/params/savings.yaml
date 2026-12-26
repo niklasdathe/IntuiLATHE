@@ -1,0 +1,145 @@
+# Ways to make the lathe cheaper at scale, on top of params/price.yaml. design/savings.py calculates each one alone and all of them together, so nothing counts twice.
+# set: new values in params/price.yaml; change: minutes at 100 pieces, kg, sheets and lists left out, extra bought parts [group, EUR]; tools_eur: moulds and equipment, spread over the run.
+# step: same = the buyer notices nothing; less = the machine or the box holds less; place = where and how many. lose = what it costs in function.
+version: "0.1.0"
+date: "2026-12-26"
+options:
+  wiring:
+    name: "Electronics as one unit, finished cables with plugs"
+    step: same
+    lose: "nothing; two relays on a board instead of contactors need a safety check"
+    tag: "minutes and parts from the wiring plan (docs of the wiring, calculated, not timed); boards and cables assumed"
+    tools_eur: 100000
+    set:
+      scale: {wiring: {fixed_min: 18.0, min_per_cable: 0.0, min_per_strap: 0.0, min_per_metre_loose: 0.0}, assembly_min: {"fit bays, boards, drives": 5}}
+      prices:
+        cables: {contactor: {scale: 1.0}, second contactor: {scale: 1.0}, cables: {scale: 21.0}, fuses and terminals: {scale: 2.0}}
+        control: {5 V supply: {scale: 1.5}, RS485 adapter: {scale: 0.3}}
+        turret: {driver: {scale: 2.0}}
+    change: {extra: {mains board and drive plug boards: [4, 7.0]}}
+  computer:
+    name: "Computer board with RK3562 instead of the Raspberry Pi 5"
+    step: same
+    lose: "slower; LinuxCNC in real time on it is not tried"
+    tag: "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
+    set: {prices: {control: {computer: {scale: 26.0}, cooler and card: {scale: 1.5}}}}
+  drives:
+    name: "Bare servo motors, one own drive board for all three"
+    step: same
+    lose: "nothing if it works; a year of development, EMC and safety at 230 V"
+    tag: "assumed: motors 45 + 45 + 75, brake 8, board with three power stages 42. A 400 W motor alone is read at USD 70 from 500 pieces (migemotor.en.made-in-china.com)"
+    tools_eur: 600000
+    set: {prices: {components: {spindle_servo_1k5: {scale: 89.0}, axis_servos_2x400: {scale: 126.0}}}}
+  castings:
+    name: "Turret housing die cast, disc, tailstock and spindle blank cast or forged near size"
+    step: same
+    lose: "nothing; the housing of aluminium must hold the stiffness of the milled one"
+    tag: "assumed: minutes saved, cast iron EUR 1.90 and die casting 4.50 a kg, forging 1.90"
+    tools_eur: 120000
+    set: {scale: {assembly_min: {tailstock: 10}}}
+    change:
+      minutes: {mill: -42.0, lathe: -12.0}
+      kg: {alu_6082_plate: -2.7, bar: -14.7}
+      extra: {"castings: turret housing 1.1 kg": [1, 5.0], "castings: turret disc 4 kg": [1, 7.6], "forging: spindle blank 7 kg": [1, 13.3]}
+  moulded:
+    name: "20 small sheets become three moulded parts, screen case and basket too"
+    step: same
+    lose: "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land"
+    tag: "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
+    tools_eur: 220000
+    set: {scale: {assembly_min: {"lid, tub, covers, seals": 24}, speed: {paint_min: 3.4}}, prices: {covers: {case and glass seal: {scale: 4.0}, filter basket: {scale: 1.2}, two cable chains: {scale: 6.0}}}}
+    change:
+      sheets_out: [tank_weir, air_duct, motor_box_end, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, cable_shelf, x_frame, x_belt_cover, tub_plinth, x_motor_plate]
+      extra: {moulded parts: [2, 8.8]}
+  assembly:
+    name: "Built to snap and drop in place: machined seats, clips, automatic setting and test"
+    step: same
+    lose: "nothing; needs a pilot line to prove the minutes"
+    tag: "assumed: 283 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
+    tools_eur: 1000000
+    set:
+      scale:
+        assembly_min: {glue and rivet the body: 25, "headstock, align and pour": 15, "rails, screws, axis motors": 22, spindle: 12, turret: 15, tailstock: 8, "scanner, with setting and calibration": 15,
+                       "lid, tub, covers, seals": 18, "fit bays, boards, drives": 5, "test run, first part, measuring": 8}
+  machining:
+    name: "Machining around the clock: three shifts, one person for eight machines"
+    step: same
+    lose: "nothing; loaders and tool watch must run without people"
+    tag: "assumed; machines 15 % dearer for it"
+    set:
+      scale:
+        machines: {laser: {eur: 207000, people: 0.12}, brake: {eur: 230000, people: 0.12}, mill: {eur: 184000, people: 0.12}, lathe: {eur: 190000, people: 0.12}, drill: {eur: 80000, people: 0.12}}
+        hours: {shifts_machines: 3}
+  own_lathes:
+    name: "Turned parts on Intui lathes instead of bought CNC lathes"
+    step: same
+    lose: "nothing; it also tests the product every day"
+    tag: "assumed: 2.5 times slower, EUR 4,500 a machine with loader and bar feed, one person for 12"
+    set: {scale: {machines: {lathe: {eur: 4500, people: 0.083, kw: 1.2, m2: 4}}, speed: {lathe: 1.5}}}
+  optics:
+    name: "Scanner lenses and mirrors of moulded glass or plastic"
+    step: same
+    lose: "the measuring error may grow; IntuiSCAN has to check it"
+    tag: assumed
+    tools_eur: 60000
+    set: {prices: {scanner: {glass: {scale: 18.0}}}}
+  packing:
+    name: "Moulded foam or pulp and a plain pallet hood"
+    step: same
+    lose: nothing
+    tag: assumed
+    tools_eur: 20000
+    set: {scale: {packing: {eur: 24.0}}}
+  panel:
+    name: "No hand wheel, axis switch and load dial, jog on the screen"
+    step: less
+    lose: "no feel when touching off, and some of the old machine tool look"
+    tag: assumed
+    set: {prices: {covers: {hand wheel: {scale: 7.0}}}}
+  tools:
+    name: "Starter tools sold apart"
+    step: less
+    lose: "the buyer cannot cut right out of the box"
+    tag: assumed
+    set: {prices: {components: {starter_tools: {scale: 0.0}}}}
+  collet:
+    name: "Collet chuck sold apart"
+    step: less
+    lose: "only the jaw chuck in the box"
+    tag: assumed
+    set: {prices: {components: {collet_er32_flange: {scale: 0.0}}}}
+  tailstock:
+    name: "Tailstock sold apart"
+    step: less
+    lose: "long thin parts need the extra"
+    tag: calculated
+    set: {scale: {assembly_min: {tailstock: 0}}}
+    change: {without: [tailstock]}
+  scanner:
+    name: "Scanner sold apart"
+    step: less
+    lose: "no measuring in the machine, tools are set by hand; the feature that no rival has"
+    tag: calculated
+    set:
+      prices: {scanner: {glass: {scale: 0.0}, sensor and light: {scale: 0.0}, electronics: {scale: 0.0}, cables: {scale: 0.0}, "screws, rods, gaskets": {scale: 0.0}, gauge pin: {scale: 0.0}}, slides: {scanner bridge: {scale: 0.0}, hand lever: {scale: 0.0}}}
+      own_parts: {metal of the scanner head: {kg: 0.0, lathe: 0.0, mill: 0.0}}
+      scale: {assembly_min: {"scanner, with setting and calibration": 0}}
+  turret:
+    name: "Plate for one to three tools instead of the turret"
+    step: less
+    lose: "no automatic change of eight tools; the rest by hand, so no parts without a person"
+    tag: calculated, plate assumed
+    set: {scale: {assembly_min: {turret: 3}}}
+    change: {without: [turret], extra: {tool plate: [2, 14.0]}}
+  poland:
+    name: "Factory in Poland"
+    step: place
+    lose: "nothing in the machine"
+    tag: "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"
+    set: {scale: {labour_eur_h: {v: 17.1}, indirect: {eur_a_year: 38000}}}
+  volume:
+    name: "100,000 lathes instead of 30,000"
+    step: place
+    lose: "nothing in the machine; the market must be there"
+    tag: "calculated; parts bought in larger numbers get cheaper too, not counted"
+    set: {scale: {units: 100000}}
