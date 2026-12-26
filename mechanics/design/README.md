@@ -10,7 +10,7 @@ measured. How the bent sheet was chosen: [construction-methods.md](../docs/const
 
 One 5 mm sheet with two folds is bed face, back wall and front edge. Seven cross plates, a floor and two side walls are glued
 and riveted in, face down on a flat plate; the face is milled afterwards. **No welds.** The side walls give the profile that lid, tub and
-end modules share. Today, with the finished turret and every opening in the model: **7.0 / 6.1 / 6.8 N/µm**, 1.2 mm chatter-free, structure 65 kg; see [below](#what-the-bed-is-made-of).
+end modules share. Today, with the finished turret and every opening in the model: **6.9 / 6.0 / 6.8 N/µm**, 1.1 mm chatter-free, structure 65 kg; see [below](#what-the-bed-is-made-of).
 
 | | version 2, welded | version 3, glued |
 |---|---|---|
@@ -105,7 +105,7 @@ The headstock tilts on the 5 mm face: that alone was more than half of the bed's
 Not worth it: thinner cross plates or a thinner face cost more stiffness than weight, thicker thread bars and side plates of the headstock bring almost nothing. The cross plate at z 530 does nothing for the
 tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 5 % for 4.9 kg. The bare side walls ring at 23 and 26 Hz, lid, tub and sand should hold them, which the model does not count. `python3 -m design.bed_sweep`.
 
-The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 7.0 / 6.1 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
+The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 6.9 / 6.0 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
 ## Room for a milling head

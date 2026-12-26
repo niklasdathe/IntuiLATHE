@@ -37,6 +37,9 @@ the two cables of the turret ran into their own moving loops,
 and the hole for the screen cables was in the cutting file of the back sheet but not in the model. All four are corrected. The filling hole for the sand at the right end moved by 6 mm
 to make room for the pipe of the screen cables.
 
+The larger opening for air and motor cables between motor box and bay "control" makes the bed softer: 6.9 / 6.0 / 6.8 instead of 7.0 / 6.1 / 6.8 N/µm and 1.11 instead of 1.22 mm
+chatter-free depth (calculated, required 0.6 mm). With the old opening it would be 1.19 mm (issue 206).
+
 ## 24 V
 
 At most 100 W of 108 W are needed at once (powers partly assumed). The pump stops while the turret turns. The controller must keep to that.
