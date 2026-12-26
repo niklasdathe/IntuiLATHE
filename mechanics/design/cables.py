@@ -77,7 +77,7 @@ def guides():
     # Plugs of the interface board along its right edge, in two rows; and the way from the pipe around it down to the controller
     I = box["interface_board"]
     plug = lambda row, u: [(I[1][0] + (16.5 if row else 5.5), u, I[3][1] + 3.5)]
-    down_to = lambda h, z: [(300.0, 143.0, 70.0), (278.0, 145.0, 48.0), (h, 142.0, z), (h, box["controller"][2][1] + 4.0, z)]
+    down_to = lambda h, z: [(292.0, 143.0, 74.0), (278.0, 145.0, 48.0), (h, 142.0, z), (h, box["controller"][2][1] + 4.0, z)]
     # Driver of the turret: its terminals look at the door
     T = box["turret_drive"]
     driver = lambda u: [(T[1][1] + 22.0, u, 253.5), (T[1][1] + 5.0, u, 253.5)]
@@ -89,7 +89,7 @@ def guides():
     bed["Z motor"] = [zp, *around(-110.0, -88.0), *into_box(MX + 132.0, MY - 8.0), *to_power, (303.0, 170.0, 128.0), (303.0, 256.0, 150.0), *at_z(U["motor"])]
     bed["Z motor encoder"] = [ze, bench(185.0, -139.5, -130), bench(195.0, -131.5, -122), bench(212.0, -120.0, -122), bench(Z_PASS[0], Z_PASS[1], -140.0), bench(Z_PASS[0], Z_PASS[1], -168.0), bench(Z_PASS[0], Z_PASS[1], E.Z[0]), bench(Z_PASS[0], Z_PASS[1], cover), *into_box(MX + 136.0, MY + 4.0), *to_signals, (303.0, 170.0, 128.0), (303.0, 256.0, 160.0), *at_z(U["encoder"])]
     ex, ey = SP.G["encoder_at"]["xy"]
-    bed["spindle encoder"] = [bench(ex + 20.3, ey, -127), bench(ex + 36, ey, -124), bench(ex + 46, ey - 14, -118), bench(ex + 44, ey - 30, -132), bench(ex + 44, ey - 30, -150), bench(ex + 44, ey - 30, cover), *into_box(MX + 140.0, MY + 12.0), *over, (322.0, 110.0, 40.0), (325.0, 84.0, 34.0), (325.0, 71.0, 34.0)]
+    bed["spindle encoder"] = [bench(ex + 20.3, ey, -127), bench(ex + 36, ey, -124), bench(ex + 46, ey - 14, -118), bench(ex + 44, ey - 30, -132), bench(ex + 44, ey - 30, -150), bench(ex + 44, ey - 30, cover), *into_box(MX + 140.0, MY + 12.0), *over, (330.0, 145.0, 40.0), (332.0, 88.0, 34.0), (332.0, 71.0, 34.0)]
     bed["spindle motor"] = [bench(MX + 104.0, MY - 4, face + 88.0), bench(MX + 100.0, MY - 5, face + 104.0), (*duct, -20.0), (*duct, 4.0), *to_power, *above, (296.0, 262.0, 470.0), (296.0, 250.0, r), (296.0, 190.0, r)]
     bed["spindle motor encoder"] = [bench(MX + 58.0, MY + 8, face + 146.0), (*duct, -20.0), (*duct, 4.0), *to_signals, *below, (328.0, 36.0, 400.0), (328.0, 40.0, 500.0), (300.0, 90.0, 505.0), (300.0, 104.0, 505.0)]
     # X motor, turret, scanner: over the slide into the chain, out of its fixed end into the bay "axes"
@@ -108,7 +108,7 @@ def guides():
                 ((162, -36, 152), (153, -30, 153), (150, -20, 155), (158, -8, 158), (180, 5, 162), (215, 5, 163), (258, 4, 163), (274, -4, 150), (278, -12, 120), (282, -24, 90))][i]          # from the clamp back through the gap between the loops and the X motor
         slide[n] = [bench(x - 12.2, y, z), bench(x - 17, y, z), *(bench(*q) for q in turn), (250.0, 480.0 + 3 * i, 48.0), (h - 18, u, end - 38), (h, u, end - 22), (h, u, end)]
     drives = [(303.0, 262.0, 220.0), (303.0, 262.0, 140.0), (303.0, 170.0, 128.0)]
-    for n, goal in {"scanner supply": [*drives, *signals[::-1], (326.0, 84.0, 66.0), (325.0, 71.0, 56.0)], "scanner data": [*drives, *signals[::-1], *down_to(250.0, 40.0)],
+    for n, goal in {"scanner supply": [*drives, *signals[::-1], (332.0, 84.0, 68.0), (332.0, 71.0, 56.0)], "scanner data": [*drives, *signals[::-1], *down_to(250.0, 40.0)],
                     "turret sensors": [*drives, *signals[::-1], *plug(1, 81.0)[::-1]], "turret motor": [(303.0, 200.0, 253.0), *driver(140.0)]}.items():
         h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[0] + IN_CHAIN[n][1]
         bed[n] = [(h, u, K.CHAINS["right"]["bed"]), (h, u, K.CHAINS["right"]["bed"] - 6), *chain_pipe("right"), (314.0, 276.0, 246.0), *goal]
