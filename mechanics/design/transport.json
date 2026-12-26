@@ -1,0 +1,69 @@
+{
+ "bar_mm": [
+  20.0,
+  120.0
+ ],
+ "bar_kg": 0.3,
+ "eur": 2.6,
+ "in_chuck_mm": 43.0,
+ "between_jaws_and_disc_mm": 48.0,
+ "in_disc_mm": 29.0,
+ "tool_plane_from_jaws_mm": 40.0,
+ "x": {
+  "kg": 11.1,
+  "brake_alone_slips_at_g": 20.8,
+  "on_foam": {
+   "peak_g": 8.6,
+   "N": 660,
+   "bar_MPa": 40,
+   "bar_bends_mm": 0.015,
+   "turret_seat_needs_N": 2912,
+   "share_of_bearing_C0": 0.01
+  },
+  "without_foam": {
+   "peak_g": 40.0,
+   "N": 3069,
+   "bar_MPa": 188,
+   "bar_bends_mm": 0.069,
+   "turret_seat_needs_N": 13543,
+   "share_of_bearing_C0": 0.045
+  }
+ },
+ "z": {
+  "kg": 29.3,
+  "truck_N": 230,
+  "friction_alone_N": 100,
+  "set_screws_hold_N": 1875,
+  "set_screws_slip_at_g": 6.5,
+  "each_jaw_must_press_N": 510
+ },
+ "holds": true,
+ "overlaps_mm3": [],
+ "least_gaps_mm": [
+  [
+   0.02,
+   "turret_disc",
+   "transport_bar"
+  ],
+  [
+   0.03,
+   "turret_set_screw_8a",
+   "transport_bar"
+  ],
+  [
+   0.03,
+   "turret_set_screw_8b",
+   "transport_bar"
+  ],
+  [
+   1.97,
+   "turret_cover",
+   "coolant_tube.14"
+  ],
+  [
+   2.0,
+   "turret_cover",
+   "coolant_loop.0"
+  ]
+ ]
+}

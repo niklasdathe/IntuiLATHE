@@ -508,7 +508,7 @@ DRIP = (10.0, 9.0)                            # drip edge: leg on the wall, reac
 
 
 def scene(pose, open_deg=0.0, hide=(), folded=False):
-    from . import coolant, display, fastening, safety, scan_head
+    from . import coolant, display, fastening, safety, scan_head, transport
     z0 = M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     parts = [p for p in concept.scene(pose) if p[0] not in ("end0", "end1", "spindle_pulley_guard")]
     ho, uo, dc = CONDUIT
@@ -616,6 +616,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
     coolant.cut(parts)
     parts += [*slide_covers(z0, xa)]
+    if pose == "packed":
+        parts = transport.lock(parts, z0)
     fastening.drill(parts, z0, xa, open_deg)
     parts += fastening.bodies(z0, xa, open_deg)
     return [p for p in parts if p[0].split(".")[0] not in hide]
@@ -716,7 +718,7 @@ def bounds(pose):
 
 
 FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
-                                   ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("display_arm", "display_joints")]
+                                   ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("transport_bar", "chuck_jaws"), ("display_arm", "display_joints")]
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",

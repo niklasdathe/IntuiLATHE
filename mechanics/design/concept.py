@@ -509,7 +509,7 @@ def folds(name, lo, hi, axis, n, depth=4.0):
 
 
 # Which tool of the standard set stands at the work, by position; none = as it is after a scan
-AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "tailstock_near": 1, "chuck": 1, "drill": 5}
+AT_WORK = {"cut": 1, "bore": 7, "tailstock": 1, "tailstock_near": 1, "chuck": 1, "drill": 5, "packed": 8}
 
 
 LONG = ("scan_long", "scan_long_start")       # whole part in one go with the scanner pushed forward; the turret stands so that the drill passes beside the scanner
@@ -670,7 +670,7 @@ def scene(pose):
     pose = SWING[pose][0] if lifted else pose
     parts = [p for p in _MC.scene(pose) if p[3] != "turret"]
     z0 = M.plane(pose)
-    xt = {"cut": 20.0, "bore": X_TIP[0], "scan": X_TIP[1], "scan_end": X_TIP[1], "scan_long": X_TIP[1], "scan_long_start": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "drill": -32.0, "chuck": 20.0}[pose]
+    xt = {"cut": 20.0, "bore": X_TIP[0], "packed": -32.0, "scan": X_TIP[1], "scan_end": X_TIP[1], "scan_long": X_TIP[1], "scan_long_start": X_TIP[1], "master": X_TIP[1], "tailstock": 20.0, "tailstock_near": 20.0, "drill": -32.0, "chuck": 20.0}[pose]
     xa = xt + M.PARTS["turret"]["tip_r"]
     (x0, x1), (a, b), t = APRON["x"], APRON["z"], APRON["t"]
     B, C = M._box, "#d08a3c"
