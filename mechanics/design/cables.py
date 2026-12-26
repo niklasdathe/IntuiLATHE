@@ -21,7 +21,7 @@ P = load("cables")
 M, SP = C.M, E.SP
 SCREEN_PIPE = {"z": 502.0, "od": 22.0, "wall": 1.0, "h": 318.0}          # from the back of the bed face into the bay "power"
 FLOOR_PIPE = {"z": 501.5, "od": 12.0, "wall": 1.0, "path": ((46.0, 57.0), (240.4, 192.1))}          # (h, u): for the pump, through the sand from behind the tank into the bay "power"
-LID_PIPE = {"od": 16.0, "wall": 1.0, "path": ((74.0, 149.6, 541.0), (288.0, 200.0, 541.0), (288.0, 200.0, 516.05))}          # (h, u, z): latch and sensor of the lid, from the slope beside the right wall through the last rib into the right end of the bay "power"; sealed at the slope
+LID_PIPE = {"od": 16.0, "wall": 1.0, "bend": 24.0, "path": ((74.0, 149.6, 541.0), (288.0, 200.0, 541.0), (288.0, 200.0, 516.05))}          # (h, u, z): latch and sensor of the lid, from the slope beside the right wall through the last rib into the right end of the bay "power"; sealed at the slope
 NOTCH = {"wide": 10.0, "u": 52.0}             # open slot with a rubber edge in the rear wall of the tank, over its weir: the lead of the pump lifts out with the pump
 Z_PASS = (226.0, -113.0, 28.0)                # hole in the left wall for both cables of the Z motor, machine x and y, d: the plugs at the drives pass it
 b = K.at
@@ -96,8 +96,9 @@ def guides():
     for i, n in enumerate(("turret motor", "turret sensors")):
         x, y, z = load("turret")["cables"]["end"][i]
         h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[1] + IN_CHAIN[n][1]
-        out, up = 134.0 + 14.0 * i, 178.0 + 11.0 * i              # from the clamp on, beside the hose around the X motor: left, up along Z, over the motor
-        slide[n] = [bench(x - 1, y, z), bench(x - 8, y, z), bench(out, y, z), bench(out, y, up), bench(out, 4.0, up), bench(262, 4, 188), bench(290, 0, 188), bench(308, -22, 176), bench(308, -28, 110), (250.0, 480.0 + 3 * i, 48.0), (h - 18, u, end - 38), (h, u, end - 22), (h, u, end)]
+        turn = [((145, -38, 136), (128, -34, 137), (118, -20, 139), (128, -6, 143), (150, -4, 152), (175, -3, 161), (215, -3, 163), (262, -3, 163), (280, -12, 150), (285, -20, 120), (290, -28, 90)),
+                ((162, -36, 152), (153, -30, 153), (150, -20, 155), (158, -8, 158), (180, 5, 162), (215, 5, 163), (258, 4, 163), (274, -4, 150), (278, -12, 120), (282, -24, 90))][i]          # from the clamp back through the gap between the loops and the X motor
+        slide[n] = [bench(x - 12.2, y, z), bench(x - 17, y, z), *(bench(*q) for q in turn), (250.0, 480.0 + 3 * i, 48.0), (h - 18, u, end - 38), (h, u, end - 22), (h, u, end)]
     for n, goal in {"scanner supply": [*signals[::-1], (315.0, 86.0, 64.0), (321.0, 72.0, 60.0)], "scanner data": [*signals[::-1], (318.0, 97.0, 60.0), (316.0, 108.0, 44.0), (306.0, 108.0, 30.0)],
                     "turret sensors": [*signals[::-1], (326.0, 97.0, 60.0), (326.0, 108.0, 44.0), (326.0, 108.0, 24.0)], "turret motor": [*power[::-1], (292.0, 150.0, 60.0), (262.0, 151.0, 40.0), (236.0, 148.0, 37.0)]}.items():
         h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[0] + IN_CHAIN[n][1]
@@ -123,14 +124,14 @@ def guides():
     bed["pump"] = [(-98.0, 51.0, 458.0), (-98.0, 56.0, 450.0), (-40.0, 56.0, 480.0), (14.0, 57.0, 501.5), p0, p1, (p1[0] + 9, p1[1] + 6, p1[2]), (285.0, 246.0, 500.0), (300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0),
                    *power[::-1], (292.0, 138.0, 66.0), (286.0, 134.0, 66.0)]
     # Latch and sensor of the lid: along the right wall, clear of bellows and slide, into their pipe
-    down = [*LID_PIPE["path"], (290.0, 200.0, 502.0), (334.0, 180.0, 492.0), (332.0, 60.0, 470.0), (328.0, 36.0, 400.0), *low[::-1]]
-    bed["lid latch"] = [(-90.0, 126.5, 553.0), (-80.0, 126.5, 553.0), (0.0, 140.0, 550.0), (50.0, 144.0, 541.0), *down, (305.0, 30.0, 250.0), (305.0, 30.0, 140.0), (305.0, 60.0, 128.0), *signals[::-1], (318.0, 112.0, 60.0), (318.0, 116.0, 20.0), (318.0, 107.5, 12.0)]
-    bed["lid sensor"] = [(-160.0, 222.0, 549.0), (-140.0, 222.0, 545.0), (-70.0, 212.0, 550.0), (0.0, 170.0, 550.0), (50.0, 144.0, 541.0), *down, (318.0, 36.0, 254.0), (333.0, 90.0, 247.0), (333.0, 104.0, 247.0)]
+    down = lambda e: [*LID_PIPE["path"], (288.0 + e, 200.0 + e, 508.0), (300.0 + e, 197.0 + e, 494.0 - e), (331.0 + e, 180.0, 490.0 - e), (331.0, 60.0 - 2 * e, 470.0), (328.0, 36.0, 400.0), *low[::-1]]       # side by side
+    bed["lid latch"] = [(-90.0, 126.5, 553.0), (-80.0, 126.5, 553.0), (0.0, 140.0, 550.0), (50.0, 144.0, 541.0), *down(2.5), (305.0, 30.0, 250.0), (305.0, 30.0, 140.0), (305.0, 60.0, 128.0), *signals[::-1], (318.0, 112.0, 60.0), (318.0, 116.0, 20.0), (318.0, 107.5, 12.0)]
+    bed["lid sensor"] = [(-160.0, 222.0, 549.0), (-140.0, 222.0, 545.0), (-70.0, 212.0, 550.0), (0.0, 170.0, 550.0), (50.0, 144.0, 541.0), *down(-2.5), (318.0, 36.0, 254.0), (333.0, 90.0, 247.0), (333.0, 104.0, 247.0)]
     return {n: [*([("slide", slide[n])] if n in slide else []), ("bed", bed[n])] for n in P["cables"]}
 
 
 def lid_pipe():
-    return rounded([(np.array(b(*q), float), r) for q, r in zip(LID_PIPE["path"], (0.0, 30.0, 0.0))], 5)
+    return rounded([(np.array(b(*q), float), r) for q, r in zip(LID_PIPE["path"], (0.0, LID_PIPE["bend"], 0.0))], 5)
 
 
 def pipes():

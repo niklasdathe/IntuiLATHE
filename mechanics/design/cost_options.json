@@ -1,13 +1,13 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3492,
+  "Full machine now": 3481,
   "Basic lathe, own bed": 1578,
   "Converted hobby lathe": 1224
  },
  "shop_price_eur": {
   "Full machine, first design": 7140.0,
-  "Full machine now": 6210.0,
+  "Full machine now": 6190.0,
   "Basic lathe, own bed": 2960.0,
   "Converted hobby lathe": 2350.0
  },
@@ -43,7 +43,7 @@
    "body and enclosure": 967,
    "slides and screws": 429,
    "spindle and motor": 544,
-   "axis motors and control": 535,
+   "axis motors and control": 525,
    "turret and tools": 464,
    "scanner": 320,
    "coolant, tailstock, rest": 233
@@ -141,7 +141,7 @@
    ],
    [
     "controller drives psu",
-    133
+    123
    ],
    [
     "starter tools",

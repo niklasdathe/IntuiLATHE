@@ -33,7 +33,9 @@ The models were only used to compare and are not in the repository. Read on 2026
 | Rails, blocks, screw bearings (HIWIN) | the maker's files need a login | not compared |
 
 The routes themselves showed more: the straight way of the screen cables crossed the loop of the right cable chain, the lead of the Z motor's encoder had no room below the lip of the ramp,
-and the hole for the screen cables was in the cutting file of the back sheet but not in the model. All three are corrected.
+the two cables of the turret ran into their own moving loops,
+and the hole for the screen cables was in the cutting file of the back sheet but not in the model. All four are corrected. The filling hole for the sand at the right end moved by 6 mm
+to make room for the pipe of the screen cables.
 
 ## 24 V
 
@@ -44,9 +46,9 @@ At most 100 W of 108 W are needed at once (powers partly assumed). The pump stop
 | Subsystem | Test | Picture |
 |---|---|---|
 | Coolant | `tests/test_coolant.py` | [coolant.png](../design/coolant.png) |
-| Chips | `tests/test_flow.py` | [flow.png](../design/flow.png) |
-| Motion | `tests/test_simulate.py`, `design.fit` | [motion.png](../design/motion.png) |
-| Scanner with light path | `tests/test_scan_reach.py` | [scan_reach.png](../design/scan_reach.png) |
+| Chips | `tests/test_wet.py`, `tests/test_splash.py` | [flow.png](../design/flow.png) |
+| Motion | `tests/test_motion.py`, `design.fit` | [motion.png](../design/motion.png) |
+| Scanner with light path | `tests/test_lathe_fit.py`, `tests/test_scan_signals.py` | [scan_reach.png](../design/scan_reach.png) |
 | Spindle with bar | `tests/test_spindle.py` | [spindle_section.png](../design/spindle_section.png) |
 | Electronics | `tests/test_cables.py`, `tests/test_heat.py` | above, [heat.png](../design/heat.png) |
 

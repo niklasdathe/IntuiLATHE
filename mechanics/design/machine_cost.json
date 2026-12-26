@@ -1,6 +1,6 @@
 {
  "total_100": 3481,
- "double_counted": 330,
+ "double_counted": 329,
  "lines": [
   [
    "lid, tub, modules, controls",
@@ -39,7 +39,7 @@
   ],
   [
    "cabinet wiring safety",
-   177,
+   178,
    "assumed"
   ],
   [

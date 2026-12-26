@@ -187,7 +187,7 @@ A block of aluminium, 66 x 40 mm, lifts the joint over the open lid; two screws 
 All three joints are the same: a hollow pin of 20 mm in two plastic bushes 28 mm apart carries the screen (19 Nm at the post, 6.8 MPa in the bushes), a friction disc under a
 disc spring only holds the arm where it was put. It moves with a push of about 9 N at the screen; the play of the bushes adds up to 1.6 mm there. Supply, network and stop
 button cables (11.8 mm as a bundle) run through the 16 mm bore and the tubes; their plugs are fitted afterwards. Calculated, with friction, play and cable sizes assumed.
-Not detailed: how the glass is sealed and where the cables pass from the post into the bay for the control.
+The way from the post into the bays goes round the end of the right cable chain and through a pipe in the bed ([cables](../docs/cables.md)). Not detailed: how the glass is sealed.
 
 ## Spindle drive
 
@@ -302,7 +302,7 @@ sunk screws of the Z carriages. The pool in the turret enters at the bore of the
 - **Two chains** 15 x 20 mm inside with 38 mm bend (no brand, 20 x 29 mm outside; many copies bend at 27 or 28 mm, which is too tight) instead of one: X motor and hose to the left, scanner and turret to the right. A wider bend does not fit between bed and roof. Two pipes lead the cables from the strip
   below straight into the bay with the axis drives. The trays under the chains come off to fill the sand.
 - **Cables:** all of them bear the 38 mm (params/coolant.yaml). The tightest is the scanner's supply cable, igus CF10.01.12, with 37.5 mm (#143).
-- **Open:** the cables of the X motor and the turret between their plugs and the chains are not drawn.
+- All cables between the plugs, through the chains and into the bays: [docs/cables.md](../docs/cables.md).
 
 ### Splash and thrown chips
 
@@ -363,7 +363,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3492 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3481 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

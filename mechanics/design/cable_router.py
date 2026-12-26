@@ -61,15 +61,24 @@ def swept_chains(room=0.0):
     return out
 
 
-def ring(path, od, wall):
+def swept_loops(n=9):
+    """The two moving cables of the turret at n places of the X slide, in the bench frame with z from the tool plane."""
+    from design import fit
+    from turret import model as T
+    laid = [(f"loop_{p.name}{i}", p, xt + T.P["tip_r"]) for i, xt in enumerate(np.linspace(*T.CB["tip_x"], n)) for p in T.cables(float(xt))[:2]]
+    solid = fit.meshes([(k, p, None, "turret") for k, p, _ in laid], 1.0)
+    return {k: solid[k].translate((x, 0, 0)).transform(np.column_stack([TURN, LIFT])) for k, _, x in laid}
+
+
+def ring(path, od, wall, bend=30.0):
     """Hollow pipe as two rows of points: (path, outer radius, inner radius), in the bench frame."""
-    q = [(np.array(p, float), 0.0 if i in (0, len(path) - 1) else 30.0) for i, p in enumerate(path)]
+    q = [(np.array(p, float), 0.0 if i in (0, len(path) - 1) else bend) for i, p in enumerate(path)]
     return np.array(rounded(q, 9)), od / 2, od / 2 - wall
 
 
 def pipes():
     c, s, f = K.CABLE_PIPE, Q.SCREEN_PIPE, Q.FLOOR_PIPE
-    return [*(ring(Q.chain_pipe(k), c["od"], c["wall"]) for k in ("left", "right")), ring(Q.screen_pipe(), s["od"], s["wall"]), ring([(*p, f["z"]) for p in f["path"]], f["od"], f["wall"]), ring(Q.LID_PIPE["path"], Q.LID_PIPE["od"], Q.LID_PIPE["wall"])]
+    return [*(ring(Q.chain_pipe(k), c["od"], c["wall"]) for k in ("left", "right")), ring(Q.screen_pipe(), s["od"], s["wall"]), ring([(*p, f["z"]) for p in f["path"]], f["od"], f["wall"]), ring(Q.LID_PIPE["path"], Q.LID_PIPE["od"], Q.LID_PIPE["wall"], Q.LID_PIPE["bend"])]
 
 
 def grid(bodies, block, tubes=()):
@@ -309,10 +318,10 @@ def main(argv=()):
         s, _ = solids(pose)
         still.update({f"{n}@{pose}": q for n, q in s.items() if n not in base or not np.allclose(q.bounding_box(), base[n].bounding_box(), atol=0.01)})
     still.update(swept_chains(1.0))
-    moved = {n: q.translate((0, 0, -z_cut)) for n, q in base.items()}
+    moved = {n: q.translate((0, 0, -z_cut)) for n, q in base.items()} | swept_loops()
     jobs = [("bed", still, b_, pipes()) for b_ in BLOCKS["bed"]] + [("slide", moved, b_, ()) for b_ in BLOCKS["slide"]]
     parts = [[n, p.cmds, None if A is None else np.asarray(A).tolist()] for n, p, A, g in E.scene("cut") if g != "cable"]
-    state = [json.dumps(parts), inspect.getsource(grid), inspect.getsource(swept_chains), repr(BLOCKS), repr([(q.tolist(), a, c) for q, a, c in pipes()])]
+    state = [json.dumps(parts), inspect.getsource(grid), inspect.getsource(swept_chains), inspect.getsource(swept_loops), repr(BLOCKS), repr([(q.tolist(), a, c) for q, a, c in pipes()])]
     key = hashlib.sha1("".join(state).encode()).hexdigest()[:16]
 
     def one(job):
