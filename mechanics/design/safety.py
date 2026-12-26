@@ -44,6 +44,7 @@ def room(poses=None):
     mine, out, skipped, t = ("lid_lock", "lid_sensor", "lid_key", "lid_magnet"), {}, set(), load("turret")
     # each on its foot; striker and magnet pass the rubber on the wall with 1 mm, the magnet stands near its sensor on purpose
     seat = {"lid_lock": ("lid_lock_plate",), "lid_sensor": ("lid_sensor_foot", "lid_magnet"), "lid_key": ("lid", "seal_wall1"), "lid_magnet": ("lid", "seal_wall1", "lid_sensor")}
+    lead = {"lid_lock": ("cable_lid_latch", "cable_lid_sensor"), "lid_sensor": ("cable_lid_latch", "cable_lid_sensor")}       # their own cables lie still beside them; design.fit sees them
     for pose in poses or E.POSES:
         parts = {n: (p, a) for n, p, a, _ in E.scene(pose)}
         own = {n: solid(parts[n][0]) for n in mine}
@@ -59,7 +60,7 @@ def room(poses=None):
             b = np.array(s.bounding_box())
             for m, q in own.items():
                 c = np.array(q.bounding_box())
-                if n not in seat[m] and (b[:3] < c[3:] + 20).all() and (c[:3] < b[3:] + 20).all():
+                if n not in seat[m] and n.split(".")[0] not in lead.get(m, ()) and (b[:3] < c[3:] + 20).all() and (c[:3] < b[3:] + 20).all():
                     best = min(best, (-1.0 if (q ^ s).volume() > 1.0 else round(q.min_gap(s, 20.0), 2), m, n))
         if pose in C.SWING:
             v = np.asarray(own["lid_lock"].to_mesh().vert_properties)[:, :2]
