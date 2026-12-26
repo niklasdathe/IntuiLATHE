@@ -22,5 +22,33 @@
   "long blade": 140
  },
  "tips_over_at_n": 7860,
- "force_n": 548
+ "force_n": 548,
+ "price_eur_100": {
+  "blade": 44.8,
+  "holder": 27.1
+ },
+ "chuck_bore": 22,
+ "groove_room": 3.0,
+ "left_for_the_saw": {
+  "32": {
+   "d": 4.0,
+   "area": 0.02
+  },
+  "38": {
+   "d": 10.0,
+   "area": 0.07
+  },
+  "48": {
+   "d": 20.0,
+   "area": 0.17
+  },
+  "58": {
+   "d": 30.0,
+   "area": 0.27
+  },
+  "68": {
+   "d": 40.0,
+   "area": 0.35
+  }
+ }
 }

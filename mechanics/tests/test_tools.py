@@ -143,6 +143,18 @@ def test_why_there_is_no_longer_blade():
     assert L.tips_over_at(1.6, 26, 34) == pytest.approx(7860, rel=2e-3)
 
 
+def test_thick_bar_comes_off_without_a_longer_blade():
+    from tools import long_blade as L
+    # Reference: closed form. A blade 14 deep all round leaves D - 28; the saw cuts an area, so the share goes with the square: (30 / 58)^2 = 0.2675
+    assert L.web(58) == (30, pytest.approx(0.2675, abs=1e-4)) and L.web(28) == (0, 0)
+    # Reference: closed form: tip on radius 90, disc of radius 73, 14 deep: 3 mm between disc and bar, whatever the bar
+    assert L.groove_room() == pytest.approx(90 - 73 - 14)
+    # Reference: by hand: 39 GBP x 1.15; (60 / 100 + 30) min at 45 EUR/h x 1.18
+    assert L.price() == {"blade": pytest.approx(44.85), "holder": pytest.approx(27.08, abs=0.01)}
+    # Reference: Paulimot 4031 data sheet: 22 mm through the chuck. Bar that T3 cannot part cannot be fed through it either
+    assert load("spindle")["chuck"]["bore"] < 2 * T[3]["reach"]
+
+
 def test_everything_fits_the_turret():
     # Reference: none outside the project; regression test on the turret's interface (tools.yaml holding):
     # outside tools 64 mm from the tip, bars and chuck 90 mm out of the disc, nut 28 mm

@@ -65,7 +65,28 @@ bars to 75 mm) would, in a holder of our own. **Calculated** (`python -m tools.l
 - **Room:** above 33 mm solid bar the piece must be shorter than about 12 mm, or it meets the disc.
 - **Stiffness:** sideways about 12 times softer than T3 (140 instead of 1600 N/mm), inside what the maker allows. It does not tip over: that takes 7900 N, the cut makes 550.
 
-So it is not in the set. Part off with T3 as deep as it goes, then saw the rest and face the back in a second clamping.
+- **Price:** about EUR 72 without VAT at 100 pieces, on a set of about 610: blade 45 (read, one shop), holder of our own 27 (30 minutes of milling, assumed; nothing is drawn).
+- **Use:** the hole through the chuck is 22 mm, so thicker bar never feeds through the spindle. It comes as a sawn piece anyway, and a longer blade would only save
+  sawing off the end that was in the jaws. Of the real parts in IntuiCAM that lack only parting reach, none needs it: they come from tube, foam or rubber (issue 158).
+
+**Decided (issue 158): it stays out.** Thick bar comes off with T3:
+
+![Three ways to cut off thick bar](thick_bar.png)
+
+- **With a hole through it:** T3 cuts through a wall of 14 mm. After the 10.2 mm drill that is bar up to D38, with a larger bore more: a bore of (bar - 28) mm is enough.
+- **Solid:** T3 goes in 14 mm deep as the last cut, and the rest is sawn by hand outside the machine. Then the back is faced in a second clamping. IntuiCAM plans this by itself and
+  names the diameter that is left.
+- **Any length:** 14 mm deep the disc keeps 3 mm from the bar however thick it is, so the 12 mm limit above does not apply.
+
+| Bar | Left for the saw | Share of the full cut | Bore with which nothing is left |
+|---|---|---|---|
+| D32 | D4 | 2 % | 4 |
+| D38 | D10 | 7 % | 10 |
+| D48 | D20 | 17 % | 20 |
+| D58 | D30 | 27 % | 30 |
+| D68 | D40 | 35 % | 40 |
+
+**Calculated**, not cut yet. Worth another look if a customer cuts many solid aluminium parts over D28.
 
 ## Swapped to suit the thread
 
