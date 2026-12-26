@@ -574,7 +574,7 @@ def tip(t):
     return D["bore_r"] - q.get("f", 0.0), D["z"][0] - front - q["out"]
 
 
-OUTSIDE = ("turning", "parting", "threading")
+OUTSIDE = ("turning", "parting", "threading", "stop")
 STATIONS = toolset.spec()["stations"]
 
 

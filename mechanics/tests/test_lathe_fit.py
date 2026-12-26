@@ -178,8 +178,13 @@ def test_scanner_in_front_sees_a_200_mm_part_in_one_scan():
     front = max(load("scanner_head")["boxes"][n][1][2] for n in ("scan_rx", "scan_box")) - lead          # nearest point of the scanner, from the tool plane
     assert -S.LONG_TIP - T.P["lift"] - front >= 2.49                                  # shorter tools stand in front of it, even if the disc lifts
     ids = [q["id"] for q in X.every_tool()]
-    assert {i for i in ids if -T.tip(i)[1] > S.LONG_TIP} == {i for i in ids if X.tool(i)["kind"] == "drill"}
-    assert {X.tool(i)["t"] for i in ids if X.tool(i)["kind"] == "drill"} == {6}          # one drill at a time, so with this set none ever comes out
+    assert {i for i in ids if -T.tip(i)[1] > S.LONG_TIP} == {i for i in ids if X.tool(i)["kind"] in ("drill", "stop")}
+    assert {X.tool(i)["t"] for i in ids if X.tool(i)["kind"] == "drill"} == {6}          # one drill at a time
+    # The bar stop stands in the place before the drill's: the turret turns to one position where both pass, so nothing comes out. The stop is a bar 13 wide at the rim: circle against rectangles as below
+    long = [T.station("is-stop") + 1, T.STATIONS.index(6) + 1]
+    k, out = S.turn_for_scan(long)
+    assert out == [] and S.turn_for_scan(long[1:]) == (k, [])
+    assert S.spot_air(C.M, C.X_TIP[1] + T.P["tip_r"], T.P["tip_r"] - 6.5, (long[0] - k) % 8) - 6.5 * math.sqrt(2) > 8.0
 
 
 def test_long_tools_pass_beside_the_scanner_on_three_places_of_the_disc():

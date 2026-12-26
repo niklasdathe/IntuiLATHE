@@ -328,7 +328,24 @@ def drill(q):
     return [("Holder", h), ("Insert", p), ("Collet", col)]
 
 
-KINDS = {"turning": turning, "parting": parting, "threading": threading, "boring": boring,
+def stop(q):
+    """Bar stop: a screw with a locknut through the end of a plain bar, head to the chuck. The bar is pulled out against the head; its face is x = 0, its axis head_d / 2 behind the tip."""
+    from intuilathe.params import load
+    s, n = load("tools")["holding"]["stop_screw"], load("tools")["holding"]["stop_nut"]
+    b, h, f, y, z = q["b"], q["h"], q["f"], -s["head_d"] / 2, -q["h"] / 2
+    p = Part("Holder", kind="machined", color=STEEL)
+    p.box([f - b, -spec()["holding"]["outside"]["cut_to"], -h], [f, 0, 0])
+    p.cyl([f - b - 1, y, z], X, s["core"], b + 2, "cut")
+    k = Part("Screw", kind="bought", color=DARK)
+    k.cyl([0, y, z], X, s["head_d"], s["head_h"]), k.cyl([s["head_h"] - 0.5, y, z], X, s["core"], s["l"] + 0.5)
+    k.hexagon([-0.01, y, z], Y, Z, s["key"], s["key_deep"])
+    m = Part("Nut", kind="bought", color="#c9ced3")
+    m.hexagon([f - b - n["h"] - 0.05, y, z], Y, Z, n["af"], n["h"], op="join")
+    m.cyl([f - b - n["h"] - 1, y, z], X, s["core"], n["h"] + 2, "cut")
+    return [("Holder", p), ("Screw", k), ("Nut", m)]
+
+
+KINDS = {"stop": stop, "turning": turning, "parting": parting, "threading": threading, "boring": boring,
          "threading_in": threading_in, "grooving_in": threading_in, "threading_bar": threading_bar, "centre": centre, "drill": drill}
 
 

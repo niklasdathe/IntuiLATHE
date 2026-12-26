@@ -161,6 +161,20 @@ bracket in the machine. About EUR 2.60 with paint and tag, calculated with assum
 - Friction 0.15 between bar, jaws and screws and the 5 Nm are assumed. Without foam (40 g) the bar would hold (188 N/mm²), but the seat of the turret would open.
 - Parked for shipping: tool plane 40 mm in front of the jaws, X at -32 mm, station 8 at the work. Tool 8 and its sleeve travel in the tool box; no other part touches (checked in the CAD).
 
+### What the packing costs
+
+About **EUR 71** per machine without VAT and freight, not in the price of the machine (`params/packing_prices.yaml`, 2026-12-26):
+
+| | EUR | |
+|---|---|---|
+| Foam under feet and screen (Plastazote LD70) | 26 | sheet price read, cutting assumed |
+| Cardboard hood | 18 | read for the nearest standard box, one made to size should cost less |
+| Half pallet | 11 | read |
+| Six steel plates | 7 | calculated |
+| Two belts | 3 | read |
+| Screws, film, drying agent | 5 | assumed |
+| Red transport bar | 3 | calculated |
+
 ### Unpacking
 
 1. Take off hood, belts, screen and foam. Screw the bracket of the screen (it lies in the chip drawer) to the right side, pull the three cables out of the slot, plug them in and screw the screen on. Open the lid (without current: pull the rubber plug in the right plate and push a 5 mm pin in, [safety.md](../docs/safety.md)).

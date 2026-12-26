@@ -49,6 +49,15 @@ Extras, not in the price of the set:
 | MGR 8 B1.0 L22 | T8, sleeve 20/8 | grooves inside a bore from 8.1 mm, 1.7 deep: circlips, thread run-outs. Wider grooves in several cuts |
 | Insert 16ER 0.45 ISO | T4 | outside thread M2.5 |
 
+## Bar stop
+
+![The bar pulled out against the stop](../../docs/images/bar_stop.png)
+
+T9 stands in the free place, station 5: an M8 x 60 screw with a locknut through the end of a 12 x 12 x 64 mm steel bar, about EUR 3 (guess). The turret brings it to where the front of the bar has to be, and the bar is pulled
+out against its head by hand. The head stands 46 mm in front of the tips of T1 and T4; turn the screw to set it, then tighten the nut. IntuiCAM and the simulator already use it with this size.
+Checked in the model: 5.9 mm to the nearest part (tip of the 10.2 drill and chuck) with a bar 35 mm out of the jaws. When the scanner is pushed forward for long parts, the turret turns to station 4, where
+drill and stop both pass beside it. Pull gently: the Z slide has no brake and only friction holds it while the lid is open.
+
 **T2 stays free**, so that the set stays small. The neutral holder is what we would put there first. A left-hand SDJCL was not chosen: its head would
 meet the lug of the disc that backs the shank out.
 
@@ -65,7 +74,7 @@ bars to 75 mm) would, in a holder of our own. **Calculated** (`python -m tools.l
 - **Room:** above 33 mm solid bar the piece must be shorter than about 12 mm, or it meets the disc.
 - **Stiffness:** sideways about 12 times softer than T3 (140 instead of 1600 N/mm), inside what the maker allows. It does not tip over: that takes 7900 N, the cut makes 550.
 
-- **Price:** about EUR 72 without VAT at 100 pieces, on a set of about 610: blade 45 (read, one shop), holder of our own 27 (30 minutes of milling, assumed; nothing is drawn).
+- **Price:** about EUR 72 without VAT at 100 pieces, on a set of about 613: blade 45 (read, one shop), holder of our own 27 (30 minutes of milling, assumed; nothing is drawn).
 - **Use:** the hole through the chuck is 22 mm, so thicker bar never feeds through the spindle. It comes as a sawn piece anyway, and a longer blade would only save
   sawing off the end that was in the jaws. Of the real parts in IntuiCAM that lack only parting reach, none needs it: they come from tube, foam or rubber (issue 158).
 
@@ -121,6 +130,7 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [MGEHR1212H02 holder with insert](https://www.paulimot.de/en-gb/detail/4627eb328cd84e9a90b66f1119402692) | T3 | EUR 22.90 | 19 |
 | [SER1212H16 holder with ten 16ER inserts](https://www.ebay.de/itm/163596356947) | T4 | USD 24.80 | 18 |
 | [Insert 16ER 0.4 ISO, sold in twos](https://protool-ltd.co.uk/collections/carmex-thread-turning-external-inserts-iso-right-left-hand) | T4, M2 | 2 x GBP 14.65 | 34 |
+| Steel 12 x 12 x 64 drilled and tapped, M8 x 60 screw, nut (assumed) | T9, bar stop | EUR 3.00 | 3 |
 | [Centre drill DIN 333 A3.15](https://mpe-online.fittingline.com/artikel/en/hss-g-centre-drill-din-333-315x80mm/BOHR%20ZB%203%2C15%20HSS) | T5 | EUR 4.11 | 4 |
 | [Centre drill DIN 333 A1.6](https://www.damencnc.com/en/centre-drills-din333-form-a-d1-1-6mm-d2-4-00mm-l1-35-5mm/a3781) | T5, thin shafts | EUR 10.00 | 10 |
 | [Drill 10.2 DIN 1897](https://hoffmann-group.com/FI/en/ravemaf/p/113230-10%2C2) | T6 | EUR 47.03 | 47 |
@@ -136,7 +146,7 @@ a quantity was found. The page read for T7 shows the left-hand bar of the series
 | [Split sleeve 20/8](https://www.protool-ltd.co.uk/products/om20202) | T5, T7, T8 | 3 x GBP 16.07 | 55 |
 | Sleeve 20/16, taken at the price of 20/8 (assumed) | T8, M20 up | GBP 16.07 | 18 |
 | Bushes 8/3, two 8/4, 8/6, turned (assumed) | T5 and T8, M3 to M10 | 4 x EUR 5.00 | 20 |
-| **One set** | | | **610** |
+| **One set** | | | **613** |
 | [SDNCN1212H07 holder with insert (cut to length)](https://www.paulimot.de/en-gb/turning-tool-with-insert-12-x-12-mm-sdncn1212h07) | T2, both ways | EUR 14.50 | 12 |
 | [MGR 8 grooving bar, price of the left-hand one 2 mm wide](https://www.protool-ltd.co.uk/products/mgl8b2-0l22tnx) | T8, grooves | GBP 30.93 | 36 |
 | [Insert 16ER 0.45 ISO, sold in twos](https://www.protool-ltd.co.uk/products/16er0-45isobma) | T4, M2.5 | 2 x GBP 14.65 | 34 |

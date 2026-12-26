@@ -151,6 +151,8 @@ def swap_cut(q, stick):
         return f"{'spot' if 'hole' in q else 'drill'} {q['d']}, {deep} deep", 0.0, f - deep, [(a, f, d, 0)]
     if q["kind"] == "centre":                  # in the end of the thinnest shaft for the tailstock
         return f"centre hole A{q['d_pilot']} in a shaft D{d:g}", 0.0, f - q["hole"][1], [(a, f, d, 0)]
+    if q["kind"] == "stop":                    # the bar pulled out against the head of the screw, whose axis is the spindle's
+        return "bar D20 against the stop", -load("tools")["holding"]["stop_screw"]["head_d"] / 2, f, [(a, f, d, 0)]
     if q["kind"] == "grooving_in":             # a circlip groove in a bore of 16: DIN 472, d2 16.8, 1.1 wide
         z = f - q["reach"] + RUN_OUT
         return f"groove 16.8 in a bore of 16, {f - z:g} deep", 8.4, z, [(max(u, a), v, *w) for u, v, *w in ((a, z - 1, d, 0), (z - 1, z, d, 16.0), (z, z + 1.1, d, 16.82), (z + 1.1, f, d, 16.0)) if v > a]

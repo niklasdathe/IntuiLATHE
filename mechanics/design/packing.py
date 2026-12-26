@@ -312,9 +312,29 @@ def picture(r, trace, out):
     plt.close(fig)
 
 
+def cost():
+    """[(what, EUR per machine at 100 pieces without VAT, "read", "calculated" or "assumed")] of everything the machine is shipped in."""
+    from intuilathe.cost import Cost
+    from intuilathe.params import load
+
+    from . import display as D
+    from . import transport
+    p = load("packing_prices")
+    x, y, t = p["foam"]["sheet"]
+    pads = PADS * math.prod(PAD) + sum((z[1] - z[0]) * (h[1] - h[0]) for z, h in D.REST) * 48.0
+    foam = pads / (x * y * t) * (1 + p["foam_waste"]["share"]) * p["foam"]["gbp"] * p["gbp"]
+    steel = Cost()
+    steel.laser("plates under the feet", "S235_sheet", int(PLATE_T), PADS * PAD[0] * PAD[1] * 1e-6, PADS * 0.36 + 0.2, 2 * PADS, parts=PADS)
+    return [("half pallet", p["pallet"]["eur"], "read"), ("foam under feet and screen", foam + p["foam_cutting"]["eur"], "read, cutting assumed"), ("steel plates under the feet", steel.total(100), "calculated"),
+            ("screws through feet and deck", p["screws"]["eur"], "assumed"), ("cardboard hood", p["hood"]["eur"], "read, nearest size"), ("two belts", p["belts"]["n"] * p["belts"]["eur"], "read"),
+            ("film, drying agent", p["bag"]["eur"], "assumed"), ("red transport bar", transport.cost().total(100), "calculated")]
+
+
 def main():
     r = results()
     r["drop"], trace = drops(r["machine_kg"])
+    c = cost()
+    r["packing_eur"] = {**{n: round(e, 1) for n, e, _ in c}, "total": round(sum(e for _, e, _ in c))}
     picture(r["drop"], trace, ROOT / "design" / "packing_drop.png")
     (ROOT / "design" / "packing.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
