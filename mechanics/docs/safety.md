@@ -1,4 +1,4 @@
-# Safety of the lathe (2026-12-25)
+# Safety of the lathe (2026-12-26)
 
 A design with calculated values. Nothing is built, measured or certified, and it does not replace the risk assessment (ISO 12100) that CE marking asks for.
 From 20 January 2027 the Machinery Regulation (EU) 2023/1230 applies to machines sold in the EU. Inputs: [`safety.yaml`](../params/safety.yaml), numbers: `python3 -m design.safety`.
@@ -25,6 +25,37 @@ Both must say "shut". And because the latch pushes the lid ajar, both must chang
 
 The comparison at each opening and the try after switching on are software; the two contacts in the stop circuit are not.
 
+## Stop circuit: two contactors without a safety relay
+
+The relay chosen in version 0.2 (Pizzato CS AR-46V024, EUR 56) does not fit. It has one safety output for our two contactors, starts by itself as soon as the lid shuts,
+and has no input that watches the contactors. Relays that do all this cost USD 108 to 128 (tme.com, 2026-12-26). So the wiring does it, on the [interface board](control-board.md):
+
+- **channel 1:** latch contact, first contact of the stop button, small relay R1, contactor K1
+- **channel 2:** magnet sensor, second contact of the stop button, small relay R2, contactor K2
+- both contactors stand one behind the other in the mains of the drives. Each channel alone cuts it, without any software.
+- the computer only closes the common return of both coils, and only after a new press of "on". Shutting the lid starts nothing.
+- after every opening of the lid and every stop the computer waits 0.3 s before it opens that return, and reads the mirror contacts: the contacts alone must have opened **both** contactors.
+
+`python3 -m design.safety` tries every single fault that keeps something closed. Each time the drives still lose the mains, and the fault shows:
+
+| Fault | Drives off | Noticed |
+|---|---|---|
+| latch contact or magnet sensor stuck | yes | at the next opening of the lid |
+| one contact of the stop button stuck | yes | at the next press of the button |
+| R1, R2, K1 or K2 welded | yes | at the next opening or press |
+| common return shorted | yes, but the mains come back when the lid shuts; the drives get no "on" | 0.3 s later, the lathe stays off |
+| mirror contacts bridged | yes | while running |
+
+Two faults together, one in each channel, keep the drives on. The second would have to come before the first is noticed, so **press the stop button once a week**.
+This follows the idea of category 3 in ISO 13849-1 (from memory, unverified). It is no certificate, and the noticing is software. The same circuit runs in the simulator with
+LinuxCNC (`linuxcnc-lathe-sim`, `configs/intui_lathe_7c81`).
+
+## Axis positions after the lid was open
+
+The X and Z drives lose their power, their encoders keep the position with a battery. Before the machine goes on again the computer reads both over RS485, about 6 s after the start.
+No homing is needed. Tried in the simulator: both slides were pushed by some millimetres with the lid open, and LinuxCNC knew it afterwards. Not tried on real drives.
+The battery lasts about two years (manual); after an empty one the lathe stays off until the zero is set again.
+
 ## Dangers and answers
 
 | Danger | Answer | State |
@@ -34,7 +65,7 @@ The comparison at each opening and the try after switching on are software; the 
 | X slide sinks on the 45° bed without current | 77 N pull it down, only friction holds it (100 N, assumed). New: X motor with brake, holds 1596 N. It is 29 mm longer and fits | designed |
 | Jaw or part flies out | Chuck rim at most 18.3 m/s; class A1 of ISO 23125 (to 25 m/s, 320 J) is held by 6 mm polycarbonate according to window makers. Not checked: how the pane is held at its edge | pane yes, edge open |
 | Pane gets brittle from coolant | Change it after 2 years when wet, 5 years when sealed (advice of window makers). Date goes on the pane | instructions |
-| Emergency | Stop button with two opening contacts into the same relay | designed |
+| Emergency | Stop button with two opening contacts, one in each channel of the stop circuit | designed |
 | Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand through a hole in the right plate (not drawn yet) | designed |
 | Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). Doors need a tool and a label | open |
 | Long bar whips out of the left end | Bars must not stick out of the left cover | instructions |
@@ -47,19 +78,19 @@ Parts at 100 pieces, EUR without VAT. Prices mostly assumed, see the tags in the
 | | EUR more |
 |---|---|
 | latch and magnet sensor (14) instead of the plain lock (65) | -51 |
-| safety relay | 56 |
 | brake in the X motor | 23.5 |
-| second contactor | 12 |
+| second contactor | 15 |
 | second contact in the stop button | 4 |
-| **together** | **45** |
+| **together** | **-8** |
 
-The coded lock of version 0.1 made it 222. The machine is now at 3557 instead of 3735.
+Version 0.1 with the coded lock cost 222, version 0.2 with the relay 48.
 
 ## Open
 
 - Latch and sensor carry no safety certificate, so no performance level (ISO 13849-1) can be claimed. Selling the lathe in the EU needs a risk assessment that accepts them, or the coded lock.
 - The latch is made for dry lockers. Whether it lives in coolant mist under its drip cover has to be tried, and so does what its contact really reports.
-- Opening the lid switches the X and Z drives off. Their position has to be read back from the 17 bit encoders over RS485, or every opening would ask for homing.
+- That the auxiliary contacts of the contactors are mirror contacts (IEC 60947-4-1, annex F) is not confirmed for the priced type. What current latch and magnet sensor bear is not stated; the small relays keep it near 15 mA.
+- Every opening of the lid costs about 6 s, because the drives start anew.
 - How the spindle drive brakes when the mains go away at full speed has to be tried.
 - Latch and sensor are drawn as envelopes; hook and striker have to be fitted to a real latch. The left end of the lid is held only by its own stiffness.
 - The rules read in full were the free samples of ISO 23125 and ISO 14119; ISO 23125 also asks for a setting mode. Here all setting is done with the lid shut.

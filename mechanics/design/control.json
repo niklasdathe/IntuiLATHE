@@ -1,0 +1,68 @@
+{
+ "eur": {
+  "computer": 78.0,
+  "board": 64.0,
+  "interface board": 18.0,
+  "24 V supply": 9.87,
+  "5 V supply": 7.5,
+  "cooler and card": 8.0,
+  "RS485 adapter": 3.0,
+  "cables between the boards": 3.0
+ },
+ "eur_total": 191.4,
+ "battery_cables_eur": 19.77,
+ "5_V_A": {
+  "needed": 4.0,
+  "supply": 5.0
+ },
+ "free_pins": {
+  "P1": [
+   8,
+   9,
+   15
+  ],
+  "P2": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   15,
+   17
+  ],
+  "P7": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   17
+  ]
+ },
+ "boards_eur": [
+  [
+   "Mesa 7C81 on the Pi's header",
+   82.0
+  ],
+  [
+   "Mesa 7I96S on the network",
+   116.0
+  ],
+  [
+   "Mesa 7I95T on the network",
+   188.0
+  ],
+  [
+   "W5500-EVB-Pico2 with stepper-ninja",
+   35.8
+  ]
+ ]
+}
