@@ -303,10 +303,10 @@ def drive():
 BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0)),
          "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (145.0, 185.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (195.0, 235.0)),
          # Mesa 7C81 with the Raspberry Pi on it, below the interface board, whose plugs look at the pipes; behind the air duct 9 mm stay free, and the cables of the motors pass above both
-         "controller": ("control", (186.0, 266.0), (20.0, 127.0), (14.0, 50.0)), "interface_board": ("control", (284.0, 306.0), (20.0, 138.0), (6.0, 70.0)),
+         "controller": ("control", (186.0, 266.0), (20.0, 127.0), (14.0, 50.0)), "interface_board": ("control", (293.0, 315.0), (20.0, 138.0), (6.0, 70.0)),
          "turret_drive": ("axes", (186.0, 271.4), (41.0, 159.5), (240.6, 266.35)),
          "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (52.0, 82.0)),
-         "scanner_board": ("control", (310.0, 326.0), (22.0, 66.0), (7.0, 77.0)), "supply_5v": ("axes", (215.0, 266.0), (165.0, 243.0), (238.4, 266.4)),
+         "scanner_board": ("control", (317.0, 333.0), (22.0, 66.0), (7.0, 77.0)), "supply_5v": ("axes", (215.0, 266.0), (165.0, 243.0), (238.4, 266.4)),
          "contactor_1": ("power", (245.5, 318.5), (16.0, 61.0), (398.5, 456.0)), "contactor_2": ("power", (245.5, 318.5), (16.0, 61.0), (456.5, 514.0))}
 BAY_FRONT = 332.0                             # h of the edge of the trays; their depth counts from here
 DOOR_H = 26.5                                 # depth of the doors, 361.9 at the outside: the plugs of the axis drives need 36 mm before their fronts, the encoder plug of the spindle drive 34 (docs/cables.md)
