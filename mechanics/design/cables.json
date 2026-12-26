@@ -56,7 +56,7 @@
    "d": 7.0,
    "chain": "left",
    "m": 1.05,
-   "cut_m": 1.4,
+   "cut_m": 1.3,
    "bend_needed": 21.0,
    "bend_given": 21.8
   },
@@ -70,7 +70,7 @@
    "m": 1.09,
    "cut_m": 1.4,
    "bend_needed": 19.5,
-   "bend_given": 19.9
+   "bend_given": 20.3
   },
   {
    "cable": "turret motor",
@@ -94,7 +94,7 @@
    "m": 1.34,
    "cut_m": 1.6,
    "bend_needed": 18.0,
-   "bend_given": 18.5
+   "bend_given": 19.3
   },
   {
    "cable": "scanner supply",
