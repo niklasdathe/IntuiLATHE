@@ -40,7 +40,14 @@ def room(poses=None):
 
     from . import concept as C
     from . import enclosure as E
-    from .flat import solid
+    from .flat import solid as build
+    built = {}
+
+    def solid(p):                                              # most parts stand still: each is built once for all poses
+        key = json.dumps(p.cmds, default=str)
+        if key not in built:
+            built[key] = build(p)
+        return built[key]
     mine, out, skipped, t = ("lid_lock", "lid_sensor", "lid_key", "lid_magnet"), {}, set(), load("turret")
     # each on its foot; striker and magnet pass the rubber on the wall with 1 mm, the magnet stands near its sensor on purpose
     seat = {"lid_lock": ("lid_lock_plate",), "lid_sensor": ("lid_sensor_foot", "lid_magnet"), "lid_key": ("lid", "seal_wall1"), "lid_magnet": ("lid", "seal_wall1", "lid_sensor")}
