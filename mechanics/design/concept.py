@@ -93,8 +93,8 @@ def bay_area(name):
 
 # Openings of the plates inside the bed, one source for solids and stiffness model: (h, u, diameter), h to the rear and u up from the bench
 # Pipes for cables between two bays, (left bay, right bay, what runs in it): the drives stand clear of both ends, and power keeps away from signals (docs/cables.md)
-LINKS = {("control", "axes", "signals"): (302.0, 88.0, 40.0), ("control", "axes", "power"): (303.0, 134.0, 36.0),
-         ("axes", "power", "signals"): (305.0, 38.0, 32.0), ("axes", "power", "power"): (276.5, 263.5, 32.0)}
+LINKS = {("control", "axes", "signals"): (302.0, 88.0, 40.0), ("control", "axes", "power"): (303.0, 134.0, 36.0), ("control", "axes", "floor"): (305.0, 40.0, 36.0),
+         ("axes", "power", "signals"): (305.0, 40.0, 32.0), ("axes", "power", "power"): (276.5, 263.5, 32.0)}
 
 
 def plate_holes(z):
