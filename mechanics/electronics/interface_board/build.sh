@@ -10,7 +10,7 @@ python3 sch.py "$KICAD10_SYMBOL_DIR"
 "$KICAD_CLI" sch erc --severity-all --exit-code-violations -o fab/erc.rpt $N.kicad_sch
 "$KICAD_CLI" sch export netlist --format kicadxml -o "$T/n.xml" $N.kicad_sch
 # the router leaves nets open for some orders of the parts, so try until the layout check is clean
-for try in ${SEEDS:-1 2 3 4 5 6 7 8 9 10 11 12} fail; do
+for try in ${SEEDS:-2 1 3 4 5 6 7 8 9 10 11 12} fail; do
   [ $try != fail ] || { echo "no clean layout with these seeds"; exit 1; }
   "$KICAD_PYTHON" pcb.py place "$T/n.xml" "$KICAD10_FOOTPRINT_DIR" "$T/b.dsn" $try
   (cd "$T" && "$FREEROUTING" --gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true -de b.dsn -do b.ses -mp ${PASSES:-25} -mt 1 > route.log 2>&1) || true
@@ -34,6 +34,7 @@ import sys
 from PIL import Image
 t, fig = sys.argv[1:]
 a = [Image.open(f"{t}/{k}.png").convert("RGB") for k in ("top", "bot")]
+a = [im.crop((330, 215, 1350, 770)) for im in a]
 w = Image.new("RGB", (a[0].width, 2 * a[0].height), "white")
 for i, im in enumerate(a):
     w.paste(im, (0, i * im.height))

@@ -6,6 +6,7 @@ pulses for the drives, a voltage for the spindle and 24 V outputs, and reads the
 ![Board, seen from the plug side](figures/interface_board/iso.png)
 
 118 x 64 x 22 mm with plugs, four copper layers, all parts on one side. The lathe's plugs sit on one long edge, the two ribbon plugs to the 7C81 opposite.
+In the picture the plugs of the drives, supply and pump and two fuses are missing, because KiCad has no 3D model of them.
 Circuit: [schematic](figures/interface_board/schematic.png). Every plug and pin with its other end: [interface-board-plugs.md](interface-board-plugs.md).
 
 ## How it works
@@ -48,7 +49,7 @@ The manual gives two values for the resistance of AI1 (10 and 51 kohm). The desi
 
 ## Cost
 
-About **EUR 28** per board at 100 pieces without VAT, against EUR 18 assumed before. EUR 15 of it are prices read (AISLER part catalogue, 2026-12-26);
+About **EUR 28** per board at 100 pieces without VAT, against EUR 18 assumed before (issue text). EUR 15 of it are prices read (AISLER part catalogue, 2026-12-26);
 the bare board (2.50), assembly (6) and small parts are assumed. No quote yet. `design.cost()` adds it up.
 Two cheaper parts would save about EUR 6: relays EE2-24NU (0.70 instead of 2.65, other pads) and a second source for the IRLML0100 (0.16 instead of 0.93).
 
