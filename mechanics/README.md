@@ -12,6 +12,7 @@
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
 | `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
+| `docs/wiring.md` | [plan of wiring and boards](docs/wiring.md): open channels, electronics unit, what goes on which board, minutes |
 | `docs/` | reports and research notes |
 
 ```sh
