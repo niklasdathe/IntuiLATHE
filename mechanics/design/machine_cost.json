@@ -1,6 +1,6 @@
 {
- "total_100": 3492,
- "double_counted": 319,
+ "total_100": 3481,
+ "double_counted": 330,
  "lines": [
   [
    "lid, tub, modules, controls",
@@ -39,7 +39,7 @@
   ],
   [
    "cabinet wiring safety",
-   178,
+   177,
    "assumed"
   ],
   [
@@ -54,7 +54,7 @@
   ],
   [
    "controller drives psu",
-   133,
+   123,
    "assumed"
   ],
   [

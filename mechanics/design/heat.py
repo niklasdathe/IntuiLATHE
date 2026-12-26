@@ -45,8 +45,9 @@ def bay_way(name, dirty=False):
     v, (z0, z1) = E.VENT, C.BAY[name][1]
     area = (v["u"][1] - v["u"][0] + 8) * (v["z"][name][1] - v["z"][name][0])
     room = Polygon(E.bay_shape(name, True)).intersection(Polygon([(0, 0), (E.HB - 1.3, 0), (E.HB - 1.3, 400), (0, 400)])).area
-    drives = [q for q in E.BOXES.values() if q[0] == name]
-    u = (drives[0][2][0] + drives[0][2][1]) / 2                       # level cut through the bay at half the height of the drives
+    drive = next(q for n, q in E.BOXES.items() if q[0] == name and "drive" in n)
+    u = (drive[2][0] + drive[2][1]) / 2                               # level cut through the bay at half the height of the drives
+    drives = [q for q in E.BOXES.values() if q[0] == name and q[2][0] < u < q[2][1]]
     level = Polygon(E.bay_shape(name, True)).intersection(Polygon([(0, u - .5), (E.HB + 10, u - .5), (E.HB + 10, u + .5), (0, u + .5)])).area * (z1 - z0 - 2 * C.BOX_T)
     free = level - sum((q[1][1] - q[1][0]) * (q[3][1] - q[3][0]) for q in drives)
     assert room > 0 and free > 0

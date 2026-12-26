@@ -39,12 +39,12 @@ LIMIT = {"drive": (100 / 9.81, 11.0),         # IEC 60721-3-2 class 2M4, transpo
 ALU_YIELD = 160.0                             # N/mm2, EN AW-6060 T66 tube, EN 755-2 (unverified)
 MID = ((E.Z[0] - E.TW - E.GAP - E.CAP_L + E.Z[1] + E.TW + E.GAP_R + E.CAP_R) / 2, (E.HF - 37.0 + E.HB) / 2)      # centre of the pallet, z and h
 # bought or non-steel bodies: kg instead of volume x steel
-KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "power_supply": 0.6, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
+KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "power_supply": 0.34, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
       "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "scan_gland_tx": 0.01, "scan_box": 0.3, "scan_foot_clamps": 0.04, "scan_box_gland_rx": 0.02, "scan_box_gland_tx": 0.01, "scan_box_gland_chain": 0.02, "scan_box_gland_usb": 0.01,
-      "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "conduit": 0.2, "x_belt": 0.05,
+      "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "conduit_control_signals": 0.05, "conduit_control_power": 0.05, "conduit_axes_signals": 0.05, "conduit_axes_power": 0.05, "x_belt": 0.05,
       "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, "display_arm": 0.8, "display_joints": 0.5,
       "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05,
-      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "conduit_low": 0.05, "scanner_board": 0.05, "supply_5v": 0.13,
+      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "scanner_board": 0.05, "safety_relay": 0.2, "contactor_1": 0.25, "contactor_2": 0.25, "mains_inlet": 0.2, "supply_5v": 0.13,
       "rail_gutter": 0.05, "sill_stops": 0.01, "drip_stop0": 0.01, "drip_stop1": 0.01, "saddle_caps": 0.01}
 
 
@@ -98,7 +98,7 @@ def bodies():
         a, b, c = (V[[q[k] for q in t]] for k in range(3))
         v = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6
         p = V[list(seen[n])]
-        kg = 0.0 if n.startswith(("scan_cable_", "coolant_loop", "coolant_slide", "coolant_pipe", "cable_pipe", "coolant_tank_hose")) and n != "scan_cable_arm" else KG.get(n)          # cables and hoses with their pipes are part of LOOSE_KG
+        kg = 0.0 if n.startswith(("scan_cable_", "coolant_loop", "coolant_slide", "coolant_pipe", "cable_", "coolant_tank_hose")) and n not in ("scan_cable_arm", "cable_shelf", "cable_clamp") else KG.get(n)          # cables and hoses with their pipes are part of LOOSE_KG
         out[n] = (kg if kg is not None else abs(v.sum()) * STEEL, (v[:, None] * (a + b + c) / 4).sum(axis=0) / v.sum(), p.min(axis=0), p.max(axis=0))
     return out
 

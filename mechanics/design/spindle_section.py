@@ -9,7 +9,7 @@ import numpy as np
 from intuilathe.params import ROOT
 
 SHOW = ("spindle", "headstock", "drive", "enclosure", "structure")
-SKIP = ("work", "pump", "filter", "tank", "conduit", "encoder_cable", "end_ring_screws", "chuck_jaws")
+SKIP = ("work", "pump", "filter", "tank", "end_ring_screws", "chuck_jaws")
 
 
 def shapes(names=None):
@@ -19,7 +19,7 @@ def shapes(names=None):
     out = {}
     turn = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]], float)
     for n, p, A, g in E.scene("cut"):
-        if g not in SHOW or n in SKIP or n.startswith(("scan", "display", "seal", "lid", "tub", "wheel", "window")) or (names and n not in names):
+        if g not in SHOW or n in SKIP or n.startswith(("scan", "display", "seal", "lid", "tub", "wheel", "window", "conduit", "cable")) or (names and n not in names):
             continue
         try:
             s = solid(p, 180)

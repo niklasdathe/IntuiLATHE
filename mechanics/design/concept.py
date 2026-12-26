@@ -69,10 +69,11 @@ FLANGE_IN = 22.0                              # the flange of the spindle motor 
 # Bays for the electronics, open to the back: heights above the bench, along the spindle. Between the cross plates and clear of their glue flanges (20 mm).
 # "axes" is deeper: its two drives stand with their fronts to the door, and its ceiling slopes with the bed face. "control" is low, because the bed bends
 # most beside the headstock, and deep enough to meet the box of the spindle motor: the air of that motor leaves through it.
-BAY = {"control": ((18.0, 156.0), (5.0, 84.0)), "axes": ((18.0, 300.0), (114.0, 268.0)), "power": ((14.0, 300.0), (299.0, 516.0))}
+BAY = {"control": ((18.0, 166.0), (5.0, 84.0)), "axes": ((18.0, 300.0), (114.0, 268.0)), "power": ((14.0, 300.0), (299.0, 516.0))}
 BAY_D = {"control": 150.0, "axes": 160.0, "power": 88.0}
 BAY_ROOM = 44.0                               # least h - u of a sloping ceiling below the bed face: clears the bars behind the face
-AIR = [(187.0, 36.0), (242.0, 91.0), (187.0, 146.0)]                       # way of the air from the motor box into the bay "control", inside, (h, u)
+# Way of the air, and of the cables of the spindle and Z motors, from the motor box into the bay "control", inside, (h, u). Its tip at the top right opens the channel beside the motor.
+AIR = [(187.0, 36.0), (242.0, 91.0), (218.0, 115.5), (262.0, 159.5), (243.0, 159.5), (187.0, 143.5)]
 
 
 def bay_section(name):
@@ -91,14 +92,15 @@ def bay_area(name):
 
 
 # Openings of the plates inside the bed, one source for solids and stiffness model: (h, u, diameter), h to the rear and u up from the bench
-CONDUIT = (305.0, 200.0, 32.0)                # cables from end to end through the sand
-CONDUIT_LOW = (305.0, 100.0, 32.0)            # from the bay "control" to the bay "axes"
+# Pipes for cables between two bays, (left bay, right bay, what runs in it): the drives stand clear of both ends, and power keeps away from signals (docs/cables.md)
+LINKS = {("control", "axes", "signals"): (302.0, 88.0, 40.0), ("control", "axes", "power"): (303.0, 134.0, 36.0),
+         ("axes", "power", "signals"): (305.0, 38.0, 32.0), ("axes", "power", "power"): (276.5, 263.5, 32.0)}
 
 
 def plate_holes(z):
-    """Round holes of a cross plate: two for the sand, the conduits."""
-    low = (CONDUIT_LOW,) if BAY["control"][1][1] < z < BAY["axes"][1][0] else ()
-    return ((79.0, 89.0, 40.0), (230.0, 220.0, 60.0) if z < 500 else (200.0, 90.0, 60.0), CONDUIT, *low)
+    """Round holes of a cross plate: two for the sand, the cable pipes between the bays beside it."""
+    pipes = [q for (a, b, _), q in LINKS.items() if BAY[a][1][1] < z < BAY[b][1][0]]
+    return ((79.0, 89.0, 40.0), (230.0, 220.0, 60.0) if z < 500 else (200.0, 90.0, 60.0), *pipes)
 
 
 def air_hole(grow=0.0):
@@ -110,7 +112,7 @@ def in_air(z):
     return "spindle" in MOTOR_BOX and MOTOR_BOX["spindle"][1][1] < z < BAY["control"][1][0]
 
 
-SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 480.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
+SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 474.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
 # Four more holes of 16 to 20 mm for cables and coolant stand in design/coolant.py (CABLE_PIPE, PIPE, SOCKET). The stiffness model leaves them out: small and away from the rails.
 SHAFT_HOLE = 60.0                             # in the left wall, for the spindle
 SCAN_WINDOW = ((63.5, 150.5), (-66.5, 65.5))  # in the left wall: x and y of the pocket for the scanner's receiver, enclosure.POCKET less its sheet
@@ -184,7 +186,7 @@ def face_panels():
 
 
 def panels_with_boxes(extra=None):
-    """Panels of the bed as it is cut: openings for motor box, sand and conduit, notches for the bars, the full side walls, the boxes and the short
+    """Panels of the bed as it is cut: openings for motor box, sand and cables, notches for the bars, the full side walls, the boxes and the short
     plates below the tailstock at the places `extra` (as designed when None). Also which part each panel belongs to."""
     from tailstock import model as K
     front, back = Q.wall(S.path[:2], S.t), Q.wall(S.path[2:], S.t)
@@ -204,7 +206,7 @@ def panels_with_boxes(extra=None):
         end = z in (Q.ZA, Q.ZB)
         g = wall.union(inside) if end else inside
         g = g.difference(unary_union([Polygon(o) for o, (a, e) in MOTOR_BOX.values() if a - 1 < z < e + 1]))
-        g = g.difference(unary_union([disc(*xy(h, u), d) for h, u, d in ((CONDUIT,) if end else plate_holes(z))]))
+        g = g.difference(unary_union([disc(*xy(h, u), d) for h, u, d in (() if end else plate_holes(z))]))
         if in_air(z):
             g = g.difference(Polygon([on_sheet(*xy(*q)) for q in air_hole(BOX_T)]))
         if z == Q.ZA:

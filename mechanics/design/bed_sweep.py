@@ -16,7 +16,7 @@ def _bars(C, t):
 
 
 def _no_openings(C):
-    C.plate_holes, C.SAND_Z, C.MOTOR_BOX, C.CONDUIT = lambda z: (), (), {}, (305.0, 200.0, 0.1)
+    C.plate_holes, C.SAND_Z, C.MOTOR_BOX = lambda z: (), (), {}
 
 
 def _no_head_bar(C):

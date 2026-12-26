@@ -1,0 +1,298 @@
+"""Every cable of the lathe with its route: python3 -m design.cables   writes cables.json, docs/cables-list.md
+
+What each cable is stands in params/cables.yaml, which way it goes stands here in `guides`: a few points in the bench frame (h to the rear, u up, z along the
+spindle). design/cable_router.py pulls all of them into place, clear of the solids and of each other and with the bend each cable asks for, and writes
+cable_routes.json. Each run is then laid by SolidCraft as a route. Inside the chains the cables are counted (design/coolant.py), not drawn. Nothing is built or measured.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import math
+
+import numpy as np
+
+from intuilathe.params import ROOT, load
+
+from . import concept as C, coolant as K, display as D, enclosure as E
+from .scan_head import rounded
+
+P = load("cables")
+M, SP = C.M, E.SP
+SCREEN_PIPE = {"z": 502.0, "od": 22.0, "wall": 1.0, "h": 318.0}          # from the back of the bed face into the bay "power"
+FLOOR_PIPE = {"z": 501.5, "od": 12.0, "wall": 1.0, "path": ((46.0, 57.0), (240.4, 192.1))}          # (h, u): for the pump, through the sand from behind the tank into the bay "power"
+LID_PIPE = {"od": 16.0, "wall": 1.0, "path": ((74.0, 149.6, 541.0), (288.0, 200.0, 541.0), (288.0, 200.0, 516.05))}          # (h, u, z): latch and sensor of the lid, from the slope beside the right wall through the last rib into the right end of the bay "power"; sealed at the slope
+NOTCH = {"wide": 10.0, "u": 52.0}             # open slot with a rubber edge in the rear wall of the tank, over its weir: the lead of the pump lifts out with the pump
+Z_PASS = (226.0, -113.0, 28.0)                # hole in the left wall for both cables of the Z motor, machine x and y, d: the plugs at the drives pass it
+b = K.at
+
+
+def bench(x, y, z):
+    return (*K.on_face(x, y), z)
+
+
+def link(left, what):
+    """The two ends of a pipe between two bays, a little inside each bay: from left to right."""
+    (right, (h, u, _)) = next((r, q) for (a, r, w), q in C.LINKS.items() if a == left and w == what)
+    return [(h, u, C.BAY[left][1][1] - 6), (h, u, C.BAY[right][1][0] + 6)]
+
+
+def chain_pipe(side):
+    """Middle line of the pipe from below a chain into the bay "axes"."""
+    f, z = (K.HOLE_X - M.Y_FACE) / E.R2, K.CABLE_PIPE["z"][0 if side == "left" else 1]
+    g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, K.CABLE_PIPE["h"] - f
+    return [(f - 12, g + 12, z), (f + k, g - k, z), (f + k, C.BAY["axes"][0][1], z)]
+
+
+def screen_pipe():
+    f, z = (K.HOLE_X - M.Y_FACE) / E.R2, SCREEN_PIPE["z"]
+    g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, SCREEN_PIPE["h"] - f
+    return [(f - 10, g + 10, z), (f + k, g - k, z), (f + k, C.BAY["power"][0][1] + 0.05, z)]
+
+
+CHAIN_H = K.H0 + (K.CH["outer"][0] - K.CH["inner"][0]) / 2          # inner wall of both chains, h
+IN_CHAIN = {"X motor": (13.6, -3.8), "X motor encoder": (13.6, 3.6), "scanner supply": (4.0, -3.4), "scanner data": (3.0, 4.6), "turret motor": (14.5, -4.0), "turret sensors": (14.0, 4.0)}      # (h, u) from inner wall and middle
+
+
+def guides():
+    """{name: [(frame, [(h, u, z), ...])]}: which way each cable goes. Frame "slide" moves along the spindle with the slide (z from its tool plane), "bed" stands still."""
+    MX, MY = C.MOTOR_XY
+    box, bed, slide = E.BOXES, {}, {}
+    face = E.Z[0] - E.TW + C.FLANGE_IN                          # flange of the spindle motor
+    cover = E.Z[0] - E.TW - 9.0                                 # behind the left cover
+    # Bay "control": in through the air duct, over the controller to the right end
+    duct, over = (236.0, 146.0), [(262.0, 152.0, 22.0), (303.0, 148.0, 40.0)]
+    signals, power = link("control", "signals"), link("control", "power")
+    low, high = link("axes", "signals"), link("axes", "power")
+    to_signals, to_power = [*over, (303.0, 125.0, 50.0), *signals], [*over, *power]
+    # Bay "axes": the shaft at its left end, below the drives to the right, or above them
+    below, above = [(305.0, 60.0, 128.0), (305.0, 30.0, 140.0), (305.0, 30.0, 250.0), *low], [(303.0, 170.0, 128.0), (303.0, 262.0, 140.0), (290.0, 266.0, 240.0), *high]
+    f = box["axis_drive_x"][1][1]
+    x_side, z_side = box["axis_drive_x"][3][0] - 4.5, box["axis_drive_z"][3][1] + 4.5              # sides of the two drives where their cables come out of the hoods
+    at_x = lambda u: [(f + 14, u + 34, x_side), (f + 14, u, x_side)]
+    at_z = lambda u: [(300.0, 250.0, z_side), (f + 14, u + 34, z_side), (f + 14, u, z_side)]
+    U = {"mains": 52.0, "motor": 86.0, "encoder": 116.0, "control": 172.0}
+    r = box["spindle_drive"][3][1] + 14.0                       # beside the front of the spindle drive
+
+    # Motors: Z motor behind the left cover into the motor box, spindle motor out of its plugs
+    into_box = lambda x, y: [bench(x, y, cover), bench(x, y, E.Z[0] + 12), bench(x, y, -60.0), (*duct, -20.0), (*duct, 4.0)]
+    zp, ze = bench(184.0, -119.5, -112.4), bench(184.0, -140.5, -142.3)
+    around = lambda y, turn: [bench(188, y, turn), bench(Z_PASS[0], -113.0, turn), bench(Z_PASS[0], Z_PASS[1], E.Z[0] + 14), bench(Z_PASS[0], Z_PASS[1], cover)]
+    bed["Z motor"] = [zp, *around(-110.0, -88.0), *into_box(MX + 132.0, MY - 8.0), *to_power, (303.0, 170.0, 128.0), (303.0, 256.0, 150.0), *at_z(U["motor"])]
+    bed["Z motor encoder"] = [ze, bench(185.0, -139.5, -130), bench(195.0, -131.5, -122), bench(212.0, -120.0, -122), bench(Z_PASS[0], Z_PASS[1], -140.0), bench(Z_PASS[0], Z_PASS[1], -168.0), bench(Z_PASS[0], Z_PASS[1], E.Z[0]), bench(Z_PASS[0], Z_PASS[1], cover), *into_box(MX + 136.0, MY + 4.0), *to_signals, (303.0, 170.0, 128.0), (303.0, 256.0, 160.0), *at_z(U["encoder"])]
+    ex, ey = SP.G["encoder_at"]["xy"]
+    bed["spindle encoder"] = [bench(ex + 20.3, ey, -127), bench(ex + 36, ey, -124), bench(ex + 46, ey - 14, -118), bench(ex + 44, ey - 30, -132), bench(ex + 44, ey - 30, -150), bench(ex + 44, ey - 30, cover), *into_box(MX + 140.0, MY + 12.0), *over, (300.0, 118.0, 60.0), (311.0, 74.0, 74.0)]
+    bed["spindle motor"] = [bench(MX + 104.0, MY - 4, face + 88.0), bench(MX + 100.0, MY - 5, face + 104.0), (*duct, -20.0), (*duct, 4.0), *to_power, *above, (296.0, 262.0, 470.0), (296.0, 250.0, r), (296.0, 190.0, r)]
+    bed["spindle motor encoder"] = [bench(MX + 58.0, MY + 8, face + 146.0), (*duct, -20.0), (*duct, 4.0), *to_signals, *below, (328.0, 36.0, 400.0), (328.0, 40.0, 500.0), (300.0, 90.0, 505.0), (300.0, 104.0, 505.0)]
+    # X motor, turret, scanner: over the slide into the chain, out of its fixed end into the bay "axes"
+    zm, rear, end = C.X_MOTOR_DZ, E.BOXES["axis_drive_x"], K.CHAINS["left"]["slide"]
+    for n, a in {"X motor": (C.X_FLANGE - 32.8, -17.4, zm), "X motor encoder": (C.X_FLANGE - 91.4, -17.4, zm - 14.0)}.items():
+        h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[1] + IN_CHAIN[n][1]
+        slide[n] = [bench(*a), bench(a[0] + 12, a[1], a[2]), bench(262, -6, zm + 6), bench(292, -8, zm), bench(312, -28, zm - 6), bench(312, -32, end + 90), (h, u, end + 30), (h, u, end)]
+        way = chain_pipe("left")
+        u -= K.MID[1] - K.MID[0]
+        bed[n] = [(h, u, K.CHAINS["left"]["bed"]), (h, u, K.CHAINS["left"]["bed"] + 6), *way, (316.0, 280.0, 226.0), (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), *at_x(U["motor" if n == "X motor" else "encoder"])]
+    end = K.CHAINS["right"]["slide"]
+    for i, n in enumerate(("turret motor", "turret sensors")):
+        x, y, z = load("turret")["cables"]["end"][i]
+        h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[1] + IN_CHAIN[n][1]
+        out, up = 134.0 + 14.0 * i, 178.0 + 11.0 * i              # from the clamp on, beside the hose around the X motor: left, up along Z, over the motor
+        slide[n] = [bench(x - 1, y, z), bench(x - 8, y, z), bench(out, y, z), bench(out, y, up), bench(out, 4.0, up), bench(262, 4, 188), bench(290, 0, 188), bench(308, -22, 176), bench(308, -28, 110), (250.0, 480.0 + 3 * i, 48.0), (h - 18, u, end - 38), (h, u, end - 22), (h, u, end)]
+    for n, goal in {"scanner supply": [*signals[::-1], (315.0, 86.0, 64.0), (321.0, 72.0, 60.0)], "scanner data": [*signals[::-1], (318.0, 97.0, 60.0), (316.0, 108.0, 44.0), (306.0, 108.0, 30.0)],
+                    "turret sensors": [*signals[::-1], (326.0, 97.0, 60.0), (326.0, 108.0, 44.0), (326.0, 108.0, 24.0)], "turret motor": [*power[::-1], (292.0, 150.0, 60.0), (262.0, 151.0, 40.0), (236.0, 148.0, 37.0)]}.items():
+        h, u = CHAIN_H + IN_CHAIN[n][0], K.MID[0] + IN_CHAIN[n][1]
+        bed[n] = [(h, u, K.CHAINS["right"]["bed"]), (h, u, K.CHAINS["right"]["bed"] - 6), *chain_pipe("right"), (314.0, 276.0, 246.0), (303.0, 262.0, 220.0), (303.0, 262.0, 140.0), (303.0, 170.0, 128.0), *goal]
+    # From the controller; its terminals lie along its upper edge
+    bed["control X"] = [(282.0, 107.5, 12.0), (282.0, 116.0, 20.0), (303.0, 112.0, 60.0), *signals, (320.0, 120.0, 126.0), *at_x(U["control"])[::-1][1:], (f + 14, U["control"], x_side)]
+    bed["control Z"] = [(290.0, 107.5, 12.0), (290.0, 116.0, 20.0), (303.0, 112.0, 60.0), *signals, (303.0, 170.0, 128.0), (303.0, 256.0, 150.0), *at_z(U["control"])]
+    bed["control spindle"] = [(298.0, 107.5, 12.0), (298.0, 116.0, 20.0), (303.0, 112.0, 60.0), *signals, *below, (328.0, 36.0, 400.0), (328.0, 40.0, 500.0), (320.0, 70.0, 505.0), (320.0, 82.0, 505.0)]
+    # Mains
+    bed["mains to the axis drives"] = [(331.0, 58.0, 428.0), (335.0, 74.0, 428.0), (336.0, 200.0, 360.0), (300.0, 256.0, 340.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), *at_x(U["mains"])]
+    bed["mains to the 24 V supply"] = [(312.0, 244.0, 345.0), (300.0, 256.0, 330.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 120.0, 66.0)]
+    # Relay, small supply
+    bed["contactor coils"] = [(333.0, 88.0, 252.0), (333.0, 60.0, 252.0), (320.0, 40.0, 252.0), *low, (324.0, 40.0, 380.0), (323.0, 40.0, 400.0), (323.0, 40.0, 440.0)]
+    bed["relay"] = [(333.0, 146.0, 252.0), (333.0, 165.0, 246.0), (326.0, 216.0, 236.0), (303.0, 240.0, 200.0), (303.0, 240.0, 140.0), (303.0, 170.0, 128.0), *signals[::-1], (310.0, 112.0, 60.0), (310.0, 116.0, 20.0), (310.0, 107.5, 12.0)]
+    bed["supply 5 V"] = [(269.0, 196.0, 252.0), (284.0, 205.0, 252.0), (300.0, 230.0, 236.0), (303.0, 244.0, 200.0), (303.0, 244.0, 140.0), (303.0, 170.0, 128.0), *signals[::-1], (330.0, 78.0, 74.0)]
+    # Out at the back to the screen, around the end of the right chain, whose loop comes to z 547, out at the front to pump and lid
+    zh, hh = D.POST
+    for i, (n, goal) in enumerate({"screen supply": [(300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 100.0, 66.0)],
+                                   "screen network": [(336.0, 240.0, 500.0), (328.0, 60.0, 480.0), (328.0, 36.0, 400.0), *low[::-1], (305.0, 30.0, 250.0), (305.0, 30.0, 140.0), (305.0, 60.0, 128.0), *signals[::-1], (326.0, 90.0, 60.0), (326.0, 80.0, 51.5)],
+                                   "stop button": [(336.0, 240.0, 500.0), (328.0, 60.0, 480.0), (328.0, 36.0, 400.0), *low[::-1], (318.0, 36.0, 254.0), (333.0, 60.0, 258.0), (333.0, 74.0, 258.0)]}.items()):
+        bed[n] = [(hh - (1.0, 0.7, 5.6)[i], E.TOP - 6, zh + (-4.6, 4.4, 0.0)[i]), (hh, E.TOP - 30, zh), (hh - 1, 455.0, 540.0), (321.0 - 4 * i, 438.0, 556.0), (300.0 - 4 * i, 425.0, 557.0), (280.0 - 2 * i, 408.0, 545.0), (278.0, 400.0, 518.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
+    p0, p1 = ((*p, FLOOR_PIPE["z"]) for p in FLOOR_PIPE["path"])
+    bed["pump"] = [(-98.0, 51.0, 458.0), (-98.0, 56.0, 450.0), (-40.0, 56.0, 480.0), (14.0, 57.0, 501.5), p0, p1, (p1[0] + 9, p1[1] + 6, p1[2]), (285.0, 246.0, 500.0), (300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0),
+                   *power[::-1], (292.0, 138.0, 66.0), (286.0, 134.0, 66.0)]
+    # Latch and sensor of the lid: along the right wall, clear of bellows and slide, into their pipe
+    down = [*LID_PIPE["path"], (290.0, 200.0, 502.0), (334.0, 180.0, 492.0), (332.0, 60.0, 470.0), (328.0, 36.0, 400.0), *low[::-1]]
+    bed["lid latch"] = [(-90.0, 126.5, 553.0), (-80.0, 126.5, 553.0), (0.0, 140.0, 550.0), (50.0, 144.0, 541.0), *down, (305.0, 30.0, 250.0), (305.0, 30.0, 140.0), (305.0, 60.0, 128.0), *signals[::-1], (318.0, 112.0, 60.0), (318.0, 116.0, 20.0), (318.0, 107.5, 12.0)]
+    bed["lid sensor"] = [(-160.0, 222.0, 549.0), (-140.0, 222.0, 545.0), (-70.0, 212.0, 550.0), (0.0, 170.0, 550.0), (50.0, 144.0, 541.0), *down, (318.0, 36.0, 254.0), (333.0, 90.0, 247.0), (333.0, 104.0, 247.0)]
+    return {n: [*([("slide", slide[n])] if n in slide else []), ("bed", bed[n])] for n in P["cables"]}
+
+
+def lid_pipe():
+    return rounded([(np.array(b(*q), float), r) for q, r in zip(LID_PIPE["path"], (0.0, 30.0, 0.0))], 5)
+
+
+def pipes():
+    """The pipes through the bed that only cables use."""
+    out, s, f = [], SCREEN_PIPE, FLOOR_PIPE
+    path = [(at_, r) for at_, r in zip(screen_pipe(), (0.0, 30.0, 0.0))]
+    out += K.pieces("cable_screen_pipe", rounded([[b(*p), r] for p, r in path], 5), s["od"], "#7d868e", "coolant")
+    out += K.pieces("cable_lid_pipe", lid_pipe(), LID_PIPE["od"], "#7d868e", "coolant")
+    return out + K.pieces("cable_floor_pipe", np.array([b(*p, f["z"]) for p in f["path"]], float), f["od"], "#7d868e", "coolant")
+
+
+def cut(parts):
+    """Openings for the cables in bed, bay, wall, back sheet and tank."""
+    up, along = np.array(b(0, 1, 0)) - np.array(b(0, 0, 0)), np.array(b(1, 0, 0)) - np.array(b(0, 0, 0))
+    (h0, u0), (h1, u1) = FLOOR_PIPE["path"]
+    slope = (np.array(b(h1, u1, 0)) - np.array(b(h0, u0, 0))) / math.dist((h0, u0), (h1, u1))
+    s, f = SCREEN_PIPE, FLOOR_PIPE
+    for n, p, *_ in parts:
+        if n == "bed_sheet":
+            p.cyl([K.HOLE_X, M.Y_FACE - 8, s["z"]], [0, 1, 0], s["od"] + 0.2, 10, op="cut")
+            p.cyl(list(np.array(b(h0, u0, f["z"])) - 6 * slope), list(slope), f["od"] + 0.2, 20, op="cut")
+            g0, g1 = np.array(b(*LID_PIPE["path"][0])), np.array(b(*LID_PIPE["path"][1]))
+            p.cyl(list(g0), list((g1 - g0) / np.linalg.norm(g1 - g0)), LID_PIPE["od"] + 0.2, 45, op="cut")
+        elif n == "rib51_530":
+            path = lid_pipe()                                     # the bend of the pipe goes through it
+            for q0, q1 in zip(path, path[1:]):
+                if min(q0[2], q1[2]) < 536 and max(q0[2], q1[2]) > 524:
+                    v = (q1 - q0) / np.linalg.norm(q1 - q0)
+                    p.cyl(list(q0 - 1.5 * v), list(v), LID_PIPE["od"] + 2.0, float(np.linalg.norm(q1 - q0)) + 3, op="cut")
+        elif n == "bay_power":
+            p.cyl(b(*LID_PIPE["path"][2][:2], C.BAY["power"][1][1] - 5), [0, 0, 1], LID_PIPE["od"] - 2 * LID_PIPE["wall"], 10, op="cut")
+            p.cyl(b(s["h"], C.BAY["power"][0][1] - 10, s["z"]), list(up), s["od"] - 2 * s["wall"], 20, op="cut")
+            p.cyl(list(np.array(b(h1, u1, f["z"])) - 4 * slope), list(slope), f["od"] - 2 * f["wall"], 20, op="cut")
+        elif n == "gutter":                                       # sealed around the pipe
+            k = screen_pipe()
+            g0, g1 = np.array(b(*k[0])), np.array(b(*k[1]))
+            p.cyl(list(g0), list((g1 - g0) / np.linalg.norm(g1 - g0)), s["od"] + 0.4, float(np.linalg.norm(g1 - g0)), op="cut")
+        elif n == "back_sheet":
+            p.cyl(b(D.POST[1], E.TOP - E.R, D.POST[0]), list(up), D.BRACKET["cable"], E.R + 1, op="cut")
+        elif n == "wall_left":
+            p.cyl([*Z_PASS[:2], E.Z[0] - E.TW - 1], [0, 0, 1], Z_PASS[2], E.TW + 2, op="cut")
+        elif n == "tank":
+            E.poly(p, E.quad((E.TUB["h"][1] - E.T - 2, E.TUB["h"][1] + 2), (NOTCH["u"], E.TUB["u"][1] + 2)), (f["z"] - NOTCH["wide"] / 2, f["z"] + NOTCH["wide"] / 2), "cut")
+
+
+ROUTES = ROOT / "design" / "cable_routes.json"
+
+
+@functools.cache
+def _laid():
+    return json.loads(ROUTES.read_text()) if ROUTES.exists() else {}
+
+
+def laid(z0):
+    """{name: [run]}, a run is [(point in the machine frame, bend radius)], slide at z0."""
+    return {n: [[(np.array(b(h, u, z + (z0 if frame == "slide" else 0.0)), float), r) for h, u, z, r in run] for frame, run in runs] for n, runs in _laid().items()}
+
+
+def bend(name):
+    """Smallest bend in mm that the cable takes where it lies still."""
+    return P["fixed_bend"]["times_d"] * P["kinds"][P["cables"][name]["kind"]]["d"]
+
+
+def fitted(path, want):
+    """[(point, radius)]: the wanted bend, or what fits when each corner may use half of its shorter leg, all of it at an end."""
+    def straight(p, q, r):
+        return (p - q) @ (r - q) / np.linalg.norm(p - q) / np.linalg.norm(r - q) < -0.99999
+    path = list(path)
+    while (k := next((i for i in range(1, len(path) - 1) if straight(*path[i - 1:i + 2])), 0)):
+        path.pop(k)
+    out = [(path[0], 0.0)]
+    n = len(path)
+    for i in range(1, n - 1):
+        a, c = path[i - 1] - path[i], path[i + 1] - path[i]
+        la, lc = np.linalg.norm(a), np.linalg.norm(c)
+        cosine = float(np.clip(a @ c / la / lc, -1, 1))
+        half = math.acos(cosine) / 2
+        room = min(la * (1.0 if i == 1 else 0.5), lc * (1.0 if i == n - 2 else 0.5)) - 0.05
+        out.append((path[i], round(min(want, room * math.tan(half)), 3)))
+    return out + [(path[-1], 0.0)]
+
+
+def split(run, most=60):
+    """SolidCraft takes 64 corners a route: a longer run becomes several, cut in the middle of a straight."""
+    out = []
+    while len(run) > most:
+        mid = ((run[most - 2][0] + run[most - 1][0]) / 2, 0.0)
+        out.append([*run[:most - 1], mid])
+        run = [mid, *run[most - 1:]]
+    return [*out, run]
+
+
+def bodies(z0):
+    """SolidCraft routes, one or more a run."""
+    out = []
+    for n, runs in laid(z0).items():
+        c = P["cables"][n]
+        color = P["colours"]["power" if c["group"] == "power" else "signal"]
+        for i, run in enumerate(q for r in runs for q in split(r)):
+            q = M.Part(f"cable_{n.replace(' ', '_').lower()}.{i}", kind="bought", color=color)
+            q.raw("route.create", {"name": "@BODY@_route", "od": P["kinds"][c["kind"]]["d"] - 0.1,
+                                   "anchors": [{"occurrence": 0, "point": [round(float(v), 4) for v in p], **({"round": True, "radius": r} if r else {})} for p, r in run]})
+            q.raw("route.body", {"route": "@BODY@_route", "body_name": "@BODY@"})
+            out.append((q.name, q, None, "cable"))
+    return out
+
+
+def lengths(z0=114.5):
+    """{name: m along its route, the part in the chain included}"""
+    out = {}
+    for n, runs in laid(z0).items():
+        s = sum(K.length(rounded(r)) for r in runs)
+        side, head = P["cables"][n].get("chain"), {"scanner supply": "scan_cable_chain", "scanner data": "scan_cable_usb"}.get(n)
+        s += K.length(rounded(load("scanner_head")["cables"][head]["path"])) if head else 0.0
+        out[n] = (s + (K.chain_len(side) if side else 0.0)) * 1e-3
+    return out
+
+
+SPARE = 0.3                                   # m that each cable is cut longer than its route: ends in the boxes and to the terminals (assumed)
+
+
+def cost():
+    """{what: EUR at 100 pieces without VAT}: every cable that does not come with a kit or the scanner, the short wires, and the parts at the ends."""
+    long = lengths()
+    out = {"cables": sum(P["kinds"][c["kind"]].get("eur_m", 0.0) * (long[n] + SPARE) for n, c in P["cables"].items())}
+    out["short wires"] = sum(w["eur"] for w in P["short"])
+    return out | {n: v["eur"] for n, v in P["parts_eur"].items()}
+
+
+def low_voltage():
+    """(W at the most that runs together from the 24 V supply, W it gives). What stands while the others run is left out."""
+    w = P["low_voltage"]
+    always = sum(v["w"] for v in w.values() if "runs" not in v)
+    turret = always - w["pump"]["w"] + w["turret motor"]["w"]
+    latch = always + w["lid latch"]["w"]
+    return max(always, turret, latch), P["boxes"]["power_supply"]["watt"]
+
+
+def table():
+    """One row a cable: what the list shows."""
+    long, runs = lengths(), laid(114.5)
+    out = []
+    for n, c in P["cables"].items():
+        k = P["kinds"][c["kind"]]
+        got = min(r for run in runs[n] for _, r in run[1:-1])
+        out.append({"cable": n, "from": ", ".join(c["from"]), "to": ", ".join(c["to"]), "wires": k["cores"], "d": k["d"], "chain": c.get("chain", ""), "m": round(long[n], 2),
+                    "cut_m": round(max(c.get("kit", 0.0), long[n] + SPARE), 1), "bend_needed": round(bend(n), 1), "bend_given": round(got, 1)})
+    return out
+
+
+def main():
+    rows, (need, give) = table(), low_voltage()
+    (ROOT / "design" / "cables.json").write_text(json.dumps({"cables": rows, "eur": {k: round(v, 2) for k, v in cost().items()}, "24_V_W": {"needed": round(need, 1), "supply": give}}, indent=1) + "\n")
+    head = "| Cable | From | To | Wires | d mm | Along its way m | Cut to m | Bend needed / given mm |\n|---|---|---|---|---|---|---|---|\n"
+    body = "".join(f"| {r['cable']}{' (chain)' if r['chain'] else ''} | {r['from']} | {r['to']} | {r['wires']} | {r['d']} | {r['m']:.2f} | {r['cut_m']:.1f} | {r['bend_needed']:.0f} / {r['bend_given']:.0f} |\n" for r in rows)
+    short = "".join(f"- {w['what']}: {w['m']} m\n" for w in P["short"])
+    (ROOT / "docs" / "cables-list.md").write_text(f"# List of cables\n\nWritten by `python3 -m design.cables` from [`params/cables.yaml`](../params/cables.yaml) and the routes in the model; explained in [cables.md](cables.md).\n"
+                                                  f"Lengths are calculated and include the part in the chain. Cables of the motor kits are 3 m long and stay so, rolled up in the bay.\n\n{head}{body}\nShort wires inside one bay, not drawn:\n\n{short}")
+    for r in rows:
+        print(f"{r['cable']:26s} {r['m']:5.2f} m  bend {r['bend_given']:5.1f} of {r['bend_needed']:4.1f}")
+    print({k: round(v, 1) for k, v in cost().items()}, f"{need:.0f} of {give:.0f} W at 24 V")
+
+
+if __name__ == "__main__":
+    main()

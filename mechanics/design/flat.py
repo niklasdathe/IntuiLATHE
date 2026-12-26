@@ -9,12 +9,13 @@ import json
 import math
 
 import numpy as np
-from shapely.affinity import translate
+from shapely.affinity import scale, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from intuilathe.params import ROOT
 
+from . import cables as L
 from . import coolant as K
 from . import concept as C
 from . import display as V
@@ -49,7 +50,13 @@ def solid(part, quality=72):
         if name == "sketch.line":
             pts = np.array(p["points"])
             continue
-        if name == "sketch.finish":
+        if name in ("sketch.finish", "route.body"):
+            continue
+        if name == "route.create" and "cut_length" not in p:          # a cable laid along its corners
+            from .scan_head import rounded
+            run = rounded([(a["point"], a.get("radius", 0.0)) for a in p["anchors"]], 6)
+            balls = [m3.Manifold.sphere(p["od"] / 2, 24).translate(list(map(float, q))) for q in run]
+            out = m3.Manifold.batch_boolean([m3.Manifold.batch_hull(balls[i:i + 2]) for i in range(len(run) - 1)], m3.OpType.Add)
             continue
         if name == "solid.box":
             s = m3.Manifold.cube((p["length"], p["width"], p["height"]), True).translate(p["center"])
@@ -313,7 +320,9 @@ def cover_parts():
     l, w = tub["z"][1] - tub["z"][0], tub["h"][1] - tub["h"][0]
     g, f = tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T)
     on_wall = lambda side, high, t: side + arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t) + high          # place on the far wall of a tray, `high` over the outside of its floor
-    add("tank", T, g.difference(Point(K.PIPE["z_out"] - tub["z"][0], on_wall(w, K.PIPE["out"][1] - tub["u"][0], T)).buffer(K.NIPPLE["od"] / 2 + 0.05, 32)), f)
+    n, z = L.NOTCH, L.FLOOR_PIPE["z"] - tub["z"][0]
+    slot = box(z - n["wide"] / 2, on_wall(w, n["u"] - tub["u"][0], T), z + n["wide"] / 2, 1e3)
+    add("tank", T, g.difference(Point(K.PIPE["z_out"] - tub["z"][0], on_wall(w, K.PIPE["out"][1] - tub["u"][0], T)).buffer(K.NIPPLE["od"] / 2 + 0.05, 32)).difference(slot), f)
     add("tank_weir", T, box(0, 0, w - 2 * T, E.WEIR - T))
     a, b = E.DRAWER_U
     g, f = tray(l, E.DRAWER_H[1] - E.DRAWER_H[0], (E.BACK - a, E.BACK - a, b - a, E.BACK - a), T)
@@ -338,11 +347,11 @@ def cover_parts():
         x0, z0, x1, z1 = g.bounds
         out.append(dict(name=f"motor_box_{n}", t=t2, shape=g, folds=[((x, z0), (x, z1)) for x, _ in bends], bends=[round(v) for _, v in bends]))
     add("motor_box_end", t2, Polygon(q[0]).difference(Polygon([E.xy(*p) for p in C.air_hole()])))
-    r3 = [E.xy(*p) for p in C.air_hole(t2 / 2)]                 # air duct: triangular tube, its seam in the middle of the long side
-    k = max(range(3), key=lambda i: math.dist(r3[i - 1], r3[i]))
+    r3 = [E.xy(*p) for p in C.air_hole(t2 / 2)]                 # air duct: folded tube, its seam in the middle of the long side
+    k = max(range(len(r3)), key=lambda i: math.dist(r3[i - 1], r3[i]))
     seam = tuple(np.mean([r3[k - 1], r3[k]], axis=0))
     duct = (q[1][1] + 0.02, C.BAY["control"][1][0] - 0.02)
-    g, f = unfold(solid(s["air_duct"]), [seam, r3[k], r3[(k + 1) % 3], r3[k - 1], seam], duct, t2)
+    g, f = unfold(solid(s["air_duct"]), [seam, *r3[k:], *r3[:k], seam], duct, t2)
     out.append(dict(name="air_duct", t=t2, shape=g, folds=[((x, duct[0]), (x, duct[1])) for x, _ in f], bends=[round(v) for _, v in f]))
     back = E.HB - 1.3 - E.S5
     for n, ((u0, u1), (z0, z1)) in C.BAY.items():
@@ -359,9 +368,15 @@ def cover_parts():
             depth = back - (E.BAY_FRONT - C.BAY_D[n])
             g, f = tray(z1 - z0, u1 - u0, [depth] * 4, t2)
             put = lambda h, u, right: (on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2) if right else z1 - z0 - on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2), u - u0)
-            for h, u, d in ((E.CONDUIT_LOW,) if n == "control" else (E.CONDUIT,)):
-                for right in ((True,) if n == "control" else (False, True)):
-                    g = g.difference(Point(put(h, u, right)).buffer(d / 2 - 2, 32))
+            for (h, u, d), right in E.pipe_ends(n):
+                g = g.difference(Point(put(h, u, right)).buffer(d / 2 - 2, 32))
+            if n == "power":                                       # pipes that come through the sand
+                (h0, ua), (h1, ub) = L.FLOOR_PIPE["path"]
+                d, wide = L.FLOOR_PIPE["od"] - 2 * L.FLOOR_PIPE["wall"], math.dist((h0, ua), (h1, ub)) / (h1 - h0)
+                middle = ub + (E.BAY_FRONT - C.BAY_D[n] + t2 / 2 - h1) * (ub - ua) / (h1 - h0)
+                g = g.difference(scale(Point(L.FLOOR_PIPE["z"] - z0, middle - u0).buffer(d / 2, 32), 1.0, wide))
+                g = g.difference(Point(L.SCREEN_PIPE["z"] - z0, on_wall(u1 - u0, L.SCREEN_PIPE["h"] - E.BAY_FRONT + C.BAY_D[n], t2)).buffer(L.SCREEN_PIPE["od"] / 2 - L.SCREEN_PIPE["wall"], 32))
+                g = g.difference(Point(put(*L.LID_PIPE["path"][2][:2], True)).buffer(L.LID_PIPE["od"] / 2 - L.LID_PIPE["wall"], 32))
             if n == "control":
                 g = g.difference(Polygon([put(h, u, False) for h, u in C.air_hole()]))
             add(f"bay_{n}", t2, g, f)
@@ -505,11 +520,11 @@ def guide_parts():
     drop = lambda v, y: (v - y * math.sin(th), y * math.cos(th))       # the foot of a plumb line of length y from the sheet, seen along it
     m = lo + h * notch / L
     g, f0 = leg(box(0, 0, L, x1 - x0), (notch, 0), (L, 0), [(0, 0), (L - notch, 0), drop(L - notch, up), drop(0, m)], 90, T)
-    g = g.difference(box(-1, -100, notch, 11.0))
+    g = g.difference(box(-1, -100, notch, E.PLUG_ROOM))
     g, f1 = leg(g.intersection(box(-1, -100, L, 1e3)), (L, 4.0), (L, x1 - x0), [(0, 0), (x1 - x0 - 4, 0), (x1 - x0 - 4, up), (0, up)], 90 + math.degrees(th), T)
     add("ramp", T, g, [f0, f1], [90, round(90 + math.degrees(th))])
     for i in (0, 1):
-        add(f"ramp_lip{i}", T, section(solid(s[f"ramp_lip{i}"]), (x0 + 11 * i + T / 2, 0, 0), (0, 0, 1.0), Y))
+        add(f"ramp_lip{i}", T, section(solid(s[f"ramp_lip{i}"]), (x0 + E.PLUG_ROOM * i + T / 2, 0, 0), (0, 0, 1.0), Y))
     # Three-cornered sheet between motor and headstock, flat
     xa, xb, za, zb, y = E.HS, C.Z_GUARD["x"][0] - 1, Z[0], M.HS_Z[1], 20.0
     p = [np.array(v, float) for v in ((xa, 0, zb), (xa, y, za), (xb, 0, za))]

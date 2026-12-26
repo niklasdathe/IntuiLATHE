@@ -300,11 +300,8 @@ def motor(face):
             screws("motor_screws", holes, face - 8, 1, 8, 25, 13, 8, "drive"), (nuts.name, nuts, None, "drive")]
 
 
-ENC_CABLE = [((19, 0, -125), 0), ((44, 0, -125), 15), ((44, -30, -125), 15), ((44, -30, None), 15)]        # from the encoder axis
-
-
-def encoder(left_wall, conduit):
-    """Encoder with bracket, belt and cable. left_wall: (outside, inside) z; conduit: (x, y) of the cable tube the plug end goes to."""
+def encoder(left_wall):
+    """Encoder with bracket and belt; its cable is in design/cables.py. left_wall: (outside, inside) z."""
     e = G["encoder_at"]
     (x, y), f = e["xy"], e["face"]
     q = Part("encoder", kind="bought", color="#3a3f47")
@@ -336,13 +333,7 @@ def encoder(left_wall, conduit):
     m3 = screws("encoder_screws", spots, f - t + 3, 1, 3, 8, 5.5, 3, "drive")
     for a, b in long:
         m3[1].cyl([a, b, f - t - 5], ZX, 8.5, 5), m3[1].cyl([a, b, f - t - 0.05], ZX, 5, t + back - f + 10)
-    cable = Part("encoder_cable", kind="bought", color=BLACK)
-    zo = left_wall[0] - 8.0
-    pts = [np.array([x + p[0], y + p[1], zo if p[2] is None else p[2]], float) for p, _ in ENC_CABLE] + [np.array([*conduit, zo]), np.array([*conduit, left_wall[1] + 20])]
-    for a, b in zip(pts, pts[1:]):                                   # corners drawn sharp, to be laid with 15 mm radius
-        d = b - a
-        cable.cyl(list(a), list(d), EN["cable_d"], float(np.linalg.norm(d)) + EN["cable_d"] / 2)
-    return [(q.name, q, None, "drive"), (br.name, br, None, "drive"), (sp.name, sp, None, "drive"), (w.name, w, None, "drive"), m3, (cable.name, cable, None, "drive"),
+    return [(q.name, q, None, "drive"), (br.name, br, None, "drive"), (sp.name, sp, None, "drive"), (w.name, w, None, "drive"), m3,
             belt("encoder_belt", (0, 0), da, (x, y), da, (zc - EB["w"] / 2, zc + EB["w"] / 2), EB["back"])]
 
 
@@ -359,8 +350,7 @@ def cut_headstock(q, z):
 
 
 # pairs that share space on purpose: threads, press seats and rollers drawn without clearance
-TOUCH = [("chuck_studs", "chuck"), ("end_ring_screws", "spindle_shaft"), ("rear_cover_screws", "cartridge"), ("encoder_screws", "encoder"), ("encoder_screws", "headstock"),
-         ("encoder_cable", "encoder"), ("encoder_cable", "conduit")]
+TOUCH = [("chuck_studs", "chuck"), ("end_ring_screws", "spindle_shaft"), ("rear_cover_screws", "cartridge"), ("encoder_screws", "encoder"), ("encoder_screws", "headstock")]
 
 
 def turning_parts():

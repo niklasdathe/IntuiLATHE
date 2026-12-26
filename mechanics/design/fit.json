@@ -1,7 +1,53 @@
 {
  "cut": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    1370.1
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    985.9
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -16,23 +62,59 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "chuck": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    1370.1
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    985.9
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -47,23 +129,59 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "bore": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    364.2
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    427.7
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -78,23 +196,69 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "scan": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.4
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -104,28 +268,69 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "scan_end": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.4
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -135,28 +340,69 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "scan_long": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.4
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -166,28 +412,69 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "scan_long_start": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.5
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -197,28 +484,69 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "master": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.5
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -228,28 +556,59 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "tailstock": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    1370.1
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    985.9
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -264,23 +623,59 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "tailstock_near": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    1370.1
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    986.0
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -295,23 +690,59 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "drill": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    379.8
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    438.9
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -326,23 +757,69 @@
     2.0,
     "turret_disc",
     "xblock00"
-   ],
-   [
-    2.0,
-    "turret_disc",
-    "xblock10"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "swing": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.4
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -352,28 +829,69 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.30"
    ]
   ],
   "hose_beside_cables_mm": 0.5
  },
  "swing_master": {
-  "overlaps_mm3": [],
+  "overlaps_mm3": [
+   [
+    "turret_cable_motor",
+    "cable_turret_motor.0",
+    788.4
+   ],
+   [
+    "turret_cable_motor",
+    "cable_turret_sensors.0",
+    76.0
+   ],
+   [
+    "turret_cable_sensor",
+    "cable_turret_sensors.0",
+    700.5
+   ],
+   [
+    "sand_plug5",
+    "cable_screen_pipe.0",
+    91.8
+   ],
+   [
+    "conduit_axes_power",
+    "coolant_pipe.5",
+    433.4
+   ],
+   [
+    "gutter",
+    "cable_screen_pipe.0",
+    44.8
+   ],
+   [
+    "bay_power",
+    "cable_lid_pipe.4",
+    76.2
+   ],
+   [
+    "bay_power",
+    "cable_floor_pipe.0",
+    39.9
+   ]
+  ],
   "least_gaps_mm": [
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_motor.0"
+   ],
+   [
+    0.0,
+    "turret_cable_motor",
+    "cable_turret_sensors.0"
+   ],
+   [
+    0.0,
+    "turret_cable_sensor",
+    "cable_turret_sensors.0"
+   ],
    [
     1.97,
     "turret_cover",
@@ -383,21 +901,6 @@
     2.0,
     "turret_body",
     "cable_shelf"
-   ],
-   [
-    2.0,
-    "turret_cover",
-    "coolant_loop.0"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.29"
-   ],
-   [
-    2.08,
-    "turret_cover",
-    "coolant_tube.30"
    ]
   ],
   "hose_beside_cables_mm": 0.5

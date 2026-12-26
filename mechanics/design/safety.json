@@ -42,8 +42,8 @@
   "latch and magnet sensor instead of a plain lock": -50.6,
   "safety relay": 56.0,
   "brake in the X motor": 23.5,
-  "second contactor": 12.0,
+  "second contactor": 15.0,
   "second contact in the stop button": 4.0
  },
- "added_total_eur": 45
+ "added_total_eur": 48
 }

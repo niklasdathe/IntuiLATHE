@@ -20,6 +20,8 @@ from . import enclosure as E
 
 CHORD, STEP = 0.02, 0.5                       # mm: mesh of the lathe's bodies, slices of the swept ring
 NEAR = 6.0                                    # gaps above this are not looked for
+AROUND = ("cable_pipe", "cable_screen_pipe", "cable_floor_pipe", "cable_lid_pipe", "chain_")          # drawn solid: cables run inside. That they fit is checked in tests/test_cables.py and design/coolant.py
+PLUGS = ("z_motor", "x_motor", "encoder", "controller")           # cables start inside the plugs drawn on these
 SEAT = ("cable_clamp", "turret_foot", "x_block_screws", "x_lip", "x_lip_up")
 
 
@@ -83,6 +85,7 @@ def check(pose):
     bad = [q for q in overlaps(mine + rest, solid) if frozenset(q[:2]) not in known and not (group[q[0]] == group[q[1]] and group[q[0]] in ("turret", "spindle"))]
     bad = [q for q in bad if q[0].split(".")[0] != q[1].split(".")[0]]              # pieces of one cable
     bad = [q for q in bad if not ("cable_clamp" in q[:2] and any(n.startswith("turret_cable") for n in q[:2]))]          # the clamp holds the cables
+    bad = [q for q in bad if not ("cable" in (group[q[0]], group[q[1]]) and (group[q[0]] == group[q[1]] or any(n.startswith(AROUND) or n in PLUGS for n in q[:2])))]          # cable on cable: tests/test_cables.py
     gaps, side = [], []
     placed = [(n, solid[n].transform(np.asarray(A)) if A is not None else solid[n]) for n, _, A, _ in mine]
     for n, _, A, _ in rest:
