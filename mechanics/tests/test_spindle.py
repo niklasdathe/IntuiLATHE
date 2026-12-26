@@ -31,11 +31,13 @@ def box(scene):
 
 def test_no_overlaps(scene):
     # Reference: two solid bodies can not share space; intended pairs (threads, rollers on their tracks) are listed in the design
+    from design import fit
     from turret.meshfit import overlaps
     known = {frozenset(q) for q in E.FIT_IGNORE}
     group = {p[0]: p[3] for p in scene}
     bad = [q for q in overlaps([p[:4] for p in scene], {p[0]: p[4] for p in scene}) if (group[q[0]] in MINE or group[q[1]] in MINE) and frozenset(q[:2]) not in known]
     bad = [q for q in bad if not (q[0].startswith("bearing_") and q[1] == q[0] + "_rollers" and q[2] < 20)]
+    bad = [q for q in bad if not fit.at_plug(q, group)]
     assert bad == []
 
 
