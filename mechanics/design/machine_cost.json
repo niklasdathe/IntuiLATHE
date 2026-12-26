@@ -1,6 +1,6 @@
 {
- "total_100": 3453,
- "double_counted": 329,
+ "total_100": 3496,
+ "double_counted": 286,
  "lines": [
   [
    "lid, tub, modules, controls",
@@ -38,8 +38,8 @@
    "read"
   ],
   [
-   "cabinet wiring safety",
-   178,
+   "controller drives psu",
+   200,
    "assumed"
   ],
   [
@@ -48,13 +48,13 @@
    "assumed"
   ],
   [
-   "spindle shaft housing",
-   140,
+   "cabinet wiring safety",
+   144,
    "assumed"
   ],
   [
-   "controller drives psu",
-   123,
+   "spindle shaft housing",
+   140,
    "assumed"
   ],
   [

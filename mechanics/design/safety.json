@@ -37,13 +37,138 @@
   "brake_n": 1596
  },
  "contactor_mttfd_years": 985,
+ "stop_circuit": {
+  "latch contact stuck": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid"
+   ]
+  },
+  "magnet sensor stuck": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid"
+   ]
+  },
+  "stop contact 1 stuck": {
+   "off": true,
+   "found": [
+    "at the next press of the stop button"
+   ]
+  },
+  "stop contact 2 stuck": {
+   "off": true,
+   "found": [
+    "at the next press of the stop button"
+   ]
+  },
+  "R1 welded": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid",
+    "at the next press of the stop button"
+   ]
+  },
+  "R2 welded": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid",
+    "at the next press of the stop button"
+   ]
+  },
+  "K1 welded": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid",
+    "at the next press of the stop button",
+    "before the next start"
+   ]
+  },
+  "K2 welded": {
+   "off": true,
+   "found": [
+    "at the next opening of the lid",
+    "at the next press of the stop button",
+    "before the next start"
+   ]
+  },
+  "return shorted": {
+   "off": true,
+   "found": [
+    "before the next start"
+   ]
+  },
+  "mirror contacts bridged": {
+   "off": true,
+   "found": [
+    "while running"
+   ]
+  }
+ },
+ "unsafe_pairs": [
+  [
+   "latch contact stuck",
+   "magnet sensor stuck"
+  ],
+  [
+   "latch contact stuck",
+   "R2 welded"
+  ],
+  [
+   "latch contact stuck",
+   "K2 welded"
+  ],
+  [
+   "magnet sensor stuck",
+   "R1 welded"
+  ],
+  [
+   "magnet sensor stuck",
+   "K1 welded"
+  ],
+  [
+   "stop contact 1 stuck",
+   "stop contact 2 stuck"
+  ],
+  [
+   "stop contact 1 stuck",
+   "R2 welded"
+  ],
+  [
+   "stop contact 1 stuck",
+   "K2 welded"
+  ],
+  [
+   "stop contact 2 stuck",
+   "R1 welded"
+  ],
+  [
+   "stop contact 2 stuck",
+   "K1 welded"
+  ],
+  [
+   "R1 welded",
+   "R2 welded"
+  ],
+  [
+   "R1 welded",
+   "K2 welded"
+  ],
+  [
+   "R2 welded",
+   "K1 welded"
+  ],
+  [
+   "K1 welded",
+   "K2 welded"
+  ]
+ ],
  "sensor_eur": 14.4,
  "added_eur": {
   "latch and magnet sensor instead of a plain lock": -50.6,
-  "safety relay": 56.0,
   "brake in the X motor": 23.5,
   "second contactor": 15.0,
   "second contact in the stop button": 4.0
  },
- "added_total_eur": 48
+ "added_total_eur": -8
 }

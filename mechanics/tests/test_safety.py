@@ -24,6 +24,25 @@ def test_latch_and_sensor_are_of_different_kinds():
     assert "hook" in S.P["lock"]["contact"] and S.P["sensor"]["model"].startswith("KMS")
 
 
+def test_no_single_fault_keeps_the_drives_on():
+    # Reference: ISO 13849-1, category 3: a single fault does not lose the safety function and is noticed at or before the next demand (from memory, unverified).
+    # Written out by hand for two channels in series: nothing on without both, one stuck part leaves the other channel, the other contactor cuts the mains
+    assert S.circuit(True, False, True) == (True, True, False)
+    assert all(S.circuit(*q) == (False, False, True) for q in ((False, False, True), (True, True, True), (True, False, False)))
+    assert S.circuit(False, False, True, ("K1 welded",)) == (True, False, False)
+    got = S.faults()
+    assert set(got) == set(S.FAULTS) and all(q["off"] and q["found"] for q in got.values())
+    # two faults in the same channel are no worse than one; the return and the mirror contacts are not in the way of the mains
+    for a, b in S.unsafe_pairs():
+        assert ("1" in a or "latch" in a) != ("1" in b or "latch" in b), (a, b)
+
+
+def test_the_dropped_relay_does_not_fit():
+    # Reference: maker's leaflet, params/safety.yaml: one safety output, automatic start, no feedback input; two contactors need two outputs or both on one, watched
+    r = S.P["relay_dropped"]
+    assert r["outputs"] < 2 and r["start"] == "automatic" and not r["reads_contactors_back"] and min(r["that_fit"].values()) > 100
+
+
 def test_stopping_by_hand():
     # Reference: Newton. 3500 rpm = 366.5 rad/s; chuck, shaft and rotor 0.0063 and a steel bar D100 x 100 0.0077 kg m2 (tests/test_motion.py) = 0.0140;
     # 0.0140 x 366.5 / 0.9 Nm = 5.7 s, / 0.3 Nm = 17.1 s; energy 0.0140 x 366.5^2 / 2 = 940 J; ramp 3500 / 2000 = 1.75 s

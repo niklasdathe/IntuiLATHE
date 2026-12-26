@@ -40,7 +40,14 @@ def room(poses=None):
 
     from . import concept as C
     from . import enclosure as E
-    from .flat import solid
+    from .flat import solid as build
+    built = {}
+
+    def solid(p):                                              # most parts stand still: each is built once for all poses
+        key = json.dumps(p.cmds, default=str)
+        if key not in built:
+            built[key] = build(p)
+        return built[key]
     mine, out, skipped, t = ("lid_lock", "lid_sensor", "lid_key", "lid_magnet"), {}, set(), load("turret")
     # each on its foot; striker and magnet pass the rubber on the wall with 1 mm, the magnet stands near its sensor on purpose
     seat = {"lid_lock": ("lid_lock_plate",), "lid_sensor": ("lid_sensor_foot", "lid_magnet"), "lid_key": ("lid", "seal_wall1"), "lid_magnet": ("lid", "seal_wall1", "lid_sensor")}
@@ -68,6 +75,46 @@ def room(poses=None):
             best = min(best, (round(float(np.hypot(v[:, 0] - C.X_TIP[1] - t["tip_r"], v[:, 1]).min() - t["tip_r"] - 1), 1), "lid_lock", "swinging tools"))
         out[pose] = best
     return out, sorted(skipped)
+
+
+# ---- stop circuit ----
+FAULTS = {"latch contact stuck": "lid", "magnet sensor stuck": "lid", "stop contact 1 stuck": "stop", "stop contact 2 stuck": "stop", "R1 welded": "both", "R2 welded": "both", "K1 welded": "both",
+          "K2 welded": "both", "return shorted": "both", "mirror contacts bridged": "both"}          # single faults that keep something closed, and the demand that needs the part
+
+
+def circuit(lid_shut, pressed, wanted, faults=()):
+    """(K1, K2, what the mirror contacts say): the wiring alone. A broken wire or a dead coil opens a contactor, which is the safe side."""
+    on = lambda name, value: value or name in faults
+    r1 = on("R1 welded", on("latch contact stuck", lid_shut) and on("stop contact 1 stuck", not pressed))
+    r2 = on("R2 welded", on("magnet sensor stuck", lid_shut) and on("stop contact 2 stuck", not pressed))
+    back = on("return shorted", wanted)
+    k1, k2 = on("K1 welded", r1 and back), on("K2 welded", r2 and back)
+    return k1, k2, on("mirror contacts bridged", not (k1 or k2))
+
+
+def faults():
+    """{fault: {"off": the drives lose the mains whatever is demanded, "found": when the control notices}}. The control keeps the return closed for a moment after a demand, so the
+    contacts have to open both contactors by themselves; it wants the mirror contacts to say open then, and before every start, and to say closed while the drives run."""
+    out = {}
+    for f in FAULTS:
+        when, off = [], True
+        for demand, (shut, pressed) in {"lid": (False, False), "stop": (True, True)}.items():
+            k1, k2, says_open = circuit(shut, pressed, True, (f,))
+            off &= not (k1 and k2)
+            if not says_open:
+                when.append("at the next " + {"lid": "opening of the lid", "stop": "press of the stop button"}[demand])
+        if circuit(True, False, True, (f,))[2]:
+            when.append("while running")
+        if not circuit(True, False, False, (f,))[2]:
+            when.append("before the next start")
+        out[f] = {"off": off, "found": when}
+    return out
+
+
+def unsafe_pairs():
+    """Pairs of faults that keep the mains on when the lid opens or the button is pressed, although each alone would have been noticed first."""
+    names = list(FAULTS)
+    return [[a, b] for i, a in enumerate(names) for b in names[i + 1:] if any(all(circuit(*d, True, (a, b))[:2]) for d in ((False, False), (True, True)))]
 
 
 # ---- stopping ----
@@ -129,7 +176,7 @@ def sensor_eur():
 
 def cost():
     p = P["prices"]
-    out = {"latch and magnet sensor instead of a plain lock": sensor_eur() - p["lock"]["was"], "safety relay": p["relay"]["eur"], "brake in the X motor": p["x_brake"]["usd"] * rate(),
+    out = {"latch and magnet sensor instead of a plain lock": sensor_eur() - p["lock"]["was"], "brake in the X motor": p["x_brake"]["usd"] * rate(),
            "second contactor": p["contactor"]["eur"], "second contact in the stop button": p["stop_contact"]["eur"]}
     return {k: round(v, 1) for k, v in out.items()}
 
@@ -142,7 +189,7 @@ def contactor_years():
 
 def report():
     return {"stop": stop_times(), "reach": reach_time(), "window": window(), "x_slide": x_slide(), "x_slide_half_friction": x_slide(50), "contactor_mttfd_years": round(contactor_years()),
-            "sensor_eur": sensor_eur(), "added_eur": cost(), "added_total_eur": round(sum(cost().values()))}
+            "stop_circuit": faults(), "unsafe_pairs": unsafe_pairs(), "sensor_eur": sensor_eur(), "added_eur": cost(), "added_total_eur": round(sum(cost().values()))}
 
 
 def picture(out=ROOT / "design" / "safety.png"):
@@ -169,9 +216,10 @@ def picture(out=ROOT / "design" / "safety.png"):
             a.text(*at, label, fontsize=9.5, color=col, ha="center", va="center")
     box(1, 20, 25, 15, "Latch and sensor", "contact in the latch\nand a magnet sensor", RED)
     box(1, 41, 25, 13, "Stop button", "2 opening contacts, latches", RED)
-    box(39, 28, 20, 20, "Safety relay", "checks both channels\nand both contactors;\nneeds a new start", RED)
+    box(39, 28, 20, 20, "Two channels", "each: one sensor,\none stop contact,\na small relay,\none contactor", RED)
     box(72, 28, 20, 20, "Two contactors", "one behind the other\nin the mains of\nthe drives", RED)
     box(105, 41, 24, 13, "Spindle drive", "keeps its control supply")
+    a.text(82, 24.6, "The computer reads both back\nand needs a new start", fontsize=9.5, color=BAR, ha="center", va="center")
     box(105, 23, 24, 13, "X and Z drives", "X motor with brake")
     way([(26, 46.5), (32.5, 46.5), (32.5, 41), (39, 41)], RED, True)
     way([(26, 26.5), (32.5, 26.5), (32.5, 34), (39, 34)], RED, True)

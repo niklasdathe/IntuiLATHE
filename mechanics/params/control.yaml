@@ -1,0 +1,60 @@
+# Control of the lathe: computer, board, interface board, supplies, and every wire between them. Read by design/control.py, described in docs/control-board.md.
+# LinuxCNC's side of the same list: niklasdathe/linuxcnc-lathe-sim hal/intui_7c81.hal. Nothing is built or measured.
+# tag: read = printed in the source, chosen = ours, assumed = no source, unverified = from memory
+version: "0.1.0"
+date: "2026-12-26"
+computer: {model: "Raspberry Pi 5", size: [85.0, 56.0], eur: 78.0, amps: 3.0, tag: "price read (params/cost_options.yaml, 2 GB); size read; 3 A at 5 V assumed, nothing but the RS485 adapter and the scanner's data line at its USB ports"}
+board:
+  {model: "Mesa 7C81", size: [107.0, 80.0, 36.0], usd: {1: 89.0, 10: 71.0, 25: 68.0, 100: 64.0}, amps: 0.2, headers: [P1, P2, P7], pi_cable_max: 63.5, firmware: "5ABOBX3",
+   src: "store.mesanet.com product 338 and mesanet.com/pdf/parallel/7c81man.pdf, read 2026-12-26", tag: "price, current without load, cable of 2.5 inch at most read; 107 mm is the DIN channel it fits, the other side is not printed: 80 assumed, 36 mm high with the Pi on it assumed"}
+interface:
+  {model: "Intui interface board 0.1", size: [118.0, 64.0, 22.0], amps: 0.2, eur: 28.0,
+   tag: "docs/interface-board.md, electronics/interface_board: about EUR 28 at 100 pieces without VAT, 15 of it read, the rest assumed, no quote; plugs: docs/interface-board-plugs.md; amps assumed"}
+adapter: {model: "USB to RS485", eur: 3.0, tag: "assumed"}
+headers: {what: "two 26-way cables from the 7C81 to the interface board", eur: 2.0, tag: "assumed"}
+cooler: {what: "active cooler and memory card for the Raspberry Pi", eur: 8.0, tag: "assumed"}
+encoder_battery: {what: "encoder cable with battery box for X and Z, AS7-C-ENC076-BAT-3.0", usd: 8.81, n: 2, tag: "read: omc-stepperonline.com 2026-12-26, price at quantity; comes on top of the kit's cable"}
+supply_5v: {model: "Mean Well RS-25-5", size: [78.0, 51.0, 28.0], amps: 5.0, volts: 5.2, range: [4.75, 5.5], eur_gross: 8.93, tag: "read: it-tronics.de 2026-12-26, 51 to 100 pieces with VAT; replaces the RS-15-5 of the scanner"}
+limits_5v: {board: [4.5, 5.5], tag: "read: manual of the 7C81; it hands the 5 V on to the Raspberry Pi"}
+usd_eur: {v: 1.122, tag: "exchange, freight and duty as for the servos (params/safety.yaml)"}
+
+# DB25 pin of the header -> LinuxCNC's gpio number: 7C81 manual, tables of P1, P2, P7. Numbers of P2 are 19 higher, of P7 38
+bit: {1: 0, 14: 1, 2: 2, 15: 3, 3: 4, 16: 5, 4: 6, 17: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12, 10: 13, 11: 14, 12: 15, 13: 16}
+# fixed by the firmware (manual: configuration 5ABOBX3; pin file of the same name in Mesa's published sources): PWM on 1, step and direction pairs on 2/3, 4/5, 6/7, 8/9, encoder A, B, index on 11, 12, 13
+fixed: {pwm: [1], step: [2, 4, 6, 8], dir: [3, 5, 7, 9], encoder: [11, 12, 13]}
+# kind: step, dir, pwm, encoder = as above; out = on while the pin is low; in = low while on. to = what hangs on it, with the plug's pins as the A6-RS manual numbers them (CN1)
+signals:
+  - {pin: P1-2, kind: step, name: X step, to: "X drive 38 and 36, fast pulse input, through a line driver"}
+  - {pin: P1-3, kind: dir, name: X direction, to: "X drive 42 and 40"}
+  - {pin: P1-4, kind: step, name: Z step, to: "Z drive 38 and 36"}
+  - {pin: P1-5, kind: dir, name: Z direction, to: "Z drive 42 and 40"}
+  - {pin: P1-6, kind: step, name: turret step, to: "turret driver PUL, 5 V"}
+  - {pin: P1-7, kind: dir, name: turret direction, to: "turret driver DIR, 5 V"}
+  - {pin: P1-1, kind: pwm, name: spindle speed, to: "spindle drive 20 against 19: 0 to 5 V behind a filter"}
+  - {pin: P1-14, kind: out, name: spindle on, to: "spindle drive 33 (S-ON)"}
+  - {pin: P1-16, kind: out, name: axes on, to: "X and Z drive 33 (S-ON)"}
+  - {pin: P1-17, kind: out, name: spindle backwards, to: "spindle drive, an input set to reverse the speed"}
+  - {pin: P1-11, kind: encoder, name: spindle encoder A, to: "scanner board J2"}
+  - {pin: P1-12, kind: encoder, name: spindle encoder B, to: "scanner board J2"}
+  - {pin: P1-13, kind: encoder, name: spindle encoder index, to: "scanner board J2"}
+  - {pin: P1-10, kind: in, name: probe, to: "plug for the tool setter"}
+  - {pin: P2-1, kind: out, name: coolant pump, to: "pump, 24 V"}
+  - {pin: P2-14, kind: out, name: latch, to: "coil of the lid latch, 24 V, 0.5 s"}
+  - {pin: P2-16, kind: out, name: contactors, to: "common return of both contactor coils"}
+  - {pin: P2-11, kind: encoder, name: hand wheel A, to: "hand wheel, 5 V"}
+  - {pin: P2-12, kind: encoder, name: hand wheel B, to: "hand wheel, 5 V"}
+  - {pin: P2-10, kind: in, name: hand wheel on X, to: "switch beside the hand wheel"}
+  - {pin: P2-13, kind: in, name: hand wheel on Z, to: "switch beside the hand wheel"}
+  - {pin: P2-2, kind: in, name: latch closed, to: "contact of the lid latch, first channel"}
+  - {pin: P2-3, kind: in, name: magnet sensor, to: "magnet sensor of the lid, second channel"}
+  - {pin: P2-4, kind: in, name: behind the stop button, to: "first contact of the stop button, after the latch"}
+  - {pin: P2-5, kind: in, name: contactors open, to: "mirror contacts of both contactors in series"}
+  - {pin: P2-6, kind: in, name: spindle stands, to: "spindle drive, output FunOUT.12, below 10 rpm"}
+  - {pin: P2-7, kind: in, name: no alarm, to: "ALM outputs 1 and 26 of all three drives in series"}
+bus: {baud: 115200, stations: {X drive: 1, Z drive: 2, spindle drive: 3, turret sensor board: 4}, plug: "CN3 and CN4: 4 = RS485+, 5 = RS485-", tag: "read: A6-RS manual; station 4 is ours, its board is not designed yet"}
+rates: {x_z_pulses_s: 333333, encoder_counts_s: 160000, board_max_hz: 1.0e+7, drive_max_pps: 4.0e+6, tag: "10 m/min at 0.5 um, 4000 rpm x 2400 counts; step generators to 10 MHz (Mesa's register map), fast input of the drive 4 Mpps (A6-RS manual)"}
+alternatives:              # prices for one / at 100, USD unless noted, read 2026-12-26
+  - {name: "Mesa 7C81 on the Pi's header", board: 64.0, interface: 28.0, network: 0.0, note: "the owner has one; network port of the Pi stays free"}
+  - {name: "Mesa 7I96S on the network", board: 108.0, interface: 0.0, network: 8.0, note: "has its own 24 V terminals; second network adapter for the screen assumed 8"}
+  - {name: "Mesa 7I95T on the network", board: 180.0, interface: 0.0, network: 8.0, note: "six encoders, more than needed"}
+  - {name: "W5500-EVB-Pico2 with stepper-ninja", board: 9.8, interface: 28.0, network: 8.0, note: "cheapest; its support for LinuxCNC 2.10 is called preliminary, not tried on hardware with us"}

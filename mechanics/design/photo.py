@@ -21,7 +21,7 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True,
 VIEWS |= {"bays": {}, "cables": {}, "panel": {}}
 PANEL = ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_")
 OPEN = ("bay_door", "bay_fan", "bay_filter", "display_", "mains_inlet", "stop_button", "hand_wheel", "wheel_knob", "axis_switch", "dial_")
-JOINED = ("cable_", "spindle_drive", "axis_drive", "turret_drive", "turret_body", "power_supply", "supply_5v", "scanner_board", "controller", "safety_relay", "contactor", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
+JOINED = ("cable_", "spindle_drive", "axis_drive", "turret_drive", "turret_body", "power_supply", "supply_5v", "scanner_board", "controller", "interface_board", "contactor", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
           "chain_left", "chain_right", "conduit", "pump", "stop_button", "lid_lock", "lid_sensor", "scan_r", "scan_t", "scan_bridge", "scan_box")
 # camera position and target in m, focal length in mm
 CAMS = {"panel": ((0.486, -1.050, 0.773), (0.646, -0.130, 0.553), 70), "transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((0.08, 1.5, 0.75), (0.225, 0.17, 0.2), 56), "cables": ((-0.6, 1.75, 0.85), (0.17, 0.06, 0.27), 58), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}

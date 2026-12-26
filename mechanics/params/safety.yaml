@@ -1,7 +1,7 @@
 # Safety of the lathe: lock of the lid, brake of the X motor, stop circuit. Read by design/safety.py. Nothing is built, measured or certified.
 # tag: read = printed in the source, chosen = ours, assumed = no source, unverified = known from the standard's title or from others, text not checked
-version: "0.2.0"
-date: "2026-12-25"
+version: "0.3.0"                  # 0.3.0: the safety relay goes, see relay_dropped
+date: "2026-12-26"
 lock:                             # parcel locker latch: a hook holds the lid without power, a pulse of 24 V frees it and pushes the lid ajar
   {model: "SM7580 or alike", size: [80.0, 75.0, 13.5], hold_kg: 100, volt: 24, amp: 1.2, pulse_max_s: 5.0, contact: "reports the hook; kind of contact not stated", ip: "none stated: sits under a drip cover",
    src: "shmilock.en.made-in-china.com, page of 2026-12-20: USD 3.85 at 100 pieces, 100 to 120 kg, 1.2 A at 24 V, energized under 5 s", tag: read}
@@ -14,10 +14,17 @@ prices:                           # EUR without VAT at 100 pieces; exchange, fre
   lock: {usd: 3.85, was: 65.0, tag: "read, see lock; was 65 for a plain guard lock"}
   sensor: {usd: 2.77, tag: "read, see sensor"}
   lock_small: {eur: 7.0, tag: "assumed: magnet, striker, drip cover, transistor for the pulse, cable"}
-  relay: {eur: 56.0, tag: "USD 50.21 at 10 pieces read for a two channel safety relay (Pizzato CS AR-46V024, tme.eu); takes plain contacts, as latch and magnet sensor have"}
   contactor: {eur: 14.97, tag: "read: LS GMD-16M, 16 A, 24 V DC, at 25 pieces (tme.eu, 2026-12-25); a second one in series. That the auxiliary contact is a mirror contact is unverified"}
   stop_contact: {eur: 4.0, tag: "assumed: second opening contact and a latching head for the stop button"}
   x_brake: {usd: 20.94, tag: "read: kit A6-RS400H2B1-M17 at USD 110.05 against H2A1 at 89.11, 100 pieces (omc-stepperonline.com)"}
+stop_circuit:                     # two channels without any software, on the interface board (params/control.yaml); logic checked in design/safety.py faults()
+  {channel_1: [latch contact, stop button contact 1, small relay R1, contactor K1], channel_2: [magnet sensor, stop button contact 2, small relay R2, contactor K2],
+   common: "transistor in the return of both contactor coils, closed only by a new start", read_back: "mirror contacts of K1 and K2 in series", check_s: 0.3, coil_w: 3.0, small_relay_w: 0.4,
+   tag: "chosen; the small relays spare latch and magnet sensor the current of the contactor coils, whose ratings are not stated; coil powers assumed"}
+relay_dropped:
+  {model: "Pizzato CS AR-46V024", eur: 56.0, outputs: 1, start: automatic, reads_contactors_back: false,
+   src: "maker's leaflet and tme.eu, read 2026-12-26", tag: "does not fit: one safety output for two contactors, starts by itself when the lid shuts, has no input for the contactors",
+   that_fit: {CS AR-40: 108.32, CS AR-20: 111.40, CS AR-08: 109.62, CS AR-01: 128.13}, unit: "USD; AR-08 and AR-01 at 10 pieces, tme.com"}
 drive:                            # A6-RS manual and product page
   {sto: false, dynamic_brake: true, zero_speed_rpm: 10, control_supply_apart: {spindle: true, axes: false}, wait_min: 10,
    tag: "read: 'Integrated STO: No' (product page of the 400 W kit; assumed the same for 1.5 kW), section 5.3.5 stop modes, FunOUT.12 zero speed, L1C and L2C on sizes C and D only"}

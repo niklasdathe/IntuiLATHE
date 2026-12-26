@@ -6,14 +6,45 @@ Every cable of the lathe is drawn as a SolidCraft route, in the length and thick
 ![The open bays from behind](../design/photo_bays.png)
 ![Cables alone](../design/photo_cables.png)
 
+## How the wiring is laid out
+
+- **Signals run along the floor** in one straight line through all three bays, below the drives. **Power runs along the top**, above the drives. Where a drive needs both, they meet at its front only.
+- Every cable keeps one place in its bundle, so none winds around another. Fourteen straps of hook and loop tape hold the bundles; they open by hand and are used again. Nothing is glued or tied for good.
+- Three cables reach each axis drive from above, side by side, the lowest plug furthest out. The control cable comes from below.
+- Latch and sensor of the lid share one cable with six wires. The sensor's own cable plugs into it at the lid.
+- The sheath of a cable to the interface board ends in front of the floor pipe. From there its bare wires go along the edge of the board to their plugs. They are not drawn.
+
+### Bus or single wires
+
+One bus is used: RS485, for settings and alarms of the three drives and for the sensor board of the turret. It runs inside the control cables and adds none.
+Moving the axes over a bus (EtherCAT) was compared and not chosen: it would replace three control cables of 0.2 to 0.5 m inside the bays, but not one motor, encoder or mains cable. It needs
+other drives (a 400 W EtherCAT kit with brake was USD 275 at vxb.com, read 2026-12-26) and makes the Mesa 7C81 useless. Lid contacts, stop button, contactor coils and brake stay
+single wires in any case, because the stop circuit has to work without software.
+
+## Putting cables in and replacing one
+
+Which doors to open, which end to draw and which straps to undo stands for each cable in [cables-list.md](cables-list.md#replacing-a-cable).
+
+1. Pull the mains plug and wait 5 minutes for the drives to discharge (time assumed, the label on the drive counts).
+2. Open the doors named in the list and undo the straps named there.
+3. Unplug both ends. Every cable carries its name from the list at both ends; plugs on the interface board come off with their wires.
+4. Tie the end of the new cable to the old one, thin end first, and draw the old one out. A 2 mm cord also stays in each pipe for the case that a cable is torn.
+5. Plug in, close the straps, and pull lightly at every plug.
+
+Each pipe between the bays is filled to 40 % at most (US NEC chapter 9 table 1), and a test checks that every new cable passes the ones that stay. Where a plug is too wide for that, it is
+fitted after drawing: RJ45, USB, and CN2 on two of the motor encoders. Cables in the chains come out without pulling: the chain opens link by link.
+
+**First assembly**, from the back of the bays to the front: cables of the two motors at the left, then lid and pump, then both chains, then the control cables, mains last. Straps close at the end.
+
 ## How the routes are made
 
 1. [`design/cables.py`](../design/cables.py) gives each cable a few points: plug, pipe, plug.
 2. [`design/cable_router.py`](../design/cable_router.py) pulls all cables into place like strings of beads: clear of the solids, of each other and of the room that the cable chains sweep, with
-   the bend each one asks for. It takes one to three minutes and writes `design/cable_routes.json`. `on` goes on from the last result, names after it start again.
+   the bend each one asks for. [`design/harness.py`](../design/harness.py) first gives each cable its place in the bundles, so that they stay parallel. It takes one to three minutes and writes `design/cable_routes.json`. `on` goes on from the last result, names after it start again.
 3. SolidCraft lays them as routes. `design.fit` compares them with every solid, `tests/test_cables.py` checks bends, pipes, distances, wires and the 24 V supply.
 
-Rules: a cable that lies still bends at 3 x its diameter or wider (DIN VDE 0298-3, unverified), one that moves in a chain as its maker says ([coolant and chains](../params/coolant.yaml)).
+Rules: a cable that lies still bends as wide as its data sheet asks: 6 x its diameter for the shielded control cables, 4 x for the thin ones, 3 x for mains cable. Motor kits and spindle encoder
+come without such a value; for them 3 x holds (DIN VDE 0298-3, unverified). One that moves in a chain as its maker says ([coolant and chains](../params/coolant.yaml)).
 Inside the chains the cables are counted, not drawn. Cables may press on each other by up to 0.5 mm where they lie side by side.
 
 ## What the makers' own models and drawings changed
@@ -27,8 +58,8 @@ The models were only used to compare and are not in the repository. Read on 2026
 | Servo drives | plugs need about 36 mm in front of the axis drives and 34 mm beside the spindle drive; the doors left 21 and 28 | doors 15 mm deeper |
 | Driver of the turret | 118.5 x 85.4 x 25.75 mm, was drawn 60 x 80 x 42 | control bay laid out again, 10 mm higher |
 | 24 V supply | was a made-up box | Mean Well LRS-100-24, 129 x 97 x 30 mm, 108 W |
-| Safety relay, two contactors, mains inlet with filter | had no place at all | in the bays "axes" and "power", inlet in the door |
-| Opening between the bays | one lay behind the spindle drive | four pipes, power and signals apart |
+| Two contactors, mains inlet with filter | had no place at all | in the bay "power", inlet in the door |
+| Opening between the bays | one lay behind the spindle drive | five pipes, power and signals apart |
 | X motor cable | four wires; the brake needs two more | 7 x 0.5 mm2 |
 | Rails, blocks, screw bearings (HIWIN) | the maker's files need a login | not compared |
 
@@ -58,6 +89,7 @@ At most 100 W of 108 W are needed at once (powers partly assumed). The pump stop
 ## Open
 
 - Plugs are not drawn as bodies, only their room is kept. The plugs of the axis drives are measured on the manual's drawings.
-- Size of the safety relay, inlet and several prices are assumed, see the tags in `params/cables.yaml`.
-- Clips that hold the cables in the bays are not placed.
+- Size of the interface board's plugs, inlet and several prices are assumed, see the tags in `params/cables.yaml`.
+- The straps hold the cables together. The bases that hold the straps to the sheet are not drawn.
+- Two solder plugs CN2 are needed only when an encoder cable is replaced; no source chosen yet.
 - The left chain's motor cables are spliced to the motor kit's plugs on the slide; the splice box is not drawn.

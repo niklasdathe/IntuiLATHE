@@ -23,7 +23,7 @@ from scipy.spatial import cKDTree
 
 from intuilathe.scene import OUT
 
-from . import cables as Q, concept as C, coolant as K, enclosure as E, flat as F
+from . import cables as Q, concept as C, coolant as K, enclosure as E, flat as F, harness as H
 from .scan_head import rounded
 
 STEP, CLEAR, GAP = 5.0, 0.9, 1.0              # mm: beads, room to the solids and between two cables
@@ -186,17 +186,20 @@ def through(points, tubes):
     return [t for t in tubes if all(np.linalg.norm(p - t[0][i], axis=1).min() < 1.5 for i in (0, -1))]
 
 
-def pull(runs, room, rounds=4000, seed=1, last=None):
+def pull(runs, room, rounds=4000, seed=1, last=None, spring=True):
     """runs: [(points, radius of the cable, smallest bend, pipes it goes through)]; returns the beads of each run. last: beads of an earlier run with
     the same number of cables, to go on from; a cable whose ends moved starts at its guide again."""
     rng = np.random.default_rng(seed)
     ps = []
-    for i, (q, *_) in enumerate(runs):
+    placed = H.arrange([q for q, *_ in runs], [2 * r for _, r, *_ in runs], seed=seed)[0] if last is None and spring else [q for q, *_ in runs]
+    for i, q in enumerate(placed):
         p = beads(q)
         if last is not None and np.allclose(last[i][[0, -1]], p[[0, -1]], atol=0.01):
             p = last[i].copy()
-        p[2:-2] += rng.normal(0, 0.4, (len(p) - 4, 3))
+        p[2:-2] += rng.normal(0, 0.02 if spring else 0.4, (len(p) - 4, 3))
         ps.append(p)
+    home = [beads(q, 2.0) for q in placed]
+    trees = [cKDTree(q) for q in home]
     for it in range(rounds):
         if it % 25 == 0:
             ps = [np.vstack([p[:2], beads(p[1:-1], length(p[1:-1]) / max(3, round(length(p[1:-1]) / STEP)))[1:-1], p[-2:]]) for p in ps]
@@ -205,12 +208,15 @@ def pull(runs, room, rounds=4000, seed=1, last=None):
             free = np.concatenate([np.r_[0, 0, np.ones(len(p) - 4), 0, 0] for p in ps])[:, None]
             edge = np.cumsum([0] + [len(p) for p in ps])
         x = np.vstack(ps)
-        grow = min(1.0, 0.1 + 1.5 * it / rounds) if last is None else 1.0                # the cables start thin and grow, or a crowd in a pipe throws one of them through its wall
+        grow = min(1.0, (0.5 if spring else 0.1) + 1.5 * it / rounds) if last is None else 1.0                # the cables start thin and grow, or a crowd in a pipe throws one of them through its wall
         move = np.zeros_like(x)
+        hold = min(1.0, max(0.0, 2.2 - 4 * it / rounds)) if last is None and spring else 0.0
         for i, p in enumerate(ps):                                # string and bend
             a, b_ = edge[i], edge[i + 1]
             lap = (p[:-2] + p[2:]) / 2 - p[1:-1]
-            move[a + 1:b_ - 1] += 0.04 * lap * (max(0.0, 1 - 1.6 * it / rounds) if last is None else 0.0)
+            back = home[i][trees[i].query(p)[1]] - p               # a weak spring to its place in the bundle keeps straight runs straight
+            move[a:b_] += 0.03 * hold * back * np.minimum(1, 4.0 / np.maximum(np.linalg.norm(back, axis=1, keepdims=True), 1e-9))
+            move[a + 1:b_ - 1] += 0.04 * lap * max(0.3 * (1 - it / rounds) if spring else 0.0, 1 - 1.6 * it / rounds)
             v = np.diff(p, axis=0)                                # even beads, or two of them stand on both sides of a thin wall
             n = np.linalg.norm(v, axis=1, keepdims=True)
             v *= 0.3 * np.clip(1 - n.mean() / np.maximum(n, 1e-6), -0.5, 0.5)
@@ -297,7 +303,7 @@ def choose(many, radii):
 
 def lay(runs, room, last, seed):
     """One try: (mm missed in all, corners of each cable, its beads)."""
-    ps = pull(runs, room, 2000 if last else 4000, seed, last) if seed else last
+    ps = pull(runs, room, 2000 if last else 4000, seed, last, len(runs) > 6) if seed else last
     return *choose([corners(p, want, lambda line: room(line)[0][4:-4].min() - r) for p, (_, r, want, _) in zip(ps, runs)], [q[1] for q in runs]), ps
 
 

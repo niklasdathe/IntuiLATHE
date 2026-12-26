@@ -8,7 +8,7 @@ price_model: {assembly_h: 4.0, assembly_eur_per_h: 40.0, margin_of_net_price: 0.
 prices:
   servo_750: {eur: 118, tag: read, note: "A6-EC750H2A1-M17, USD 118.12 at quantity, 131.53 for one", src: "https://www.omc-stepperonline.com/ac-servo-motor"}
   screws: {eur: 75, tag: "assumed, as components.yaml; single SFU1605 sets with supports read at USD 130 to 150, so this needs a quote"}
-  board: {eur: 20, tag: "assumed: Raspberry Pi Pico with Ethernet as step generator, plus inputs and outputs; thread synchronisation not confirmed"}
+  board: {eur: 97.0, tag: "Mesa 7C81 64 (read), interface board 28 (half read), cables and RS485 adapter 5 (assumed): params/control.yaml"}
   computer: {eur: 78, tag: read, note: "Raspberry Pi 5 2 GB, USD 77.50 since 2026-10-01", src: "https://hwbusters.com/?p=117898"}
   psu_24v: {eur: 20, tag: assumed}
   wiring: {eur: 80, tag: "assumed: contactor, stop button, mains filter, cables"}
