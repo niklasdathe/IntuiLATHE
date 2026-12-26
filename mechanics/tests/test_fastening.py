@@ -44,10 +44,14 @@ def test_every_cover_screw_passes_and_finds_its_thread(solids):
             assert (pin(at - 0.5 * a, a, d, 3.5 if s.clamp > 6 else s.clamp + 0.4) ^ solids[n]).volume() < 1e-3, (s.holds, n)
         near = sum((pin(at + 0.01 * a, a, N.PASS[s.thread] + 3, 1.0) ^ solids[n]).volume() for n in through)
         assert near > 0.95 * math.pi / 4 * ((N.PASS[s.thread] + 3) ** 2 - N.PASS[s.thread] ** 2), s          # sheet all around, no hole beside it
-        if s.how in ("nut", "rivet"):
+        if s.into is None:
             continue
         cut = (pin(at + s.clamp * a, a, d, s.bite) ^ solids[s.into]).volume()
-        if s.how == "rivet nut":
+        if s.how == "clinch nut":                                # hole for the nut, and sheet all around its rim
+            from design.display import WALL_NUT
+            assert (pin(at + s.clamp * a, a, WALL_NUT[0] - 0.1, s.bite) ^ solids[s.into]).volume() < 1e-3
+            assert (pin(at + s.clamp * a, a, 14.0, s.bite) ^ solids[s.into]).volume() > 0.95 * math.pi / 4 * (14.0 ** 2 - WALL_NUT[0] ** 2) * s.bite, s
+        elif s.how == "rivet nut":
             assert cut < 1e-3
             assert (pin(at + s.clamp * a, a, N.RIVET_NUT[s.thread][0] + 4, s.bite) ^ solids[s.into]).volume() > 0.9 * math.pi / 4 * (10 ** 2 - 6 ** 2) * s.bite, s
         else:
@@ -74,11 +78,11 @@ def test_distance_of_cover_screws_from_edges_and_bends(flats):
 
 def test_flat_blanks_have_the_holes_of_the_solids(flats):
     # Reference: the list of screws itself, counted by hand below: feet 2, shelf 2, frame 2, belt cover 2, guard 2, doors 4 each, right plate 7, left cover 6,
-    # one more rivet nut in the tab of each wall; back sheet 7 + 2 and 4 at the bracket; 3 hinges with 4 rivets on each side; 2 screws for each ear of the gas springs
+    # one more rivet nut in the tab of each wall; back sheet 7 + 2; bracket of the screen 4 in the wall, 2 in the angle, 4 in the case of which 2 go through its tab as well; 3 hinges with 4 rivets on each side; 2 screws for each ear of the gas springs
     def count(n, d):
         return sum(1 for q in list(F.rings(flats[n]["shape"]))[1:] if (c := F.circle(q)) and abs(2 * c[1] - d) < 0.1)
     for n, d, k in (("x_motor_plate", 4.5, 2), ("chain_arm", 4.5, 2), ("cable_shelf", 4.5, 2), ("x_frame", 4.5, 2), ("x_belt_cover", 5.5, 2), ("z_guard", 4.5, 2), ("x_lip", 3.4, 2), ("scan_cable_arm", 5.5, 2), ("scan_cable_arm", 4.5, 6),
-                    ("apron", 6.0, 6), ("end_cover", 4.5, 7), ("left_cover_face", 4.5, 6), ("wall_right", 6.0, 8), ("wall_left", 6.0, 7), ("back_sheet", 4.5, 9), ("back_sheet", 6.6, 4), ("post_bracket", 6.6, 4), ("lid", 3.35, 16), ("back_sheet", 3.3, 12), ("chain_tray_left", 4.5, 2), ("chain_end_right", 4.5, 2), *((f"bay_door_{b}", 4.5, 4) for b in C.BAY)):
+                    ("apron", 6.0, 6), ("end_cover", 4.5, 7), ("left_cover_face", 4.5, 6), ("wall_right", 6.0, 8), ("wall_left", 6.0, 7), ("back_sheet", 4.5, 9), ("wall_right", 8.75, 4), ("wall_right", 6.6, 2), ("end_cover", 6.6, 6), ("post_bracket", 6.6, 6), ("post_bracket", 4.5, 6), ("glue_angle_face", 8.75, 2), ("lid", 3.35, 16), ("back_sheet", 3.3, 12), ("chain_tray_left", 4.5, 2), ("chain_end_right", 4.5, 2), *((f"bay_door_{b}", 4.5, 4) for b in C.BAY)):
         assert count(n, d) == k, n
 
 

@@ -10,7 +10,7 @@
   "kg": 21.94,
   "cut_m": 6.54,
   "openings": 16,
-  "drilled": 66,
+  "drilled": 62,
   "bends_deg": [
    45,
    135
@@ -324,9 +324,9 @@
    703.8,
    537.0
   ],
-  "kg": 3.48,
-  "cut_m": 2.16,
-  "openings": 12,
+  "kg": 3.47,
+  "cut_m": 2.38,
+  "openings": 19,
   "drilled": 0,
   "bends_deg": [
    90
@@ -342,8 +342,8 @@
    34.2
   ],
   "kg": 0.28,
-  "cut_m": 0.77,
-  "openings": 0,
+  "cut_m": 0.83,
+  "openings": 2,
   "drilled": 0,
   "bends_deg": [
    90
@@ -742,12 +742,12 @@
    696.3,
    547.0
   ],
-  "kg": 2.71,
-  "cut_m": 1.98,
-  "openings": 7,
+  "kg": 2.7,
+  "cut_m": 2.17,
+  "openings": 14,
   "drilled": 0,
   "bends_deg": [],
-  "held": "7 screws M4, rivet nuts behind"
+  "held": "13 screws M4, rivet nuts behind"
  },
  {
   "name": "left_cover_face",
@@ -1049,28 +1049,30 @@
    756.0
   ],
   "kg": 1.75,
-  "cut_m": 2.3,
-  "openings": 26,
+  "cut_m": 2.16,
+  "openings": 21,
   "drilled": 0,
   "bends_deg": [],
-  "held": "7 screws M4 into the bed, 4 screws M6 through the bracket of the screen arm, 2 screws M4 into tabs of the side walls"
+  "held": "7 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
  },
  {
   "name": "post_bracket",
-  "thickness_mm": 8,
+  "thickness_mm": 3,
   "pieces": 1,
   "blank_mm": [
-   203.5,
-   120.0
+   421.2,
+   530.6
   ],
-  "kg": 1.51,
-  "cut_m": 0.81,
-  "openings": 7,
+  "kg": 2.49,
+  "cut_m": 2.29,
+  "openings": 14,
   "drilled": 0,
   "bends_deg": [
+   90,
+   102,
    90
   ],
-  "held": "4 screws M6 into the bed"
+  "held": "4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed"
  },
  {
   "name": "chain_tray_left",

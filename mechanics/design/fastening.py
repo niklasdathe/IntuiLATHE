@@ -21,7 +21,7 @@ RIVET_NUT = {"M4": (6.0, 9.0, 11.0)}                               # hole, width
 SPACER = 8.0                                                       # width of the round spacers
 
 # at: point on the outside of the uppermost sheet; axis: into the material; clamp: from there to the thread, spacer included; through: parts with a pass hole;
-# into: part with the thread; how: "tap", "rivet nut" "nut" or "rivet"; bite: depth of the thread or thickness of the last sheet; moves: "still", "z" (with the slide), "x" (with the turret) or "lid"
+# into: part with the thread; how: "tap", "rivet nut", "clinch nut", "nut" or "rivet"; bite: depth of the thread or thickness of the last sheet; moves: "still", "z" (with the slide), "x" (with the turret) or "lid"
 Screw = namedtuple("Screw", "holds at axis thread clamp through into how bite moves")
 SIDE_R = ((82.0, 46.0), (290.0, 46.0), (290.0, 250.0), (262.0, 476.0), (40.0, 450.0), (-72.0, 338.0), (-130.0, 270.0))        # (h, u) of the screws in the right plate
 SIDE_L = ((62.0, 90.0), (296.0, 46.0), (290.0, 250.0), (140.0, 472.0), (45.0, 446.0), (-155.0, 150.0))
@@ -78,10 +78,16 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
     back = (-s, s, 0)
     for z in BACK_Z:
         add("back sheet", (*E.xy(E.BACK_H, BACK_U), z), back, "M4", E.T, ("back_sheet",), "bed_sheet", "tap", C.S.t, "still")
-    for z in V.BRACKET["screw_z"]:
-        for u in V.BRACKET["screw_u"]:
-            t = V.BRACKET["t"] + 0.02
-            add("bracket of the screen arm", (*E.xy(E.BACK_H + t, u), z), back, "M6", t + E.T, ("post_bracket", "back_sheet"), "bed_sheet", "tap", C.S.t, "still")
+    t = V.BRACKET["t"] + 0.05
+    for i, q in enumerate(V.wall_screws()):
+        p, k = tuple(V.at(V.SIDE + t, *q)), t + E.CAP_R + E.GAP_R
+        if i < 4:
+            add("bracket of the screen on the right wall", p, (0, 0, -1.0), "M6", k, ("post_bracket", "end_cover"), "wall_right", "clinch nut", E.TW, "still")
+        else:                                                            # into the angle that is glued into the bed, not drawn as a body
+            add("bracket of the screen on the bed", p, (0, 0, -1.0), "M6", k + E.TW, ("post_bracket", "end_cover", "wall_right"), None, "clinch nut", C.S.te, "still")
+    for x, u in V.case_screws():
+        k = 2 * t if x < V.BRACKET["tab"][1] else t                      # the tab of the wall leg lies behind the case leg
+        add("screen on its bracket", tuple(V.on_case(x, k, u)), tuple(-V.axes()[1]), "M4", k, ("post_bracket",), "display_case", "rivet nut", 2.0, "still")
     down, H = (-s, -s, 0), E.HINGE
     for z in (E.Z[0] + E.TAB["screw"], E.Z[1] - E.TAB["screw"]):
         add("corners of the back sheet", (*E.xy(sum(E.TAB["h"]) / 2, E.TOP), z), down, "M4", E.T + 0.03, ("back_sheet",), "wall_left" if z < 0 else "wall_right", "rivet nut", E.TW, "still")
@@ -134,11 +140,11 @@ def held(sheet):
     if name == "scan_cable_arm":
         return "2 screws M5; 6 screws M4 hold the sliding cover under it"
     if name == "back_sheet":
-        return "7 screws M4 into the bed, 4 screws M6 through the bracket of the screen arm, 2 screws M4 into tabs of the side walls"
+        return "7 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
     if name == "lid":
         return "3 hinges with 4 blind rivets 3.2 on each side, 2 gas springs with 2 countersunk screws M3 each"
     if name == "post_bracket":
-        return "4 screws M6 into the bed"
+        return "4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed"
     if n and not name.startswith("wall"):
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
         return f"{k} screws {n[0].thread}" + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "")
@@ -160,19 +166,21 @@ def _cyl(P, at, axis, d, length, op="join"):
 
 def drill(parts, z0, xa, deg=0.0):
     """Cuts pass holes, threads and holes for rivet nuts into the bodies of a scene."""
+    from . import display as V
     by = {}
     for n, P, *_ in parts:
         by[n] = P
     for s in screws(z0, xa, deg):
         a, at = np.array(s.axis, float), np.array(s.at, float)
         for n in s.through:
-            _cyl(by[n], at - a, a, PASS[s.thread], max(7.0, 1.5 + s.clamp if s.thread == "M6" else 0.0), "cut")
+            if n in by:                                          # the bracket of the screen is off for shipping
+                _cyl(by[n], at - a, a, PASS[s.thread], max(7.0, 1.5 + s.clamp if s.thread == "M6" else 0.0), "cut")
     for s in screws(z0, xa, deg):
         if s.into is None:
             continue
         a, at = np.array(s.axis, float), np.array(s.at, float) + np.array(s.axis, float) * s.clamp
-        d = RIVET_NUT[s.thread][0] if s.how == "rivet nut" else CORE[s.thread]
-        _cyl(by[s.into], at - 0.5 * a, a, d, s.bite + (1.0 if s.how == "rivet nut" or s.into in ("bed_sheet", "x_motor_plate", "scan_cable_arm") else 0.5), "cut")
+        d = {"rivet nut": RIVET_NUT.get(s.thread, (0,))[0], "clinch nut": V.WALL_NUT[0]}.get(s.how, CORE[s.thread])
+        _cyl(by[s.into], at - 0.5 * a, a, d, s.bite + (1.0 if s.how.endswith("nut") or s.into in ("bed_sheet", "x_motor_plate", "scan_cable_arm") else 0.5), "cut")
 
 
 def spaced(s):
@@ -180,13 +188,14 @@ def spaced(s):
     return {"left cover": E.GAP + E.CAP_L - E.T, "doors of the bays": E.DOOR_H + 0.1 - E.T, "cover of the X belt": s.clamp - E.T}.get(s.holds, 0.0)
 
 
-def bodies(z0, xa, deg=0.0):
+def bodies(z0, xa, deg=0.0, packed=False):
     """Heads, spacers and rivet nuts, one body for what stands still and one for each slide."""
+    from . import display as V
     out = []
     for moves in ("still", "z", "x", "lid"):
         P = M.Part(f"cover_screws_{moves}", kind="bought", color="#23272a")
         for s in screws(z0, xa, deg):
-            if s.moves != moves:
+            if s.moves != moves or (packed and "post_bracket" in s.through):
                 continue
             a, at = np.array(s.axis, float), np.array(s.at, float)
             d, k = HEAD[s.thread]
@@ -199,5 +208,8 @@ def bodies(z0, xa, deg=0.0):
             if s.how == "rivet nut":
                 _, w, deep = RIVET_NUT[s.thread]
                 _cyl(P, at + (s.clamp + s.bite + 0.02) * a, a, RIVET_NUT[s.thread][0] + 1.0, deep)
+            elif s.how == "clinch nut":
+                _cyl(P, at + (s.clamp + s.bite + 0.02) * a, a, V.WALL_NUT[1], V.WALL_NUT[2])
+                _cyl(P, at + (s.clamp - (0.0 if s.into else E.TW) - E.GAP_R + 0.02) * a, a, 14.0, E.GAP_R - 0.04)      # washer between cover and wall
         out.append((P.name, P, None, "enclosure" if moves in ("still", "lid") else "saddle" if moves == "z" else "cross"))
     return out

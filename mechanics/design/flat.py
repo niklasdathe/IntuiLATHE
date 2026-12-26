@@ -9,7 +9,7 @@ import json
 import math
 
 import numpy as np
-from shapely.affinity import scale, translate
+from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -237,7 +237,14 @@ def parts():
     t, w = int(S.te), 2 * FLANGE - 2 * (RADIUS[int(S.te)] + S.te) + arc(90, RADIUS[int(S.te)], int(S.te))
     for n, (p, q) in zip(("face", "back", "floor", "front"), sides):
         l = math.dist(p, q) - 2 * (FLANGE + RELIEF)
-        out.append(dict(name=f"glue_angle_{n}", t=t, n=2, shape=box(0, 0, l, w), folds=[((0, w / 2), (l, w / 2))], bends=[90]))
+        g = box(0, 0, l, w)
+        if n == "face":                                        # the last two screws of the screen's bracket; the angle of the left wall is the same part
+            q0, e = np.array(p, float), np.subtract(q, p) / math.dist(p, q)
+            for h, u in V.wall_screws()[4:]:
+                v = np.subtract(E.xy(h, u), q0)
+                x, d = float(v @ e), abs(float(v @ [e[1], -e[0]])) - S.t            # along the angle, and from the back of its leg in the bed
+                g = g.difference(Point(x - FLANGE - RELIEF, w - (FLANGE - d)).buffer(V.WALL_NUT[0] / 2, 32))
+        out.append(dict(name=f"glue_angle_{n}", t=t, n=2, shape=g, folds=[((0, w / 2), (l, w / 2))], bends=[90]))
     return out
 
 
@@ -447,8 +454,6 @@ def back_sheet():
         return up + r * math.acos(min(1.0, (h - cx) / r)) if h > cx else up + turn + cx - h
     holes = [Point(up - (E.TOP - E.R - q), z).buffer(d / 2, 24) for q, z, d in back_holes()]
     holes += [Point(along(h), z).buffer(d / 2, 24) for h, z, d in roof_holes("back_sheet")]
-    z, h = V.POST
-    holes.append(Polygon([(along(h + V.BRACKET["cable"] / 2 * math.cos(a)), z + V.BRACKET["cable"] / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 49)[:-1]]))
     return (g.difference(unary_union(holes)),)
 
 
@@ -467,15 +472,43 @@ def roof_holes(name):
 
 
 def post_bracket():
-    B = V.BRACKET
-    t, (z0, z1) = int(B["t"]), B["z"]
-    high, deep = E.TOP + 0.05 + t - B["low"], E.BACK_H + 0.02 + t - B["front"]
-    g, f = strips([(high, (z0, z1)), (deep, (z0, z1))], t)
-    b, a = RADIUS[t] + t, arc(90, RADIUS[t], t)
-    x = high - 2 * b + a + E.BACK_H + 0.02 + t - V.POST[1]                      # the post on the leg over the roof
-    holes = [Point(u - B["low"], z).buffer(d / 2, 24) for u, z, d in back_holes("post_bracket")]
-    holes += [Point(x, V.POST[0] + q).buffer(d / 2, 24) for q, d in ((-B["post_screws"], 5.0), (0.0, B["cable"]), (B["post_screws"], 5.0))]
-    return g.difference(unary_union(holes)), f
+    """Bracket of the screen: the shelf as seen from above, x and h, with the leg on the wall and the leg behind the case folded up, and the tab folded from the first."""
+    B, c = V.BRACKET, math.cos(math.radians(V.LEAN))
+    t = int(B["t"])
+    r, u0 = RADIUS[t], B["u"]
+    grow = lambda phi: arc(phi, r, t) - 2 * (r + t) * math.tan(math.radians(phi) / 2)
+    drill = lambda g, q: g.difference(unary_union([Point(p).buffer(d / 2, 32) for p, d in q]))
+    # Leg on the wall as it stands, h and u, first with its tab: folded at the leaning front edge
+    w, (d0, x1) = V.wall_leg(), B["tab"]
+    p, q = (V.case_h(u0) + 2 * t / c, u0), (V.case_h(u0 + B["wall_leg"]) + 2 * t / c, u0 + B["wall_leg"])
+    a, b = d0 / c, (B["wall_leg"] - 4) / c
+    w, fold_tab = leg(w, q, p, [(math.dist(p, q) - b, 0), (math.dist(p, q) - a, 0), (math.dist(p, q) - a, x1), (math.dist(p, q) - b, x1)], 90, t)
+    e, n = np.subtract(p, q) / math.dist(p, q), np.array([math.cos(math.radians(V.LEAN)), -math.sin(math.radians(V.LEAN))])
+    tab = [(tuple(np.add(q, e * (math.dist(p, q) - (u - u0) / c)) - n * (x + grow(90))), N.PASS["M4"]) for x, u in V.case_screws() if x < x1]
+    w = drill(w.difference(Polygon(V.slot())), [*((v, N.PASS["M6"]) for v in V.wall_screws()), *tab])
+    # Both legs on the shelf, drawn as (x, h)
+    up = lambda g: [(h, u - u0) for h, u in g]
+    s = V.shelf()
+    h0, h1 = V.case_h(u0), s.bounds[3]
+    flat_w = rotate(translate(w, -h1, -u0), 90, origin=(0, 0))            # (h, u) to (-(u - u0), h - h1)
+    flat_w = translate(flat_w, -grow(90), h1)
+    lo = r + t
+    base = s.difference(unary_union([box(-1, -1e3, lo, 1e3), box(-1, -1e3, 1e3, h0 + lo * math.tan(math.radians(90 + V.LEAN) / 2))]))
+    front = V.wall_leg().bounds[0] + 1.0
+    front = max(front, h0 + 2 * t / c + r)
+    keep = box(-1e3, -1e3, -(lo + grow(90)), 1e3)                       # what stands above the bend
+    bend_w = box(lo - arc(90, r, t) - 1e-3, front + 6, lo + 1e-3, V.glue_h(u0) + V.BEHIND + B["end"])
+    f_w = ((lo - arc(90, r, t) / 2, front + 6), (lo - arc(90, r, t) / 2, V.glue_h(u0) + V.BEHIND + B["end"]))
+    phi = 90 + V.LEAN
+    k, al = (r + t) * math.tan(math.radians(phi) / 2), arc(phi, r, t)
+    y = lambda u: h0 + k - al - ((u - u0) / c - k)                       # height on the leg behind the case to its place on the blank
+    cl = Polygon([(x, y(u)) for x, u in V.case_leg().exterior.coords]).intersection(box(-1e3, -1e3, 1e3, h0 + k - al))
+    x0 = V.case_leg().bounds[0]
+    bend_c = box(x0, h0 + k - al - 1e-3, B["right"] - 40, h0 + k + 1e-3)
+    cl = drill(cl, [((B["case_hole"][0], y(B["case_hole"][1])), B["hole"]), *(((x, y(u)), N.PASS["M4"]) for x, u in V.case_screws())])
+    g = unary_union([base, flat_w.intersection(keep), bend_w, cl, bend_c]).buffer(0.01, join_style="mitre").buffer(-0.01, join_style="mitre")
+    on = lambda p_: (-(p_[1] - u0) - grow(90), p_[0])
+    return g, [f_w, ((x0, h0 + k - al / 2), (B["right"] - 40, h0 + k - al / 2)), (on(fold_tab[0]), on(fold_tab[1]))]
 
 
 def guide_parts():
@@ -593,7 +626,7 @@ def guide_parts():
     (x0, x1), (y0, y1), z = E.POCKET["x"], E.POCKET["y"], E.POCKET["z"]
     add("scan_pocket", T, *tray(x1 - x0, y1 - y0, [Z[0] - E.TW - z + T] * 4, T))
     add("back_sheet", T, *back_sheet())
-    add("post_bracket", 8, *post_bracket(), n=1)
+    add("post_bracket", int(V.BRACKET["t"]), *post_bracket(), [90, round(90 + V.LEAN), 90])
     flat = lambda n, t, axis: (lambda b, o: add(n, t, section(solid(s[n]), [(b[k] + b[k + 3]) / 2 for k in range(3)], *o)))(solid(s[n]).bounding_box(), axis)
     level, upright = ((0, 0, 1.0), X), ((0, 0, 1.0), Y)
     for n in K.CHAINS:                                         # trays and carriers of the two cable chains

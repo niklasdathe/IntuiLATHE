@@ -1,4 +1,4 @@
-"""Tipping and drop of the packed machine on its foam, folded screen, joint of the screen arm."""
+"""Tipping and drop of the packed machine on its foam, screen on the roof, how far the fixed screen gives way."""
 import math
 
 import numpy as np
@@ -29,37 +29,66 @@ def test_tip_test_of_ista_3b():
     assert r["machine_mm"][0] <= 800.0 and r["machine_mm"][1] <= 600.0
 
 
-def test_cables_pass_the_joint():
+def test_cables_pass_the_hole():
     # Reference: closest packing of three equal circles d: enclosing circle (1 + 2 / sqrt(3)) d = 2.155 d; the usual bundle rule gives 1.2 sqrt(3) d = 2.078 d
     d = max(D.CABLES.values())
-    assert (1 + 2 / math.sqrt(3)) * d <= D.JOINT["pin"][1]
+    assert (1 + 2 / math.sqrt(3)) * d <= D.BRACKET["hole"] - 4.0                 # 2 mm all around for the rubber grommet
     assert abs(D.bundle([d] * 3) / ((1 + 2 / math.sqrt(3)) * d) - 1) < 0.05
+    for (h, u), q in zip(D.BUNDLE, D.CABLES.values()):
+        assert math.hypot(h, u) + q / 2 <= D.BRACKET["hole"] / 2
 
 
-def test_joint():
-    # Reference: statics by hand, the weight of the screen at its distance from the post is carried by two bushes 28 mm apart; the moment balance must close
-    j = D.joints()
-    m = sum(D.MASS.values()) * 9.81
-    arm = math.hypot(D.ELBOW[0] - D.POST[0], math.dist(D.ELBOW, D.WRIST) + 60.0)
-    assert abs(j["bush_MPa"] * D.JOINT["pin"][0] * D.JOINT["bush"][1] * D.JOINT["span"] / (m * arm) - 1) < 0.01
-    # Reference: plain bushes of filled plastic take 20 MPa and more at rest (igus iglidur G catalogue: 80 MPa, unverified)
-    assert j["bush_MPa"] < 20.0
+def strip(size, t=3.0, b=60.0, long=240.0):
+    from intuilathe import shell
+    return shell.mesh([shell.rect_panel((0, 0, 0), (long, 0, 0), (0, b, 0), t)], size), t, b, long
 
 
-def test_arm_compliance():
-    # Reference: beam theory, cantilever P L^3 / 3 E I; an arm with a corner of 90 degrees adds b^3 / 3 E I and the twist of the first leg, a b^2 / G J
-    e, g, a, b = 70e3, 26e3, 300.0, 200.0
-    i = math.pi / 64 * (32.0**4 - 26.0**4)
-    t = (32.0, 3.0)
-    assert D.compliance([(0, 0, 0), (a, 0, 0)], [t], (a, 0, 0)) == pytest.approx(a**3 / (3 * e * i), rel=1e-4)
-    assert D.compliance([(0, 0, 0), (a, 0, 0), (a, b, 0)], [t, t], (a, b, 0)) == pytest.approx((a**3 + b**3) / (3 * e * i) + a * b * b / (g * 2 * i), rel=1e-4)
+def test_stress_in_a_bent_strip():
+    # Reference: Euler-Bernoulli, a cantilever with load F at its end: stress at x is 6 F (L - x) / (b t^2), deflection F L^3 / (3 E I)
+    from scipy.sparse.linalg import splu
+
+    from design import screen_flex as X
+    from intuilathe import shell
+    m, t, b, long = strip(6.0)
+    K = shell.assemble(m)[0].tocsc()
+    free = np.setdiff1d(np.arange(6 * len(m.x)), (np.flatnonzero(m.x[:, 0] < 0.1)[:, None] * 6 + np.arange(6)).ravel())
+    f, end = np.zeros(6 * len(m.x)), np.flatnonzero(m.x[:, 0] > long - 0.1)
+    f[6 * end + 2] = 10.0 / len(end)
+    u = np.zeros_like(f)
+    u[free] = splu(K[free][:, free]).solve(f[free])
+    x = m.x[m.q].mean(axis=1)
+    s = X.stress(m, u.reshape(-1, 6))
+    middle = (abs(x[:, 1] - b / 2) < 10) & (abs(x[:, 0] - long / 2) < 40)
+    assert np.allclose(s[middle], 6 * 10.0 * (long - x[middle, 0]) / (b * t * t), rtol=0.04)
+    assert u[6 * end + 2].mean() == pytest.approx(10.0 * long**3 / (3 * 205e3 * b * t**3 / 12), rel=0.03)              # the clamped edge can not curl across, so a little stiffer
 
 
-def test_folded_arm_is_the_same_arm():
-    # Reference: geometry, a rigid link keeps its length
-    elbow = D.fold_elbow()
-    assert math.dist(D.POST, elbow) == pytest.approx(math.dist(D.POST, D.ELBOW))
-    assert math.dist(elbow, D.FOLD_WRIST) == pytest.approx(math.dist(D.ELBOW, D.WRIST))
+def test_case_moves_as_one_piece_with_the_sheet():
+    # Reference: Euler-Bernoulli and geometry: a rigid body at the end of a cantilever moves by F L^3 / (3 E I) plus its distance times the slope F L^2 / (2 E I)
+    from scipy.sparse import csc_matrix
+    from scipy.sparse.linalg import splu
+
+    from design import screen_flex as X
+    from intuilathe import shell
+    m, t, b, long = strip(6.0)
+    N, k = 6 * len(m.x), shell.assemble(m)[0].tocoo()
+    K = csc_matrix((k.data, (k.row, k.col)), shape=(N + 6, N + 6)) + X.tie(m, np.flatnonzero(m.x[:, 0] > long - 13), None, np.array([long, b / 2, 0.0]), 6)
+    free = np.setdiff1d(np.arange(N + 6), (np.flatnonzero(m.x[:, 0] < 0.1)[:, None] * 6 + np.arange(6)).ravel())
+    f = np.zeros(N + 6)                                                                             # force along z at the end of the strip, seen from the point of the case
+    f[N:N + 3], f[N + 3:] = [0, 0, 10.0], np.cross(np.array([long, b / 2, 0.0]) - X.case_at(), [0, 0, 10.0])
+    u = np.zeros(N + 6)
+    u[free] = splu(K.tocsc()[free][:, free]).solve(f[free])
+    ei, at = 205e3 * b * t**3 / 12, np.array([long + 200.0, b / 2, 0.0])
+    w = (u[N:N + 3] + np.cross(u[N + 3:], at - X.case_at()))[2]
+    assert w == pytest.approx(10.0 * long**3 / (3 * ei) + 200.0 * 10.0 * long**2 / (2 * ei), rel=0.05)
+
+
+def test_screen_holds_still_enough():
+    # Limits are our choice, no standard found for them: a firm press moves the corner 2 mm at most, weight and press stay below half of the yield stress of S235 (EN 10025-2)
+    r = P.json.loads((P.ROOT / "design" / "screen_flex.json").read_text())
+    press = r["firm press on the glass"]
+    assert press["gives_mm"] <= 2.0 and press["stress_MPa"] < 235 / 2
+    assert r["sag_mm"] <= 3.0
 
 
 def test_fall_on_a_spring():
@@ -108,7 +137,6 @@ def test_drives_and_screen_stand_the_drop():
         assert c["screen_g"] <= 50.0
         # Reference: data sheet of the foam, which ends at 50 %
         assert c["foam_pressed_percent"] <= 52 and c["screen_foam_pressed_percent"] <= 50
-        assert c["post_Nm"] < r["post_yields_at_Nm"]
     assert max(r["no_foam"]["drives_g"].values()) * 9.81 > 100.0
 
 

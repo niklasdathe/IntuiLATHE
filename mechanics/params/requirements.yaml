@@ -51,4 +51,4 @@ requirements:
   - {id: R22, name: Sealed enclosure, check: claim, mandatory: true,
      why: "Owner, 2026-12-22: a seal all around, for coolant, chips and noise", verify: "Spray trial, sound reading"}
   - {id: R23, name: Large touch screen, check: claim, mandatory: true,
-     why: "Owner, 2026-12-22: may sit on a swivel arm to keep the machine small", verify: "Usability trial"}
+     why: "Owner, 2026-12-22; fixed to the right side of the machine, no swivel arm (2026-12-26)", verify: "Usability trial"}

@@ -3,13 +3,13 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.9117,
-  "k_yy": 6.0384,
-  "k_zz": 6.7589,
+  "k_xx": 6.9118,
+  "k_yy": 6.0385,
+  "k_zz": 6.759,
   "c_xx_structure": 0.0426,
   "b_lim": 1.1126,
   "f1": 23.2496,
-  "f1_cut": 173.8992,
+  "f1_cut": 173.8993,
   "mass_structure": 65.4198,
   "cost_1": 1528.6484,
   "cost_10": 542.7656,
@@ -27,7 +27,7 @@
   ],
   [
    0.00246,
-   0.16561,
+   0.1656,
    -0.02279
   ],
   [
@@ -68,7 +68,7 @@
   "turret disc": 0.00123,
   "headstock": 0.00114,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 2.992,
@@ -96,14 +96,14 @@
    25.91
   ],
   "steel_peak": [
-   56.19,
+   56.18,
    -144.12,
-   60.38
+   60.37
   ],
   "drill_d10": [
    -114.11,
    -65.39,
-   424.48
+   424.47
   ]
  },
  "cost_100": {
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.9117,
+   "value": 6.9118,
    "evidence": "calculated"
   },
   {
@@ -132,7 +132,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.0384,
+   "value": 6.0385,
    "evidence": "calculated"
   },
   {
@@ -140,7 +140,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.7589,
+   "value": 6.759,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 173.8992,
+   "value": 173.8993,
    "evidence": "calculated"
   },
   {
@@ -276,7 +276,7 @@
    "name": "Packs on a half pallet",
    "status": "pass",
    "mandatory": true,
-   "value": "793 x 572 mm with the arm folded, on 800 x 600; foam under the feet keeps a 76 mm drop to 9 g; tips at 27 deg, tests not made; no room for foam at the ends",
+   "value": "793 x 572 mm with the screen on the roof, on 800 x 600; foam under the feet keeps a 76 mm drop to 9 g; tips at 27 deg, tests not made; no room for foam at the ends",
    "evidence": "sketch"
   },
   {
