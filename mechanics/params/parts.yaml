@@ -1,0 +1,141 @@
+# Parts list of the lathe besides its sheets, screws and cables, which design/parts_list.py takes from the cutting files, design/fastening.py and params/cables.yaml.
+# One row: what, count, type or material, bodies of the model (regular expression). "@file:path" takes the type from that params file, so it stands in one place only.
+# made: ours, not to buy. note: what is still open. Every body of the model belongs to exactly one row (tests/test_parts_list.py).
+version: "0.1.0"
+sheets: "bed_sheet|saddle|x_motor_bracket|headstock|rib51_.*|ts_cross_.*|base|wall_(left|right)|lid|tank|chip_drawer|tub_front|tub_plinth|motor_box_spindle|air_duct|bay_(control|axes|power)|bay_door_.*|end_cover|drive_cover|ramp|ramp_lip.*|motor_chute|gutter|fence|chute|drip\\d|z_guard|apron|apron_lip|apron_rim|spindle_collar|scan_pocket|back_sheet|post_bracket|chain_tray_.*|chain_end_.*|scan_cable_arm|chain_arm|scan_foot|x_lip|x_lip_up|x_motor_plate|cable_shelf|x_frame|x_belt_cover|head_lid\\d|z_motor_plate"
+cables: "cable_[a-z0-9_]+\\.\\d+|display_cable\\d|strap_.*"
+screws: "cover_screws_.*"
+not_parts: "work|scan_beam"
+modules:
+  Bed:
+    - {what: "thread bars behind the bed face, for rails, screw supports, headstock and tailstock", n: 8, type: "flat steel S235 or S355", bodies: "rail_bar\\d|screw_pad\\d|head_bar|ts_bars", made: true}
+    - {what: "shoulders for the reference edges of the rails, Z and X", n: 2, type: "ground flat steel", bodies: "[xz]_shoulder", made: true}
+    - {what: "plugs of the sand holes", n: 6, type: "rubber or plastic plugs", bodies: "sand_plug\\d", note: "size in the model, no maker"}
+    - {what: "machine feet", n: 6, type: "rubber feet with thread", bodies: "foot\\d", note: "no maker chosen"}
+    - {what: "dry sand", n: 1, type: "quartz sand, filled in by the customer", bodies: ""}
+  Spindle and headstock:
+    - {what: "spindle shaft", n: 1, type: "steel, turned and ground", bodies: "spindle_shaft", made: true}
+    - {what: "cartridge", n: 1, type: "steel tube 110, bored", bodies: "cartridge", made: true}
+    - {what: "covers in front and behind", n: 2, type: "steel or aluminium, turned", bodies: "front_cover|rear_cover", made: true}
+    - {what: "tapered roller bearings", n: 2, type: "@spindle:bearing.model", bodies: "bearing_(front|rear).*", note: "the cost counts an own brand of the dealer of this size: measure the runout"}
+    - {what: "lock nut", n: 1, type: "@spindle:nut.model", bodies: "bearing_nut"}
+    - {what: "lock washer", n: 1, type: "@spindle:washer.model", bodies: "lock_washer"}
+    - {what: "circlip of the front cover", n: 1, type: "DIN 472 - 95 x 3", bodies: "cover_circlip"}
+    - {what: "spacer, end ring, ring for the encoder belt", n: 3, type: "steel; encoder ring aluminium", bodies: "tail_spacer|end_ring|encoder_ring", made: true}
+    - {what: "chuck with jaws, nuts and studs", n: 1, type: "@spindle:chuck.model", bodies: "chuck|chuck_jaws|chuck_nuts|chuck_studs"}
+    - {what: "spindle servo motor with its drive", n: 1, type: "@spindle:motor.model", bodies: "spindle_motor|spindle_drive", note: "kit A6-RS1500H2A1-M17"}
+    - {what: "motor plate with screws and nuts", n: 1, type: "steel plate", bodies: "motor_plate|motor_screws|motor_nuts", made: true}
+    - {what: "belt of the spindle", n: 1, type: "HTD 5M, 142 teeth, 15 mm wide", bodies: "spindle_belt"}
+    - {what: "belt wheel on the motor", n: 1, type: "HTD 32-5M-15, bored to 24 H7 with key", bodies: "pulley_motor"}
+    - {what: "belt wheel on the spindle", n: 1, type: "48 teeth, from toothed bar 48 x 5M, aluminium", bodies: "pulley_spindle", made: true}
+    - {what: "spindle encoder", n: 1, type: "@spindle:encoder.model", bodies: "encoder", note: "the cost counts one of this class without a brand"}
+    - {what: "belt and wheel of the encoder", n: 1, type: "2GT, 200 teeth, 6 mm wide, wheel 100 teeth", bodies: "encoder_belt|encoder_pulley"}
+    - {what: "plate and spacers of the encoder, with screws", n: 1, type: "aluminium plate, steel spacers", bodies: "encoder_plate|encoder_spacers|encoder_screws", made: true}
+    - {what: "screws of end ring and rear cover", n: 10, type: "end ring 6 x M4 x 12 ISO 10642; rear cover 4", bodies: "end_ring_screws|rear_cover_screws"}
+  Z axis:
+    - {what: "rails, 500 mm", n: 2, type: "@bought_parts:guides.20.rail", bodies: "zrail\\d", note: "the cost counts copies of this size"}
+    - {what: "carriages", n: 4, type: "@bought_parts:guides.20.block", bodies: "zblock\\d\\d"}
+    - {what: "ball screw with nut", n: 1, type: "@bought_parts:screws.z.model", bodies: "z_screw|z_nut"}
+    - {what: "support, fixed end", n: 1, type: "@bought_parts:supports.BK15.model", bodies: "z_fixed|z_lock_nut"}
+    - {what: "support, free end", n: 1, type: "@bought_parts:supports.BF15.model", bodies: "z_float"}
+    - {what: "shims under the supports, block of the nut", n: 3, type: "steel", bodies: "z_shim\\d|z_nut_block", made: true}
+    - {what: "servo motor with its drive", n: 1, type: "@bought_parts:motor.model", bodies: "z_motor|axis_drive_z"}
+    - {what: "coupling", n: 1, type: "@bought_parts:coupling.model", bodies: "z_coupling"}
+    - {what: "bellows over the rails", n: 1, type: "coated fabric, made to size", bodies: "bellows", note: "no maker chosen"}
+    - {what: "caps on the screw heads of the saddle, stops at the sill and drip stops", n: 1, type: "plastic", bodies: "saddle_caps|sill_stops|drip_stop\\d"}
+  X axis:
+    - {what: "rails", n: 2, type: "@bought_parts:guides.15.rail", bodies: "xrail\\d", note: "the cost counts copies of this size"}
+    - {what: "carriages", n: 4, type: "@bought_parts:guides.15.block", bodies: "xblock\\d\\d"}
+    - {what: "screws of the carriages", n: 16, type: "M4, length in the model", bodies: "x_block_screws"}
+    - {what: "ball screw with nut", n: 1, type: "@bought_parts:screws.x.model", bodies: "x_screw|x_nut"}
+    - {what: "support, fixed end", n: 1, type: "@bought_parts:supports.BK12.model", bodies: "x_fixed|x_lock_nut"}
+    - {what: "support, free end, with bearing 6000ZZ", n: 1, type: "steel block", bodies: "x_float|x_float_bearing", made: true}
+    - {what: "block of the nut", n: 1, type: "steel", bodies: "x_nut_block", made: true}
+    - {what: "servo motor with brake, with its drive", n: 1, type: "@bought_parts:motor_x.model", bodies: "x_motor|axis_drive_x"}
+    - {what: "belt wheels", n: 2, type: "@bought_parts:belt.pulley", bodies: "x_screw_pulley|x_motor_pulley"}
+    - {what: "belt", n: 1, type: "@bought_parts:belt.belt", bodies: "x_belt"}
+    - {what: "bellows, upper and lower", n: 2, type: "coated fabric, made to size", bodies: "x_bellows|x_bellows_low", note: "no maker chosen"}
+  Turret:
+    - {what: "disc", n: 1, type: "steel, drawing turret_disc", bodies: "turret_disc", made: true}
+    - {what: "housing with foot", n: 1, type: "aluminium, drawings housing and housing_worm", bodies: "turret_body|turret_foot", made: true}
+    - {what: "rear cover and motor plate", n: 2, type: "steel sheet", bodies: "turret_rear_cover|turret_motor_plate", made: true}
+    - {what: "cover over the turret", n: 1, type: "sheet or print", bodies: "turret_cover", made: true}
+    - {what: "shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier", n: 8, type: "steel, drawings in turret/drawings", bodies: "turret_(shaft|dog|roller_ring|groove_ring|bearing_seat|wheel_spacer|worm_shaft|worm_carrier)", made: true}
+    - {what: "clamping wedges", n: 4, type: "steel", bodies: "turret_wedge_\\d", made: true}
+    - {what: "stepper motor", n: 1, type: "@turret_parts:motor.type", bodies: "turret_motor"}
+    - {what: "driver of the stepper motor", n: 1, type: "@cables:boxes.turret_drive.model", bodies: "turret_drive"}
+    - {what: "belt wheels, worm and motor", n: 2, type: "HTD 48-3M-09 and 15-3M-09F", bodies: "turret_pulley_.*"}
+    - {what: "belt", n: 1, type: "@turret_parts:belt.type", bodies: "turret_timing_belt"}
+    - {what: "worm", n: 1, type: "@turret_parts:worm.type", bodies: "turret_worm"}
+    - {what: "worm wheel, on a bronze hub of ours", n: 1, type: "@turret_parts:worm_wheel.type", bodies: "turret_worm_wheel"}
+    - {what: "bearings of the worm", n: 1, type: "@turret_parts:worm_bearings.type", bodies: "turret_worm_bearing_\\d"}
+    - {what: "washers of the worm", n: 1, type: "@turret_parts:worm_washers.type", bodies: "turret_worm_washer_\\d"}
+    - {what: "ring and pin of the worm", n: 1, type: "DIN 472 - 30 x 1.2; pin 3 x 20", bodies: "turret_worm_ring|turret_worm_pin"}
+    - {what: "bearing of the shaft", n: 1, type: "@turret_parts:bearing.type", bodies: "turret_bearing_61808"}
+    - {what: "thrust bearing with washers", n: 1, type: "@turret_parts:thrust.type", bodies: "turret_thrust_.*"}
+    - {what: "bush", n: 1, type: "@turret_parts:bush.type", bodies: "turret_bush"}
+    - {what: "ring in the housing", n: 1, type: "@turret_parts:ring_housing.type", bodies: "turret_snap_ring"}
+    - {what: "ball plungers", n: 1, type: "@turret_parts:plunger.type", bodies: "turret_ball_plunger_\\d"}
+    - {what: "rollers", n: 1, type: "@turret_parts:rollers.type", bodies: "turret_roller_\\d"}
+    - {what: "disc spring", n: 1, type: "DIN 2093 - 63 x 31 x 3.5", bodies: "turret_disc_spring"}
+    - {what: "O-ring", n: 1, type: "@turret_parts:o_ring.type", bodies: "turret_o_ring"}
+    - {what: "pin of the dog", n: 1, type: "@turret_parts:dog_pin.type", bodies: "turret_dog_pin"}
+    - {what: "station board with Hall sensors, magnet", n: 1, type: "own board, not designed yet (issue 197)", bodies: "turret_station_board|turret_magnet", made: true}
+    - {what: "screws and spacers of the turret", n: 1, type: "set, listed in turret/README.md", bodies: "turret_(motor_screws|foot_bolts|groove_ring_bolts|ring_bolts|plate_screws|shaft_screws|set_screw_.*|wedge_screw_\\d|cover_spacer_\\d)"}
+    - {what: "cables of motor and sensors with glands M12", n: 2, type: "cables in cables-list.md", bodies: "turret_cable_.*"}
+  Tools:
+    - {what: "standard tool set with sleeves, collet, inserts and screws", n: 1, type: "seven tools, tools/README.md", bodies: "tool_\\d.*"}
+  Tailstock:
+    - {what: "quill, sleeve, jaw, plates (4), rail, scale", n: 1, type: "steel; set of parts, tailstock/README.md", bodies: "ts_(quill|sleeve|jaw|plate\\d|rail|scale|pads|spacers|thrust_ring|cup|grip|plugs|screw_nut|seat_screws)", made: true}
+    - {what: "live centre with bearings", n: 1, type: "hardened centre, two bearings 7001, own build", bodies: "ts_(centre|bearings|balls|cages|centre_nut|snap_ring|seal)", made: true}
+    - {what: "clamping levers", n: 2, type: "M8", bodies: "ts_levers"}
+    - {what: "springs, ties, washers, stops, screws, resin", n: 1, type: "set, tailstock/README.md", bodies: "ts_(seat_springs|thrust_springs|thrust_bolts|ties|washer\\d|stops|rail_screws|resin)"}
+  Scanner:
+    - {what: "scanner head, receiver and light, with bridge", n: 1, type: "IntuiSCAN v3", bodies: "scan_rx|scan_tx|scan_bridge"}
+    - {what: "splice box with glands and cables", n: 1, type: "IntuiSCAN v3", bodies: "scan_box.*|scan_gland.*|scan_cable_(chain|rx|tx|usb)"}
+    - {what: "clamps of the foot, shoulder screw and hand lever M6", n: 1, type: "set", bodies: "scan_foot_clamps"}
+    - {what: "scanner board", n: 1, type: "own board of IntuiSCAN", bodies: "scanner_board", made: true}
+  Coolant and chips:
+    - {what: "pump", n: 1, type: "diaphragm or gear pump, 24 V", bodies: "pump", note: "read as a class of pump, line between its end points assumed (params/coolant.yaml)"}
+    - {what: "filter basket", n: 1, type: "100 um", bodies: "filter", note: "no maker chosen"}
+    - {what: "hose", n: 1, type: "@coolant:hose.model", bodies: "coolant_(loop|slide|pipe|tank_hose)"}
+    - {what: "tube with two jets", n: 1, type: "stainless steel tube 8 x 1", bodies: "coolant_tube", made: true}
+    - {what: "socket and nipple of the hose coupling", n: 1, type: "set", bodies: "coolant_socket|coolant_nipple", note: "no maker chosen"}
+    - {what: "gutter of the rails", n: 1, type: "plastic profile", bodies: "rail_gutter"}
+  Cable ways:
+    - {what: "cable chains, 0.71 m in all", n: 2, type: "@coolant:chain.model", bodies: "chain_(left|right)"}
+    - {what: "pipes through the bed for cables", n: 5, type: "thin steel or plastic tube", bodies: "cable_(pipe\\d|screen_pipe|floor_pipe|lid_pipe)", made: true}
+    - {what: "pipes between the bays", n: 5, type: "steel tube, glued in", bodies: "conduit_.*", made: true}
+    - {what: "clamp of the turret cables", n: 1, type: "plastic, printed", bodies: "cable_clamp", made: true}
+    - {what: "rubber edges of the wall openings", n: 3, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
+  Electronics:
+    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller"}
+    - {what: "interface board", n: 1, type: "@control:interface.model", bodies: "interface_board", made: true}
+    - {what: "24 V supply", n: 1, type: "@cables:boxes.power_supply.model", bodies: "power_supply"}
+    - {what: "5 V supply", n: 1, type: "@control:supply_5v.model", bodies: "supply_5v"}
+    - {what: "contactors", n: 2, type: "@cables:boxes.contactor_1.model", bodies: "contactor_\\d"}
+    - {what: "mains inlet with filter", n: 1, type: "@cables:boxes.mains_inlet.model", bodies: "", note: "not drawn in the model yet"}
+    - {what: "encoder cables with battery box, X and Z", n: 2, type: "StepperOnline AS7-C-ENC076-BAT-3.0", bodies: "battery_box_[xz]"}
+    - {what: "fans", n: 3, type: "60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa", bodies: "bay_fan_.*", note: "no maker chosen"}
+    - {what: "filter mats", n: 3, type: "cut to size", bodies: "bay_filter_.*|cover_filter"}
+    - {what: "USB adapter to RS485", n: 1, type: "class", bodies: ""}
+  Lid and covers:
+    - {what: "window", n: 1, type: "polycarbonate 6 mm", bodies: "window"}
+    - {what: "frame of the window", n: 1, type: "steel sheet", bodies: "window_frame", made: true}
+    - {what: "handle bars with ball ends, lid and tub", n: 2, type: "bright steel bar, black balls", bodies: "lid_bar|lid_balls|tub_bar|tub_balls"}
+    - {what: "hinges, 140 mm", n: 3, type: "rolled hinge 25 x 1, cut", bodies: "hinge_fixed|hinge_lid"}
+    - {what: "gas springs", n: 2, type: "15/6, 100 N, with eyes", bodies: "gas_springs"}
+    - {what: "feet and ears of the gas springs", n: 4, type: "steel 5 mm with pin", bodies: "gas_feet|gas_ears", made: true}
+    - {what: "latch with contact, and its striker", n: 1, type: "@safety:lock.model", bodies: "lid_lock|lid_key"}
+    - {what: "magnet sensor with magnet", n: 1, type: "@safety:sensor.model", bodies: "lid_sensor|lid_magnet"}
+    - {what: "plate of the latch, foot of the sensor", n: 2, type: "steel sheet", bodies: "lid_lock_plate|lid_sensor_foot", made: true}
+    - {what: "plug of the release hole", n: 1, type: "plastic plug", bodies: "lid_release_plug"}
+    - {what: "seals of walls, tub, hinge and front", n: 1, type: "rubber profile, 6 m in all", bodies: "seal_.*", note: "no maker chosen"}
+    - {what: "shadow lines and plinth", n: 3, type: "black sheet or profile", bodies: "reveal\\d|plinth\\d", made: true}
+    - {what: "name plate", n: 1, type: "steel, engraved", bodies: "name_plate", made: true}
+  Screen and controls:
+    - {what: "touch screen 15.6 inch in its case", n: 1, type: "portable monitor 1920 x 1080, 10 points; case of aluminium", bodies: "display_(case|bezel|glass)", note: "no maker chosen"}
+    - {what: "hand wheel with knob", n: 1, type: "60 mm, 100 pulses, 5 V", bodies: "hand_wheel|wheel_knob"}
+    - {what: "axis switch", n: 1, type: "lever switch ON-OFF-ON, 12 mm thread, rubber boot", bodies: "axis_switch", note: "no maker chosen"}
+    - {what: "load dial", n: 1, type: "ring and face, small meter", bodies: "dial_.*"}
+    - {what: "stop button with two opening contacts", n: 1, type: "22 mm", bodies: "stop_button", note: "may be deeper than the case (issue 238)"}
