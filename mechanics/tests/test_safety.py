@@ -86,3 +86,35 @@ def test_lock_and_key_touch_nothing():
         body, foot, sensor, foot2, key, magnet = (solid(p[1]) for p in S.lock(deg))
         near = [solid(p[1]) for p in (*E.walls(), *E.tub()[:4], *E.seals(deg)) if "balls" not in p[0]]
         assert all((m ^ q).volume() < 1.0 for m in (key, magnet) for q in (body, foot, sensor, foot2, *near)), deg
+
+
+def test_release_tool_reaches_the_latch():
+    # Reference: geometry: with the plug out, a straight pin of 5 mm runs from outside through cover, wall and plate to the latch and meets nothing else; outside
+    # there is room for a handle of 30 mm along 100 mm, beside the screen
+    pytest.importorskip("manifold3d")
+    from design import enclosure as E
+    from design.flat import solid
+    M, r = E.M, S.P["release"]
+    (x, y), face = E.xy(*S.release()), E.Z[1] - S.P["lock_at"]["off_wall"]
+    out = E.Z[1] + E.TW + E.GAP_R + E.CAP_R
+
+    def pin(a, b, d):
+        P = M.Part("pin")
+        P.cyl([x, y, a], [0, 0, 1], d, b - a)
+        return solid(P)
+    way, hand, tip = pin(face + 0.05, out, r["pin"]), pin(out + 0.05, out + 100, 30.0), pin(face - 2.0, face - 0.05, r["pin"])
+    seen = 0
+    for n, p, A, g in E.scene("cut"):
+        if n != "lid_balls" and n.startswith(("wall_right", "end_cover", "lid", "display", "post_bracket", "edge_strip", "seal_", "cable_lid", "cover_screws_still", "reveal1", "hand_wheel", "stop_button")) and n != "lid_release_plug":
+            q = solid(p)
+            seen += 1
+            assert (way ^ q).volume() < 1e-3 and (hand ^ q).volume() < 1e-3, n
+            if n == "lid_lock":
+                assert (tip ^ q).volume() == pytest.approx(math.pi / 4 * r["pin"] ** 2 * 1.95, rel=0.02)
+    assert seen > 15
+
+
+def test_screws_hold_the_latch():
+    # Reference: ISO 898-1: M3, stress area 5.03 mm2, tensile strength of class 8.8 800 N/mm2; VDI 2230: shear strength 0.6 of it (unverified). The latch gives way at 100 kg (its maker)
+    n = len(S.plate_screws("lid_lock_plate"))
+    assert n == 4 and n * 5.03 * 800 * 0.6 > 5 * S.P["lock"]["hold_kg"] * 9.81

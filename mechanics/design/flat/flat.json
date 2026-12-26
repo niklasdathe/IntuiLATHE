@@ -163,9 +163,9 @@
    472.5,
    289.6
   ],
-  "kg": 1.83,
-  "cut_m": 1.89,
-  "openings": 4,
+  "kg": 1.81,
+  "cut_m": 2.01,
+  "openings": 5,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -308,7 +308,7 @@
    537.0
   ],
   "kg": 2.98,
-  "cut_m": 3.51,
+  "cut_m": 3.49,
   "openings": 16,
   "drilled": 0,
   "bends_deg": [
@@ -324,9 +324,9 @@
    703.8,
    537.0
   ],
-  "kg": 3.47,
-  "cut_m": 2.38,
-  "openings": 19,
+  "kg": 3.46,
+  "cut_m": 2.45,
+  "openings": 26,
   "drilled": 0,
   "bends_deg": [
    90
@@ -593,9 +593,9 @@
    369.4,
    438.4
   ],
-  "kg": 0.8,
-  "cut_m": 2.19,
-  "openings": 3,
+  "kg": 0.79,
+  "cut_m": 2.29,
+  "openings": 4,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -652,9 +652,9 @@
    308.0,
    248.5
   ],
-  "kg": 0.45,
-  "cut_m": 1.04,
-  "openings": 2,
+  "kg": 0.44,
+  "cut_m": 1.14,
+  "openings": 3,
   "drilled": 0,
   "bends_deg": [],
   "held": "glued into the bed"
@@ -743,11 +743,11 @@
    547.0
   ],
   "kg": 2.7,
-  "cut_m": 2.17,
-  "openings": 14,
+  "cut_m": 2.19,
+  "openings": 15,
   "drilled": 0,
   "bends_deg": [],
-  "held": "13 screws M4, rivet nuts behind"
+  "held": "13 screws M3, countersunk, rivet nuts behind"
  },
  {
   "name": "left_cover_face",
@@ -758,11 +758,11 @@
    547.0
   ],
   "kg": 2.6,
-  "cut_m": 6.25,
+  "cut_m": 6.23,
   "openings": 19,
   "drilled": 0,
   "bends_deg": [],
-  "held": "6 screws M4, on spacers, rivet nuts behind"
+  "held": "6 screws M3, countersunk, on spacers, rivet nuts behind"
  },
  {
   "name": "left_cover_rim",
@@ -1202,7 +1202,7 @@
   "openings": 2,
   "drilled": 0,
   "bends_deg": [],
-  "held": "2 screws M3"
+  "held": "2 screws M3, countersunk"
  },
  {
   "name": "x_lip_up",
@@ -1217,7 +1217,7 @@
   "openings": 2,
   "drilled": 0,
   "bends_deg": [],
-  "held": "2 screws M3"
+  "held": "2 screws M3, countersunk"
  },
  {
   "name": "x_motor_plate",

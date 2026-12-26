@@ -31,6 +31,46 @@ def lock(deg=0.0):
             on_lid("lid_magnet", "#c8202a", (inside, inside + g[2]), (r - g[0] / 2, r + g[0] / 2), (zs - g[1], zs))]
 
 
+def plate_screws(name):
+    """(h, u) of the countersunk screws M3 that come from outside through the right wall into the plate of the latch or the foot of the sensor; the end cover hides them."""
+    from . import enclosure as E
+    if name == "lid_lock_plate":
+        (l, w, _), at, e = P["lock"]["size"], P["lock_at"], P["lock_at"]["screws_in"]
+        h, u = E.HF + at["behind_lid"], at["u"]
+        return [(h + a, u + b) for a in (e, w - e) for b in (e, l - e)]
+    c = P["sensor"]
+    h = E.HF + E.T + 0.02 + P["magnet"]["size"][2] + c["gap"] + c["size"][2] / 2
+    return [(h, c["u"] + b) for b in (6.0, c["size"][0] - 6.0)]
+
+
+def release():
+    """Middle (h, u) of the hole through which the latch is freed without current."""
+    from . import enclosure as E
+    r, at = P["release"], P["lock_at"]
+    return E.HF + at["behind_lid"] + r["at"][0], at["u"] + r["at"][1]
+
+
+def release_plug():
+    """Rubber plug in the right wall, sunk in the end cover."""
+    from . import enclosure as E
+    r, (x, y), side = P["release"], E.xy(*release()), E.Z[1] + E.TW
+    Q = E.M.Part("lid_release_plug", kind="bought", color=E.BLACK)
+    Q.cyl([x, y, side - E.TW - 0.5], [0, 0, 1], r["wall"] - 0.1, E.TW + 1.0), Q.cyl([x, y, side + 0.02], [0, 0, 1], r["head"][0], r["head"][1])
+    return (Q.name, Q, None, "enclosure")
+
+
+def cut(parts):
+    """The way of the release tool through end cover, wall and plate of the latch."""
+    from . import enclosure as E
+    r, (x, y) = P["release"], E.xy(*release())
+    z = E.Z[1] + E.TW
+    for n, p, *_ in parts:
+        d = {"end_cover": r["cover"], "wall_right": r["wall"], "lid_lock_plate": r["plate"]}.get(n)
+        if d:
+            a, b = {"end_cover": (z, z + 5), "wall_right": (E.Z[1] - 1, z + 1), "lid_lock_plate": (E.Z[1] - P["lock_at"]["off_wall"] - 0.01, E.Z[1])}[n]
+            p.cyl([x, y, a], [0, 0, 1], d, b - a, op="cut")
+
+
 def room(poses=None):
     """Least gap in mm between lock or key and every other part, at most 20, and the part: {pose: (gap, own part, other)}; and
     the parts it could not look at. Needs manifold3d.
