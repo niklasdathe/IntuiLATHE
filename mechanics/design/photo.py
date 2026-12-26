@@ -11,11 +11,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True, "open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "wall_right", "end_cover", "seal_wall1", "reveal1", "gas_springs", "gas_feet")}, "back": {}, "open": {"open_deg": 78.0}, "tailstock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "stop_button", "wall_right", "end_cover", "seal_wall1", "reveal1")}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
+VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True, "open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "wall_right", "end_cover", "seal_wall1", "reveal1", "gas_springs", "gas_feet")}, "back": {}, "open": {"open_deg": 78.0}, "tailstock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "stop_button", "wall_right", "end_cover", "seal_wall1", "reveal1")}, "mounts": {"hide": ("lid", "window", "window_frame", "lid_bar", "lid_balls", "end_cover", "hand_wheel", "wheel_knob", "dial_ring", "dial_face", "stop_button", "name_plate",
                                "wall_right", "bellows", "x_bellows", "x_lip", "x_lip_up", "turret_disc", "turret_body", "tool_1", "tool_2", "tool_3", "tool_4", "tool_5", "tool_6",
                                "tool_7", "tool_8", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
-                               "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "back_sheet", "post_bracket", "hinge_fixed", "hinge_lid", "gas_springs", "gas_feet", "gas_ears", "cover_screws_lid", "cover_screws_still", "display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "seal_wall1", "seal_wall0", "seal_hinge")},
-         "lock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "display_arm", "display_joints", "hand_wheel", "wheel_knob", "stop_button", "dial_ring", "dial_face")},
+                               "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "back_sheet", "post_bracket", "hinge_fixed", "hinge_lid", "gas_springs", "gas_feet", "gas_ears", "cover_screws_lid", "cover_screws_still", "display_case", "display_bezel", "display_glass", "seal_wall1", "seal_wall0", "seal_hinge")},
+         "lock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "stop_button", "dial_ring", "dial_face")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # pictures of docs/cables.md, exported with `mesh`: the bays without their doors, and the cables with only the parts they join
 VIEWS |= {"bays": {}, "cables": {}}
@@ -66,7 +66,7 @@ def export_mesh(view):
         except (ValueError, m3.ManifoldError):
             continue
         q = s.to_mesh()
-        v, t = np.asarray(q.vert_properties)[:, :3] @ R[:3, :3], np.asarray(q.tri_verts) + n
+        v, t = np.asarray(q.vert_properties)[:, :3] @ R[:3, :3].T, np.asarray(q.tri_verts) + n
         lines += [f"o {name}", *("v %.4f %.4f %.4f" % tuple(p) for p in v), *("f %d %d %d" % tuple(f) for f in t)]
         n += len(v)
     (OUT / f"photo_{view}.obj").write_text("\n".join(lines) + "\n")
@@ -74,7 +74,7 @@ def export_mesh(view):
 
 
 PAINT = ("bay_door_control", "bay_door_axes", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_sheet", "post_bracket")
-BRIGHT = ("display_arm", "lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
+BRIGHT = ("lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
 FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("transport_bar", "#c8202a"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
           ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("lid_lock_plate", "#b4babf"), ("lid_lock", "#e8b820"), ("lid_key", "#c8202a"), ("lid_magnet", "#c8202a"), ("lid_sensor_foot", "#b4babf"), ("lid_sensor", "#23272a"), ("ts_plate", "#64745a"), ("ts_jaw", "#64745a"), ("ts_rail_screws", "#23272a"), ("ts_scale", "#23272a"), ("ts_centre_nut", "#23272a"),

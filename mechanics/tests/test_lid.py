@@ -1,4 +1,4 @@
-"""Lid with its hinges and gas springs, back sheet, bracket of the screen arm, feet of the chain trays."""
+"""Lid with its hinges and gas springs, back sheet, feet of the chain trays."""
 import math
 
 import numpy as np
@@ -8,7 +8,6 @@ pytest.importorskip("manifold3d")
 
 from design import concept as C  # noqa: E402
 from design import coolant as K  # noqa: E402
-from design import display as V  # noqa: E402
 from design import enclosure as E  # noqa: E402
 from design import fastening as N  # noqa: E402
 from design import flat as F  # noqa: E402
@@ -66,11 +65,11 @@ def test_lid_stays_shut_and_stays_open():
 
 @pytest.mark.parametrize("deg", [0.0, 26.0, 52.0, E.OPEN_DEG])
 def test_springs_and_hinges_run_free(deg):
-    # Reference: geometry, two bodies cannot be in one place. The screen in front of the lid is swung aside before the lid opens
+    # Reference: geometry, two bodies cannot be in one place. The screen stands beside the lid and stays where it is
     s = bodies(deg)
     for n in ("gas_springs", "gas_ears", "gas_feet", "hinge_lid", "lid"):
         for k, q in s.items():
-            if k != n and not (deg and k.startswith(("display", "dial", "hand", "stop", "wheel"))):
+            if k != n:
                 assert (s[n] ^ q).volume() < 0.01, (n, k)
 
 
@@ -80,16 +79,6 @@ def test_shut_springs_clear_the_slide_in_every_pose():
         for n in ("gas_springs", "gas_feet"):
             for k, q in s.items():
                 assert k.startswith("gas_") or (s[n] ^ q).volume() < 0.01, (pose, n, k)
-
-
-def test_bracket_of_the_screen_arm():
-    # Reference: Euler-Bernoulli, end slope of a clamped strip under a moment is M L / (E I), yield moment is ReH b t^2 / 6; S235 has 235 N/mm2 (EN 10025-2)
-    turn, most = V.bracket_turn()
-    long, b, t = 498.0 + 8.0 - 364.0, 120.0, 8.0
-    assert turn == pytest.approx(long / (210e3 * b * t**3 / 12), rel=1e-6)
-    assert most == pytest.approx(235 * b * t**2 / 6 / 1e3)
-    force = V.joints()["moment_Nm"] * 1e3 / (364.0 - V.BRACKET["low"])                  # upper pair of screws against the lower edge
-    assert force / 2 < 0.1 * 11600                                                       # proof load of M6-8.8 is 11600 N (ISO 898-1); the thread in 5 mm of S235 holds less, so a tenth
 
 
 def test_blanks_by_hand():

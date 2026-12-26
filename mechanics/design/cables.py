@@ -114,12 +114,11 @@ def guides():
     bed["contactor coils"] = [(333.0, 88.0, 252.0), (333.0, 60.0, 252.0), (320.0, 40.0, 252.0), *low, (324.0, 40.0, 380.0), (323.0, 40.0, 400.0), (323.0, 40.0, 440.0)]
     bed["relay"] = [(333.0, 146.0, 252.0), (333.0, 165.0, 246.0), (326.0, 216.0, 236.0), (303.0, 240.0, 200.0), (303.0, 240.0, 140.0), (303.0, 170.0, 128.0), *signals[::-1], (310.0, 112.0, 60.0), (310.0, 116.0, 20.0), (310.0, 107.5, 12.0)]
     bed["supply 5 V"] = [(269.0, 196.0, 252.0), (284.0, 205.0, 252.0), (300.0, 230.0, 236.0), (303.0, 244.0, 200.0), (303.0, 244.0, 140.0), (303.0, 170.0, 128.0), *signals[::-1], (330.0, 78.0, 74.0)]
-    # Out at the back to the screen, around the end of the right chain, whose loop comes to z 547, out at the front to pump and lid
-    zh, hh = D.POST
+    # Past slide and chain through a slot in the right wall onto the bracket of the screen; out at the front to pump and lid
     for i, (n, goal) in enumerate({"screen supply": [(300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 100.0, 66.0)],
                                    "screen network": [(336.0, 240.0, 500.0), (328.0, 60.0, 480.0), (328.0, 36.0, 400.0), *low[::-1], (305.0, 30.0, 250.0), (305.0, 30.0, 140.0), (305.0, 60.0, 128.0), *signals[::-1], (326.0, 90.0, 60.0), (326.0, 80.0, 51.5)],
                                    "stop button": [(336.0, 240.0, 500.0), (328.0, 60.0, 480.0), (328.0, 36.0, 400.0), *low[::-1], (318.0, 36.0, 254.0), (333.0, 60.0, 258.0), (333.0, 74.0, 258.0)]}.items()):
-        bed[n] = [(hh - (1.0, 0.7, 5.6)[i], E.TOP - 6, zh + (-4.6, 4.4, 0.0)[i]), (hh, E.TOP - 30, zh), (hh - 1, 455.0, 540.0), (321.0 - 4 * i, 438.0, 556.0), (300.0 - 4 * i, 425.0, 557.0), (280.0 - 2 * i, 408.0, 545.0), (278.0, 400.0, 518.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
+        bed[n] = [(D.BRACKET["slot"][0], D.BRACKET["slot"][1] + D.ROW[i], D.SIDE - 0.5), (284.0, D.BRACKET["slot"][1] + D.ROW[i], 545.0), (284.0, 398.0 + 5 * i, 528.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
     p0, p1 = ((*p, FLOOR_PIPE["z"]) for p in FLOOR_PIPE["path"])
     bed["pump"] = [(-98.0, 51.0, 458.0), (-98.0, 56.0, 450.0), (-40.0, 56.0, 480.0), (14.0, 57.0, 501.5), p0, p1, (p1[0] + 9, p1[1] + 6, p1[2]), (285.0, 246.0, 500.0), (300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0),
                    *power[::-1], (292.0, 138.0, 66.0), (286.0, 134.0, 66.0)]
@@ -144,7 +143,7 @@ def pipes():
 
 
 def cut(parts):
-    """Openings for the cables in bed, bay, wall, back sheet and tank."""
+    """Openings for the cables in bed, bay, wall, and tank."""
     up, along = np.array(b(0, 1, 0)) - np.array(b(0, 0, 0)), np.array(b(1, 0, 0)) - np.array(b(0, 0, 0))
     (h0, u0), (h1, u1) = FLOOR_PIPE["path"]
     slope = (np.array(b(h1, u1, 0)) - np.array(b(h0, u0, 0))) / math.dist((h0, u0), (h1, u1))
@@ -169,8 +168,6 @@ def cut(parts):
             k = screen_pipe()
             g0, g1 = np.array(b(*k[0])), np.array(b(*k[1]))
             p.cyl(list(g0), list((g1 - g0) / np.linalg.norm(g1 - g0)), s["od"] + 0.4, float(np.linalg.norm(g1 - g0)), op="cut")
-        elif n == "back_sheet":
-            p.cyl(b(D.POST[1], E.TOP - E.R, D.POST[0]), list(up), D.BRACKET["cable"], E.R + 1, op="cut")
         elif n == "wall_left":
             p.cyl([*Z_PASS[:2], E.Z[0] - E.TW - 1], [0, 0, 1], Z_PASS[2], E.TW + 2, op="cut")
         elif n == "tank":

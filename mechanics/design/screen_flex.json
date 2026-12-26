@@ -1,0 +1,32 @@
+{
+ "screen_kg": 4.3,
+ "sag_mm": 2.59,
+ "moves_mm": 3.32,
+ "stress_weight_MPa": 33,
+ "gives_mm_per_N_at_the_corners": {
+  "upper inner": 0.0042,
+  "upper outer": 0.0307,
+  "lower inner": 0.0002,
+  "lower outer": 0.0232
+ },
+ "firm press on the glass": {
+  "N": 50.0,
+  "at": "upper outer corner",
+  "gives_mm": 1.54,
+  "stress_MPa": 83,
+  "highest_in": "leg on the wall"
+ },
+ "somebody leans on it": {
+  "N": 250.0,
+  "at": "upper outer corner",
+  "gives_mm": 7.69,
+  "stress_MPa": 356,
+  "highest_in": "leg on the wall"
+ },
+ "natural_frequencies_hz": [
+  9.9,
+  22.8,
+  58.7
+ ],
+ "mesh_mm": 5.0
+}
