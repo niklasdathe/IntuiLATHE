@@ -1,0 +1,31 @@
+* run: sed 's/CASE1/5/;s/CASE2/0/' stop_circuit.cir > /tmp/c1.cir; ngspice -b /tmp/c1.cir   (5/0: the common return opens, 0/5: relay K1 opens)
+* contactor coils 3 W (192 ohm), brake 7.3 W (79 ohm); L assumed 1.5 H each; SMAJ26CA as 30.4 V breakdown; case 1: common return opens; case 2: relay K1 opens
+.param L=1.5
+V24 v 0 28.8
+S1 v k1 c1 0 sw
+Sb v k2 v 0 sw
+Lk1 k1 a1 {L}
+Rk1 a1 com 192
+Lk2 k2 a2 {L}
+Rk2 a2 com 192
+Lb k1 a3 {L}
+Rb a3 0 79
+D1a k1 m1 dz
+D1b com m1 dz
+D2a k2 m2 dz
+D2b com m2 dz
+D3a k1 m3 dz
+D3b 0 m3 dz
+S2 com 0 c2 0 sw
+Cc com 0 100p
+Ck k1 0 100p
+Vc1 c1 0 PWL(0 5 100m 5 100.1m CASE1)
+Vc2 c2 0 PWL(0 5 100m 5 100.1m CASE2)
+.model sw sw(vt=2.5 vh=0.1 ron=0.1 roff=100meg)
+.model dz d(is=1e-12 bv=31.2 ibv=1m rs=0.5)
+.tran 20u 200m
+.meas tran vcmax max v(com) from=99m to=200m
+.meas tran k1min min v(k1) from=99m to=200m
+.meas tran i1_10 when i(Lk1)=12m td=100m cross=LAST
+.meas tran i2_10 when i(Lk2)=12m td=100m cross=LAST
+.end
