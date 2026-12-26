@@ -1,0 +1,157 @@
+# The two prices of the whole lathe (design/price.py, docs/price.md): one machine ordered as a one-off, and one of many from an own factory. EUR without VAT unless noted.
+# The parts themselves come from the other cost lists; here stand only the prices at 1 piece and at scale. read = on the page named, 2026-12-26; assumed = our placeholder.
+version: "0.1.0"
+date: "2026-12-26"
+vat: 0.19                                   # UStG sec. 12 (1)
+spread: {read: [0.9, 1.1], calculated: [0.75, 1.35], assumed: [0.65, 1.45]}      # how far a price of each kind may be off, all in the same direction at once; assumed
+
+one_off:
+  sheet:                                    # price of a sheet at 1 piece from its price at 100: p1 = a * p100^b through the three sheets read at both (params/sheet_prices.yaml)
+    {pairs: [bed, cross_plate_z530, lid], tag: "calculated: fitted in design/price.py"}
+  machined:
+    {setup_eur: 50.0, eur_per_h: 35.0, material_factor: 1.8,
+     tag: "assumed, held against: simple aluminium bracket of 50 to 100 mm, 1 piece, USD 65.55 without freight at RapidDirect (otronatlas.com, 2026-03); 3-axis milling in China USD 20 to 60, turning 18 to 50 an hour (haizol.com)"}
+  bed_milling: {eur: 260.0, tag: "assumed: 3.2 h at EUR 80 in a local shop that can clamp the glued body"}
+  paint: {eur_per_m2: 22.0, lot_eur: 40.0, tag: "assumed, twice the rate for 100 pieces"}
+  fixtures: {eur: 350.0, tag: "assumed: test bar, dams, gluing jig, as in design/concept.py without the milling program"}
+  treatment: {eur: 60.0, tag: "assumed: least charge for nitrocarburising three turret parts"}
+  freight:
+    parcels: {eur: 150.0, tag: "assumed: 25 orders at EUR 6"}
+    pallet with the sheets: {eur: 90.0, tag: assumed}
+    air freight of the machined parts: {eur: 210.0, tag: "read: USD 8.50 to 11.50 a kg for 21 to 49 kg by express (tonlexing.com), 24 kg assumed"}
+    duty: {eur: 75.0, tag: "read: EUR 3 an item for small consignments from outside the EU since 2026-07; 25 items assumed"}
+  own_hours: {h: 45, tag: "assumed: gluing, casting, aligning, wiring, first start by the owner; not paid in the price"}
+
+scale:
+  units: 30000
+  years: 3                                  # assumed: 10,000 machines a year
+  hours: {shifts: 2, h: 8, days: 230, machine_share: 0.75, people_share: 0.85, tag: "assumed; share = time that makes good parts"}
+  labour_eur_h: {v: 49.5, tag: "read: labour cost of an hour in German manufacturing 2025, Destatis PM 148 of 2026-04-29"}
+  electricity_eur_kwh: {v: 0.179, tag: "read: new contracts of small and medium industry 2026, BDEW Strompreisanalyse 10/2026"}
+  rent_eur_m2_month: {v: 5.6, tag: "read: production halls EUR 4.30 to 6.70 (IHK Bodensee-Oberschwaben, 06/2025); middle"}
+  equipment: {life_years: 8, interest: 0.05, upkeep_a_year: 0.05, tag: "assumed. The price of a lathe carries the years of wear; what is left still belongs to the owner"}
+  indirect: {people: 15, eur_a_year: 80000, tag: "assumed: planning, purchasing, quality, repair, store"}
+  one_time: {eur: 1000000, tag: "assumed: fixtures, test benches, CE file, first series; not the development"}
+  loss: {own: 0.03, bought: 0.01, tag: "assumed: scrap and faulty parts"}
+  store_m2: {v: 3000, tag: assumed}
+  steel_eur_kg:
+    {S235_sheet: 0.95, S355_plate: 1.05, cold_drawn_flat: 1.35, bar: 1.10, alu_6082_plate: 3.60, bronze: 9.0, epoxy_grout: 3.50, epoxy_structural: 9.0,
+     tag: "hot-rolled coil read at EUR 0.81 (Northern Europe, 2026-12-21, eurometal.net); decoiling, pickling and all other prices assumed"}
+  sheet_use: {v: 0.85, tag: "assumed: share of the sheet that ends up in parts; scrap is not credited"}
+  # price of one with its tools and installation, people beside it, kW while it works, floor in m2
+  machines:
+    laser: {eur: 180000, people: 0.33, kw: 25, m2: 120, tag: "read: 6 kW USD 40,000 to 70,000 plus 10,000 to 30,000 closed, storage tower 30,000 to 150,000 (kavdo.com); upper half taken"}
+    brake: {eur: 200000, people: 0.33, kw: 8, m2: 60, tag: "read: bending cell with robot USD 150,000 to 500,000 (ruchengmachinery.com); lower part taken"}
+    mill: {eur: 160000, people: 0.33, kw: 9, m2: 30, tag: "read: Haas VF-2 USD 70,995 (machinetoolindex.com); loader, fixtures, tools and freight assumed"}
+    lathe: {eur: 165000, people: 0.33, kw: 9, m2: 30, tag: "read: Haas ST-20Y USD 114,995 (machinetoolindex.com); bar feeder, loader and tools assumed"}
+    grinder: {eur: 250000, people: 0.5, kw: 10, m2: 25, tag: assumed}
+    drill: {eur: 70000, people: 0.33, kw: 2, m2: 15, tag: "assumed: drilling and tapping centre"}
+    paint: {eur: 300000, people: 3, kw: 250, m2: 600, tag: "used automatic lines read at EUR 145,000 to 150,000 (machineseeker.ie); twice that with washing and setting up, assumed"}
+  speed:                                    # minutes at scale against the minutes for 100 pieces in the cost lists
+    {laser: 0.6, mill: 0.6, drill: 0.5, brake_min_per_bend: 0.25, brake_min_per_sheet: 0.33, paint_min: 4.0, powder_eur_m2: 1.2, tag: "assumed: 6 kW laser, robot, several parts in one clamping"}
+  assembly_min:                             # one person, at scale, all assumed
+    glue and rivet the body: 40
+    headstock, align and pour: 25
+    rails, screws, axis motors: 35
+    spindle: 18
+    turret: 25
+    tailstock: 15
+    scanner, with setting and calibration: 40
+    lid, tub, covers, seals: 32
+    fit bays, boards, drives: 15
+    screen and controls: 8
+    test run, first part, measuring: 25
+    pack: 10
+  wiring: {min_per_cable: 3.0, min_per_strap: 0.4, min_per_metre_loose: 4.0, tag: "assumed: thread a cable through its holes and plug both ends. Counts the cables and straps of params/cables.yaml"}
+  packing: {eur: 38, tag: "assumed: EUR 71 at 100 (params/packing_prices.yaml); foam cut from blocks, hood made to size"}
+
+# parts we make that no other list times: kg of the blank, minutes for a hundred, part numbers
+own_parts:
+  spindle shaft: {kg: 13.6, stock: bar, lathe: 18, mill: 5, grinder: 8, numbers: 1, tag: "blank calculated from params/spindle.yaml, minutes assumed"}
+  bearing cartridge: {kg: 6.0, stock: bar, lathe: 14, mill: 4, grinder: 0, numbers: 1, tag: assumed}
+  "covers, spacer, rings, pulley of the spindle": {kg: 2.5, stock: bar, lathe: 12, mill: 6, grinder: 0, numbers: 6, tag: assumed}
+  nut blocks of both screws: {kg: 1.2, stock: bar, lathe: 0, mill: 9, grinder: 0, numbers: 2, tag: assumed}
+  metal of the scanner head: {kg: 1.44, stock: alu_6082_plate, lathe: 2, mill: 26, grinder: 0, numbers: 9, tag: "kg and about 39 EUR of work: IntuiSCAN docs/bom/v3-cost.md"}
+on_lathe: [turn, sleeve, knob, quill, dog, bearing_seat, wheel_hub, worm_carrier]      # operations of the cost lists with one of these words run on a lathe, the rest on a mill
+
+# line of another cost list (its first words) -> EUR for one, EUR each at scale. Lines without an entry take the default factors.
+default: {one: 1.3, scale: 0.5, tag: assumed}
+drop:                                       # lines counted here in another way
+  components: [spindle_shaft_housing, turret_8, tailstock_quill_centre, scanner, controller_drives_psu, cabinet_wiring_safety, enclosure_window_door]
+  slides: [saddle, tailstock riser, D60, apron, fence, X rail seats]
+prices:
+  components:
+    chuck_100: {one: 48, scale: 28, tag: "one read"}
+    collet_er32_flange: {one: 30, scale: 14, tag: "one read"}
+    spindle_bearings: {one: 31, scale: 20, tag: "one read: 2 x 18.52 with VAT"}
+    spindle_servo_1k5: {one: 270, scale: 130, tag: "one read: USD 269.53. Scale assumed; sets up to 1.5 kW stand at USD 163 to 198 for one (made-in-china.com)"}
+    spindle_belt_drive: {one: 55, scale: 14, tag: assumed}
+    axis_servos_2x400: {one: 251, scale: 140, tag: "one: read price at 100 times 269.53 / 240.59. Scale assumed; 400 W sets with cables stand at USD 80 to 120 for one (made-in-china.com)"}
+    rails_z: {one: 45, scale: 26, tag: assumed}
+    rails_x: {one: 40, scale: 20, tag: assumed}
+    screws_supports: {one: 91, scale: 44, tag: "one read at vallder.com (docs/cost-options.md)"}
+    starter_tools: {one: 110, scale: 48, tag: "one read"}
+    spindle_encoder: {one: 30, scale: 9, tag: assumed}
+    coolant_pump_tank_filter: {one: 55, scale: 16, of: 45, tag: "assumed; pump and hoses only"}
+    mist_filter_fan: {one: 40, scale: 12, tag: assumed}
+  covers:
+    6 mm polycarbonate: {one: 35, scale: 9, tag: assumed}
+    three hinges: {one: 25, scale: 7, tag: assumed}
+    latch of the lid: {one: 25, scale: 7, tag: assumed}
+    seals: {one: 12, scale: 3, tag: assumed}
+    about 85 screws: {one: 25, scale: 3.5, tag: assumed}
+    filter basket: {one: 15, scale: 4, tag: assumed}
+    three fans: {one: 24, scale: 8, tag: assumed}
+    hand wheel: {one: 55, scale: 17, tag: assumed}
+    two cable chains: {one: 30, scale: 8, tag: assumed}
+    coupling of the Z screw: {one: 40, scale: 5, tag: "one read: USD 39.99"}
+    two pulleys: {one: 30, scale: 7, tag: assumed}
+    touch screen: {one: 77, scale: 40, tag: "read: USD 76.99 for one; USD 42 at 1000 (szheadsun.en.made-in-china.com)"}
+    case and glass seal: {one: 40, scale: 9, tag: assumed}
+    rubber profiles: {one: 25, scale: 6, tag: assumed}
+  body:
+    jack screws: {one: 20, scale: 6, tag: assumed}
+    60 rivets: {one: 12, scale: 2.5, tag: assumed}
+    thread bars: {one: 40, scale: 5, tag: assumed}
+  slides:
+    scanner bridge: {one: 35, scale: 4, tag: assumed}
+    SFU2005: {one: 45, scale: 18, tag: assumed}
+    bellows: {one: 45, scale: 11, tag: assumed}
+    two X bellows: {one: 45, scale: 11, tag: assumed}
+    hand lever: {one: 5, scale: 1.2, tag: assumed}
+  turret:
+    motor: {one: 12, scale: 6, tag: assumed}
+    driver: {one: 17, scale: 6, tag: assumed}
+    pulleys: {one: 15.46, scale: 4, tag: "one read"}
+    timing_belt: {one: 5.67, scale: 1.5, tag: "one read"}
+    worm_and_wheel: {one: 17.65, scale: 9, tag: "one read"}
+    station_board: {one: 60, scale: 3.5, tag: "assumed: five boards are the least order"}
+  tailstock: {}
+  control:
+    computer: {one: 78, scale: 67, tag: "read: USD 77.50; the maker gives next to no discount, so at scale without freight"}
+    board: {one: 89, scale: 14, of_design: true, tag: "one read: Mesa 7C81 USD 89. Scale: the same function on an own board, not proven (issue 210)"}
+    interface board: {one: 110, scale: 9, tag: "assumed: five boards are the least order; standard assembly USD 25.56 to set up and 8.21 for the stencil read (jlcpcb.com)"}
+    24 V supply: {one: 12, scale: 6.5, tag: assumed}
+    5 V supply: {one: 9, scale: 3.5, tag: assumed}
+    cooler and card: {one: 12, scale: 3.5, tag: assumed}
+    RS485 adapter: {one: 6, scale: 0.5, of_design: true, tag: "assumed; a chip on the own board"}
+    cables between the boards: {one: 4, scale: 0.5, of_design: true, tag: assumed}
+  cables:
+    cables: {one: 75, scale: 16, tag: "assumed: short lengths cost more"}
+    cables counted with the turret: {one: -10, scale: -2, tag: assumed}
+    contactor: {one: 18, scale: 7, tag: assumed}
+    second contactor: {one: 18, scale: 7, tag: assumed}
+    inlet and filter: {one: 14, scale: 5, tag: assumed}
+    fuses and terminals: {one: 18, scale: 4, tag: assumed}
+    battery cables: {one: 20, scale: 7, tag: "one read: 2 x USD 8.81"}
+    plugs: {one: 25, scale: 5, tag: assumed}
+  scanner:                                  # groups of IntuiSCAN docs/bom/v3-cost.md; its metal and machining are in own_parts
+    glass: {eur: 108, one: 135, scale: 38, tag: assumed}
+    sensor and light: {eur: 43, one: 50, scale: 20, tag: "assumed; image sensor alone read at 28 to 33 for one to 50"}
+    electronics: {eur: 52, one: 220, scale: 20, tag: "assumed: four own boards, five of each are the least order"}
+    cables: {eur: 48, one: 65, scale: 14, tag: assumed}
+    screws, rods, gaskets: {eur: 9, one: 20, scale: 4, tag: assumed}
+    gauge pin: {eur: 4, one: 4, scale: 1.5, tag: "one read"}
+  spindle:
+    nut and washer: {eur: 15, one: 15, scale: 6, tag: "one read: USD 14.76 (acorn-ind.co.uk)"}
+    key, screws, seals, grease: {eur: 8, one: 12, scale: 3, tag: assumed}

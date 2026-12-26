@@ -1,0 +1,1376 @@
+{
+ "one_off": {
+  "net": 9995,
+  "with_vat": 11895,
+  "span_with_vat": [
+   8500.0,
+   16300.0
+  ],
+  "read_share": 0.16,
+  "own_hours": 45,
+  "groups": {
+   "sheet metal": 3146,
+   "turned and milled parts": 2887,
+   "bought mechanics, tools": 1244,
+   "motors and drives": 550,
+   "electronics, cables, screen": 799,
+   "scanner, bought parts": 494,
+   "assembly and wiring": 0,
+   "fixtures, factory, freight": 875
+  },
+  "lines": [
+   [
+    "sheet metal",
+    "laser-cut and bent sheets",
+    2300.1,
+    "calculated"
+   ],
+   [
+    "sheet metal",
+    "sheets with a price read for one",
+    392.6,
+    "read"
+   ],
+   [
+    "sheet metal",
+    "sheets and blanks of turret and tailstock",
+    272.2,
+    "calculated"
+   ],
+   [
+    "sheet metal",
+    "painting",
+    180.7,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "setting up 42 different parts",
+    2100.0,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "milling the glued bed",
+    260.0,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "bars, plates, resin",
+    258.5,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "machine time",
+    208.5,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "nitrocarburising",
+    60.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "starter_tools",
+    110,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws_supports",
+    91,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "spindle_belt_drive",
+    55,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "coolant_pump_tank_filter",
+    55,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "chuck_100",
+    48,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "rails_z_20_500_4blocks",
+    45,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "SFU2005 screws and angular-contact end bearings, assumed",
+    45,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bellows 178 wide, 270 open, assumed",
+    45,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "two X bellows 128 wide, 121 and 120 open, assumed",
+    45,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rails_x_15_300_4blocks",
+    40,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "mist_filter_fan",
+    40,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland",
+    40,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "case and glass seal of the screen",
+    40,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thread bars 2 x 540 x 30 x 12, two pads",
+    40,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "6 mm polycarbonate 690 x 220",
+    35,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "scanner bridge, flat laser-cut 4 mm and post, assumed",
+    35,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "spindle_bearings",
+    31,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "collet_er32_flange",
+    30,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits",
+    30,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "two pulleys 21-5M-09 bored, belt 300 5M 9",
+    30,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle",
+    25,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers",
+    25,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rubber profiles for walls, tub, hinge and doors, 6 m",
+    25,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "jack screws, strap, bolts, rubber feet",
+    20,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "worm_and_wheel",
+    17.6,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "pulleys",
+    15.5,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "filter basket 100 um, hose coupling",
+    15,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "nut and washer",
+    15,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "seals: beads of sealant, plugs",
+    12,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "60 rivets, 16 screws",
+    12,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "key, screws, seals, grease",
+    12,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearings 7001, two",
+    11.7,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "hardened centre",
+    11.7,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "springs, plugs, seal, washers",
+    10.4,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "cables_and_glands",
+    9.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws, knob, resin",
+    7.8,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "clamping levers M8, two",
+    6.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screw and nut Tr12 x 3",
+    6.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "timing_belt",
+    5.7,
+    "read"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws",
+    5.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "hand lever and shoulder screw M6 for the foot of the scanner, assumed",
+    5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearing_61808",
+    4.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thrust_bearing_axk4060",
+    3.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "honed tube 45 x 35",
+    3.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "chromed bar 35 f7",
+    3.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bronze_bush",
+    3.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "disc_spring",
+    3.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "scale engraved on the rail",
+    2.6,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thrust_washers_2x",
+    2.6,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "seal_and_grease",
+    2.6,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "ball_plungers_2x",
+    2.4,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "worm_shaft_parts",
+    2.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearings_608_2x",
+    1.3,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "shaft_and_dog_fixings",
+    1.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rollers_3x",
+    1.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "snap_ring_and_spacers",
+    1.2,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "spindle_servo_1k5",
+    270,
+    "read"
+   ],
+   [
+    "motors and drives",
+    "axis_servos_2x400",
+    251,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "driver",
+    17,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "motor",
+    12,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "interface board",
+    110,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "board",
+    89,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "computer",
+    78,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor",
+    77,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables",
+    75,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "station_board",
+    60,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip",
+    55,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "spindle_encoder",
+    30,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "latch of the lid with a contact, magnet sensor",
+    25,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "plugs",
+    25,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats",
+    24,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "battery cables",
+    20,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "contactor",
+    18,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "fuses and terminals",
+    18,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "second contactor",
+    18,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "inlet and filter",
+    14,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "short wires",
+    12.3,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "24 V supply",
+    12,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cooler and card",
+    12,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "5 V supply",
+    9,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "glands and grommets",
+    7.8,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "mains cable",
+    6.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "RS485 adapter",
+    6,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables between the boards",
+    4,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "straps",
+    3.6,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables counted with the turret",
+    -10,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "electronics",
+    220,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "glass",
+    135,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "cables",
+    65,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "sensor and light",
+    50,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "screws, rods, gaskets",
+    20,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "gauge pin",
+    4,
+    "read"
+   ],
+   [
+    "fixtures, factory, freight",
+    "fixtures",
+    350.0,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "air freight of the machined parts",
+    210.0,
+    "read"
+   ],
+   [
+    "fixtures, factory, freight",
+    "parcels",
+    150.0,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "pallet with the sheets",
+    90.0,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "duty",
+    75.0,
+    "read"
+   ]
+  ]
+ },
+ "at_scale": {
+  "net": 2148,
+  "span": [
+   1450.0,
+   3050.0
+  ],
+  "read_share": 0.05,
+  "groups": {
+   "sheet metal": 225,
+   "turned and milled parts": 232,
+   "bought mechanics, tools": 432,
+   "motors and drives": 285,
+   "electronics, cables, screen": 252,
+   "scanner, bought parts": 98,
+   "assembly and wiring": 400,
+   "fixtures, factory, freight": 224
+  },
+  "lines": [
+   [
+    "sheet metal",
+    "sheet steel",
+    135.0,
+    "calculated"
+   ],
+   [
+    "sheet metal",
+    "laser and bending",
+    58.3,
+    "calculated"
+   ],
+   [
+    "sheet metal",
+    "painting",
+    31.2,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "turning, milling, grinding, drilling",
+    150.5,
+    "assumed"
+   ],
+   [
+    "turned and milled parts",
+    "bars, plates, resin",
+    81.4,
+    "calculated"
+   ],
+   [
+    "bought mechanics, tools",
+    "starter_tools",
+    48.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws_supports",
+    44.4,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "chuck_100",
+    28.3,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rails_z_20_500_4blocks",
+    26.3,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "spindle_bearings",
+    20.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rails_x_15_300_4blocks",
+    20.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "SFU2005 screws and angular-contact end bearings, assumed",
+    18.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "coolant_pump_tank_filter",
+    16.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "collet_er32_flange",
+    14.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "spindle_belt_drive",
+    14.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "mist_filter_fan",
+    12.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bellows 178 wide, 270 open, assumed",
+    11.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "two X bellows 128 wide, 121 and 120 open, assumed",
+    11.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "6 mm polycarbonate 690 x 220",
+    9.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "case and glass seal of the screen",
+    9.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "worm_and_wheel",
+    9.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits",
+    8.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle",
+    7.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "two pulleys 21-5M-09 bored, belt 300 5M 9",
+    7.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rubber profiles for walls, tub, hinge and doors, 6 m",
+    6.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "jack screws, strap, bolts, rubber feet",
+    6.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "nut and washer",
+    6.1,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland",
+    5.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thread bars 2 x 540 x 30 x 12, two pads",
+    5.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearings 7001, two",
+    4.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "hardened centre",
+    4.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "filter basket 100 um, hose coupling",
+    4.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "springs, plugs, seal, washers",
+    4.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "pulleys",
+    4.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "scanner bridge, flat laser-cut 4 mm and post, assumed",
+    4.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers",
+    3.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "cables_and_glands",
+    3.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "seals: beads of sealant, plugs",
+    3.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws, knob, resin",
+    3.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "key, screws, seals, grease",
+    3.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "60 rivets, 16 screws",
+    2.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "clamping levers M8, two",
+    2.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screw and nut Tr12 x 3",
+    2.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "screws",
+    2.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearing_61808",
+    1.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thrust_bearing_axk4060",
+    1.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "honed tube 45 x 35",
+    1.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "chromed bar 35 f7",
+    1.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "timing_belt",
+    1.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bronze_bush",
+    1.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "disc_spring",
+    1.3,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "hand lever and shoulder screw M6 for the foot of the scanner, assumed",
+    1.2,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "scale engraved on the rail",
+    1.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "thrust_washers_2x",
+    1.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "seal_and_grease",
+    1.0,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "ball_plungers_2x",
+    0.9,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "worm_shaft_parts",
+    0.8,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "bearings_608_2x",
+    0.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "shaft_and_dog_fixings",
+    0.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "rollers_3x",
+    0.5,
+    "assumed"
+   ],
+   [
+    "bought mechanics, tools",
+    "snap_ring_and_spacers",
+    0.5,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "axis_servos_2x400",
+    141.4,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "spindle_servo_1k5",
+    131.3,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "motor",
+    6.1,
+    "assumed"
+   ],
+   [
+    "motors and drives",
+    "driver",
+    6.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "computer",
+    67.7,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor",
+    40.4,
+    "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip",
+    17.2,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables",
+    16.2,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "board",
+    14.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "spindle_encoder",
+    9.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "interface board",
+    9.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats",
+    8.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "latch of the lid with a contact, magnet sensor",
+    7.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "contactor",
+    7.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "battery cables",
+    7.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "second contactor",
+    7.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "24 V supply",
+    6.6,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "inlet and filter",
+    5.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "plugs",
+    5.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "short wires",
+    4.8,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "fuses and terminals",
+    4.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "station_board",
+    3.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "5 V supply",
+    3.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cooler and card",
+    3.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "glands and grommets",
+    3.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "mains cable",
+    2.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "straps",
+    1.4,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "RS485 adapter",
+    0.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables between the boards",
+    0.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cables counted with the turret",
+    -2.0,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "glass",
+    38.4,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "sensor and light",
+    20.2,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "electronics",
+    20.2,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "cables",
+    14.1,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "screws, rods, gaskets",
+    4.0,
+    "assumed"
+   ],
+   [
+    "scanner, bought parts",
+    "gauge pin",
+    1.5,
+    "assumed"
+   ],
+   [
+    "assembly and wiring",
+    "assembly and test",
+    279.5,
+    "assumed"
+   ],
+   [
+    "assembly and wiring",
+    "wiring",
+    120.7,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "planning, purchasing, quality, repair",
+    120.0,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "packing",
+    38,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "fixtures, test benches, CE",
+    33.3,
+    "assumed"
+   ],
+   [
+    "fixtures, factory, freight",
+    "hall",
+    32.8,
+    "calculated"
+   ]
+  ]
+ },
+ "factory": {
+  "units": 30000,
+  "a_year": 10000,
+  "equipment_eur": 4115000,
+  "equipment_left_eur": 2571875,
+  "all_of_it_on_the_run_adds": 85.7,
+  "wear_per_lathe": 68.2,
+  "people_in_making": 58,
+  "floor_m2": 4885,
+  "assembly_h": 8.1,
+  "wiring_min": 124,
+  "machines": {
+   "laser": {
+    "minutes": 19.4,
+    "machines": 2
+   },
+   "brake": {
+    "minutes": 59.7,
+    "machines": 4
+   },
+   "mill": {
+    "minutes": 132.6,
+    "machines": 9
+   },
+   "lathe": {
+    "minutes": 66.6,
+    "machines": 5
+   },
+   "grinder": {
+    "minutes": 4.8,
+    "machines": 1
+   },
+   "drill": {
+    "minutes": 22.8,
+    "machines": 2
+   },
+   "paint": {
+    "minutes": 4.0,
+    "machines": 1
+   }
+  }
+ },
+ "what_if": {
+  "10,000 lathes": 2548,
+  "100,000 lathes": 2004,
+  "labour at EUR 20 an hour": 1833,
+  "Mesa board kept": 2202
+ },
+ "default": [
+  "tailstock: honed tube 45 x 35",
+  "tailstock: chromed bar 35 f7",
+  "tailstock: bearings 7001, two",
+  "tailstock: hardened centre",
+  "tailstock: clamping levers M8, two",
+  "tailstock: screw and nut Tr12 x 3",
+  "tailstock: springs, plugs, seal, washers",
+  "tailstock: screws, knob, resin",
+  "tailstock: scale engraved on the rail",
+  "turret: bearing_61808",
+  "turret: thrust_bearing_axk4060",
+  "turret: thrust_washers_2x",
+  "turret: bearings_608_2x",
+  "turret: worm_shaft_parts",
+  "turret: shaft_and_dog_fixings",
+  "turret: disc_spring",
+  "turret: rollers_3x",
+  "turret: ball_plungers_2x",
+  "turret: bronze_bush",
+  "turret: cables_and_glands",
+  "turret: screws",
+  "turret: seal_and_grease",
+  "turret: snap_ring_and_spacers",
+  "cables: straps",
+  "cables: short wires",
+  "cables: mains cable",
+  "cables: glands and grommets"
+ ],
+ "unused": []
+}
