@@ -86,5 +86,16 @@
    "roof_MPa": 150
   },
   "holds_on_foam": true
+ },
+ "packing_eur": {
+  "half pallet": 10.5,
+  "foam under feet and screen": 25.6,
+  "steel plates under the feet": 6.5,
+  "screws through feet and deck": 3.0,
+  "cardboard hood": 17.8,
+  "two belts": 3.4,
+  "film, drying agent": 1.5,
+  "red transport bar": 2.6,
+  "total": 71
  }
 }

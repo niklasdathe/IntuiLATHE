@@ -146,3 +146,13 @@ def test_pads_lie_on_the_pallet():
     z = np.array([[q - P.PAD[1] / 2, q + P.PAD[1] / 2] for q in P.PAD_Z])
     h = np.array([[q - P.PAD[0] / 2, q + P.PAD[0] / 2] for q in P.FEET_H])
     assert abs(z - P.MID[0]).max() <= P.PALLET[0] / 2 and abs(h - P.MID[1]).max() <= P.PALLET[1] / 2
+
+
+def test_packing_price_by_hand():
+    # Reference: prices read on the pages named in params/packing_prices.yaml. By hand: six pads of 90 x 90 x 50 are 2.43 dm3, a sheet of 1700 x 850 x 25 is 36.125 dm3 for GBP 233.74 = EUR 268.80
+    c = {n: e for n, e, _ in P.cost()}
+    screen = sum((z[1] - z[0]) * (h[1] - h[0]) for z, h in D.REST) * 48.0 / 1e6
+    assert c["foam under feet and screen"] == pytest.approx((2.43 + screen) / 36.125 * 1.15 * 268.80 + 3.0, abs=0.01)
+    assert c["half pallet"] == 10.50 and c["two belts"] == pytest.approx(3.38)
+    r = P.json.loads((P.ROOT / "design" / "packing.json").read_text())
+    assert r["packing_eur"]["total"] == round(sum(c.values()))

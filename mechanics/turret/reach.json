@@ -1009,6 +1009,24 @@
     "tool_5",
     "chuck"
    ]
+  },
+  {
+   "part": "is-stop",
+   "tool": "T9",
+   "cut": "bar D20 against the stop",
+   "x_tip_slide": -6.5,
+   "z_plane": 155.5,
+   "gap_mm": 5.9,
+   "between": [
+    "tool_6_insert",
+    "chuck"
+   ],
+   "in_work_mm3": 0.0,
+   "shortest_work_mm": 1,
+   "then_limited_by": [
+    "tool_5_screw",
+    "chuck"
+   ]
   }
  ],
  "swing_radius": 90.49,

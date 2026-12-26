@@ -105,9 +105,9 @@ def places():
     """The turret station of every tool. Swap parts name the station of the tool they replace, which is listed first."""
     order = spec()["stations"]
     free = order.index(None)                            # a tool that replaces none stands in the free place
-    return [{"tool": q.get("num", q["t"]), "pocket": (order.index(q["t"]) if q["t"] in order else free) + 1} for q in every_tool()]
+    return [{"tool": q.get("num", q["t"]), "pocket": (order.index(q["t"]) if q["t"] in order else free) + 1} for q in every_tool() if q["kind"] != "stop"]          # IntuiCAM keeps the bar stop with the machine, not with the tools
 
 
 def library():
     return {"id": "intui-standard", "name": "Intui standard set", "stations": places(),
-            "tools": [{"id": q["id"], "name": q["name"], "number": q.get("num", q["t"]), "kind": kind(q)} for q in every_tool()]}
+            "tools": [{"id": q["id"], "name": q["name"], "number": q.get("num", q["t"]), "kind": kind(q)} for q in every_tool() if q["kind"] != "stop"]}

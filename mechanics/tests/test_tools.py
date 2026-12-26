@@ -203,4 +203,20 @@ def test_library_puts_every_tool_in_its_station():
     assert set(place) == {t["number"] for t in lib["tools"]}
     assert [place[t] for t in (3, 7, 1, 5, 6, 4, 8)] == [1, 2, 3, 4, 6, 7, 8]
     for q in load("tools")["swaps"]:
+        if q["kind"] == "stop":
+            assert q["num"] not in place
+            continue
         assert place[q["num"]] == (place[q["t"]] if q["t"] in T else 5)        # what replaces no tool stands in the free place
+
+
+def test_bar_stop_stands_where_the_programs_count_on_it():
+    # Reference: IntuiCAM crates/intuicam-tooling/src/machine.rs, intui_bar_stop(): tool 9 in station 5, face 46 mm in front of the tool plane, radius 6.5, 6.5 from the bar's end, bar 64 long
+    from turret import model as M
+    q, h = tool("is-stop"), load("tools")["holding"]
+    assert (q["num"], M.station("is-stop") + 1) == (9, 5)
+    assert M.tip(1)[1] - M.tip("is-stop")[1] == 46.0 and h["stop_screw"]["head_d"] / 2 == 6.5 and h["outside"]["cut_to"] == 64
+    # Reference: ISO 4762 / ISO 4032: length without the head; closed form: nut, bar and head leave thread to set the stop by both ways, and the screw ends outside the disc
+    s = h["stop_screw"]
+    front = q["f"] - q["b"]
+    assert front - s["head_h"] - h["stop_nut"]["h"] > 10 and s["head_h"] + s["l"] > q["f"]
+    assert load("turret")["tip_r"] - s["head_d"] > load("turret")["disc"]["d"] / 2

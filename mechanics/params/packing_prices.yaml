@@ -1,0 +1,11 @@
+# What the machine is shipped in, EUR without VAT per machine at about 100. Not part of the machine's price: design/packing.py adds it up and shows it beside it.
+# read = printed on the page, 2026-12-26; assumed = no source.
+gbp: 1.15                # EUR, assumed
+pallet: {eur: 10.50, tag: "read: new Düsseldorf half pallet 800 x 600, 500 kg, from 65 pieces; 9.50 from 120, 13.00 for one", src: "https://schroth-paletten.de/produkt/duesseldorfer-palette-neu/"}
+foam: {gbp: 233.74, sheet: [1700, 850, 25], tag: "read: Plastazote LD70, one sheet; the pads are priced by volume and glued from two layers. Sheets of 50 mm: price on request", src: "https://www.plastock.co.uk/products/plastazote-ld70-closed-cell-pe-foam-sheet"}
+foam_waste: {share: 0.15, tag: assumed}
+foam_cutting: {eur: 3.0, tag: "assumed: ten pads cut and glued"}
+belts: {eur: 1.69, n: 2, tag: "read: lashing strap 25 mm x 5 m with clamp lock", src: "https://www.hoffmann-group.com/BE/de/goeddesprl/p/086105-5"}
+hood: {eur: 17.75, tag: "read: price of the nearest box, 1180 x 780 x 600 mm, double wall. A single wall hood of 798 x 598 x 640 made to size should cost less", src: "https://www.kaiserkraft.de/verpackungsmaterial/faltkartons/wellpapp-faltkarton/laenge-ab-800-mm/p/M16944519"}
+screws: {eur: 3.0, tag: "assumed: six long screws with washers through foot, plate, pad and deck"}
+bag: {eur: 1.5, tag: "assumed: film round the machine and a bag of drying agent"}
