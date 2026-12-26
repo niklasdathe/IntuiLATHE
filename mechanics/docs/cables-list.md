@@ -57,7 +57,7 @@ Steps: [cables.md](cables.md).
 | mains to the axis drives | doors power and axes | either, bare wires | axes to power, power | front of X drive, top 1, top 2, top 3 |
 | mains to the 24 V supply | all three bay doors | supply end, bare wires | control to axes, power; axes to power, power | drives left, top 1, top 2 |
 | supply 5 V | doors axes and control | either, bare wires | control to axes, signals | drives left, top 1 |
-| contactor coils | all three bay doors | either, bare wires | control to axes, floor; axes to power, signals | floor 1, floor 2, floor 3, floor 4 |
+| contactor coils | all three bay doors | either, bare wires | control to axes, floor; axes to power, signals | floor 1, floor 2, floor 3 |
 | screen supply | all three bay doors | supply end, bare wires | control to axes, power; axes to power, power | drives left, top 1, top 2, top 3, top 4 |
 | screen network | all three bay doors | controller end, RJ45 fitted afterwards | control to axes, floor; axes to power, signals | floor 1, floor 2, floor 3, floor 4, right 1, right 2 |
 | stop button | all three bay doors | board end, bare wires | control to axes, floor; axes to power, signals | floor 1, floor 2, floor 3, floor 4, right 1, right 2 |
