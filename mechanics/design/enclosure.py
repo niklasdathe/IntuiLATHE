@@ -662,8 +662,8 @@ def cost():
     c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
     c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
     c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
-    c.laser("bracket of the screen, plate behind the wall", "S235_sheet", 4, 0.0550, 1.75, 16, parts=2)      # flat.json
-    c.bends("bracket of the screen, plate behind the wall", 1)
+    c.laser("bracket of the screen", "S235_sheet", 3, 0.1057, 2.29, 14)      # flat.json
+    c.bends("bracket of the screen", 3)
     c.op("feet and ears of the gas springs", "four pins of 8 mm welded to 5 mm flats, 12 threads, minutes assumed", "assembly", 0, 6.0)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
     c.op("covers", "45 threads M3 to M6, 22 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 27.0)

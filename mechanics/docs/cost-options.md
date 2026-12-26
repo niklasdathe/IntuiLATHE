@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3481** | 1578 | 1224 |
-| Price with VAT this leads to, EUR | 7140 | **6190** | 2960 | 2350 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3450** | 1578 | 1224 |
+| Price with VAT this leads to, EUR | 7140 | **6140** | 2960 | 2350 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -100,8 +100,13 @@ What would save more, each a decision or a step of the owner:
 | Step | Saves about, EUR | Costs |
 |---|---|---|
 | Real quotes for the sheet set and the turret. Work, material and overhead of body, cover and turret are EUR 887, all at assumed rates | not known; a fifth less would be 175 | asking two shops |
-| Touch screen fixed to the machine instead of on a swivel arm | 35, assumed | it no longer turns towards the user or folds for shipping; it needs its own packing |
 | No hand wheel and load dial, jogging on the touch screen | 20, assumed | no feel when touching off |
+
+Done on 2026-12-26: the touch screen is fixed to the right side instead of on a swivel arm, which saves EUR 31 (calculated; the seal around glass and case is still an assumption). It no longer
+turns, and the buyer fits it after shipping, see [design/README.md](../design/README.md#screen).
+
+**The body and cover sheets are counted too low.** An online maker with instant prices asks up to 2.4 times our figure for the large bent sheets (`params/sheet_prices.yaml`, read 2026-12-26,
+issue 212). The totals above do not hold these prices yet.
 
 ### Tried and left out
 
@@ -116,7 +121,7 @@ Thinner sheet saves little because 5 kg of it cost about EUR 6.
 
 ### What is left
 
-Cover and controls 555, body 412, turret 354, scanner 320, slide parts 284, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
+Cover and controls 523, body 412, turret 354, scanner 320, slide parts 284, spindle motor 240: together two thirds. A price of EUR 2,000 would need parts for 1016,
 so the full machine is still 3.4 times above it, and cheaper sources alone will not close that. Next: quotes for the sheet set, a cheaper scanner and turret
 (both in work), the spindle shaft with housing (140), wiring and safety relay (178), and the EUR 71 of assembly work in the body.
 

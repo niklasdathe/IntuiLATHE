@@ -192,25 +192,26 @@ All forces calculated in [`enclosure.py`](enclosure.py) (`lid_forces`), friction
 | 40° | 22.0 Nm | 20.3 Nm | 3 N up |
 | 72° | 15.6 Nm | 18.2 Nm | 4 N down to close |
 
-So the lid stays shut by itself, needs one hand, and rises by itself from about 52° on. Swing the screen aside before opening: between 20 and 40° the lid passes where it stands in front of the machine.
+So the lid stays shut by itself, needs one hand, and rises by itself from about 52° on. The screen stands beside the lid and stays where it is.
 The back of the machine is one sheet from the bays to the hinges; before it was two pieces that nothing held. Sizes of hinge and springs follow parts in shops, their prices are assumed.
 If one spring fails, the other cannot hold the lid open: check both when the lid feels heavy.
 
 ## Screen
 
-`python3 -m design.display`: aluminium case with 344 x 194 mm visible area on a two-link arm, post 40 x 8 mm and links 28 x 3 mm. 4.3 kg sag 3.0 mm and swing at 9 Hz (rigid joints assumed,
-so real values are worse). The post stands behind the hinge, so the open lid clears the arm.
+`design/display.py`: aluminium case with 344 x 194 mm visible area, fixed to the right side of the machine and leaning back by 12 degrees (decided 2026-12-26, before it hung on a swivel arm).
+It stands beside the lid, which opens past it. In use the machine is about 1.2 m wide.
 
-The 1.5 mm sheet of the roof cannot carry the arm. An L of 8 mm steel (`post_bracket`) stands on it instead, held by four screws M6 through the back sheet into the 5 mm back wall of the bed.
-A block of aluminium, 66 x 40 mm, lifts the joint over the open lid; two screws M6 hold it. For shipping it comes out and the joint sits on the bracket. The bracket bends too, so the screen sags
-3.0 mm instead of the 2.0 mm calculated before with a rigid foot.
+![How far the screen gives way](screen_flex.png)
 
-![Joint of the screen arm](display_joint.png)
+One sheet of 3 mm holds it (`post_bracket`, 2.5 kg): a level shelf runs along the side wall to the bed and out behind the case. One leg stands on the wall, one leans on the case, and a tab
+of the first lies behind the second under the same screws, so the corner is closed. Four of its six screws M6 sit in nuts in the 2 mm wall, the last two in the angle that is glued into the bed.
+These two matter: a smaller bracket that only held on the wall moved 20 mm at the corner under 50 N, because the wall bent.
 
-All three joints are the same: a hollow pin of 20 mm in two plastic bushes 28 mm apart carries the screen (19 Nm at the post, 6.8 MPa in the bushes), a friction disc under a
-disc spring only holds the arm where it was put. It moves with a push of about 9 N at the screen; the play of the bushes adds up to 1.6 mm there. Supply, network and stop
-button cables (11.8 mm as a bundle) run through the 16 mm bore and the tubes; their plugs are fitted afterwards. Calculated, with friction, play and cable sizes assumed.
-The way from the post into the bays goes round the end of the right cable chain and through a pipe in the bed ([cables](../docs/cables.md)). Not detailed: how the glass is sealed.
+`python3 -m design.screen_flex` (shell elements, wall included, mass of the screen 4.3 kg assumed, nothing measured): own weight lowers it by 2.6 mm, 50 N on the outer corner move it by 1.5 mm, first
+vibration at 10 Hz. Somebody who leans on it with 250 N can leave a small dent: 356 N/mm2 at one spot.
+
+Supply, network and stop button cables leave the machine through a slot in the right wall, the only place that slide, chain and gutter leave free, and lie on the shelf
+([cables](../docs/cables.md)). For shipping the bracket goes into the chip drawer and the screen lies face up on foam on the roof. The buyer fits ten screws and three plugs. Not detailed: how the glass is sealed.
 
 ## Spindle drive
 
@@ -386,7 +387,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3481 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3450 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -423,9 +424,9 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
 | Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
 | Left cover, right plate | 6 M4 with spacers of 28 mm, 7 M4; closed rivet nuts in the side walls |
-| Back sheet | 7 M4 into the back wall of the bed, 4 M6 of the bracket for the screen arm, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
+| Back sheet | 7 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
 | Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; the gas springs on 2 countersunk M3 at each end |
-| Bracket of the screen arm | 4 M6 into the bed |
+| Bracket of the screen | 4 M6 into nuts in the right wall, 2 M6 into nuts in the angle that joins wall and bed; 4 M4 into the case |
 | Trays of the cable chains | 2 feet with an M4 each into the bed; they come off to fill the sand |
 | Ends of the cable chains | 2 M4 each into the sheet for the scanner cables |
 | Fence, gutter, chute, drip edges | structural glue under foot or leg |
