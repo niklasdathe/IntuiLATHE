@@ -75,7 +75,7 @@ def guides():
     at_x = lambda k: [(f + U[k][1], 205.0, x_side), (f + U[k][1], U[k][0], x_side)]
     at_z = lambda k: [(300.0, 250.0, z_side), (f + U[k][1], 205.0, z_side), (f + U[k][1], U[k][0], z_side)]
     up_to = lambda z: [(325.0, 40.0, z - 75.0), (f + U["control"][1], 40.0, z - 42.0), (f + U["control"][1], 40.0, z), (f + U["control"][1], 80.0, z), (f + U["control"][1], U["control"][0], z)]
-    front = [(327.0, 36.0, 392.0), (327.0, 36.0, 440.0)]        # before the contactors
+    front = [(330.0, 36.0, 385.0), (330.0, 36.0, 440.0)]        # before the contactors
     r = box["spindle_drive"][3][1] + 14.0                       # beside the front of the spindle drive
 
     # Plugs of the interface board along its right edge, in two rows; and the way from the pipe around it down to the controller
@@ -123,24 +123,24 @@ def guides():
     bed["control Z"] = [*mouth(305.5, 42.0), *floor[1:], *up_to(z_side)]
     bed["control spindle"] = [*mouth(305.5, 34.0), *floor[1:], *low, *front, (328.0, 40.0, 500.0), (320.0, 70.0, 505.0), (320.0, 82.0, 505.0)]
     bed["turret driver signals"] = [*mouth(297.5, 31.0), *floor[1:], (298.0, 34.0, 225.0), *driver(60.0)]
-    bed["turret driver supply"] = [(286.0, 100.0, 70.0), (289.0, 122.0, 74.0), *power, (303.0, 170.0, 128.0), (303.0, 256.0, 140.0), (303.0, 262.0, 200.0), (303.0, 200.0, 246.0), *driver(100.0)]
+    bed["turret driver supply"] = [(286.0, 110.0, 66.0), (290.0, 128.0, 70.0), *power, (303.0, 170.0, 128.0), (303.0, 256.0, 140.0), (303.0, 262.0, 200.0), (303.0, 200.0, 246.0), *driver(100.0)]
     # Mains
     bed["mains to the axis drives"] = [(331.0, 58.0, 428.0), (336.0, 80.0, 428.0), (336.0, 235.0, 428.0), (300.0, 262.0, 385.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), *at_x("mains")]
     bed["mains to the 24 V supply"] = [(312.0, 244.0, 345.0), (300.0, 256.0, 330.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 120.0, 66.0)]
     # Contactors, small supply
-    bed["contactor coils"] = [*mouth(313.5, 38.0), *floor[1:], *low, (323.0, 40.0, 392.0), (323.0, 40.0, 440.0)]
+    bed["contactor coils"] = [*mouth(313.5, 38.0), *floor[1:], *low, (327.0, 42.0, 392.0), (324.0, 42.0, 440.0)]
     bed["supply 5 V"] = [(269.0, 196.0, 252.0), (284.0, 205.0, 252.0), (300.0, 230.0, 236.0), (303.0, 244.0, 200.0), (303.0, 244.0, 140.0), (303.0, 170.0, 128.0), *signals[::-1], *down_to(225.0, 24.0)]
     # Out at the back to the screen, around the end of the right chain, whose loop comes to z 547, out at the front to pump and lid
     zh, hh = D.POST
     for i, (n, goal) in enumerate({"screen supply": [(300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0), *power[::-1], (292.0, 138.0, 66.0), (286.0, 100.0, 66.0)],
-                                   "screen network": [(336.0, 240.0, 500.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[::-1], *behind(238.0, 32.0)],
-                                   "stop button": [(336.0, 240.0, 500.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[:0:-1], *mouth(312.0, 30.0)[::-1]]}.items()):
-        bed[n] = [(hh - (1.0, 0.7, 5.6)[i], E.TOP - 6, zh + (-4.6, 4.4, 0.0)[i]), (hh, E.TOP - 30, zh), (hh - 1, 455.0, 540.0), (321.0 - 4 * i, 438.0, 556.0), (300.0 - 4 * i, 425.0, 557.0), (280.0 - 2 * i, 408.0, 545.0), (278.0, 400.0, 518.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
+                                   "screen network": [(336.0, 240.0, 500.0), (329.0, 90.0, 499.0), (329.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[::-1], *behind(238.0, 32.0)],
+                                   "stop button": [(336.0, 240.0, 500.0), (329.0, 90.0, 499.0), (329.0, 36.0, 499.0), *front[::-1], *low[::-1], *floor[:0:-1], *mouth(312.0, 30.0)[::-1]]}.items()):
+        bed[n] = [(hh - (-1.5, 0.0, 4.2)[i], E.TOP - 6, zh + (-4.4, 3.6, -3.0)[i]), (hh, E.TOP - 30, zh), (hh - 1, 455.0, 540.0), (321.0 - 4 * i, 438.0, 556.0), (300.0 - 4 * i, 425.0, 557.0), (280.0 - 2 * i, 408.0, 545.0), (278.0, 400.0, 518.0), *screen_pipe(), (322.0, 280.0, 503.0), *goal]
     p0, p1 = ((*p, FLOOR_PIPE["z"]) for p in FLOOR_PIPE["path"])
     bed["pump"] = [(-98.0, 51.0, 458.0), (-98.0, 56.0, 450.0), (-40.0, 56.0, 480.0), (14.0, 57.0, 501.5), p0, p1, (p1[0] + 9, p1[1] + 6, p1[2]), (285.0, 246.0, 500.0), (300.0, 262.0, 440.0), *high[::-1], (303.0, 262.0, 200.0), (303.0, 256.0, 140.0), (303.0, 170.0, 128.0),
                    *power[::-1], *plug(1, 130.0)[::-1]]
     # Lid: one cable along the right wall, clear of bellows and slide, into its pipe
-    down = [*LID_PIPE["path"], (288.0, 200.0, 508.0), (300.0, 197.0, 494.0), (329.0, 170.0, 499.0), (327.0, 90.0, 499.0), (327.0, 36.0, 499.0), *front[::-1], *low[::-1]]
+    down = [*LID_PIPE["path"], (288.0, 200.0, 508.0), (300.0, 197.0, 494.0), (329.0, 170.0, 499.0), (329.0, 90.0, 499.0), (329.0, 36.0, 499.0), *front[::-1], *low[::-1]]
     bed["lid latch"] = [(-90.0, 126.5, 553.0), (-80.0, 126.5, 553.0), (0.0, 140.0, 550.0), (50.0, 144.0, 541.0), *down, *floor[:0:-1], *mouth(304.5, 27.0)[::-1]]
     bed["lid sensor"] = [(-160.0, 222.0, 549.0), (-140.0, 222.0, 545.0), (-70.0, 212.0, 550.0), (0.0, 170.0, 550.0), (28.0, 156.0, 546.0)]          # its own cable, to the coupling of the lid cable
     return {n: [*([("slide", slide[n])] if n in slide else []), ("bed", bed[n])] for n in P["cables"]}
@@ -257,9 +257,9 @@ def bodies(z0):
 
 
 # Straps of hook and loop tape that hold the bundles and open by hand: name: (across which axis of the bench frame, at which mm, box of the bench frame that holds the bundle)
-STRAPS = {"floor 1": (2, 172.0, ((150, 0), (330, 46))), "floor 2": (2, 330.0, ((200, 0), (360, 60))), "floor 3": (2, 385.0, ((200, 0), (360, 60))), "floor 4": (2, 440.0, ((200, 0), (360, 60))),
+STRAPS = {"floor 1": (2, 172.0, ((150, 0), (330, 46))), "floor 2": (2, 330.0, ((200, 0), (360, 60))), "floor 3": (2, 390.0, ((200, 0), (360, 60))), "floor 4": (2, 460.0, ((200, 0), (360, 60))),
           "right 1": (1, 130.0, ((320, 480), (360, 516))), "right 2": (1, 200.0, ((320, 480), (360, 516))), "drives right 1": (1, 120.0, ((275, 240), (325, 268))),
-          "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 190.0, ((275, 114), (320, 145))), "front of X drive": (1, 190.0, ((325, 114), (360, 145))),
+          "drives right 2": (1, 190.0, ((275, 240), (325, 268))), "drives left": (1, 218.0, ((275, 114), (322, 151))), "front of X drive": (1, 190.0, ((325, 114), (360, 145))),
           "top 1": (2, 200.0, ((270, 230), (325, 290))), "top 2": (2, 318.0, ((260, 240), (330, 290))), "top 3": (2, 400.0, ((260, 240), (330, 290))), "top 4": (2, 455.0, ((260, 240), (330, 290)))}
 PACK = 0.6                                    # part of the round around them that loose cables fill (assumed, 7 equal ones in a ring fill 0.78)
 STRAP = {"wide": 10.0, "thick": 1.4, "eur": 0.2, "tag": "class of 10 mm hook and loop cable tape, thickness and price assumed"}

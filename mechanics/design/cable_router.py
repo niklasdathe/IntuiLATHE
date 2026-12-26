@@ -1,4 +1,5 @@
 """Pulls every cable into place: python3 -m design.cable_router   writes cable_routes.json (about 2 min; only after a change of bays, boxes, pipes or guides)
+`on` goes on from the last result, cable names after it start again; `bed` leaves the cables on the slide as they are.
 
 Each run starts as the straight guide of design/cables.py and is moved like a row of beads until it keeps clear of every solid and of the other cables and
 bends no tighter than it may. The distance to the solids comes from their sections on a 1 mm grid in the bench frame. Position based dynamics:
@@ -345,11 +346,15 @@ def main(argv=()):
     grids = {f: Room([g for n, g in got if n == f]) for f in BLOCKS}
     out = {n: [] for n in guides}
     for frame in ("slide", "bed"):
+        if frame == "slide" and argv and argv[0] == "bed":           # the slide keeps what it has
+            for n, runs in json.loads(Q.ROUTES.read_text()).items():
+                out[n] += [r for r in runs if r[0] == frame]
+            continue
         names = [(n, q) for n, runs in guides.items() for f, q in runs if f == frame]
         runs = [(q, Q.P["kinds"][Q.P["cables"][n]["kind"]]["d"] / 2, Q.bend(n), through(q, pipes()) if frame == "bed" else []) for n, q in names]
 
         kept = OUT / f"cable_beads_{frame}.npz"
-        last = list(np.load(kept).values()) if argv and kept.exists() else None
+        last = list(np.load(kept).values()) if argv and argv[0] != "bed" and kept.exists() else None
         if last:                                                  # go on from the last result, the named cables from their guides
             last = [np.zeros((2, 3)) if n in argv else p for (n, _), p in zip(names, last)]
         missed, fits, got = tries(runs, grids[frame], last, [0, 1, 2, 3] if last and argv == ["on"] else range(1, 5))
