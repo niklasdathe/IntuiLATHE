@@ -37,7 +37,7 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | six screws M4 with spacers, rivet nuts in the side wall |
 | Right plate, 1.5 mm | closes the end | seven screws M4, rivet nuts in the side wall |
 | Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
-| Screen | 15.6 inch touch screen, hand wheel, load dial, stop button | swings aside, folds onto the roof |
+| Screen | 15.6 inch touch screen, hand wheel with a switch for its axis (X, off, Z), load dial, stop button | fixed to the right side; for shipping it lies on the roof |
 
 The spindle motor sits in a closed 1.5 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
 shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
@@ -136,7 +136,7 @@ Flat drop of 76 mm (the same test), peaks calculated:
 |---|---|---|---|
 | Machine | 40 g | 7 to 9 g | |
 | Drives | 56 to 64 g | 7 to 9 g | 10 g: transport class 2M4 of IEC 60721-3-2 |
-| Screen | arm hits the roof from 7 g on | 11 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
+| Screen | lies face up on foam, its load on the roof stays below 650 N | 12 to 15 g | 50 g: data sheet of a like panel (AUO G156HAN02.3) |
 | Post of the arm and its bracket | 357 Nm if nothing else held the screen | 87 to 95 Nm | 301 Nm: the steel bracket yields |
 
 - The 20 g named here before were the mean over a stop of 4 mm (assumed). If wood and feet spring instead of crushing, the peak is twice that. That is far too much for the drives, so the foam is needed.
@@ -387,7 +387,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3450 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3453 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. No quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 

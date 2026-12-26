@@ -1,7 +1,7 @@
 {
  "parts_eur": {
   "Full machine, first design": 4040,
-  "Full machine now": 3450,
+  "Full machine now": 3453,
   "Basic lathe, own bed": 1578,
   "Converted hobby lathe": 1224
  },
@@ -40,7 +40,7 @@
    "coolant, tailstock, rest": 200
   },
   "Full machine now": {
-   "body and enclosure": 935,
+   "body and enclosure": 938,
    "slides and screws": 429,
    "spindle and motor": 544,
    "axis motors and control": 525,
@@ -101,7 +101,7 @@
   "Full machine now": [
    [
     "lid, tub, modules, controls",
-    523
+    526
    ],
    [
     "body: sheet, plates, headstock",

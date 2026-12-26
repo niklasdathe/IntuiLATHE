@@ -1,4 +1,4 @@
-"""Touch screen fixed to the right side of the machine: one bent sheet holds the case beside the lid, with hand wheel, load dial and stop button below the glass.
+"""Touch screen fixed to the right side of the machine: one bent sheet holds the case beside the lid, with hand wheel, its axis switch, load dial and stop button below the glass.
 
 It replaces the swivel arm (decided 2026-12-26). How far it gives way is calculated in design/screen_flex.py. All masses assumed unless a source is named.
 """
@@ -39,6 +39,10 @@ ROW = (-7.6, -0.2, 7.0)                       # and one above the other in the s
 SHIP = ((E.Z[0] + E.Z[1]) / 2, 172.0)
 REST = [(z, h) for h in ((100.0, 135.0), (296.0, 324.0)) for z in ((-9.0, 26.0), (346.0, 381.0))]
 BELT = {"z": ((-8.0, 12.0), (360.0, 380.0)), "t": 1.0}
+# Axis switch beside the hand wheel: 22 mm hole, three positions that stay, two closing contacts (none in the middle). A finger's width stays free to the wheel (64 mm)
+# and to the stop button (38 mm). Sizes of a usual 22 mm switch, assumed; which one is bought is open.
+# With two contact blocks it reaches further back than the case is deep (issue 209)
+SWITCH = {"x": 62.0, "bezel": 29.0, "knob": 24.0, "hole": 22.5, "behind": 45.0}
 
 
 def at(z, h, u):
@@ -82,6 +86,10 @@ def screen(centre, turn, lean):
     K.cyl(list(pos(19, yc, 14.01)), list(n), 8, 12), K.sphere(list(pos(19, yc, 28)), 7)
     disc(R, -110, 60, 0.02, 8), disc(R, -110, 52, 3, 9, "cut"), disc(F, -110, 51.8, 3, 4)
     disc(N, 110, 24, 0.02, 10), disc(N, 110, 38, 9, 20)
+    A = new("axis_switch", E.BLACK)                              # which axis the hand wheel moves: X, off, Z from left to right (issue 209)
+    disc(A, SWITCH["x"], SWITCH["bezel"], 0.02, 3), disc(A, SWITCH["x"], SWITCH["knob"], 2, 16)
+    o = pos(SWITCH["x"], yc, 15.0 if flip else 26.0)
+    A.prism(list(o), list(right), list(up), [(-3.5, -11.0), (3.5, -11.0), (3.5, 11.0), (-3.5, 11.0)], 11.0)
     return parts, pos(0, 0, -d), n
 
 

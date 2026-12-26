@@ -1,22 +1,23 @@
 # Prices per piece in EUR without VAT, read on 2026-12-26 at kalkulator.laserteile-online.eu (fexon e.K., Germany): steel S235, laser cut and bent, not painted, not deburred,
-# without freight. Name: {pieces: price}. "(flat)": uploaded as a flat drawing, without its bends. The page offers a lower "volume price" from 10 pieces on, which is not read yet.
+# without freight. Name: {pieces: price}. "(flat)": uploaded as a flat drawing, without its bends. "100 volume": the lower "volume price" that the page offers; not read for the rest.
 # The tank as a body is left out of sums: the page unfolds it wrongly (1773 x 861 mm instead of 860 x 310).
-"apron": {100: 10.12}
-"back_sheet": {100: 14.37}
+"apron": {100: 10.12, 100 volume: 8.51}
+"back_sheet": {100: 14.37, 100 volume: 12.29}
 "bay_axes_around (flat)": {100: 3.39}
-"bay_power": {100: 11.97}
-"bed": {1: 235.74, 10: 169.95, 100: 107.62}
-"chip_drawer": {100: 21.01}
+"bay_power": {100: 11.97, 100 volume: 10.24}
+"bed": {1: 235.74, 10: 169.95, 100: 107.62, 100 volume: 76.12}
+"chip_drawer": {100: 21.01, 100 volume: 16.39}
 "cross_plate_z109": {100: 12.7}
-"cross_plate_z530": {1: 43.47, 10: 14.62, 100: 12.5}
+"cross_plate_z530": {1: 43.47, 10: 14.62, 100: 12.5, 100 volume: 9.48}
 "end_cover": {100: 8.76}
 "floor (flat)": {100: 13.41}
 "headstock_front (flat)": {100: 19.0}
-"left_cover_face (flat)": {100: 11.92}
+"left_cover_face (flat)": {100: 11.92, 100 volume: 8.93}
 "left_cover_rim (flat)": {100: 4.64}
-"lid": {1: 113.42, 10: 64.66, 100: 26.56}
+"lid": {1: 113.42, 10: 64.66, 100: 26.56, 100 volume: 20.95}
 "tank": {100: 50.55}
-"tank (flat)": {100: 9.22}
-"tub_front": {100: 6.31}
-"wall_left": {100: 19.24}
-"wall_right": {100: 16.61}
+"tank (flat)": {100: 9.22, 100 volume: 7.14}
+"tub_front": {100: 6.31, 100 volume: 5.14}
+"wall_left": {100: 19.24, 100 volume: 15.44}
+"wall_right": {100: 16.61, 100 volume: 13.62}
+"post_bracket": {100: 26.65}
