@@ -12,7 +12,7 @@
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
 | `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
-| `docs/` | reports and research notes, [parts list](docs/parts-list.md) |
+| `docs/` | reports and research notes, [parts list](docs/parts-list.md), [order of assembly](docs/assembly.md) |
 
 ```sh
 sudo apt-get install -y libglu1-mesa libxft2 libxinerama1 libxcursor1      # gmsh loads these

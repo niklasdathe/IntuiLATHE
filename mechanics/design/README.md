@@ -182,7 +182,8 @@ About **EUR 71** per machine without VAT and freight, not in the price of the ma
    loosen the two set screws of station 8 and pull the bar out to the left. The brake keeps the X slide where it is. Keep the bar for the next move.
 3. Fill sand and coolant.
 
-To move the lathe again: turn station 8 to the spindle axis, put the bar into it, close the chuck on it, tighten the set screws, then switch off.
+To move the lathe again: tool 8 out, station 8 to the spindle axis, chuck open. Send the slide out until the tool plane stands 150 mm in front of the jaws: at the parked place only 48 mm are left between jaws and disc, and the bar is 120 mm long.
+Push the bar into the station from the left and tighten its two set screws. Move slowly to 40 mm in front of the jaws, so that the bar enters the chuck, close the chuck on it by hand, then switch off.
 
 ## Seal
 
