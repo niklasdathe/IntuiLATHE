@@ -191,12 +191,12 @@ def pull(runs, room, rounds=4000, seed=1, last=None, spring=True):
     the same number of cables, to go on from; a cable whose ends moved starts at its guide again."""
     rng = np.random.default_rng(seed)
     ps = []
-    placed = H.arrange([q for q, *_ in runs], [2 * r for _, r, *_ in runs], seed=seed)[0] if last is None else [q for q, *_ in runs]
+    placed = H.arrange([q for q, *_ in runs], [2 * r for _, r, *_ in runs], seed=seed)[0] if last is None and spring else [q for q, *_ in runs]
     for i, q in enumerate(placed):
         p = beads(q)
         if last is not None and np.allclose(last[i][[0, -1]], p[[0, -1]], atol=0.01):
             p = last[i].copy()
-        p[2:-2] += rng.normal(0, 0.02, (len(p) - 4, 3))
+        p[2:-2] += rng.normal(0, 0.02 if spring else 0.4, (len(p) - 4, 3))
         ps.append(p)
     home = [beads(q, 2.0) for q in placed]
     trees = [cKDTree(q) for q in home]
@@ -208,7 +208,7 @@ def pull(runs, room, rounds=4000, seed=1, last=None, spring=True):
             free = np.concatenate([np.r_[0, 0, np.ones(len(p) - 4), 0, 0] for p in ps])[:, None]
             edge = np.cumsum([0] + [len(p) for p in ps])
         x = np.vstack(ps)
-        grow = min(1.0, 0.5 + 1.5 * it / rounds) if last is None else 1.0                # the cables start thin and grow, or a crowd in a pipe throws one of them through its wall
+        grow = min(1.0, (0.5 if spring else 0.1) + 1.5 * it / rounds) if last is None else 1.0                # the cables start thin and grow, or a crowd in a pipe throws one of them through its wall
         move = np.zeros_like(x)
         hold = min(1.0, max(0.0, 2.2 - 4 * it / rounds)) if last is None and spring else 0.0
         for i, p in enumerate(ps):                                # string and bend
@@ -216,7 +216,7 @@ def pull(runs, room, rounds=4000, seed=1, last=None, spring=True):
             lap = (p[:-2] + p[2:]) / 2 - p[1:-1]
             back = home[i][trees[i].query(p)[1]] - p               # a weak spring to its place in the bundle keeps straight runs straight
             move[a:b_] += 0.03 * hold * back * np.minimum(1, 4.0 / np.maximum(np.linalg.norm(back, axis=1, keepdims=True), 1e-9))
-            move[a + 1:b_ - 1] += 0.04 * lap * max(0.3 * (1 - it / rounds), 1 - 1.6 * it / rounds)
+            move[a + 1:b_ - 1] += 0.04 * lap * max(0.3 * (1 - it / rounds) if spring else 0.0, 1 - 1.6 * it / rounds)
             v = np.diff(p, axis=0)                                # even beads, or two of them stand on both sides of a thin wall
             n = np.linalg.norm(v, axis=1, keepdims=True)
             v *= 0.3 * np.clip(1 - n.mean() / np.maximum(n, 1e-6), -0.5, 0.5)
