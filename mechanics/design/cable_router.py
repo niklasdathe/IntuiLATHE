@@ -27,6 +27,7 @@ from . import cables as Q, concept as C, coolant as K, enclosure as E, flat as F
 from .scan_head import rounded
 
 STEP, CLEAR, GAP = 5.0, 0.9, 1.0              # mm: beads, room to the solids and between two cables
+LOOP_ROOM = 2.0                               # mm: more than that to the loops that move
 # Blocks of the bench frame where cables run: (h, u, z) from and to
 BLOCKS = {"bed": (((140, 0, -30), (372, 330, 566)), ((60, 84, -226), (300, 400, 0)), ((-190, 14, 430), (262, 250, 566)), ((268, 290, 190), (345, 500, 566)), ((130, 236, 470), (300, 420, 570))), "slide": (((100, 340, -40), (330, 510, 340)),)}
 TURN = np.array([[1, -1, 0], [1, 1, 0], [0, 0, math.sqrt(2)]]) / math.sqrt(2)          # machine frame into bench frame
@@ -67,7 +68,8 @@ def swept_loops(n=9):
     from turret import model as T
     laid = [(f"loop_{p.name}{i}", p, xt + T.P["tip_r"]) for i, xt in enumerate(np.linspace(*T.CB["tip_x"], n)) for p in T.cables(float(xt))[:2]]
     solid = fit.meshes([(k, p, None, "turret") for k, p, _ in laid], 1.0)
-    return {k: solid[k].translate((x, 0, 0)).transform(np.column_stack([TURN, LIFT])) for k, _, x in laid}
+    around = [(s if i == k else 0.0) for k in range(3) for s in (-LOOP_ROOM, LOOP_ROOM) for i in range(3)]
+    return {f"{k}_{i}": solid[k].translate((x, 0, 0)).transform(np.column_stack([TURN, LIFT])).translate(around[3 * i:3 * i + 3]) for k, _, x in laid for i in range(6)}
 
 
 def ring(path, od, wall, bend=30.0):
