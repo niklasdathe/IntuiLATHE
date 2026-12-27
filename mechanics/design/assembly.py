@@ -19,7 +19,7 @@ STAGES = [            # (title, bodies of the model), names before the first dot
     ("Turret, tools and tailstock", r"turret_(?!foot$|drive$|cable_).*|turret_foot_bolts|tool_.*|ts_(?!cross|bars).*"),
     ("Covers inside, coolant and scanner", r"ramp.*|motor_chute|chute|fence|gutter|rail_gutter|drip.*|sill_stops|z_guard|apron.*|x_(lip|lip_up|frame|motor_plate|belt_cover)|cable_shelf|chain_.*|bellows|x_bellows.*|scan_.*|coolant_.*|tank|chip_drawer|pump|filter|cover_screws_[xz]"),
     ("Electronics and cables", r"spindle_drive|axis_drive_.|turret_drive|power_supply|supply_5v|controller|interface_board|scanner_board|contactor_\d|battery_box_.|cable_.*|turret_cable_.*|strap_.*|edge_strip_.*"),
-    ("Tub, lid, doors and screen", r"tub_.*|plinth\d|lid.*|window.*|hinge_.*|gas_.*|name_plate|seal_.*|back_sheet|bay_(door|fan|filter)_.*|cover_filter|drive_cover|end_cover|reveal\d|post_bracket|display_.*|hand_wheel|wheel_knob|axis_switch|dial_.*|stop_button|cover_screws_(still|lid)"),
+    ("Tub, lid, doors and screen", r"tub_.*|plinth\d|lid.*|window.*|hinge_.*|gas_.*|name_plate|seal_.*|back_sheet|bay_(door|fan|filter)_.*|cover_filter|drive_cover|end_cover|reveal\d|post_bracket|display_.*|hand_wheel|wheel_knob|axis_switch|dial_.*|stop_button(_cup)?|cover_screws_(still|lid)"),
 ]
 NOT_PARTS = "work|scan_beam"
 

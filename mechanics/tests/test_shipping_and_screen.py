@@ -156,3 +156,12 @@ def test_packing_price_by_hand():
     assert c["half pallet"] == 10.50 and c["two belts"] == pytest.approx(3.38)
     r = P.json.loads((P.ROOT / "design" / "packing.json").read_text())
     assert r["packing_eur"]["total"] == round(sum(c.values()))
+
+
+def test_stop_button_fits_the_case():
+    # Reference: none for the 45 mm of the contacts (assumed); by hand: 45 behind the plate, the cup lifts the plate by 20, the case is hollow for 34 - 2 = 32 mm behind its front face
+    behind = D.STOP["contacts"][1] - D.STOP["cup"][1]
+    assert behind == 25.0 and behind + 5.0 <= D.CASE[2] - 2.0                     # 5 mm for the wires
+    # a finger's width, 14 mm at least (our choice, no reference), between switch and cup; cup inside the front of the case
+    assert D.STOP["x"] - D.STOP["cup"][0] / 2 - D.SWITCH["x"] - D.SWITCH["nut"] / 2 >= 14.0
+    assert D.STOP["x"] + D.STOP["cup"][0] / 2 < D.CASE[0] / 2 - 22.0

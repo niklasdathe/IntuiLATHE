@@ -139,4 +139,4 @@ modules:
     - {what: "hand wheel with knob", n: 1, type: "60 mm, 100 pulses, 5 V", bodies: "hand_wheel|wheel_knob"}
     - {what: "axis switch", n: 1, type: "lever switch ON-OFF-ON, 12 mm thread, rubber boot", bodies: "axis_switch", note: "no maker chosen"}
     - {what: "load dial", n: 1, type: "ring and face, small meter", bodies: "dial_.*"}
-    - {what: "stop button with two opening contacts", n: 1, type: "22 mm", bodies: "stop_button", note: "may be deeper than the case (issue 238)"}
+    - {what: "stop button with two opening contacts", n: 1, type: "22 mm, head 40 mm, on a yellow cup 52 x 20 mm", bodies: "stop_button|stop_button_cup", note: "depth of the contacts 45 mm assumed, measure the bought one"}

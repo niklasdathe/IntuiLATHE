@@ -186,7 +186,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | hand wheel with knob | 60 mm, 100 pulses, 5 V |  |
 | 1 | axis switch | lever switch ON-OFF-ON, 12 mm thread, rubber boot | no maker chosen |
 | 1 | load dial | ring and face, small meter |  |
-| 1 | stop button with two opening contacts | 22 mm | may be deeper than the case (issue 238) |
+| 1 | stop button with two opening contacts | 22 mm, head 40 mm, on a yellow cup 52 x 20 mm | depth of the contacts 45 mm assumed, measure the bought one |
 
 ## Sheets and plates
 

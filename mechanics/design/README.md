@@ -141,7 +141,7 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 589 mm, about 200 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 589 mm, about 200 kg packed and 842 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. The screws of both end covers are
 countersunk (M3), so nothing stands out at the ends: 3.7 mm are left at each, enough for a hood of 3 mm cardboard with 0.7 mm to spare. That is tight, so the machine must stand in the middle of the pallet.
