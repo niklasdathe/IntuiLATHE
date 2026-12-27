@@ -18,6 +18,14 @@ def test_fit_goes_through_two_points():
         assert a * q[n][100] ** b == pytest.approx(q[n][1], rel=0.35)
 
 
+def test_flat_prices_for_one():
+    # Reference: prices read at the online maker, bent against flat, by hand: (235.74 + 43.47 + 113.42) / (137.80 + 36.80 + 41.91) = 1.813
+    assert K.bend_factor() == pytest.approx(1.813, abs=0.001)
+    one = {n: (e, t) for n, e, t in K.sheets_one()}
+    assert one["back_sheet"] == (26.6, "read") and one["fence"] == (pytest.approx(1.813 * 19.93, abs=0.1), "calculated") and one["bed"] == (235.74, "read")
+    assert set(load("sheet_prices_one")) <= {r["name"] for r in K.flat()}
+
+
 def test_every_bought_line_is_in_both_prices_once():
     # Reference: bookkeeping: each line of the other cost lists stands once in each price
     keys = [(s, n) for s, n, _ in K.bought()]

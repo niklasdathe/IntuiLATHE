@@ -43,11 +43,13 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
 | Finished RK3562 board (USD 28 at 10,000 read) instead of an own module with RK3566 | 9 | 9 | LinuxCNC in real time not tried on either |
-| Turned parts on Intui lathes | 28 | 7 | nothing |
-| Turret housing die cast; disc and spindle blank near size | 21 | 7 | pores at machined seats could leak; the tailstock stays steel |
+| Nine turned parts on Intui lathes | 11 | 7 | nothing; needs a power chuck and a bar puller to run without a hand |
+| Turret housing die cast; disc and spindle blank near size | 21 | 6 | pores at machined seats could leak; the tailstock stays steel |
 | 17 small sheets as three moulded parts | 16 | 6 | plastic away from hot chips and out of the sand |
 
 The last three shrink because the machining and assembly before them have already become cheap.
+
+Parts made on Intui lathes save little money. Spindle, cartridge and turret disc are too big for them, and the nine that fit take 35 minutes a lathe with handling (cycle times calculated by IntuiCAM, not cut). About 50 bought spacers, pins and bushes would fit too, another 80 minutes; they are not in the table. The gain is the test of the product: 10,000 lathes a year keep about three to seven of our own machines busy.
 
 ## Injection moulding, casting: less than expected
 
@@ -60,9 +62,9 @@ The last three shrink because the machining and assembly before them have alread
 
 | Sold apart | Alone | In order | What is lost |
 |---|---|---|---|
-| Scanner | 162 | 111 | measuring in the machine, setting tools by scan |
-| Turret (a plate for one to three tools instead) | 149 | 106 | eight tools by themselves, so no parts without a person |
-| Tailstock | 88 | 65 | long thin parts |
+| Scanner | 162 | 106 | measuring in the machine, setting tools by scan |
+| Turret (a plate for one to three tools instead) | 149 | 112 | eight tools by themselves, so no parts without a person |
+| Tailstock | 88 | 64 | long thin parts |
 | Starter tools | 48 | 48 | cutting out of the box |
 | Collet chuck | 14 | 14 | bars run truer in collets |
 | Hand wheel, axis switch, dial | 10 | 10 | feel when touching off |

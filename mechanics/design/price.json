@@ -1,15 +1,15 @@
 {
  "one_off": {
-  "net": 9865,
-  "with_vat": 11739,
+  "net": 10353,
+  "with_vat": 12320,
   "span_with_vat": [
-   8400.0,
-   16100.0
+   8900.0,
+   16700.0
   ],
-  "read_share": 0.16,
+  "read_share": 0.19,
   "own_hours": 45,
   "groups": {
-   "sheet metal": 3146,
+   "sheet metal": 3633,
    "turned and milled parts": 2887,
    "bought mechanics, tools": 1244,
    "motors and drives": 536,
@@ -22,13 +22,13 @@
    [
     "sheet metal",
     "laser-cut and bent sheets",
-    2300.1,
+    2349.7,
     "calculated"
    ],
    [
     "sheet metal",
     "sheets with a price read for one",
-    392.6,
+    830.6,
     "read"
    ],
    [

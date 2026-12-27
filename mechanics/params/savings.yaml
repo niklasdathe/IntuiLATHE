@@ -68,11 +68,13 @@ options:
         machines: {laser: {eur: 207000, people: 0.12}, brake: {eur: 230000, people: 0.12}, mill: {eur: 184000, people: 0.12}, lathe: {eur: 190000, people: 0.12}, drill: {eur: 80000, people: 0.12}}
         hours: {shifts_machines: 3}
   own_lathes:
-    name: "Turned parts on Intui lathes instead of bought CNC lathes"
+    name: "Nine turned parts on Intui lathes instead of bought CNC lathes"
     step: same
-    lose: "nothing; it also tests the product every day"
-    tag: "assumed: 2.5 times slower, EUR 4,500 a machine with loader and bar feed, one person for 12"
-    set: {scale: {machines: {lathe: {eur: 4500, people: 0.083, kw: 1.2, m2: 4}}, speed: {lathe: 1.5}}}
+    lose: "nothing; it also tests the product every day. Without a hand only with a power chuck and a bar puller, which the lathe does not have yet"
+    tag: "minutes calculated by IntuiCAM, handling and sawing off assumed: turret shaft 10.7, bearing seat 5.4, worm carrier 2.0; end ring 2.9, spacer 3.5, pulley 5.5, encoder ring 3.0 and 2 spacers 2.2 of the spindle. EUR 4,500 a machine with loader and one person for four assumed. Spindle, cartridge, covers and turret disc are too big for it"
+    set: {scale: {machines: {own_lathe: {eur: 4500, people: 0.25, kw: 1.2, m2: 4}}, speed: {own_lathe: 1.0}}}
+    change:
+      minutes: {lathe: -28.0, own_lathe: 35.2}      # of the 12 minutes for the turned parts of the spindle 8 fall away, the covers stay
   optics:
     name: "Scanner lenses and mirrors of moulded glass or plastic"
     step: same
