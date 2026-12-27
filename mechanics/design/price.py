@@ -105,17 +105,29 @@ def sheet_fit():
     return math.exp(my - b * mx), b
 
 
+def bend_factor():
+    """Price of a bent sheet against the same sheet flat, one piece each, from the sheets read both ways."""
+    bent, flat_one = load("sheet_prices"), load("sheet_prices_one")
+    return sum(bent[n][1] for n in ONE["sheet"]["pairs"]) / sum(flat_one[n] for n in ONE["sheet"]["pairs"])
+
+
 def sheets_one():
-    """[(sheet, EUR for all its pieces in one machine, read or calculated)]. Sheets that nobody asked for: our price at 100 times the mean ratio of the read ones."""
+    """[(sheet, EUR for all its pieces in one machine, read or calculated)]. First the price read for the bent sheet, then the one read for the flat sheet, times bend_factor() if it has bends;
+    sheets without either follow the curve of sheet_fit() from their price at 100, read or ours times the mean ratio of the read ones."""
     a, b = sheet_fit()
-    q = load("sheet_prices")
+    q, flat_one = load("sheet_prices"), load("sheet_prices_one")
     first = {n.removesuffix(" (flat)"): p for n, p in q.items() if n != "tank"}      # the page unfolds the tank wrongly, the flat one counts
     ratio = sum(p[1] for p in S.table()) / sum(p[3] for p in S.table())
     out = []
     for r in flat():
-        p = first.get(r["name"], {})
-        one = p[1] if 1 in p else a * p.get(100, ratio * S.calculated(r)) ** b
-        out.append((r["name"], one * r["pieces"], "read" if 1 in p else "calculated"))
+        n, p = r["name"], first.get(r["name"], {})
+        if 1 in p:
+            one, tag = p[1], "read"
+        elif n in flat_one:
+            one, tag = (flat_one[n] * bend_factor(), "calculated") if r["bends_deg"] else (flat_one[n], "read")
+        else:
+            one, tag = a * p.get(100, ratio * S.calculated(r)) ** b, "calculated"
+        out.append((n, one * r["pieces"], tag))
     return out
 
 
@@ -183,7 +195,7 @@ def minutes_many():
     for _, how, run in work():
         t[how] += run * v[{"drill": "drill", "lathe": "lathe"}.get(how, "mill")]
     for how, run in change("minutes", {}).items():                 # minutes at 100 pieces, like those of the cost lists
-        t[how] += run * v[{"drill": "drill", "lathe": "lathe"}.get(how, "mill")]
+        t[how] += run * v[how if how in v else "mill"]
     t["paint"] = v["paint_min"]
     return t
 
