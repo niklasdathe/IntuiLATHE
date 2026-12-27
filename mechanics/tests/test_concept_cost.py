@@ -24,7 +24,7 @@ def test_glue_is_enough():
 
 def test_painted_area():
     # Reference: area = mass / (density x thickness) of the flat patterns, steel 7.85
-    m2 = area(("bed", "floor", "wall_")) + area(("motor_box", "air_duct", "bay_")) - area("bay_door")
+    m2 = area(("bed", "floor", "wall_")) + area(("motor_box", "air_duct", "bay_"))
     assert m2 + 0.15 <= C.COAT_M2 <= 1.15 * (m2 + 0.15)
 
 

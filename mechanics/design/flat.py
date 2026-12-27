@@ -314,7 +314,7 @@ NUT_HOLES = (*(q[0] for q in N.RIVET_NUT.values()), 8.75)
 # Openings that may stay closer, and why. Screws pass everywhere: holes of N.PASS
 MAY_DISTORT = {("cross_plate_", "tailstock_plate_"): "passage for cables, hoses or sand, nothing fits into it; the plate is glued by its flanges",
                ("x_motor_bracket",): "register of the motor and slots stand 5 mm beside the bend, 1.2 t; a first part has to show whether they stay round",
-               ("bay_control",): "way of the air, behind the door", ("fence",): "slots for run-off, nothing fits into them"}
+               ("bay_control",): "way of the air, behind the carrier", ("fence",): "slots for run-off, nothing fits into them"}
 
 
 def near_bends(p):
@@ -405,28 +405,37 @@ def cover_parts():
             depth = back - (E.BAY_FRONT - C.BAY_D[n])
             g, f = tray(z1 - z0, u1 - u0, [depth] * 4, t2)
             put = lambda h, u, right: (on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2) if right else z1 - z0 - on_wall(z1 - z0, h - E.BAY_FRONT + C.BAY_D[n], t2), u - u0)
-            for (h, u, d), right in E.pipe_ends(n):
-                g = g.difference(Point(put(h, u, right)).buffer(d / 2 - 2, 32))
             if n == "power":                                       # pipes that come through the sand
                 (h0, ua), (h1, ub) = L.FLOOR_PIPE["path"]
                 d, wide = L.FLOOR_PIPE["od"] - 2 * L.FLOOR_PIPE["wall"], math.dist((h0, ua), (h1, ub)) / (h1 - h0)
                 middle = ub + (E.BAY_FRONT - C.BAY_D[n] + t2 / 2 - h1) * (ub - ua) / (h1 - h0)
                 g = g.difference(scale(Point(L.FLOOR_PIPE["z"] - z0, middle - u0).buffer(d / 2, 32), 1.0, wide))
-                g = g.difference(Point(L.SCREEN_PIPE["z"] - z0, on_wall(u1 - u0, L.SCREEN_PIPE["h"] - E.BAY_FRONT + C.BAY_D[n], t2)).buffer(L.SCREEN_PIPE["od"] / 2 - L.SCREEN_PIPE["wall"], 32))
                 g = g.difference(Point(put(*L.LID_PIPE["path"][2][:2], True)).buffer(L.LID_PIPE["od"] / 2 - L.LID_PIPE["wall"], 32))
             if n == "control":
                 g = g.difference(Polygon([put(h, u, False) for h, u in C.air_hole()]))
             add(f"bay_{n}", t2, g, f)
-        d = solid(s[f"bay_door_{n}"]).bounding_box()
-        l, w, lo = d[5] - d[2], u1 - u0 + 18, u0 - 9
-        g, f = tray(l, w, [E.DOOR_H] * 4, T)
-        uf, zf = E.FAN["at"][n]
-        cut = [Point(zf - d[2], uf - lo).buffer(E.FAN["hole"] / 2, 32), *(Point(zf - d[2] + i, uf - lo + j).buffer(2.15, 16) for i in (-25, 25) for j in (-25, 25))]
-        if n in E.VENT["z"]:
-            (va, vb), za, zb = E.VENT["u"], *E.VENT["z"][n]
-            cut += [box(za - d[2], v - lo - E.VENT["slot"] / 2, zb - d[2], v - lo + E.VENT["slot"] / 2) for v in np.arange(va, vb + 1, E.VENT["pitch"])]
-        cut += [Point(z - d[2], u - lo).buffer(N.PASS["M4"] / 2, 16) for u, z in N.door_screws(n)]
-        add(f"bay_door_{n}", T, g.difference(unary_union(cut)), f)
+    # Rear cover over all three bays: slots and holes of the fans, opening of the mains inlet, screws
+    (lo, hi), (a, b) = E.COVER["u"], E.COVER["z"]
+    g, f = tray(b - a, hi - lo, (E.DOOR_H, E.DOOR_H, E.DOOR_H, E.DOOR_H - E.T - 0.1), T)          # its upper edge stands on the back sheet
+    cut = [Point(z - a, u - lo).buffer(E.FAN["hole"] / 2, 32) for u, z in E.FAN["at"].values()]
+    for n, (za, zb) in E.VENT["z"].items():
+        va, vb = E.VENT["u"]
+        cut += [box(za - a, v - lo - E.VENT["slot"] / 2, zb - a, v - lo + E.VENT["slot"] / 2) for v in np.arange(va, vb + 1, E.VENT["pitch"])]
+    ga, gb = E.SIDE_GATE["u"]
+    cut.append(box(on_wall(b - a, E.HB - 1.2 + E.DOOR_H - E.SIDE_GATE["h"], T), ga - lo, 1e3, gb - lo))
+    _, _, (ua, ub), (za, zb) = E.BOXES["mains_inlet"]
+    cut += [box(za - 0.5 - a, ua - 0.5 - lo, zb + 0.5 - a, ub + 0.5 - lo), *(Point(z - a, u - lo).buffer(N.PASS["M4"] / 2, 16) for u, z in N.COVER)]
+    add("back_cover", T, g.difference(unary_union(cut)), f)
+    # Carrier of the electronics: its web cut from the model, the fold for the 24 V supply on its right edge
+    m, h1, (u0, u1) = solid(s["carrier"]), E.CARRIER["h"][1], (24.0, E.CARRIER["out"][0][0] - 4.0)
+    web = section(m, (*E.xy(h1 - T / 2, 0.0), 0.0), (0, 0, 1.0), (1 / E.R2, 1 / E.R2, 0))
+    edge, k = 82.4, RADIUS[T] + T
+    far = on_wall(edge, h1 - E.BOXES["power_supply"][1][0], T)
+    line = edge - k + arc(90, RADIUS[T], T) / 2
+    g = web.union(box(edge - k, u0, far, u1)).difference(unary_union([Point(edge - 1.0, u).buffer(CORNER, 18) for u in (u0, u1)]))
+    add("carrier", T, g, [((line, u0), (line, u1))])
+    for n in ("axes", "power"):
+        add(f"fan_strap_{n}", T, section(solid(s[f"fan_strap_{n}"]), (*E.xy(h1 - T / 2, 0.0), 0.0), (0, 0, 1.0), (1 / E.R2, 1 / E.R2, 0)))
     add("end_cover", T, section(solid(s["end_cover"]), (0, 0, Z[1] + E.TW + E.GAP_R + T / 2), (1.0, 0, 0), (0, 1.0, 0)))
     return out
 
@@ -484,7 +493,8 @@ def back_sheet():
         return up + r * math.acos(min(1.0, (h - cx) / r)) if h > cx else up + turn + cx - h
     holes = [Point(up - (E.TOP - E.R - q), z).buffer(d / 2, 24) for q, z, d in back_holes()]
     holes += [Point(along(h), z).buffer(d / 2, 24) for h, z, d in roof_holes("back_sheet")]
-    return (g.difference(unary_union(holes)),)
+    notch = box(-1, E.NOTCH["z"][0], E.NOTCH["u"] - E.BACK_LOW, E.NOTCH["z"][1])          # for the cables that come over the fold of the bed
+    return (g.difference(unary_union([*holes, notch])),)
 
 
 def hu(p):
@@ -515,7 +525,7 @@ def post_bracket():
     w, fold_tab = leg(w, q, p, [(math.dist(p, q) - b, 0), (math.dist(p, q) - a, 0), (math.dist(p, q) - a, x1), (math.dist(p, q) - b, x1)], 90, t)
     e, n = np.subtract(p, q) / math.dist(p, q), np.array([math.cos(math.radians(V.LEAN)), -math.sin(math.radians(V.LEAN))])
     tab = [(tuple(np.add(q, e * (math.dist(p, q) - (u - u0) / c)) - n * (x + grow(90))), N.PASS["M4"]) for x, u in V.case_screws() if x < x1]
-    w = drill(w.difference(Polygon(V.slot())), [*((v, N.PASS["M6"]) for v in V.wall_screws()), *tab])
+    w = drill(w, [*((v, N.PASS["M6"]) for v in V.wall_screws()), *tab])
     # Both legs on the shelf, drawn as (x, h)
     up = lambda g: [(h, u - u0) for h, u in g]
     s = V.shelf()

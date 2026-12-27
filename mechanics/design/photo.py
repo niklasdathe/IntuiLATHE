@@ -17,12 +17,12 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True,
                                "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "back_sheet", "post_bracket", "hinge_fixed", "hinge_lid", "gas_springs", "gas_feet", "gas_ears", "cover_screws_lid", "cover_screws_still", "display_case", "display_bezel", "display_glass", "seal_wall1", "seal_wall0", "seal_hinge")},
          "lock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_ring", "dial_face")},
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
-# pictures of docs/cables.md, exported with `mesh`: the bays without their doors, and the cables with only the parts they join
+# pictures of docs/cables.md, exported with `mesh`: the electronics without the rear cover, and the cables with only the parts they join
 VIEWS |= {"bays": {}, "cables": {}, "panel": {}, "right": {}, "battery": {"hide": ("drive_cover", "cover_filter", "name_plate", "plinth0", "reveal0", "back_sheet", "hinge_fixed", "hinge_lid", "lid", "lid_bar", "lid_balls", "window", "window_frame", "seal_hinge", "gas_springs", "gas_ears", "cover_screws_still", "cover_screws_lid")}}
 PANEL = ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_")
-OPEN = ("bay_door", "bay_fan", "bay_filter", "display_", "mains_inlet", "stop_button", "hand_wheel", "wheel_knob", "axis_switch", "dial_")
-JOINED = ("cable_", "battery_box", "spindle_drive", "axis_drive", "turret_drive", "turret_body", "power_supply", "supply_5v", "scanner_board", "controller", "interface_board", "contactor", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
-          "chain_left", "chain_right", "conduit", "pump", "stop_button", "lid_lock", "lid_sensor", "scan_r", "scan_t", "scan_bridge", "scan_box")
+OPEN = ("back_cover", "bay_filter", "display_", "stop_button", "hand_wheel", "wheel_knob", "axis_switch", "dial_")
+JOINED = ("cable_", "battery_box", "spindle_drive", "axis_drive", "turret_body", "power_supply", "main_board", "mains_board", "carrier", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
+          "chain_left", "chain_right", "pump", "stop_button", "lid_lock", "lid_sensor", "scan_r", "scan_t", "scan_bridge", "scan_box")
 # camera position and target in m, focal length in mm
 CAMS = {"battery": ((-1.25, 1.35, 1.05), (0.02, 0.10, 0.33), 75), "right": ((2.35, -1.75, 0.95), (0.42, -0.02, 0.30), 70), "panel": ((0.486, -1.050, 0.773), (0.646, -0.130, 0.553), 70), "transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((0.08, 1.5, 0.75), (0.225, 0.17, 0.2), 56), "cables": ((-0.6, 1.75, 0.85), (0.17, 0.06, 0.27), 58), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
@@ -35,8 +35,6 @@ def shown(view):
         parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
     if view == "packed":
         parts += [*packing.cushions(), packing.pallet()]
-    if view == "back":
-        parts = [p for p in parts if p[0] not in ("bay_door_power", "bay_door_axes", "bay_fan_power", "bay_fan_axes", "bay_filter_power", "bay_filter_axes")]
     if view in ("bays", "cables"):
         parts = [p for p in parts if (p[0].startswith(JOINED) if view == "cables" else not p[0].startswith(OPEN))]
     if view == "panel":
@@ -94,12 +92,12 @@ def export_mesh(view):
     describe(view, parts)
 
 
-PAINT = ("bay_door_control", "bay_door_axes", "bay_door_power", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_sheet", "post_bracket")
+PAINT = ("back_cover", "display_case", "lid", "tub_front", "drive_cover", "end_cover", "back_sheet", "post_bracket")
 BRIGHT = ("lid_bar", "tub_bar", "steel_line", "hand_wheel", "dial_ring", "name_plate", "zrail", "xrail", "z_screw", "x_screw", "ts_quill", "ts_rail", "ts_sleeve", "ts_centre", "ts_cup", "ts_thrust_ring", "z_nut", "x_nut", "chuck", "turret_disc", "spindle_shaft", "pulley", "tool", "work", "master_land")
 # finishes in the picture instead of the group colours of the CAD
 FINISH = [("z_nut_block", "#4f6d8a"), ("x_nut_block", "#4f6d8a"), ("z_nut", "#c7a04a"), ("x_nut", "#c7a04a")] + [(k, "#64745a") for k in PAINT] + [("scan_bridge", "#3a4046"), ("scan_foot", "#3a4046"), ("scan_cable_arm", "#b4babf"), ("scan", "#2c3136"), ("transport_bar", "#c8202a"), ("tool", "#b9bec3"), ("work", "#c9a35b"), ("master", "#d0d4d8"),
           ("apron", "#b4babf"), ("fence", "#b4babf"), ("gutter", "#b4babf"), ("x_lip", "#b4babf"), ("head_lid", "#b4babf"), ("chain_arm", "#b4babf"), ("lid_lock_plate", "#b4babf"), ("lid_lock", "#e8b820"), ("lid_key", "#c8202a"), ("lid_magnet", "#c8202a"), ("lid_sensor_foot", "#b4babf"), ("lid_sensor", "#23272a"), ("ts_plate", "#64745a"), ("ts_jaw", "#64745a"), ("ts_rail_screws", "#23272a"), ("ts_scale", "#23272a"), ("ts_centre_nut", "#23272a"),
-          ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("turret_drive", "#c9cbc6"), ("power_supply", "#b4babf"), ("controller", "#4a5a48"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
+          ("spindle_drive", "#c9cbc6"), ("axis_drive", "#c9cbc6"), ("main_board", "#2f6b46"), ("mains_board", "#2f6b46"), ("power_supply", "#b4babf"), ("headstock", "#64745a"), ("cartridge", "#aab0b5"), ("bed_sheet", "#cfcdc2"), ("saddle", "#8d959c"), ("turret_body", "#64745a"), ("turret_foot", "#8d959c"), ("chuck", "#c4c9cd"), ("turret_disc", "#c4c9cd")]
 GLOSS = ("display_bezel", "display_glass", "lid_balls", "tub_balls", "wheel_knob", "axis_switch", "stop_button")
 
 

@@ -43,9 +43,9 @@ def panels():
     leg = [front(u0 + t / 2), *leg[1:-1], front(u1)]
     lo, hi = u0 + B["tab"][0], u1 - 4.0
     leg += [front(hi), front(lo)]                                    # so that the tab shares its edge
-    return [shell.Panel([(*q, z) for q in list(Polygon([E.xy(*q) for q in E.profile(E.T)]).simplify(1.0).exterior.coords)[:-1]], E.TW, name="wall of the machine", holes=[[wall(*q) for q in D.slot()]]),
+    return [shell.Panel([(*q, z) for q in list(Polygon([E.xy(*q) for q in E.profile(E.T)]).simplify(1.0).exterior.coords)[:-1]], E.TW, name="wall of the machine"),
             shell.Panel([tuple(D.at(D.SIDE + in_(x), max(h, h0), u0 + t / 2)) for x, h in pts(D.shelf())], t, name="shelf"),
-            shell.Panel(leg, t, name="leg on the wall", holes=[[on_wall(*q) for q in D.slot()]]),
+            shell.Panel(leg, t, name="leg on the wall"),
             shell.Panel([lean(*q) for q in pts(D.case_leg())], t, name="leg behind the case", holes=[ring(B["case_hole"], lean)]),
             shell.Panel([behind(x, u) for x, u in ((0, lo), (B["tab"][1], lo), (B["tab"][1], hi), (0, hi))], t, name="tab")]
 

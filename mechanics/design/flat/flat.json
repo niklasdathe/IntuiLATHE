@@ -7,10 +7,10 @@
    900.8,
    756.0
   ],
-  "kg": 21.94,
-  "cut_m": 6.54,
-  "openings": 16,
-  "drilled": 62,
+  "kg": 21.98,
+  "cut_m": 6.34,
+  "openings": 13,
+  "drilled": 61,
   "bends_deg": [
    45,
    135
@@ -163,9 +163,9 @@
    472.5,
    289.6
   ],
-  "kg": 1.81,
-  "cut_m": 2.01,
-  "openings": 5,
+  "kg": 1.88,
+  "cut_m": 1.66,
+  "openings": 2,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -187,9 +187,9 @@
    472.5,
    289.6
   ],
-  "kg": 1.85,
-  "cut_m": 1.86,
-  "openings": 4,
+  "kg": 1.88,
+  "cut_m": 1.66,
+  "openings": 2,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -325,8 +325,8 @@
    537.0
   ],
   "kg": 3.47,
-  "cut_m": 2.43,
-  "openings": 25,
+  "cut_m": 2.36,
+  "openings": 24,
   "drilled": 1,
   "bends_deg": [
    90
@@ -593,9 +593,9 @@
    369.4,
    438.4
   ],
-  "kg": 0.79,
-  "cut_m": 2.29,
-  "openings": 4,
+  "kg": 0.82,
+  "cut_m": 1.97,
+  "openings": 1,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -606,26 +606,6 @@
   "held": "glued into the bed"
  },
  {
-  "name": "bay_door_control",
-  "thickness_mm": 1.5,
-  "pieces": 1,
-  "blank_mm": [
-   154.2,
-   213.2
-  ],
-  "kg": 0.32,
-  "cut_m": 1.02,
-  "openings": 9,
-  "drilled": 0,
-  "bends_deg": [
-   90,
-   90,
-   90,
-   90
-  ],
-  "held": "4 screws M4, on spacers"
- },
- {
   "name": "bay_axes_around",
   "thickness_mm": 1.5,
   "pieces": 1,
@@ -633,9 +613,9 @@
    543.6,
    154.0
   ],
-  "kg": 0.98,
-  "cut_m": 1.52,
-  "openings": 2,
+  "kg": 0.99,
+  "cut_m": 1.4,
+  "openings": 0,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -652,9 +632,9 @@
    308.0,
    248.5
   ],
-  "kg": 0.44,
-  "cut_m": 1.14,
-  "openings": 3,
+  "kg": 0.47,
+  "cut_m": 0.82,
+  "openings": 0,
   "drilled": 0,
   "bends_deg": [],
   "held": "glued into the bed"
@@ -667,32 +647,12 @@
    308.0,
    248.5
   ],
-  "kg": 0.46,
-  "cut_m": 1.0,
-  "openings": 2,
+  "kg": 0.47,
+  "cut_m": 0.82,
+  "openings": 0,
   "drilled": 0,
   "bends_deg": [],
   "held": "glued into the bed"
- },
- {
-  "name": "bay_door_axes",
-  "thickness_mm": 1.5,
-  "pieces": 1,
-  "blank_mm": [
-   229.2,
-   347.2
-  ],
-  "kg": 0.85,
-  "cut_m": 2.68,
-  "openings": 14,
-  "drilled": 0,
-  "bends_deg": [
-   90,
-   90,
-   90,
-   90
-  ],
-  "held": "4 screws M4, on spacers"
  },
  {
   "name": "bay_power",
@@ -702,9 +662,9 @@
    383.4,
    452.4
   ],
-  "kg": 1.67,
-  "cut_m": 1.99,
-  "openings": 5,
+  "kg": 1.69,
+  "cut_m": 1.76,
+  "openings": 2,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -715,16 +675,16 @@
   "held": "glued into the bed"
  },
  {
-  "name": "bay_door_power",
+  "name": "back_cover",
   "thickness_mm": 1.5,
   "pieces": 1,
   "blank_mm": [
-   292.2,
-   351.2
+   619.2,
+   472.6
   ],
-  "kg": 1.11,
-  "cut_m": 3.17,
-  "openings": 14,
+  "kg": 3.23,
+  "cut_m": 5.88,
+  "openings": 22,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -732,7 +692,54 @@
    90,
    90
   ],
-  "held": "4 screws M4, on spacers"
+  "held": "8 screws M4, on spacers"
+ },
+ {
+  "name": "carrier",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   242.4,
+   318.0
+  ],
+  "kg": 0.53,
+  "cut_m": 1.57,
+  "openings": 5,
+  "drilled": 0,
+  "bends_deg": [
+   90
+  ],
+  "held": "4 screws M4"
+ },
+ {
+  "name": "fan_strap_axes",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   72.0,
+   85.0
+  ],
+  "kg": 0.03,
+  "cut_m": 0.58,
+  "openings": 3,
+  "drilled": 0,
+  "bends_deg": [],
+  "held": "2 screws M4"
+ },
+ {
+  "name": "fan_strap_power",
+  "thickness_mm": 1.5,
+  "pieces": 1,
+  "blank_mm": [
+   72.0,
+   87.0
+  ],
+  "kg": 0.03,
+  "cut_m": 0.59,
+  "openings": 3,
+  "drilled": 0,
+  "bends_deg": [],
+  "held": "2 screws M4"
  },
  {
   "name": "end_cover",
@@ -743,8 +750,8 @@
    547.0
   ],
   "kg": 2.7,
-  "cut_m": 2.19,
-  "openings": 15,
+  "cut_m": 2.12,
+  "openings": 14,
   "drilled": 0,
   "bends_deg": [],
   "held": "7 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it"
@@ -1048,24 +1055,24 @@
    197.1,
    756.0
   ],
-  "kg": 1.75,
-  "cut_m": 2.16,
-  "openings": 21,
+  "kg": 1.6,
+  "cut_m": 2.39,
+  "openings": 24,
   "drilled": 0,
   "bends_deg": [],
-  "held": "7 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
+  "held": "6 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
  },
  {
   "name": "post_bracket",
   "thickness_mm": 3,
   "pieces": 1,
   "blank_mm": [
-   421.2,
+   387.4,
    530.6
   ],
-  "kg": 2.49,
-  "cut_m": 2.29,
-  "openings": 14,
+  "kg": 2.28,
+  "cut_m": 2.14,
+  "openings": 13,
   "drilled": 0,
   "bends_deg": [
    90,

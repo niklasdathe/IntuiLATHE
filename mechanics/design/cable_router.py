@@ -29,7 +29,7 @@ from .scan_head import rounded
 STEP, CLEAR, GAP = 5.0, 0.9, 1.0              # mm: beads, room to the solids and between two cables
 LOOP_ROOM = 2.0                               # mm: more than that to the loops that move
 # Blocks of the bench frame where cables run: (h, u, z) from and to
-BLOCKS = {"bed": (((140, 0, -30), (372, 330, 566)), ((60, 84, -226), (300, 400, 0)), ((-190, 14, 430), (262, 250, 566)), ((268, 290, 190), (345, 500, 566)), ((130, 236, 470), (300, 420, 570))), "slide": (((100, 340, -40), (330, 510, 340)),)}
+BLOCKS = {"bed": (((140, 0, -30), (372, 440, 566)), ((60, 84, -226), (300, 400, 0)), ((-190, 14, 430), (262, 250, 566)), ((268, 290, 190), (345, 500, 566)), ((130, 236, 470), (300, 420, 570))), "slide": (((100, 340, -40), (330, 510, 340)),)}
 TURN = np.array([[1, -1, 0], [1, 1, 0], [0, 0, math.sqrt(2)]]) / math.sqrt(2)          # machine frame into bench frame
 LIFT = np.array([0, -E.Q.BENCH / math.sqrt(2), 0])
 
@@ -38,7 +38,7 @@ def solids(pose):
     z0 = E.M.plane({"swing": "scan", "swing_master": "master"}.get(pose, pose))
     out = {}
     for n, p, m, g in E.scene(pose):
-        if g == "cable" or n in ("scan_beam", "work", "coolant_tube") or n.startswith(("cable_pipe", "cable_floor", "cable_lid_pipe", "cable_screen", "turret_cable")):
+        if g == "cable" or n in ("scan_beam", "work", "coolant_tube") or n.startswith(("cable_floor", "cable_lid_pipe", "turret_cable")):
             continue                                              # pipes are added as rings below
         try:
             s = F.solid(p, 32)
@@ -79,8 +79,8 @@ def ring(path, od, wall, bend=30.0):
 
 
 def pipes():
-    c, s, f = K.CABLE_PIPE, Q.SCREEN_PIPE, Q.FLOOR_PIPE
-    return [*(ring(Q.chain_pipe(k), c["od"], c["wall"]) for k in ("left", "right")), ring(Q.screen_pipe(), s["od"], s["wall"]), ring([(*p, f["z"]) for p in f["path"]], f["od"], f["wall"]), ring(Q.LID_PIPE["path"], Q.LID_PIPE["od"], Q.LID_PIPE["wall"], Q.LID_PIPE["bend"])]
+    f = Q.FLOOR_PIPE
+    return [ring([(*p, f["z"]) for p in f["path"]], f["od"], f["wall"]), ring(Q.LID_PIPE["path"], Q.LID_PIPE["od"], Q.LID_PIPE["wall"], Q.LID_PIPE["bend"])]
 
 
 def grid(bodies, block, tubes=()):

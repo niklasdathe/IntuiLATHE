@@ -44,7 +44,6 @@ LEVEL, WEIR, WEIR_Z = 45.0, 47.0, Z[1] - 115.0       # coolant depth in the tank
 CHUTE = ((45.8, 116.0), (18.0, 101.0))         # upper end touches the front of the bed (h 45.9): a gap there leads coolant behind the tank
 PULLEY = (SP.PM["dp"], SP.PS["dp"])          # 32 and 48 teeth, 5 mm pitch: 1.5 : 1, more would push the back-EMF over the 220 V supply
 SAND_X, SAND_D, SAND_Z = concept.SAND_X, concept.SAND_D, concept.SAND_Z
-LINKS = concept.LINKS
 # Look: reseda green (RAL 6011, the machine-tool paint of DIN 1844), bright steel, black ball handles; hex values approximate
 GREEN, BLACK, INNER, STEEL, GLASS, METAL, DRY = "#68825b", "#23272a", "#dcd9cc", "#d5d9dc", "#8fb9cf", "#a7afb6", "#3b6ea5"
 POSES = ("cut", "chuck", "bore", "scan", "scan_end", "scan_long", "scan_long_start", "master", "tailstock", "tailstock_near", "drill", "swing", "swing_master")
@@ -298,20 +297,22 @@ def drive():
     return out + SP.tail() + SP.motor(z0 + concept.FLANGE_IN) + SP.encoder((z0, Z[0]))
 
 
-# Electronics in the bays: (bay, h, u, z). The servo drives stand upright; the manual (2.2) asks for 50 mm free above and below, the axis drives get 21 below and 4 to 60 under the sloping ceiling, so a fan moves the air and have the sizes of its figures 2-1 and 2-4:
-# A6-400RS 40 wide, 170 high, 150 deep, front to the door; A6-1500RS 80 wide, 170 high, 182 deep, front to the right, 27 mm for its plugs. Sizes of the others and their sources: params/cables.yaml.
+# Electronics: (bay, h, u, z). The servo drives stand upright; the manual (2.2) asks for 50 mm free above and below, the axis drives get 21 below and 4 to 60 under the sloping ceiling, so a fan moves the air and have the sizes of its figures 2-1 and 2-4:
+# A6-400RS 40 wide, 170 high, 150 deep, front to the back of the machine; A6-1500RS 80 wide, 170 high, 182 deep, front to the right, 27 mm for its plugs. Sizes of the others and their sources: params/cables.yaml.
 BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0)),
          "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (145.0, 185.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (195.0, 235.0)),
-         # Mesa 7C81 with the Raspberry Pi on it, below the interface board, whose plugs look at the pipes; behind the air duct 9 mm stay free, and the cables of the motors pass above both
-         "controller": ("control", (186.0, 266.0), (20.0, 127.0), (14.0, 50.0)), "interface_board": ("control", (300.0, 322.0), (20.0, 138.0), (6.5, 70.5)),
-         "turret_drive": ("axes", (186.0, 271.4), (41.0, 159.5), (240.6, 266.35)),
-         "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (52.0, 82.0)),
-         "scanner_board": ("control", (324.0, 340.0), (22.0, 66.0), (7.0, 77.0)), "supply_5v": ("axes", (215.0, 266.0), (165.0, 243.0), (238.4, 266.4)),
-         "contactor_1": ("power", (245.5, 318.5), (16.0, 61.0), (398.5, 456.0)), "contactor_2": ("power", (245.5, 318.5), (16.0, 61.0), (456.5, 514.0))}
+         # 24 V supply on the fold of the carrier. The room to its left stays free: a Mesa 7C81 with a Raspberry Pi (107 x 80 x 36) fits there for tests
+         "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (51.0, 81.0)),
+         # Main board flat on the back wall above the bay "control", plugs along its edges; mains board in the bay of the spindle drive, below it, and the inlet above it
+         "main_board": ("channel", (339.4, 356.4), (172.0, 317.0), (-8.0, 102.0)), "mains_board": ("power", (245.5, 318.5), (16.0, 61.0), (340.0, 500.0)),
+         "mains_inlet": ("power", (303.5, 363.5), (246.0, 280.0), (455.0, 511.5))}
 BAY_FRONT = 332.0                             # h of the edge of the trays; their depth counts from here
-DOOR_H = 26.5                                 # depth of the doors, 361.9 at the outside: the plugs of the axis drives need 36 mm before their fronts, the encoder plug of the spindle drive 34 (docs/cables.md)
-DOOR_SIDE = 14.0                              # the doors reach this far over the left and right edge of the opening, for their screws
-FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (122.0, 41.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, inside of the doors
+DOOR_H = 26.5                                 # depth of the rear cover, 361.9 at the outside: the plugs of the axis drives need 36 mm before their fronts, the encoder plug of the spindle drive 34 (docs/cables.md)
+COVER = {"u": (5.0, 432.0), "z": (-16.0, 556.0)}      # rear cover: closes the three bays and the channel in which all cables cross the back wall; reaches over the rear fold of the bed (u 403), where the cables of the chains come over it
+NOTCH = {"z": (196.0, 334.0), "u": 424.0}      # opening in the lower edge of the back sheet, up to u, for the cables of both chains that come over the fold
+SIDE_GATE = {"h": 351.0, "u": (320.0, 348.0)}      # open slot in the right edge of the rear cover, filled with a slotted rubber: the cables of the screen
+CARRIER = {"h": (HB - 1.3 + 0.1, HB - 1.3 + 1.6), "u": (8.0, 326.0), "z": (-10.0, 109.0), "out": ((139.0, 171.0), (50.0, 110.0))}      # 1.5 mm sheet that holds main board, 24 V supply and fan, wired on a bench; "out": (u, z) of the corner cut out for the cables of the bay
+FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (102.0, 40.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, against the inside of the rear cover but held by the carrier and by a strap across the opening, so that no wire goes to the cover
 VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
 
 
@@ -324,42 +325,86 @@ def bay_shape(name, inside=False):
     return list(p.exterior.coords)[:-1]
 
 
-def pipe_ends(name):
-    """Cable pipes that end at a bay: [((h, u, d), at its right end)]."""
-    return [(q, name == a) for (a, b, _), q in LINKS.items() if name in (a, b)]
-
-
 def bays():
-    """Trays for the electronics, open to the back, each with a door on a rubber seal; fans in the doors, and the way of the air from the motor box."""
-    out = [body(n, DRY, [(quad(h, u), z)], group="drive") for n, (_, h, u, z) in BOXES.items()]
+    """Trays for the electronics, open to the back, the carrier with its boards, the fans, one rear cover over all of them, and the way of the air from the motor box."""
+    out = [body(n, DRY, [(quad(h, u), z)], group="drive") for n, (_, h, u, z) in BOXES.items() if n not in ("main_board", "mains_board")] + boards()
     back = HB - 1.3                                                  # outside of the back wall
-    rear, t = [1 / R2, -1 / R2, 0], concept.BOX_T
+    rear, t, o = [1 / R2, -1 / R2, 0], concept.BOX_T, back + 0.1
+    (lo, hi), (a, b) = COVER["u"], COVER["z"]
+    D = body("back_cover", GREEN, [(quad((o, o + DOOR_H), (lo, hi)), (a, b))], [(quad((o - 1, o + DOOR_H - T), (lo + T, hi - T)), (a + T, b - T))])
+    poly(D[1], quad((o - 1, BACK_H + 0.1), (BACK_LOW - 1, hi + 1)), (a - 1, b + 1), "cut")          # its upper part stands on the back sheet
+    poly(D[1], quad((o - 1, SIDE_GATE["h"]), SIDE_GATE["u"]), (b - T - 1, b + 1), "cut")
     for name, ((u0, u1), (z0, z1)) in concept.BAY.items():
         P = body(f"bay_{name}", INNER, [(bay_shape(name), (z0, z1))], [(bay_shape(name, True), (z0 + t, z1 - t))], group="structure")
-        for (h, u, d), right in pipe_ends(name):
-            P[1].cyl([*xy(h, u), (z1 if right else z0) - 4], [0, 0, 1], d - 4, 8, op="cut")
         if name == "control":
             poly(P[1], concept.air_hole(), (z0 - 1, z0 + t + 1), "cut")
-        a, b = z0 - DOOR_SIDE, z1 + DOOR_SIDE
-        lo, hi, o = u0 - 9, u1 + 9, back + 0.1
-        D = body(f"bay_door_{name}", GREEN, [(quad((o, o + DOOR_H), (lo, hi)), (a, b))], [(quad((o - 1, o + DOOR_H - T), (lo + T, hi - T)), (a + T, b - T))])
         uf, zf = FAN["at"][name]
         D[1].cyl([*xy(o + DOOR_H - T - 1, uf), zf], rear, FAN["hole"], T + 2, op="cut")
-        for du, dz in ((-25, -25), (-25, 25), (25, -25), (25, 25)):
-            D[1].cyl([*xy(o + DOOR_H - T - 1, uf + du), zf + dz], rear, 4.3, T + 2, op="cut")            # screws of the fan, 50 mm apart
         F = body(f"bay_fan_{name}", BLACK, [(quad((o + DOOR_H - T - FAN["deep"] - 0.05, o + DOOR_H - T - 0.05), (uf - FAN["size"] / 2, uf + FAN["size"] / 2)), (zf - FAN["size"] / 2, zf + FAN["size"] / 2))], group="drive")
         F[1].cyl([*xy(o - 20, uf), zf], rear, FAN["hole"], 40, op="cut")
         F[1].cyl([*xy(o + DOOR_H - T - 20, uf), zf], rear, 24, 16)
-        out += [P, D, F]
+        out += [P, F]
         if name in VENT["z"]:
             (va, vb), (za, zb) = VENT["u"], VENT["z"][name]
             for k in range(int((vb - va) / VENT["pitch"]) + 1):
                 q = va + k * VENT["pitch"]
                 poly(D[1], quad((o + DOOR_H - T - 1, o + DOOR_H + 1), (q - VENT["slot"] / 2, q + VENT["slot"] / 2)), (za, zb), "cut")
             out.append(body(f"bay_filter_{name}", "#c9c8c0", [(quad((o + DOOR_H - T - 0.05 - VENT["mat"], o + DOOR_H - T - 0.05), (va - 7, vb + 7)), (za - 6, zb + 6))], group="drive"))
+    _, _, (ua, ub), (za, zb) = BOXES["mains_inlet"]
+    poly(D[1], quad((o + DOOR_H - T - 1, o + DOOR_H + 1), (ua - 0.5, ub + 0.5)), (za - 0.5, zb + 0.5), "cut")      # the inlet looks through the cover, which comes off only with the mains plug pulled
+    out += [D, carrier(), *fan_straps()]
     a, b = MOTOR_BOX["spindle"][1][1], concept.BAY["control"][1][0]
     out.append(body("air_duct", "#8b7765", [(concept.air_hole(t), (a + 0.02, b - 0.02))], [(concept.air_hole(), (a - 1, b + 1))], group="structure"))
     return out
+
+
+PLUG_BOARDS = {"axis_drive_x": ((324.7, 353.0), (122.0, 169.4), (176.0, 193.9)), "axis_drive_z": ((324.7, 353.0), (122.0, 169.4), (226.0, 243.9)), "spindle_drive": ((306.0, 326.0), (84.6, 132.0), (485.3, 508.7))}      # (h, u, z) of the small boards with the D-sub HD 44 on plug CN1
+
+
+def boards():
+    """Main board and mains board with their tallest parts, inside the room that BOXES keeps for them, and the plug boards of the drives. Not laid out: places on the boards are ours."""
+    from .cables import guides
+    (h0, h1), (u0, u1), (z0, z1) = BOXES["main_board"][1:]
+    top, blocks = h0 + 1.6, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)),
+                             (quad((h0 + 1.6, h0 + 7.0), (205.0, 260.0)), (20.0, 60.0)), (quad((h0 + 1.6, h0 + 3.0), (225.0, 235.0)), (76.0, 86.0)), (quad((h0 + 1.6, h0 + 11.0), (180.0, 194.0)), (4.0, 24.0))]          # Linux module, RP2350, coil of the 5 V converter
+    near = lambda p: all(a - 4.0 < q < b + 4.0 for q, (a, b) in zip(p, BOXES["main_board"][1:]))
+    ends = [p for runs in guides().values() for _, q in runs for p in (q[0], q[-1]) if near(p)]
+    for h, u, z in ends:                                             # a plug at the end of each cable
+        a, b = (z - 5.5, z + 5.5), (u - 5.5, u + 5.5)
+        blocks.append((quad((top, h1), (u0, u0 + 13.0)), a) if u < u0 else (quad((top, h1), (u1 - 13.0, u1)), a) if u > u1 else (quad((top, h1), b), (z1 - 13.0, z1)))
+    out = [body("main_board", DRY, blocks, group="drive")]
+    (h0, h1), (u0, u1), (z0, z1) = BOXES["mains_board"][1:]
+    tall = [(z0 + 8.0, z0 + 42.0, h1 - 2.0), (z0 + 44.0, z0 + 72.0, h1 - 2.0), (z0 + 78.0, z0 + 112.0, 290.0), (z0 + 116.0, z0 + 150.0, 290.0)]          # plugs of the cables, two relays
+    out.append(body("mains_board", DRY, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)), *((quad((h0 + 1.6, h), (u0 + 6.0, u1 - 4.0)), (a, b)) for a, b, h in tall)], group="drive"))
+    return out + [body(f"plug_board_{n.split('_')[-1] if n.startswith('axis') else 'spindle'}", DRY, [(quad(h, u), z)], group="drive") for n, (h, u, z) in PLUG_BOARDS.items()]
+
+
+def carrier():
+    """One sheet: its web lies on the back wall around the bay "control" and carries main board and fan, one fold reaches into the bay behind the 24 V supply."""
+    (h0, h1), (u0, u1), (z0, z1), ((n0, _), (nz, _)) = (CARRIER[k] for k in ("h", "u", "z", "out"))
+    uf, zf = FAN["at"]["control"]
+    s = FAN["size"] / 2 + 0.3
+    folds = [(quad((BOXES["power_supply"][1][0], h1), (24.0, n0 - 4.0)), (81.05, 82.4))]
+    P = body("carrier", STEEL, [(quad((h0, h1), (u0, u1)), (z0, z1)), *folds], [(quad((h0 - 1, h1 + 1), (n0, CARRIER["out"][0][1])), (nz, z1 + 1)), (quad((h0 - 1, h1 + 1), (uf - s, uf + s)), (zf - s, zf + s)),
+                                                                                        (quad((h0 - 1, h1 + 1), (u0 - 1, 17.6)), (z0 - 1, -1.0)),                      # clear of a screw of the rear cover
+                                                                                        (quad((h0 - 1, h1 + 1), (u0 - 1, n0 + 1)), (82.4, z1 + 1))], group="drive")          # the fold is bent up from this edge
+    for u in (180.0, 309.0):
+        for z in (0.0, 94.0):
+            P[1].cyl([*xy(h1 - 0.1, u), z], [1 / R2, -1 / R2, 0], 7.0, BOXES["main_board"][1][0] - h1 + 0.05)          # posts of the main board
+    return P
+
+
+def fan_straps():
+    """Holders of the other two fans: a sheet screwed to the back wall above the opening, with the fan through it."""
+    out, h0, s = [], CARRIER["h"][0], FAN["size"] / 2
+    for name in ("axes", "power"):
+        uf, zf = FAN["at"][name]
+        around = [(quad((h0 - 1, CARRIER["h"][1] + 1), (uf - s - 0.3, uf + s + 0.3)), (zf - s - 0.3, zf + s + 0.3))]
+        out.append(body(f"fan_strap_{name}", STEEL, [(quad(CARRIER["h"], (uf - s - 7, FAN_SCREW + 8)), (zf - s - 6, zf + s + 6))], around, group="drive"))
+    return out
+
+
+FAN_SCREW = 308.0                             # u of the two screws of each holder
 
 
 S5 = 5.2                                      # thickness of the bed sheet and glue
@@ -536,10 +581,6 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         P.cyl([SAND_X, M.Y_FACE - 5.9, z], [0, 1, 0], SAND_D - 0.2, 6)
         P.cyl([SAND_X, M.Y_FACE + 0.05, z], [0, 1, 0], SAND_D + 4, 3)
         strip.append((P.name, P, None, "enclosure"))
-    for (left, right, what), (h, u, d) in LINKS.items():
-        P, lo, hi = M.Part(f"conduit_{left}_{what}", kind="bought", color="#7d868e"), concept.BAY[left][1][1], concept.BAY[right][1][0]
-        P.cyl([*xy(h, u), lo + 0.05], [0, 0, 1], d - 0.2, hi - lo - 0.1), P.cyl([*xy(h, u), lo - 1], [0, 0, 1], d - 4, hi - lo + 2, op="cut")
-        strip.append((P.name, P, None, "enclosure"))
     P = M.Part("gutter", kind="machined", color="#d08a3c")        # upstand uphill of the rails, runs 9 mm downhill to the left
     (ga, gb), (g0, g1) = GUTTER["z"], GUTTER["x"]
     P.prism([0, M.Y_FACE, 0], [0, 0, 1], [1, 0, 0], [(ga, g0), (gb, g1), (gb, g1 + T), (ga, g0 + T)], GUTTER["up"])
@@ -577,7 +618,8 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
     strip.append(("motor_chute", P, None, "cover"))
     # one sheet from the back wall of the bed up and over the corner to the hinge
     strip.append(body("back_sheet", GREEN, [(rounded(quad((HB - R - 13, BACK_H), (BACK_LOW, TOP)), [0, 0, R, 0]), Z)],
-                      [(rounded(quad((HB - R - 14, BACK_H - T), (BACK_LOW - 1, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1))]))
+                      [(rounded(quad((HB - R - 14, BACK_H - T), (BACK_LOW - 1, TOP - T)), [0, 0, R - T, 0]), (Z[0] - 1, Z[1] + 1)),
+                       (quad((BACK_H - T - 1, BACK_H + 1), (BACK_LOW - 1, NOTCH["u"])), NOTCH["z"])]))
     P = M.Part("chain_arm", kind="machined", color="#d08a3c")
     P.box([168.0, M.Y_SAD, z0 + 162], [scan_head.ARM["x"][1], M.Y_SAD + concept.ARM_T, z0 + 184])
     P.box([concept.X_BRACKET, M.Y_SAD, z0 + 183], [270.0, M.Y_SAD + concept.ARM_T, z0 + concept.X_MOTOR_DZ + 30])      # lies under the bracket of the X motor
@@ -721,7 +763,7 @@ FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
 
 
 OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
-           "reveal", "plinth", "foot", "back_sheet", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
+           "reveal", "plinth", "foot", "back_sheet", "sand_plug", "motor_box", "back_cover", "carrier", "fan_strap", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 
 def check(pose):

@@ -38,12 +38,12 @@ LIMIT = {"drive": (100 / 9.81, 11.0),         # IEC 60721-3-2 class 2M4, transpo
          "panel": (50.0, 20.0)}               # AUO G156HAN02.3, 15.6 inch, section 7, not running (read); our panel is another one, so taken as typical
 MID = ((E.Z[0] - E.TW - E.GAP - E.CAP_L + E.Z[1] + E.TW + E.GAP_R + E.CAP_R) / 2, (E.HF - 37.0 + E.HB) / 2)      # centre of the pallet, z and h
 # bought or non-steel bodies: kg instead of volume x steel
-KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "turret_drive": 0.4, "battery_box_x": 0.05, "battery_box_z": 0.05, "power_supply": 0.34, "controller": 0.5, "x_motor": 1.3, "z_motor": 1.3,
+KG = {"spindle_motor": 4.3, "spindle_drive": 1.6, "axis_drive_x": 0.8, "axis_drive_z": 0.8, "battery_box_x": 0.05, "battery_box_z": 0.05, "power_supply": 0.34, "x_motor": 1.3, "z_motor": 1.3,
       "scan_rx": 0.7, "scan_tx": 0.6, "scan_gland": 0.02, "scan_gland_tx": 0.01, "scan_box": 0.3, "scan_foot_clamps": 0.04, "scan_box_gland_rx": 0.02, "scan_box_gland_tx": 0.01, "scan_box_gland_chain": 0.02, "scan_box_gland_usb": 0.01,
-      "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "conduit_control_signals": 0.05, "conduit_control_power": 0.05, "conduit_axes_signals": 0.05, "conduit_axes_power": 0.05, "x_belt": 0.05,
+      "chain_left.0": 0.15, "chain_left.1": 0.1, "chain_left.2": 0.1, "chain_right.0": 0.1, "chain_right.1": 0.1, "chain_right.2": 0.1, "coolant_socket": 0.03, "window": 1.3, "bellows": 0.6, "x_bellows": 0.2, "x_bellows_low": 0.2, "cover_screws_still": 0.15, "cover_screws_z": 0.1, "cover_screws_x": 0.01, "cover_screws_lid": 0.02, "gas_springs": 0.2, "filter": 0.4, "pump": 0.6, "x_belt": 0.05,
       "z_coupling": 0.1, "spindle_belt": 0.05, "scan_beam": 0.0, "work": 0.0, "display_case": 2.0, "display_glass": 1.0, "display_bezel": 0.3, 
       "hand_wheel": 0.1, "seal_wall0": 0.05, "seal_wall1": 0.05, "seal_tub": 0.05, "seal_hinge": 0.05, "seal_front0": 0.02, "seal_front1": 0.02, "reveal1": 0.05,
-      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "scanner_board": 0.05, "interface_board": 0.1, "contactor_1": 0.25, "contactor_2": 0.25, "mains_inlet": 0.2, "supply_5v": 0.13,
+      "bay_fan_control": 0.05, "bay_fan_axes": 0.05, "bay_fan_power": 0.05, "bay_filter_axes": 0.01, "bay_filter_power": 0.01, "cover_filter": 0.02, "main_board": 0.25, "mains_board": 0.6, "mains_inlet": 0.2,
       "rail_gutter": 0.05, "sill_stops": 0.01, "drip_stop0": 0.01, "drip_stop1": 0.01, "saddle_caps": 0.01}
 
 
@@ -263,7 +263,7 @@ def results():
     w, c = np.array([v[0] for v in b.values()]), np.array([v[1] for v in b.values()])
     kg = float(w.sum()) + LOOSE_KG
     cg = (w[:, None] * c).sum(axis=0) / w.sum()
-    size = [v for n, v in b.items() if not n.startswith(("cable_screen_supply", "cable_screen_network", "cable_screen_controls"))]      # not plugged in: their ends are pushed back into the slot
+    size = [v for n, v in b.items() if not n.startswith(("cable_screen_picture", "cable_screen_touch", "cable_screen_controls"))]      # not plugged in: their ends are pushed back into the slot
     lo, hi = np.min([v[2] for v in size], axis=0), np.max([v[3] for v in size], axis=0)
     s = hi - lo
     up = cg[2] - lo[2] + PALLET[2] + LIFT

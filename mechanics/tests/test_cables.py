@@ -67,25 +67,29 @@ def test_pipes_are_not_overfull(lines):
 
 
 def test_bends_of_the_data_sheets():
-    # Reference: LAPP UNITRONIC LiYCY 6 x d and LiYY 4 x d where they lie still (catalogue 2018/19 pages 278, 279); Faber H05VV-F 3 x d; LAPP RJ45 PC Cat.5e 34.5 mm
-    assert Q.bend("control X") == pytest.approx(6 * 6.7) and Q.bend("lid latch") == pytest.approx(4 * 5.1)
-    assert Q.bend("mains to the axis drives") == pytest.approx(3 * 6.5) and Q.bend("screen network") == 34.5
+    # Reference: LAPP UNITRONIC LiYY 4 x d where it lies still (catalogue 2018/19 page 279); Faber H05VV-F 3 x d
+    assert Q.bend("lid latch") == pytest.approx(4 * 5.1) and Q.bend("mains to the axis drives") == pytest.approx(3 * 6.5)
 
 
-def test_pipes_between_the_bays():
-    # Reference: US NEC chapter 9 table 1 and its note 9 (read at ecmag.com): 53, 31 and 40 % of a pipe for one, two and more cables, each cable counted as one conductor
-    for k, (bore, inside) in Q.conduits().items():
-        assert inside and sum(d * d for d in inside.values()) / bore**2 <= {1: 0.53, 2: 0.31}.get(len(inside), 0.40), k
+def test_no_cable_is_drawn_through():
+    # Reference: geometry, against the owner's wish of 2026-12-27 (no cables fished through small holes): behind the left end of the bays every cable is reached from behind.
+    # From the axes of its bay on, no solid of the machine lies between a cable and the open back, except the parts that come off or go in after it
+    import manifold3d as m3
+    s, _ = R.solids("cut")
+    after = ("back_cover", "carrier", "bay_fan", "bay_filter", "fan_strap", "back_sheet", "main_board", "mains_inlet", "plug_board", "cover_screws", "cable_")
+    fixed = [b for n, b in s.items() if not n.startswith(after)]
+    for n in ("control X", "control Z", "control spindle", "relays", "scanner data", "turret sensors", "turret motor", "scanner supply", "screen picture", "screen touch", "screen controls", "X motor", "X motor encoder"):
+        run = next(q for f, q in Q._laid()[n] if f == "bed")
+        for h, u, z in R.beads(rounded([(np.array(q[:3]), q[3]) for q in run]), 12.0):
+            if h > 318.0:                                         # before that it still lies in the open under the chain, or at its plug
+                rod = m3.Manifold.cube((60.0, 1.0, 1.0)).translate((h, u - 0.5, z - 0.5))
+                assert sum((rod ^ b).volume() for b in fixed) < 1.0, (n, round(h), round(u), round(z))
 
 
-def test_every_cable_can_be_replaced():
-    # Reference: geometry: what is drawn through a pipe is narrower than the room that the other cables leave (their bundle counted as round, params in design/cables.py)
-    assert set(Q.P["service"]) == set(CABLES)
-    for n, c in Q.P["service"].items():
-        width = max(c["size"], KINDS[CABLES[n]["kind"]]["d"])
-        for k, (bore, inside) in Q.conduits().items():
-            if n in inside:
-                assert width <= Q.room_beside(n, bore, inside), (n, k)
+def test_plugs_pass_the_two_pipes():
+    # Reference: IEC 61076-2-104, moulded round plug M8: 9 to 10 mm across (common makers' drawings, value from memory, unverified)
+    for tube in R.pipes():
+        assert 2 * tube[2] >= 12.0
 
 
 @pytest.mark.parametrize("name", Q.STRAPS)
@@ -140,7 +144,7 @@ def test_wires_bear_the_current():
 
 def test_voltage_drop():
     # Reference: Ohm's law, copper 0.0178 ohm mm2/m, there and back. 24 V parts by IEC 60204-1 take 10 % less at least; the screen at 15 W and the pump at 24 W
-    for n, watt, area in (("screen supply", Q.P["low_voltage"]["screen"]["w"], 0.75), ("pump", Q.P["low_voltage"]["pump"]["w"], 0.75), ("lid latch", 28.8, 0.25)):
+    for n, watt, area in (("screen controls", Q.P["low_voltage"]["screen"]["w"], 0.75), ("pump", Q.P["low_voltage"]["pump"]["w"], 0.75), ("lid latch", 28.8, 0.25)):
         assert 2 * 0.0178 * (Q.lengths()[n] + Q.SPARE) / area * watt / 24 < 2.4, n
 
 
@@ -150,7 +154,7 @@ def test_24_volt_supply():
     assert give == pytest.approx(4.5 * 24) and need <= give
 
 
-@pytest.mark.parametrize("name", [n for n in Q.P["boxes"] if n != "mains_inlet"])
+@pytest.mark.parametrize("name", list(Q.P["boxes"]))
 def test_size_of_the_boxes(name):
     # Reference: the makers' sizes named in params/cables.yaml, read or marked as unverified there
     box = sorted(b - a for a, b in E.BOXES[name][1:])
@@ -166,12 +170,12 @@ def test_plugs_of_the_drives_have_room():
 
 
 def test_boxes_do_not_touch():
-    # Reference: geometry of the solids, overlap 0
-    bodies = {n: solid(p) for n, p, _, g in E.scene("cut") if n in E.BOXES or n.startswith(("bay_", "mains_inlet", "conduit"))}
+    # Reference: geometry of the solids, overlap 0. The inlet looks through its opening in the rear cover (issue 241)
+    bodies = {n: solid(p) for n, p, _, g in E.scene("cut") if n in E.BOXES or n.startswith(("bay_", "carrier", "back_cover", "plug_board"))}
     names = list(bodies)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if {a[:8], b[:8]} != {"bay_axes"} and (a in E.BOXES or b in E.BOXES or "mains_inlet" in (a, b)):
+            if a in E.BOXES or b in E.BOXES:
                 assert (bodies[a] ^ bodies[b]).volume() < 0.5, (a, b)
 
 

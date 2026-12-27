@@ -7,10 +7,10 @@
    "wires": "4 x AWG 16, shielded",
    "d": 10.1,
    "chain": "",
-   "m": 0.76,
+   "m": 0.86,
    "cut_m": 3.0,
    "bend_needed": 30.3,
-   "bend_given": 30.7
+   "bend_given": 31.0
   },
   {
    "cable": "spindle motor encoder",
@@ -19,10 +19,10 @@
    "wires": "2 pairs and supply, shielded",
    "d": 6.5,
    "chain": "",
-   "m": 0.68,
+   "m": 0.76,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 21.7
+   "bend_given": 21.8
   },
   {
    "cable": "Z motor",
@@ -31,10 +31,10 @@
    "wires": "4 x AWG 20 + 2 x AWG 24",
    "d": 6.5,
    "chain": "",
-   "m": 0.98,
+   "m": 1.06,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 21.6
+   "bend_given": 21.2
   },
   {
    "cable": "Z motor encoder",
@@ -43,20 +43,20 @@
    "wires": "2 pairs and supply, shielded",
    "d": 6.5,
    "chain": "",
-   "m": 0.97,
+   "m": 1.02,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 21.0
+   "bend_given": 20.8
   },
   {
    "cable": "X motor",
    "from": "X motor, plug of the kit, spliced on the slide",
-   "to": "X drive, U V W PE, plug of the drive; brake to the interface board",
+   "to": "X drive, U V W PE, plug of the drive; brake to the main board",
    "wires": "igus CF9.05.07, 7 x 0.5 mm2",
    "d": 7.0,
    "chain": "left",
-   "m": 1.02,
-   "cut_m": 1.3,
+   "m": 1.08,
+   "cut_m": 1.4,
    "bend_needed": 21.0,
    "bend_given": 21.9
   },
@@ -67,238 +67,214 @@
    "wires": "igus CF10.02.04, 4 x 0.25 mm2, shielded",
    "d": 6.5,
    "chain": "left",
-   "m": 1.05,
-   "cut_m": 1.3,
+   "m": 1.13,
+   "cut_m": 1.4,
    "bend_needed": 19.5,
-   "bend_given": 20.6
+   "bend_given": 20.9
   },
   {
    "cable": "turret motor",
    "from": "turret, gland, screw terminals",
-   "to": "turret driver, screw terminals",
+   "to": "main board, plug, driver on the board",
    "wires": "igus CF9.05.04, 4 x 0.5 mm2",
    "d": 6.0,
    "chain": "right",
-   "m": 1.11,
+   "m": 1.08,
    "cut_m": 1.4,
    "bend_needed": 18.0,
-   "bend_given": 18.5
-  },
-  {
-   "cable": "turret driver supply",
-   "from": "24 V supply, screw",
-   "to": "turret driver, screw terminals",
-   "wires": "LAPP UNITRONIC LiYY 2 x 0.75 mm2",
-   "d": 5.1,
-   "chain": "",
-   "m": 0.41,
-   "cut_m": 0.7,
-   "bend_needed": 20.4,
-   "bend_given": 21.2
-  },
-  {
-   "cable": "turret driver signals",
-   "from": "interface board, plug",
-   "to": "turret driver, screw terminals",
-   "wires": "LAPP UNITRONIC LiYY 4 x 0.25 mm2",
-   "d": 4.3,
-   "chain": "",
-   "m": 0.19,
-   "cut_m": 0.5,
-   "bend_needed": 17.2,
-   "bend_given": 22.7
+   "bend_given": 18.6
   },
   {
    "cable": "turret sensors",
    "from": "turret, gland, JST-XH 4",
-   "to": "interface board, plug",
+   "to": "main board, plug",
    "wires": "igus CF9.05.04, 4 x 0.5 mm2",
    "d": 6.0,
    "chain": "right",
-   "m": 1.36,
-   "cut_m": 1.7,
+   "m": 1.09,
+   "cut_m": 1.4,
    "bend_needed": 18.0,
-   "bend_given": 19.4
+   "bend_given": 19.0
   },
   {
    "cable": "scanner supply",
    "from": "scanner, gland, params/scanner_signals.yaml",
-   "to": "scanner board, screw terminals",
+   "to": "main board, plug",
    "wires": "igus CF10.01.12, 12 x 0.14 mm2, shielded",
    "d": 7.5,
    "chain": "right",
-   "m": 1.37,
-   "cut_m": 1.7,
+   "m": 1.11,
+   "cut_m": 1.4,
    "bend_needed": 22.5,
-   "bend_given": 22.8
+   "bend_given": 23.5
   },
   {
    "cable": "scanner data",
    "from": "scanner, gland",
-   "to": "controller, USB of the Raspberry Pi",
+   "to": "main board, plug, USB of the Linux module",
    "wires": "LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2",
    "d": 4.7,
    "chain": "right",
-   "m": 1.57,
-   "cut_m": 1.9,
+   "m": 1.18,
+   "cut_m": 1.5,
    "bend_needed": 14.1,
-   "bend_given": 14.3
+   "bend_given": 15.8
   },
   {
    "cable": "spindle encoder",
    "from": "spindle encoder, fixed",
-   "to": "scanner board, screw terminals",
+   "to": "main board, plug",
    "wires": "5, shielded",
    "d": 5.0,
    "chain": "",
-   "m": 0.6,
+   "m": 0.62,
    "cut_m": 0.9,
    "bend_needed": 15.0,
-   "bend_given": 16.9
+   "bend_given": 16.5
   },
   {
    "cable": "control spindle",
-   "from": "interface board, plug",
-   "to": "spindle drive, CN1, D-sub HD 44, cable to the side; bus to CN3",
-   "wires": "LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded",
-   "d": 6.7,
+   "from": "main board, plug",
+   "to": "spindle drive, CN1, plug board with D-sub HD 44, cable to the side; bus to CN3",
+   "wires": "16 x AWG 28, flat cable in a round shielded jacket",
+   "d": 7.0,
    "chain": "",
-   "m": 0.46,
-   "cut_m": 0.8,
-   "bend_needed": 40.2,
-   "bend_given": 41.0
+   "m": 0.57,
+   "cut_m": 0.9,
+   "bend_needed": 28.0,
+   "bend_given": 34.2
   },
   {
    "cable": "control X",
-   "from": "interface board, plug",
-   "to": "X drive, CN1, D-sub HD 44, cable to the side; bus to CN3",
-   "wires": "LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded",
-   "d": 6.7,
+   "from": "main board, plug",
+   "to": "X drive, CN1, plug board with D-sub HD 44, cable to the side; bus to CN3",
+   "wires": "16 x AWG 28, flat cable in a round shielded jacket",
+   "d": 7.0,
    "chain": "",
-   "m": 0.22,
-   "cut_m": 0.5,
-   "bend_needed": 40.2,
-   "bend_given": 43.0
+   "m": 0.12,
+   "cut_m": 0.4,
+   "bend_needed": 28.0,
+   "bend_given": 33.6
   },
   {
    "cable": "control Z",
-   "from": "interface board, plug",
-   "to": "Z drive, CN1, D-sub HD 44, cable to the side; bus to CN3",
-   "wires": "LAPP UNITRONIC LiYCY 14 x 0.14 mm2, shielded",
-   "d": 6.7,
+   "from": "main board, plug",
+   "to": "Z drive, CN1, plug board with D-sub HD 44, cable to the side; bus to CN3",
+   "wires": "16 x AWG 28, flat cable in a round shielded jacket",
+   "d": 7.0,
    "chain": "",
-   "m": 0.28,
-   "cut_m": 0.6,
-   "bend_needed": 40.2,
-   "bend_given": 41.6
+   "m": 0.18,
+   "cut_m": 0.5,
+   "bend_needed": 28.0,
+   "bend_given": 35.6
   },
   {
    "cable": "mains to the axis drives",
-   "from": "contactors, screw",
+   "from": "mains board, plug",
    "to": "X drive, L N PE, plug of the drive; bridged to the Z drive",
    "wires": "H05VV-F 3 G 0.75 mm2",
    "d": 6.5,
    "chain": "",
-   "m": 0.64,
+   "m": 0.61,
    "cut_m": 0.9,
    "bend_needed": 19.5,
-   "bend_given": 23.8
+   "bend_given": 22.7
   },
   {
    "cable": "mains to the 24 V supply",
-   "from": "mains inlet, flat plugs 6.3",
-   "to": "24 V supply, screw",
+   "from": "mains board, plug",
+   "to": "24 V supply, lugs, screw",
    "wires": "H05VV-F 3 G 0.75 mm2",
    "d": 6.5,
    "chain": "",
-   "m": 0.38,
-   "cut_m": 0.7,
+   "m": 0.62,
+   "cut_m": 0.9,
    "bend_needed": 19.5,
-   "bend_given": 24.2
+   "bend_given": 19.8
   },
   {
-   "cable": "supply 5 V",
-   "from": "5 V supply, screw",
-   "to": "controller, TB1 of the 7C81, screw",
+   "cable": "supply 24 V",
+   "from": "24 V supply, lugs, screw",
+   "to": "main board, plug",
    "wires": "2 x 1.5 mm2",
    "d": 6.5,
    "chain": "",
-   "m": 0.43,
-   "cut_m": 0.7,
+   "m": 0.11,
+   "cut_m": 0.4,
    "bend_needed": 19.5,
-   "bend_given": 19.6
+   "bend_given": 21.5
   },
   {
-   "cable": "contactor coils",
-   "from": "interface board, plug",
-   "to": "contactors, screw; coils and mirror contacts",
+   "cable": "relays",
+   "from": "main board, plug",
+   "to": "mains board, plug; coils and mirror contacts",
    "wires": "LAPP UNITRONIC LiYY 6 x 0.25 mm2",
    "d": 5.1,
    "chain": "",
-   "m": 0.37,
+   "m": 0.42,
    "cut_m": 0.7,
    "bend_needed": 20.4,
-   "bend_given": 20.7
-  },
-  {
-   "cable": "screen supply",
-   "from": "24 V supply, screw",
-   "to": "screen, plug 5.5 x 2.5, fitted afterwards",
-   "wires": "LAPP UNITRONIC LiYY 2 x 0.75 mm2",
-   "d": 5.1,
-   "chain": "",
-   "m": 0.73,
-   "cut_m": 1.0,
-   "bend_needed": 20.4,
-   "bend_given": 21.2
-  },
-  {
-   "cable": "screen network",
-   "from": "controller, RJ45",
-   "to": "screen, RJ45, fitted afterwards",
-   "wires": "CAT 5e, 4 x 2 x AWG 26, shielded, LAPP RJ45 PC FD P",
-   "d": 6.9,
-   "chain": "",
-   "m": 0.99,
-   "cut_m": 1.3,
-   "bend_needed": 34.5,
-   "bend_given": 35.1
+   "bend_given": 24.0
   },
   {
    "cable": "screen controls",
-   "from": "interface board, plugs J11 (stop button) and J14 (hand wheel)",
-   "to": "stop button, solder or screw; four wires. Hand wheel four, axis switch two and the ground of the wheel",
-   "wires": "LAPP UNITRONIC LiYY 10 x 0.14 mm2",
-   "d": 5.2,
+   "from": "main board, plug",
+   "to": "screen, plug of 24 V; stop button, hand wheel, axis switch",
+   "wires": "2 x 0.75 mm2 and 10 x 0.14 mm2",
+   "d": 6.0,
    "chain": "",
-   "m": 0.83,
-   "cut_m": 1.1,
-   "bend_needed": 20.8,
-   "bend_given": 21.8
+   "m": 0.46,
+   "cut_m": 0.8,
+   "bend_needed": 24.0,
+   "bend_given": 24.4
+  },
+  {
+   "cable": "screen picture",
+   "from": "main board, HDMI of the Linux module",
+   "to": "screen, HDMI, fitted afterwards",
+   "wires": "HDMI, 19 wires, slim",
+   "d": 6.0,
+   "chain": "",
+   "m": 0.48,
+   "cut_m": 0.8,
+   "bend_needed": 30.0,
+   "bend_given": 31.0
+  },
+  {
+   "cable": "screen touch",
+   "from": "main board, USB of the Linux module",
+   "to": "screen, USB-C, fitted afterwards",
+   "wires": "USB 2.0, 2 x 2, shielded",
+   "d": 4.5,
+   "chain": "",
+   "m": 0.47,
+   "cut_m": 0.8,
+   "bend_needed": 22.5,
+   "bend_given": 23.1
   },
   {
    "cable": "pump",
-   "from": "interface board, plug",
-   "to": "pump, coupling M12 behind the chip drawer",
+   "from": "main board, plug",
+   "to": "pump, coupling M8 behind the chip drawer",
    "wires": "LAPP UNITRONIC LiYY 2 x 0.75 mm2",
    "d": 5.1,
    "chain": "",
-   "m": 0.95,
-   "cut_m": 1.3,
+   "m": 0.92,
+   "cut_m": 1.2,
    "bend_needed": 20.4,
-   "bend_given": 22.3
+   "bend_given": 22.1
   },
   {
    "cable": "lid latch",
-   "from": "interface board, plug",
+   "from": "main board, plug",
    "to": "lid latch, plug of the latch; coupling for the sensor beside it",
    "wires": "LAPP UNITRONIC LiYY 6 x 0.25 mm2",
    "d": 5.1,
    "chain": "",
-   "m": 0.98,
-   "cut_m": 1.3,
+   "m": 0.91,
+   "cut_m": 1.2,
    "bend_needed": 20.4,
-   "bend_given": 21.5
+   "bend_given": 23.0
   },
   {
    "cable": "lid sensor",
@@ -310,13 +286,13 @@
    "m": 0.2,
    "cut_m": 0.5,
    "bend_needed": 17.2,
-   "bend_given": 32.7
+   "bend_given": 74.2
   }
  ],
  "eur": {
-  "cables": 39.13,
-  "straps": 2.8,
-  "short wires": 10.5,
+  "cables": 38.55,
+  "straps": 2.2,
+  "short wires": 9.5,
   "contactor": 14.97,
   "inlet and filter": 10.4,
   "mains cable": 5.0,
@@ -327,7 +303,7 @@
   "cables counted with the turret": -5.0
  },
  "24_V_W": {
-  "needed": 87.6,
+  "needed": 105.6,
   "supply": 108.0
  }
 }

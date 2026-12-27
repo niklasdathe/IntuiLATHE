@@ -26,14 +26,14 @@ _T12 = math.tan(math.radians(LEAN))
 # Steel bracket, one sheet with three bends: a level shelf runs along the side of the machine to the bed and out behind the case. One leg stands on the wall, one leans on the case, and a
 # tab of the first lies behind the second, held by the same screws, so the corner is closed. Heights u, x to the right from the side of the machine, h to the back
 BRACKET = {"t": 3.0, "u": 265.0, "deep": 45.0, "corner": 50.0, "wall_leg": 120.0, "case_leg": 140.0, "right": 270.0, "tab": (12.0, 40.0), "end": 18.0,
-           "wall_u": (283.0, 340.0), "wall_h": (26.0, 112.0), "case_u": (309.0, 368.0), "case_x": (30.0, 252.0), "slot": (284.0, 400.0, 11.0, 28.0), "ear": (262.0, 422.0), "case_hole": (72.0, 326.0), "hole": 22.0}
+           "wall_u": (283.0, 340.0), "wall_h": (26.0, 112.0), "case_u": (309.0, 368.0), "case_x": (30.0, 252.0), "case_hole": (72.0, 326.0), "hole": 26.0}
 GLUED = (5.0, 22.0)                           # the angle that joins wall and bed is glued to the wall this far inside the outline of the bed
 BEHIND = 23.0                                 # last pair of screws, along h behind that outline: through the wall into the angle, so the load goes straight into the bed
 WALL_END = 318.0
 WALL_NUT = (8.75, 11.0, 4.1)                  # self-clinching nut M6 in wall or angle: hole, width, height behind the sheet (PEM S-M6-2, unverified)
-CABLES = {"supply 24 V, 2 x 0.75 mm2": 6.0, "network": 6.0, "stop button, hand wheel, axis switch": 5.2}     # outside diameters, the last one read (params/cables.yaml), the others assumed; their plugs are fitted when the screen is mounted
+CABLES = {"picture": 6.0, "touch": 4.5, "24 V, stop button, hand wheel, axis switch": 6.0}     # outside diameters, assumed (params/cables.yaml); their plugs are fitted when the screen is mounted
 BUNDLE = ((0.0, -6.9), (0.0, 0.0), (0.0, 6.4))                       # the three, one above the other, in the hole of the case, (x, u)
-ROW = (-7.6, -0.2, 7.0)                       # and one above the other in the slot of the wall, u: the only place that slide, chain and gutter leave free
+EXIT = {"h": 345.5, "u": (342.0, 334.0, 326.0), "z": 557.0}      # where they leave the rear cover to the right, one above the other: around the rear corner of the machine, so no cable of the screen passes a wall, and their plugs need no hole
 # For shipping the bracket comes off and lies in the chip drawer; the screen lies face up in the middle of the roof (z, h) on four foam pads. Two belts around the machine
 # hold it, one on either side of the handle of the lid: (z0, z1), (h0, h1) of the pads, which stand on the flat of the lid and on the fixed back sheet behind it
 SHIP = ((E.Z[0] + E.Z[1]) / 2, 172.0)
@@ -109,7 +109,7 @@ def rests():
     foam = [E.body(f"pack_rest{i}", "#e9e6da", [(E.quad(h, (E.TOP + 0.05, E.TOP + 47.95)), z)]) for i, (z, h) in enumerate(REST)]
     h, half = SHIP[1], CASE[1] / 2
     around = MultiPoint([*E.profile(), *E.quad((h - half, h + half), (E.TOP + 48.0, E.TOP + 84.0)),            # over the edge of the bezel, 2 mm proud of the case,
-                         *E.quad((E.HF - 2.0, E.HB - 1.2 + E.DOOR_H), (5.0, 309.0))]).convex_hull           # the front of the tub and the doors of the bays
+                         *E.quad((E.HF - 2.0, E.HB - 1.2 + E.DOOR_H), E.COVER["u"])]).convex_hull           # the front of the tub and the rear cover
     line = lambda g: list(around.buffer(g, join_style="mitre").exterior.coords)[:-1]
     return foam + [E.body(f"pack_belt{i}", "#3c4650", [(line(0.3 + BELT["t"]), z)], [(line(0.3), (z[0] - 1, z[1] + 1))]) for i, z in enumerate(BELT["z"])]
 
@@ -142,18 +142,12 @@ def shelf():
 
 
 def wall_leg():
-    """(h, u), its rear end parallel to the bed, with an ear around the slot of the cables."""
+    """(h, u), its rear end parallel to the bed."""
     B = BRACKET
     u0, u1, k = B["u"], B["u"] + B["wall_leg"], 2 * B["t"] / math.cos(math.radians(LEAN))
     end = lambda u: glue_h(u) + BEHIND + B["end"]
     top = u1 - max(0.0, end(u1) - WALL_END)                      # its corner stays on the side of the machine
-    return Polygon([(case_h(u0) + k, u0), (end(u0), u0), (end(top), top), (end(top), B["ear"][1]), (B["ear"][0], B["ear"][1]), (B["ear"][0] - 30, u1), (case_h(u1) + k, u1)])
-
-
-def slot():
-    """Opening of the cables in wall, cover and bracket, (h, u)."""
-    h, u, w, long = BRACKET["slot"]
-    return [(float(a), float(b)) for a, b in E.rounded([(h - w / 2, u - long / 2), (h + w / 2, u - long / 2), (h + w / 2, u + long / 2), (h - w / 2, u + long / 2)], [w / 2 - 0.1] * 4)]
+    return Polygon([(case_h(u0) + k, u0), (end(u0), u0), (end(top), top), (case_h(u1) + k, u1)])
 
 
 def case_leg():
@@ -184,29 +178,26 @@ def bracket():
     _slab(P, lean(case_leg()), spot(0, gap, 0), EZ, up, t, back)
     (d0, x1), u1 = B["tab"], B["u"] + B["wall_leg"]
     _slab(P, lean(Polygon([(gap, B["u"] + d0), (x1, B["u"] + d0), (x1, u1 - 4), (gap, u1 - 4)])), spot(0, gap + t, 0), EZ, up, t, back)
-    P.prism(list(at(SIDE - 1, 0, 0)), list(EH), list(EU), slot(), t + 2, op="cut")
     P.cyl(list(on_case(B["case_hole"][0], -1.0, B["case_hole"][1])), list(back), B["hole"], t + 2, op="cut")
     return ("post_bracket", P, None, "enclosure")
 
 
 def cut(parts):
-    """Hole for the three cables through wall and cover, and through the back of the case."""
+    """Hole for the three cables through the back of the case."""
     _, back = axes()
     for n, p, *_ in parts:
-        if n in ("wall_right", "end_cover"):
-            p.prism(list(at(E.Z[1] - 1, 0, 0)), list(EH), list(EU), slot(), 8, op="cut")
-        elif n == "display_case":
+        if n == "display_case":
             p.cyl(list(on_case(BRACKET["case_hole"][0], 0.5, BRACKET["case_hole"][1])), list(-back), BRACKET["hole"], 8, op="cut")
 
 
 def tails():
-    """The three cables from the side of the machine over the shelf into the case, plugged when the screen is mounted."""
+    """The three cables from the rear cover around the corner and over the shelf into the case, plugged when the screen is mounted."""
     from . import coolant as K
-    (h, u0, *_), (x, u1), out = BRACKET["slot"], BRACKET["case_hole"], []
+    (x, u1), out, x0 = BRACKET["case_hole"], [], 32.0
     for i, ((dx, du), d) in enumerate(zip(BUNDLE, CABLES.values())):
-        x0, row = 25.0, u0 + ROW[i]
-        way = [at(SIDE + 0.5, h, row), at(SIDE + x0, h, row), at(SIDE + x0, 110.0, 291.0 + 7 * i), at(SIDE + x + dx, 55.0, u1 + du), on_case(x + dx, -6.0, u1 + du)]
-        out += K.pieces(f"display_cable{i}", K.rounded([[p, r] for p, r in zip(way, (0.0, 21.0, 40.0, 40.0, 0.0))], 6), d, E.BLACK, "enclosure")
+        row = EXIT["u"][i]
+        way = [at(EXIT["z"] + 0.5, EXIT["h"], row), at(SIDE + x0, EXIT["h"], row), at(SIDE + x0, 110.0, 291.0 + 7 * i), at(SIDE + x + dx, 55.0, u1 + du), on_case(x + dx, -6.0, u1 + du)]
+        out += K.pieces(f"display_cable{i}", K.rounded([[p, r] for p, r in zip(way, (0.0, 30.0, 40.0, 40.0, 0.0))], 6), d, E.BLACK, "enclosure")
     return out
 
 

@@ -63,8 +63,8 @@ def test_scanner_cables_are_long_enough():
     # back to the board, and down from the chain to the bay (positions of the model, regression)
     run, buy = K.scanner_cable_m()
     head = K.load("scanner_head")["cables"]["scan_cable_chain"]["path"]
-    along = head[-1][0][2] - head[0][0][2] + K.CHAINS["right"]["bed"] - K.E.BOXES["scanner_board"][3][1]
-    down = K.MID[0] - K.E.BOXES["scanner_board"][2][1]
+    along = head[-1][0][2] - head[0][0][2] + K.CHAINS["right"]["bed"] - K.E.BOXES["main_board"][3][1]
+    down = K.MID[0] - K.E.BOXES["main_board"][2][1]
     assert (along + down) * 1e-3 < run < buy - 0.2
 
 
