@@ -168,7 +168,7 @@ def picture(r, out=ROOT / "design" / "handling.png"):
     a.text(L["holes_h"][0] - 8, 640, "sling, only\nfor lifting", ha="right", color="#8a6508", fontsize=10)
     c, t = r["centre_lid_open"], r["standing_lid_open"]["tips_at_deg"]
     a.add_patch(Circle(c[:2], 9, fc=RED, ec="white", zorder=5))
-    a.text(c[0] + 16, c[1] + 6, f"centre of mass, {r['kg']} kg", color=RED, fontsize=11)
+    a.text(c[0] + 16, c[1] + 6, f"centre of mass\n{r['kg']} kg", color=RED, fontsize=11)
     for foot, k in ((K.FEET_H[0], "front"), (K.FEET_H[-1], "back")):
         a.plot([foot, c[0]], [FLOOR, c[1]], color=RED, lw=1, ls=":")
     a.text(-285, 60, f"tips at\n{t['front']:.0f}°", ha="center", color=INK, fontsize=12), a.text(455, 60, f"tips at\n{t['back']:.0f}°", ha="center", color=INK, fontsize=12)
@@ -178,12 +178,12 @@ def picture(r, out=ROOT / "design" / "handling.png"):
     for i, (n, v, col) in enumerate(rows):
         b.barh(-i, v, color=col, height=.45), b.text(v + 1, -i, f"{v:.0f}°", va="center", fontsize=11, color=INK), b.text(0, -i + .3, n, fontsize=10.5, color=INK, va="bottom")
     q = P["stand"]["tilt_deg"]
-    b.plot([q, q], [-3.4, .24], color=INK, lw=1.5), b.text(q + .6, -3.72, f"asked for: {q:.0f}°", fontsize=10, color=INK, va="center")
+    [b.plot([q, q], [-i - .24, -i + .24], color="white", lw=2) for i in range(4)], b.text(q, -3.42, f"white line: {q:.0f}°, asked for", fontsize=10, color=INK, va="center", ha="center")
     b.set(xlim=(0, 70), ylim=(-4, .75), yticks=[], xticks=[]), b.set_facecolor(BG)
     [b.spines[k].set_visible(False) for k in ("top", "right", "bottom")]
     b.set_title("Slope at which the lathe tips", loc="left", fontsize=13, color=INK)
     e = s1["with_sand"]
-    b.text(0, -4.2, f"Lifting bars: {e['MPa']} N/mm² with sand ({e['kg']} kg), {e['factor']:.0f} times below breaking", fontsize=10.5, color=INK, va="top")
+    b.text(0, -4.2, f"Lifting bars: {e['MPa']} N/mm² with sand ({e['kg']} kg), {e['factor']} times below breaking", fontsize=10.5, color=INK, va="top")
     fig.text(.012, .012, "Calculated from the model. Nothing has been weighed, tipped or lifted.", fontsize=9.5, color=MUTED)
     fig.tight_layout(rect=(0, .03, 1, 1)), fig.savefig(out, dpi=110, facecolor=BG)
 

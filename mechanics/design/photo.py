@@ -62,7 +62,7 @@ def export(view):
 
 
 def describe(view, parts):
-    """Colours, bench height, name plate and dial of a view, for the pictures."""
+    """Colours, bench height, name plate and labels of a view, for the pictures."""
     from design import enclosure as E, labels, packing
     from intuilathe.scene import OUT, rot_to_world
     h, (u0, u1), (z0, z1) = E.HF - 1.8, E.PLATE["u"], E.PLATE["z"]
@@ -73,7 +73,7 @@ def describe(view, parts):
     stuck = {n: [[float(sum(a * b for a, b in zip(row, q))) for row in turn[:3]] for q in c] for n, c in labels.corners(VIEWS[view].get("open_deg", 0.0)).items() if labels.LABELS[n][0] in on}
     (OUT / f"photo_{view}.json").write_text(json.dumps({
         "colors": {p[0].split(".")[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18 - (packing.PALLET[2] + packing.LIFT if view == "packed" else 0),
-        "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2, "plate": plate, "labels": stuck, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
+        "plate": plate, "labels": stuck}))
 
 
 def export_mesh(view):
@@ -220,21 +220,6 @@ def picture(view, samples=96, scale=100):
         for text, at, size in (("INTUI", 0.64, 0.024), ("DREHMASCHINE", 0.2, 0.0085)):          # at: share of the plate height
             words(text, (info["plate"]["z"] / 1000, (h0 + at * (h1 - h0)) / 1000, (v0 + at * (v1 - v0)) / 1000), size, (0.01, 0.01, 0.01, 1), math.atan2(v1 - v0, h1 - h0))
 
-    # scale and needle of the load dial, mm in the plane of the slope: a along z, b up the slope
-    bpy.context.view_layer.update()
-    k, X, Y, Z = math.sqrt(0.5), 0.048, info["slope_y"] / 1000 + 0.0052, info["dial_z"] / 1000
-    for i in range(0):
-        a = math.radians(225 - 27 * i)
-        for r0, r1, wd in ((0.021, 0.027, 0.0012),) + (((0.0, 0.022, 0.0016),) if i == 2 else ()):
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            o, m = bpy.context.object, (r0 + r1) / 2
-            b = X + m * math.sin(a)
-            o.location = (Z + m * math.cos(a), b * k - Y * k, b * k + Y * k)
-            o.scale = (r1 - r0, wd, 0.0006)
-            o.rotation_mode = "QUATERNION"
-            from mathutils import Quaternion
-            o.rotation_quaternion = Quaternion((1, 0, 0), math.radians(45)) @ Quaternion((0, 0, 1), a)
-            o.data.materials.append(material("tick", (0.6, 0.03, 0.03, 1) if r0 == 0 else (0.01, 0.01, 0.01, 1), Roughness=0.4)[0])
     s = bpy.context.scene
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, z0))
     fl = bpy.context.object

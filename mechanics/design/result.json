@@ -3,11 +3,11 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.9228,
-  "k_yy": 6.0509,
+  "k_xx": 6.9226,
+  "k_yy": 6.051,
   "k_zz": 6.7566,
   "c_xx_structure": 0.0423,
-  "b_lim": 1.1224,
+  "b_lim": 1.1223,
   "f1": 23.2509,
   "f1_cut": 174.1553,
   "mass_structure": 65.2973,
@@ -27,7 +27,7 @@
   ],
   [
    0.00213,
-   0.16527,
+   0.16526,
    -0.02286
   ],
   [
@@ -66,9 +66,9 @@
   "work": 0.00218,
   "rail seats": 0.00155,
   "turret disc": 0.00123,
-  "headstock": 0.00113,
+  "headstock": 0.00114,
   "rigid": 5e-05,
-  "z screw": 0.0
+  "z screw": -0.0
  },
  "b_lim": {
   "facing": 3.225,
@@ -81,13 +81,13 @@
    -0.18
   ],
   "hard_finish_hi": [
-   40.69,
+   40.7,
    -20.73,
    -0.27
   ],
   "steel_day": [
    18.55,
-   -53.7,
+   -53.69,
    22.69
   ],
   "steel_rough": [
@@ -97,11 +97,11 @@
   ],
   "steel_peak": [
    56.36,
-   -144.04,
+   -144.03,
    60.48
   ],
   "drill_d10": [
-   -113.94,
+   -113.93,
    -65.58,
    424.62
   ]
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.9228,
+   "value": 6.9226,
    "evidence": "calculated"
   },
   {
@@ -132,7 +132,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.0509,
+   "value": 6.051,
    "evidence": "calculated"
   },
   {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.1224,
+   "value": 1.1223,
    "evidence": "calculated"
   },
   {
