@@ -50,8 +50,8 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"z_guard|gutter|rail_gutter|fence", "static", "z_covers"), (r"ramp|ramp_lip.*|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),
     (r"chain_(left|right)\..*", None, None),                          # roll
     (r"chain_tray_.*", "static", "cable_chain"),
-    (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar", "static", "tub_handle"),
-    (r"back_sheet|hinge_fixed|gas_feet|bay_door_.*|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
+    (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar|tub_posts", "static", "tub_handle"),
+    (r"back_sheet|hinge_fixed|gas_feet|gas_foot_pins|bay_door_.*|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
     (r"seal_.*|edge_strip_.*|battery_box_z|lid_release_plug|reveal.*|tub_plinth|plinth.*|foot.*|tub_balls", "static", "seals_and_feet"),
     (r"display_cable\d\.\d+|post_bracket", "static", "display_bracket"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
     (r"hand_wheel|dial_.*|wheel_knob|axis_switch", "static", "hand_wheel"), (r"stop_button.*", "static", "stop_button"),
@@ -59,7 +59,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"lid_lock|lid_lock_plate|lid_sensor|lid_sensor_foot", "static", "lid_lock"), (r"lid_key|lid_magnet", "lid", "lid_key"),
     # the lid, shut; a program runs only like this. The simulator hides it
     (r"gas_springs", None, None),                                       # they turn while the lid opens
-    (r"lid|hinge_lid|gas_ears|window_frame|lid_balls|lid_bar|name_plate", "lid", "lid"), (r"window", "lid", "window"),
+    (r"lid|hinge_lid|gas_ears|gas_ear_pins|window_frame|lid_balls|lid_bar|lid_posts|name_plate", "lid", "lid"), (r"window", "lid", "window"),
     (r"spindle_shaft", "spindle", "spindle_shaft"), (r"chuck|chuck_studs|chuck_nuts", "spindle", "chuck"), (r"chuck_jaws", "spindle", "chuck_jaw"),
     # tailstock where it is parked, quill drawn in
     (r"ts_(plate.*|ties|jaw|sleeve|grip)", "tailstock", "tailstock"), (r"ts_levers", "tailstock", "tailstock_levers"), (r"ts_quill", "tailstock", "tailstock_quill"),

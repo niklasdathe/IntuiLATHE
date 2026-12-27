@@ -123,10 +123,12 @@ modules:
   Lid and covers:
     - {what: "window", n: 1, type: "polycarbonate 6 mm", bodies: "window"}
     - {what: "frame of the window", n: 1, type: "steel sheet", bodies: "window_frame", made: true}
-    - {what: "handle bars with ball ends, lid and tub", n: 2, type: "bright steel bar, black balls", bodies: "lid_bar|lid_balls|tub_bar|tub_balls"}
+    - {what: "handle bars with ball ends, lid and tub", n: 2, type: "bright steel bar 14, two flats and threads M5, black balls; the screws get a sealing washer inside", bodies: "lid_bar|lid_balls|tub_bar|tub_balls"}
+    - {what: "posts of the handles", n: 4, type: "bar 12, bored 5.5, 24.9 long", bodies: "lid_posts|tub_posts", made: true}
     - {what: "hinges, 140 mm", n: 3, type: "rolled hinge 25 x 1, cut", bodies: "hinge_fixed|hinge_lid"}
     - {what: "gas springs", n: 2, type: "15/6, 100 N, with eyes", bodies: "gas_springs"}
-    - {what: "feet and ears of the gas springs", n: 4, type: "steel 5 mm with pin", bodies: "gas_feet|gas_ears", made: true}
+    - {what: "feet and ears of the gas springs", n: 4, type: "steel 5 mm, thread M6", bodies: "gas_feet|gas_ears", made: true}
+    - {what: "pins of the gas springs", n: 4, type: "bar 8 with an end M6, screwed in", bodies: "gas_foot_pins|gas_ear_pins", made: true}
     - {what: "latch with contact, and its striker", n: 1, type: "@safety:lock.model", bodies: "lid_lock|lid_key"}
     - {what: "magnet sensor with magnet", n: 1, type: "@safety:sensor.model", bodies: "lid_sensor|lid_magnet"}
     - {what: "plate of the latch, foot of the sensor", n: 2, type: "steel sheet", bodies: "lid_lock_plate|lid_sensor_foot", made: true}

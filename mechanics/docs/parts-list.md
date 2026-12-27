@@ -166,10 +166,12 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 |---|---|---|---|
 | 1 | window | polycarbonate 6 mm |  |
 | 1 | frame of the window | steel sheet | ours |
-| 2 | handle bars with ball ends, lid and tub | bright steel bar, black balls |  |
+| 2 | handle bars with ball ends, lid and tub | bright steel bar 14, two flats and threads M5, black balls; the screws get a sealing washer inside |  |
+| 4 | posts of the handles | bar 12, bored 5.5, 24.9 long | ours |
 | 3 | hinges, 140 mm | rolled hinge 25 x 1, cut |  |
 | 2 | gas springs | 15/6, 100 N, with eyes |  |
-| 4 | feet and ears of the gas springs | steel 5 mm with pin | ours |
+| 4 | feet and ears of the gas springs | steel 5 mm, thread M6 | ours |
+| 4 | pins of the gas springs | bar 8 with an end M6, screwed in | ours |
 | 1 | latch with contact, and its striker | SM7580 or alike |  |
 | 1 | magnet sensor with magnet | KMS-30-HP |  |
 | 2 | plate of the latch, foot of the sensor | steel sheet | ours |
@@ -210,7 +212,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | tailstock plate z360 | 3 | 232 x 230 | 2 | 0.73 | frame |
 | 1 | tailstock plate z445 | 3 | 232 x 230 | 2 | 0.73 | frame |
 | 1 | floor | 2 | 311 x 756 | 2 | 3.60 | frame |
-| 1 | wall left | 2 | 704 x 537 | 1 | 2.98 | frame |
+| 1 | wall left | 2 | 704 x 537 | 1 | 2.77 | frame |
 | 1 | wall right | 2 | 704 x 537 | 1 | 3.47 | frame |
 | 2 | glue angle face | 3 | 352 x 34 | 1 | 0.28 | frame |
 | 2 | glue angle back | 3 | 352 x 34 | 1 | 0.28 | frame |
@@ -281,6 +283,6 @@ Those of bought parts, turret and tailstock stand with their part. Lengths: `cla
 | 12 | M4 | rivet nut |
 | 47 | M4 | thread in the part |
 | 2 | M5 | nut |
-| 44 | M5 | thread in the part |
+| 48 | M5 | thread in the part |
 | 6 | M6 | clinch nut |
 | 23 | M6 | thread in the part |

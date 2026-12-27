@@ -79,11 +79,9 @@ The reasons are in `not_turned_here` of the parameter file. In short: spindle (9
 | Change | Why | What it costs or needs |
 |---|---|---|
 | Turret shaft and hub: two-start M24, lead 5, pitch 2.5, in place of Tr24 x 5 | cut with the 60° insert of the set | the thread rubs more: 19.8 in place of 18.0 Nm at the wheel for 8 kN, of 22.6 Nm there are (calculated with `turret/calc.py`). Only once the friction has been measured; until then the shaft and the hub are planned here with a thread the model does not have |
-| Pins of the lid springs with M6 in place of a weld | turned in one go | a nut in the sheet, and the seal must stay tight |
-| Posts of the handles on a small flat, one screw M5 each | square end in place of a saddle | the flat has to be milled on the handle, and something must stop the post from turning |
 | End ring of the spindle from bright bar 55 | outside stays as bought | none known |
 
-Done since: the tailstock screw is M12 x 1.75 (2.8 Nm at the knob, 1.7 times the turns), and the rear cover of the spindle is 98 mm, slides into the rear seat and is held by one set screw M4. IntuiCAM has no plan for the cover yet.
+Done since: the tailstock screw is M12 x 1.75 (2.8 Nm at the knob, 1.7 times the turns), and the rear cover of the spindle is 98 mm, slides into the rear seat and is held by one set screw M4. IntuiCAM has no plan for the cover yet. The pins of the lid springs have an end M6 and are screwed into their 5 and 4 mm plates, not into the sheet, so no seal is touched. The posts of the handles stand on a flat of the bar, held from inside by one M5 each; a post may turn about its own axis without harm.
 
 ## What production needs besides
 

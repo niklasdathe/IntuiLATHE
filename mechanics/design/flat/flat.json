@@ -410,8 +410,8 @@
    760.0
   ],
   "kg": 4.94,
-  "cut_m": 4.8,
-  "openings": 17,
+  "cut_m": 4.84,
+  "openings": 19,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -483,8 +483,8 @@
    760.0
   ],
   "kg": 1.1,
-  "cut_m": 1.77,
-  "openings": 0,
+  "cut_m": 1.8,
+  "openings": 2,
   "drilled": 0,
   "bends_deg": [
    90,

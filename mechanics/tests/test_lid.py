@@ -67,7 +67,7 @@ def test_lid_stays_shut_and_stays_open():
 def test_springs_and_hinges_run_free(deg):
     # Reference: geometry, two bodies cannot be in one place. The screen stands beside the lid and stays where it is
     s = bodies(deg)
-    for n in ("gas_springs", "gas_ears", "gas_feet", "hinge_lid", "lid"):
+    for n in ("gas_springs", "gas_ears", "gas_feet", "gas_ear_pins", "gas_foot_pins", "hinge_lid", "lid", "lid_posts"):
         for k, q in s.items():
             if k != n:
                 assert (s[n] ^ q).volume() < 0.01, (n, k)
@@ -76,7 +76,7 @@ def test_springs_and_hinges_run_free(deg):
 def test_shut_springs_clear_the_slide_in_every_pose():
     for pose in ("chuck", "scan_end", "tailstock"):
         s = bodies(0.0, pose)
-        for n in ("gas_springs", "gas_feet"):
+        for n in ("gas_springs", "gas_feet", "gas_foot_pins", "gas_ear_pins"):
             for k, q in s.items():
                 assert k.startswith("gas_") or (s[n] ^ q).volume() < 0.01, (pose, n, k)
 
@@ -105,3 +105,18 @@ def test_no_sheet_is_left_without_a_fixing():
     assert N.OPEN == ()
     lid = [s for s in N.screws() if s.holds == "hinge"]
     assert len(lid) == 2 * 4 * len(E.HINGE["pieces"])
+
+
+def test_handles_stand_on_their_sheets():
+    # Reference: ISO 4762 M5 x 35: grip plus thread; statics: a pin that sticks out of a plate bends at its thread, M = F a, W = pi d3^3 / 32, d3 = 4.773 for M6 (ISO 724)
+    from design import fastening as N
+    H = E.HANDLE
+    s = [q for q in N.screws() if q.holds == "handles"]
+    assert len(s) == 4 and all(34.0 < q.clamp + q.bite <= 35.5 for q in s)
+    assert H["seat"] ** 2 + (H["post"] / 2) ** 2 == pytest.approx((H["bar"] / 2) ** 2)
+    b = bodies(0.0)
+    for n, sheet in (("lid", "lid"), ("tub", "tub_front")):                                  # they used to end 1.5 mm in front of the lid
+        gap = b[f"{n}_posts"].min_gap(b[sheet], 5.0)
+        assert 0.0 < gap < 0.1 and b[f"{n}_posts"].min_gap(b[f"{n}_bar"], 5.0) < 0.05
+    F, arm = E.SPRING["N"] * E.SPRING["rise"], 13.0                                          # from the plate to the middle of the eye
+    assert F * arm / (math.pi * 4.773 ** 3 / 32) < 355 / 2                                   # half the yield point of a common free-cutting bar, unverified
