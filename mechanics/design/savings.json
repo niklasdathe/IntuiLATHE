@@ -1,13 +1,13 @@
 {
- "today": 1974,
+ "today": 1971,
  "same_machine_in": {
   "Poland": 1504,
-  "Poland, 100,000 pieces": 1365
+  "Poland, 100,000 pieces": 1366
  },
  "after": {
-  "same machine": 1703,
-  "less in the box": 1351,
-  "where and how many": 1041
+  "same machine": 1705,
+  "less in the box": 1354,
+  "where and how many": 1042
  },
  "drivers": [
   [
@@ -20,7 +20,7 @@
   ],
   [
    "assembly by hand",
-   248
+   246
   ],
   [
    "turning and milling with bars",
@@ -72,13 +72,13 @@
   },
   {
    "id": "assembly",
-   "name": "Assembly from 256 to 146 minutes: screws fed, glue by robot, tests by machine",
+   "name": "Assembly from 253 to 148 minutes: screws fed, glue by robot, tests by machine",
    "step": "same machine",
-   "alone": 73,
-   "in_order": 74,
-   "tools_eur": 970000,
+   "alone": 68,
+   "in_order": 69,
+   "tools_eur": 960000,
    "lose": "nothing; needs a pilot line to prove the minutes",
-   "tag": "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.97 million"
+   "tag": "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.96 million"
   },
   {
    "id": "drives",
@@ -152,9 +152,9 @@
   },
   {
    "id": "moulded",
-   "name": "17 small sheets become three moulded parts, screen case and basket too",
+   "name": "16 small sheets become three moulded parts, screen case and basket too",
    "step": "same machine",
-   "alone": 16,
+   "alone": 13,
    "in_order": 6,
    "tools_eur": 220000,
    "lose": "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land and for all that sits in the sand",
@@ -234,8 +234,8 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 322,
-   "in_order": 122,
+   "alone": 320,
+   "in_order": 124,
    "tools_eur": 0,
    "lose": "nothing in the machine",
    "tag": "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"

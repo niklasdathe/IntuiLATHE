@@ -34,7 +34,7 @@ options:
       kg: {alu_6082_plate: -2.7, bar: -14.7}
       extra: {"castings: turret housing 1.1 kg": [1, 5.0], "castings: turret disc 4 kg": [1, 7.6], "forging: spindle blank 7 kg": [1, 13.3]}
   moulded:
-    name: "17 small sheets become three moulded parts, screen case and basket too"
+    name: "16 small sheets become three moulded parts, screen case and basket too"
     step: same
     lose: "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land and for all that sits in the sand"
     tag: "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
@@ -44,12 +44,12 @@ options:
       sheets_out: [tank_weir, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, x_frame, x_belt_cover, tub_plinth]
       extra: {moulded parts: [2, 8.8]}
   assembly:
-    name: "Assembly from 256 to 146 minutes: screws fed, glue by robot, tests by machine"
+    name: "Assembly from 253 to 148 minutes: screws fed, glue by robot, tests by machine"
     step: same
     lose: "nothing; needs a pilot line to prove the minutes"
-    tag: "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.97 million"
-    tools_eur: 970000
-    set: {scale: {assembly_min: {"glue and rivet the body": 20.2, "headstock, align and pour": 4.0, "rails, screws, axis motors": 24.3, "spindle": 11.7, "turret": 12.5, "tailstock": 10.1, "scanner, with setting and calibration": 11.9, "lid, tub, covers, seals": 23.6, "fit bays, boards, drives": 4.4, "screen and controls": 4.1, "test run, first part, measuring": 10.5, "pack": 8.4}}}
+    tag: "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.96 million"
+    tools_eur: 960000
+    set: {scale: {assembly_min: {"glue and rivet the body": 20.2, "headstock, align and pour": 4.0, "rails, screws, axis motors": 24.3, "spindle": 11.7, "turret": 12.5, "tailstock": 10.1, "scanner, with setting and calibration": 11.9, "lid, tub, covers, seals": 26.3, "fit bays, boards, drives": 4.4, "screen and controls": 4.1, "test run, first part, measuring": 10.5, "pack": 8.4}}}
     change: {minutes: {mill: 8.0}}
   machining:
     name: "Machining around the clock: three shifts, one person for eight machines"

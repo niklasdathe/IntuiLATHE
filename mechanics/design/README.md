@@ -451,26 +451,25 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Sheet | Held by |
 |---|---|
 | Foot of the scanner | slides to two stops: shoulder screw and hand lever M6 in slots, threads in the saddle |
-| Sliding cover (apron) | 6 M4 from the sheet for the scanner cables (5 mm, 2 M5 into the saddle), rivet nuts in the apron. The foot of the scanner slides, so nothing hangs on it (#164) |
-| Sheet for the cable chain, plate behind the X rails, frame of the lower X bellows | 2 M4 each into the saddle |
-| Shelf for the turret cables | 2 M4 into the plate behind the X rails |
+| Sliding cover (apron) | 4 M4 from the sheet for the scanner cables (5 mm, 2 M5 into the saddle), rivet nuts in the apron. The foot of the scanner slides, so nothing hangs on it (#164) |
+| Sheet for the cable chain, plate behind the X rails with the shelf for the turret cables folded from it, frame of the lower X bellows | 2 M4 each into the saddle |
 | Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
 | Cover of the X belt | 2 M5 into spacers of 30 mm that are the nuts of two motor screws |
 | Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
 | Rear cover | 8 M4 with spacers of 25 mm on the back wall; the back sheet has 9 mm holes for the upper four |
 | Carrier of the electronics, holders of the fans | 4 and 2 x 2 M4 into the back wall |
-| Left cover, right plate | 6 M3 with spacers of 28 mm, 7 M3, all countersunk; closed rivet nuts in the side walls |
+| Left cover, right plate | 6 M3 with spacers of 28 mm, 6 M3, all countersunk; closed rivet nuts in the side walls |
 | Latch of the lid, its magnet sensor | plate with 4 M3, foot with 2 M3, countersunk from outside through the right wall, hidden by the right plate |
 | Holes for cables in bare sheet (spindle encoder, Z motor) | rubber strip pushed onto the edge, open so that it goes on after the cables |
-| Back sheet | 7 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
-| Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; the gas springs on 2 countersunk M3 at each end |
+| Back sheet | 4 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
+| Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; each gas spring on one sunk M4 through the side wall and one M4 through the lid, each in line with the force of the spring |
 | Bracket of the screen | 4 M6 into nuts in the right wall, 2 M6 into nuts in the angle that joins wall and bed; 4 M4 into the case |
 | Trays of the cable chains | 2 feet with an M4 each into the bed; they come off to fill the sand |
 | Ends of the cable chains | 2 M4 each into the sheet for the scanner cables |
 | Fence, gutter, chute, drip edges | structural glue under foot or leg |
 | Ramp and its lips, motor chute, collar of the spindle, scanner pocket, lids of the headstock | bead of elastic sealant, can be cut open |
 
-Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner and the shelf for the turret cables had no cutting file.
+Two mistakes came up: the sheet for the cable chain had no slots for the two screws of the X motor bracket that pass through it, and the foot of the scanner had no cutting file.
 The latch itself is screwed to its plate with the holes of the real part, which its maker does not show.
 
 ![Headstock with its flanges, turret foot with the X nut](screws.png)

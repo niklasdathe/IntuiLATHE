@@ -50,14 +50,14 @@ scale:
   speed:                                    # minutes at scale against the minutes for 100 pieces in the cost lists
     {laser: 0.6, mill: 0.6, lathe: 0.6, drill: 0.5, brake_min_per_bend: 0.25, brake_min_per_sheet: 0.33, paint_min: 4.0, powder_eur_m2: 1.2, tag: "assumed: 6 kW laser, robot, several parts in one clamping"}
   assembly_min:                             # one person, today; counted step by step in params/assembly_steps.yaml (python3 -m design.assembly_time), not timed
-    glue and rivet the body: 40.7
+    glue and rivet the body: 40.2
     headstock, align and pour: 17.2
     rails, screws, axis motors: 32.7
     spindle: 13.3
     turret: 16.7
     tailstock: 11.2
     scanner, with setting and calibration: 40.1
-    lid, tub, covers, seals: 38.1
+    lid, tub, covers, seals: 35.9
     fit bays, boards, drives: 7.0
     screen and controls: 5.4
     test run, first part, measuring: 25.0
@@ -99,7 +99,7 @@ prices:
     three hinges: {one: 25, scale: 7, tag: assumed}
     latch of the lid: {one: 25, scale: 7, tag: assumed}
     seals: {one: 12, scale: 3, tag: assumed}
-    about 85 screws: {one: 25, scale: 3.5, tag: assumed}
+    about 70 screws: {one: 25, scale: 3.5, tag: assumed}
     filter basket: {one: 15, scale: 4, tag: assumed}
     three fans: {one: 24, scale: 8, tag: assumed}
     hand wheel: {one: 55, scale: 17, tag: assumed}

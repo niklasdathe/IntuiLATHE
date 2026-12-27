@@ -39,7 +39,7 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Change | Alone | In order | What it costs |
 |---|---|---|---|
 | Machining around the clock, one person for eight machines | 94 | 94 | loaders and tool watch must run without people |
-| Assembly from 256 to 146 minutes ([assembly-time.md](assembly-time.md)) | 73 | 74 | a pilot line must prove the minutes |
+| Assembly from 253 to 148 minutes ([assembly-time.md](assembly-time.md)) | 68 | 69 | a pilot line must prove the minutes |
 | Bare servo motors with one own drive board | 36 | 36 | a year of development; EMC and safety at 230 V |
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
@@ -47,7 +47,7 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Two relays on the mains board instead of the contactors | 8 | 8 | the safety check comes first ([issue 251](https://github.com/niklasdathe/IntuiLATHE/issues/251)) |
 | Nine turned parts on Intui lathes | 11 | 7 | nothing; needs a power chuck and a bar puller to run without a hand |
 | Turret housing die cast; disc and spindle blank near size | 21 | 6 | pores at machined seats could leak; the tailstock stays steel |
-| 17 small sheets as three moulded parts | 16 | 6 | plastic away from hot chips and out of the sand |
+| 16 small sheets as three moulded parts | 16 | 6 | plastic away from hot chips and out of the sand |
 
 The last three shrink because the machining and assembly before them have already become cheap.
 
