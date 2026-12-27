@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 /mechanics/out/
 *.kicad_prl
+mechanics/design/photo_stage*.png

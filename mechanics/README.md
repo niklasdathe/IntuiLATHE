@@ -13,7 +13,7 @@
 | `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
 | `docs/wiring.md` | [plan of wiring and boards](docs/wiring.md): open channels, electronics unit, what goes on which board, minutes |
-| `docs/` | reports and research notes |
+| `docs/` | reports and research notes, [parts list](docs/parts-list.md), [order of assembly](docs/assembly.md) |
 
 ```sh
 sudo apt-get install -y libglu1-mesa libxft2 libxinerama1 libxcursor1      # gmsh loads these
@@ -24,6 +24,8 @@ python -m intuilathe.scorecard           # score all concepts, writes result.jso
 python -m intuilathe.scene monoplate cut scan   # overlap check and renders (needs solidcraft-cli)
 python -m intuilathe.figures             # comparison chart
 python -m design.sim_model FOLDER        # STEP model for the simulator and IntuiCAM (needs solidcraft-cli)
+python -m design.whole_step FILE.step    # the whole lathe in one STEP file, 40 MB, about 5 min (needs solidcraft-cli)
+python -m design.parts_list              # parts list, docs/parts-list.md
 ```
 
 `solidcraft-cli` 0.72.0 (0.69 works too, but not for `turret.model exact`) is a download from the [SolidCraft releases](https://github.com/tangency-labs/solidcraft/releases);
