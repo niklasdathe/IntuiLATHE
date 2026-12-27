@@ -108,6 +108,16 @@ tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 
 The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 6.9 / 6.0 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
 
+### Screwed joints
+
+![Screwed joints beside the other parts](bolted_joints.png)
+
+The model holds turret, slides and chuck on their faces as if the screws made them one piece. `python3 -m design.bolted_joints` checks that with the closing of two ground steel faces, 0.6 p^0.4 µm with p in N/cm²
+(Weck/Brecher, Werkzeugmaschinen 2, pp. 38 to 40; even pressure and torque factor 0.2 assumed; the aluminium housing of the turret is taken as steel, so its joint is a little softer). The four joints together give way by 3.2, 4.3 and 1.4 µm/kN in X, Y and Z, so the lathe would have 6.8 / 5.9 / 6.7 instead of
+6.9 / 6.0 / 6.8 N/µm. Larger or more screws are therefore not worth it. The figures elsewhere stay without these 2 %.
+
+The face between chuck and flange tilts with 7.0e6 Nm/rad, about 70 times stiffer than the 1.0e5 assumed for the whole chuck. If the chuck is as soft as assumed, that comes from its jaws and their guides, not from how it is mounted. Only a measurement shows it (#215).
+
 ## Room for a milling head
 
 ![Room for a milling head](milling.png)

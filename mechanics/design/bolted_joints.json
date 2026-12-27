@@ -1,0 +1,52 @@
+{
+ "joints": {
+  "turret on its foot, 4 M8": {
+   "pressure_N_per_cm2": 800,
+   "area_cm2": 78.1,
+   "um_per_kN_XYZ": [
+    0.63,
+    1.41,
+    0.7
+   ]
+  },
+  "turret foot on the X carriages, 16 M4": {
+   "pressure_N_per_cm2": 1589,
+   "area_cm2": 51.6,
+   "um_per_kN_XYZ": [
+    0.35,
+    0.56,
+    0.34
+   ]
+  },
+  "saddle on the Z carriages, 16 M5": {
+   "pressure_N_per_cm2": 1641,
+   "area_cm2": 85.8,
+   "um_per_kN_XYZ": [
+    0.16,
+    0.19,
+    0.18
+   ]
+  },
+  "chuck on the flange, 3 M8": {
+   "pressure_N_per_cm2": 937,
+   "area_cm2": 30.0,
+   "um_per_kN_XYZ": [
+    2.08,
+    2.11,
+    0.19
+   ]
+  }
+ },
+ "k_now": [
+  6.91,
+  6.04,
+  6.76
+ ],
+ "k_with_joints": [
+  6.76,
+  5.89,
+  6.7
+ ],
+ "chuck_tilt_joint_Nm_rad": 6980000.0,
+ "chuck_tilt_assumed_Nm_rad": 100000.0
+}
