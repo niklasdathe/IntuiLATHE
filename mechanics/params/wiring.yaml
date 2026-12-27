@@ -72,10 +72,10 @@ after:            # at the machine: finished cables laid in from behind, plugs a
   Z motor: {cables: ["Z motor"], wires: 4, m: 1.01, pipes: [2], steps: [[plug, 2]]}
   Z motor encoder with battery box: {cables: ["Z motor encoder"], wires: 6, m: 0.96, pipes: [2], steps: [[plug, 2]]}
   spindle encoder: {cables: ["spindle encoder"], wires: 5, m: 0.61, pipes: [2], steps: [[plug, 1]]}
-  X motor and brake, in the chain: {cables: ["X motor"], wires: 6, m: 1.06, steps: [[plug, 4]]}
-  X motor encoder with battery box, in the chain: {cables: ["X motor encoder"], wires: 4, m: 1.10, steps: [[plug, 2]]}
-  turret motor, in the chain: {cables: ["turret motor"], wires: 4, m: 1.06, steps: [[plug, 2]]}
-  turret sensors, in the chain: {cables: ["turret sensors"], wires: 4, m: 1.08, steps: [[plug, 2]]}
+  X motor and brake, in the chain: {cables: ["X motor"], wires: 6, m: 1.07, steps: [[plug, 4]]}
+  X motor encoder with battery box, in the chain: {cables: ["X motor encoder"], wires: 4, m: 1.11, steps: [[plug, 2]]}
+  turret motor, in the chain: {cables: ["turret motor"], wires: 4, m: 1.09, steps: [[plug, 2]]}
+  turret sensors, in the chain: {cables: ["turret sensors"], wires: 4, m: 1.12, steps: [[plug, 2]]}
   scanner supply, in the chain: {cables: ["scanner supply"], wires: 10, m: 1.09, steps: [[plug, 2]]}
   scanner data, in the chain: {cables: ["scanner data"], wires: 4, m: 1.17, steps: [[plug, 2]]}
   main board to the spindle drive: {cables: ["control spindle"], wires: 16, m: 0.55, steps: [[plug, 2], [plug_screwed, 1]]}

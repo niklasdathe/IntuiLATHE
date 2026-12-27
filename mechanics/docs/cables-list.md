@@ -9,10 +9,10 @@ Lengths are calculated and include the part in the chain. Cables of the motor ki
 | spindle motor encoder | spindle motor, round plug, right angle | spindle drive, CN2, hood to the side | 2 pairs and supply, shielded | 6.5 | 0.74 | 3.0 | 20 / 23 |
 | Z motor | Z motor, plug of the kit, right angle | Z drive, U V W PE, plug of the drive | 4 x AWG 20 + 2 x AWG 24 | 6.5 | 1.01 | 3.0 | 20 / 23 |
 | Z motor encoder | Z motor, plug and battery box of the cable AS7-C-ENC076-BAT, joined to the kit cable behind the box | Z drive, CN2 | 2 pairs and supply, shielded | 6.5 | 0.96 | 3.0 | 20 / 22 |
-| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the main board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.06 | 1.4 | 21 / 22 |
-| X motor encoder (chain) | X motor, plug and battery box of the cable AS7-C-ENC076-BAT, joined to the chain cable behind the box | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.10 | 1.4 | 20 / 21 |
-| turret motor (chain) | turret, gland, screw terminals | main board, plug, driver on the board | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.06 | 1.4 | 18 / 19 |
-| turret sensors (chain) | turret, gland, JST-XH 4 | main board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.08 | 1.4 | 18 / 18 |
+| X motor (chain) | X motor, plug of the kit, spliced on the slide | X drive, U V W PE, plug of the drive; brake to the main board | igus CF9.05.07, 7 x 0.5 mm2 | 7.0 | 1.07 | 1.4 | 21 / 22 |
+| X motor encoder (chain) | X motor, plug and battery box of the cable AS7-C-ENC076-BAT, joined to the chain cable behind the box | X drive, CN2, cut from the kit cable | igus CF10.02.04, 4 x 0.25 mm2, shielded | 6.5 | 1.11 | 1.4 | 20 / 21 |
+| turret motor (chain) | turret, gland, screw terminals | main board, plug, driver on the board | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.09 | 1.4 | 18 / 18 |
+| turret sensors (chain) | turret, gland, JST-XH 4 | main board, plug | igus CF9.05.04, 4 x 0.5 mm2 | 6.0 | 1.12 | 1.4 | 18 / 18 |
 | scanner supply (chain) | scanner, gland, params/scanner_signals.yaml | main board, plug | igus CF10.01.12, 12 x 0.14 mm2, shielded | 7.5 | 1.09 | 1.4 | 22 / 25 |
 | scanner data (chain) | scanner, gland | main board, plug, USB of the Linux module | LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2 | 4.7 | 1.17 | 1.5 | 14 / 14 |
 | spindle encoder | spindle encoder, fixed | main board, plug | 5, shielded | 5.0 | 0.61 | 0.9 | 15 / 15 |

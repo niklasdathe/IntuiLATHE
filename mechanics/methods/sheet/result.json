@@ -8,7 +8,7 @@
   "k_zz": 9.3516,
   "c_xx_structure": 0.0359,
   "b_lim": 1.4024,
-  "f1": 35.4119,
+  "f1": 35.4118,
   "f1_cut": 209.9882,
   "mass_structure": 37.5329,
   "cost_1": 1063.546,
@@ -66,10 +66,10 @@
   "rail seats": 0.00133,
   "tool holder": 0.00075,
   "rigid": 6e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 2.262,
+  "facing": 2.263,
   "turning": 1.402
  },
  "displacement_um": {

@@ -87,7 +87,8 @@ The models were only used to compare and are not in the repository. Read on 2026
 The routes themselves showed more: the straight way of the screen cables crossed the loop of the right cable chain, the lead of the Z motor's encoder had no room below the lip of the ramp, and
 the two cables of the turret ran into their own moving loops. All are corrected.
 
-STIFF
+The holes for the pipes between the bays are gone from the cross plates. That makes the bed no stiffer worth speaking of: 6.9 / 6.05 / 6.8 N/µm and 1.11 mm chatter-free depth (calculated, required 0.6 mm), before
+6.9 / 6.0 / 6.8 and 1.11. The wide opening for air and motor cables between motor box and bay "control" stays; with a smaller one it would be 1.19 mm (issue 206).
 ## 24 V
 
 At most 106 W of 108 W are needed at once (powers partly assumed). The pump stops while the turret turns. The controller must keep to that.

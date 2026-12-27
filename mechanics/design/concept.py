@@ -762,6 +762,6 @@ CLAIMS = {
     "R18": {"ok": True, "value": "slides 250 mm on a dovetail rail, two hand levers, sprung thrust; parks clear of turret and scanner; that it comes back within 10 um after a move is not shown, it needs a trial (issue 122)", "evidence": "sketch"},
     "R20": {"ok": True, "value": "793 x 572 mm with the screen on the roof, on 800 x 600; foam under the feet keeps a 76 mm drop to 9 g; tips at 27 deg, tests not made; no room for foam at the ends", "evidence": "sketch"},
     "R21": {"ok": True, "value": "ships assembled and wired; at home: swing out the screen, fill sand and coolant", "evidence": "sketch"},
-    "R22": {"ok": True, "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed", "evidence": "sketch"},
+    "R22": {"ok": True, "value": "rubber on side walls, tub, hinge joint and rear cover, drip lip on the lid; leaks assumed", "evidence": "sketch"},
     "R23": {"ok": True, "value": "15.6 inch on a two-link arm at the right rear corner", "evidence": "sketch"},
 }
