@@ -72,7 +72,8 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | Pieces | Part | Type or material | |
 |---|---|---|---|
 | 1 | disc | steel, drawing turret_disc | ours |
-| 1 | housing with foot | aluminium, drawings housing and housing_worm | ours |
+| 1 | housing | aluminium, drawings housing and housing_worm | ours |
+| 1 | foot on the X carriages | steel plate 20 mm, drawing turret_foot | ours |
 | 2 | rear cover and motor plate | steel sheet | ours |
 | 1 | cover over the turret | sheet or print | ours |
 | 8 | shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier | steel, drawings in turret/drawings | ours |
@@ -139,7 +140,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 2 | cable chains, 0.71 m in all | 15 x 20 mm, bend 38 mm, no brand |  |
 | 2 | pipes through the bed for the cables of pump and lid, 14 mm inside | thin steel or plastic tube | ours |
 | 1 | clamp of the turret cables | plastic, printed | ours |
-| 3 | rubber edges of the wall openings | slit edging, 1 mm |  |
+| 2 | rubber edges of the wall openings | slit edging, 1 mm |  |
 
 ## Electronics
 

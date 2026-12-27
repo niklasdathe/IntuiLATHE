@@ -11,6 +11,7 @@
 | `tools/` | [the standard tool set](tools/README.md): seven tools and their swap parts, models, limits, prices |
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
 | `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
+| `own_parts/` | [parts of the lathe made on the lathe](own_parts/README.md): what fits, plans, minutes, changes that let it make more |
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
 | `design/price.py` | [the two prices of the lathe](docs/price.md): one machine as a one-off, and one of 30,000 from an own factory |
 | `docs/wiring.md` | [plan of wiring and boards](docs/wiring.md): open channels, electronics unit, what goes on which board, minutes |
@@ -26,6 +27,8 @@ python -m intuilathe.scene monoplate cut scan   # overlap check and renders (nee
 python -m intuilathe.figures             # comparison chart
 python -m design.sim_model FOLDER        # STEP model for the simulator and IntuiCAM (needs solidcraft-cli)
 python -m design.whole_step FILE.step    # the whole lathe in one STEP file, 40 MB, about 5 min (needs solidcraft-cli)
+python -m design.drawings                # workshop drawings of the spindle parts (needs solidcraft-cli)
+python -m design.plates                  # the same for saddle, turret foot, blocks and motor plates, with a table of all holes
 python -m design.parts_list              # parts list, docs/parts-list.md
 ```
 

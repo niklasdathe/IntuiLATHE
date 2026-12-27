@@ -19,6 +19,7 @@ D = {"M3": 3.0, "M4": 4.0, "M5": 5.0, "M6": 6.0, "3.2": 3.2}      # 3.2: blind r
 HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380); M4 are low button heads. Both end covers have M3: sunk into the sheet they add nothing to the length on the pallet (issue 176)
 RIVET_NUT = {"M3": (5.0, 7.0, 9.0), "M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
 SPACER = 8.0                                                       # width of the round spacers
+PASS_SPACER = 9.0                                                  # holes of the back sheet for the upper spacers of the rear cover, which stand on the bed like the lower ones: one length for all eight
 
 # at: point on the outside of the uppermost sheet; axis: into the material; clamp: from there to the thread, spacer included; through: parts with a pass hole;
 # into: part with the thread; how: "tap", "rivet nut", "clinch nut", "nut" or "rivet"; bite: depth of the thread or thickness of the last sheet; moves: "still", "z" (with the slide), "x" (with the turret) or "lid"
@@ -71,7 +72,7 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
             add(what, (*E.xy(*q), zr), (0, 0, -1.0), "M3", E.TW + 0.03, ("wall_right",), n, "tap", 3.5, "still")
     s = 2 ** -0.5
     for u, z in COVER:
-        add("rear cover", (*E.xy(E.HB - 1.2 + E.DOOR_H, u), z), (-s, s, 0), "M4", E.DOOR_H + 0.1, ("back_cover", *(("back_sheet",) if u > E.BACK_LOW else ())), "bed_sheet", "tap", C.S.t, "still")
+        add("rear cover", (*E.xy(E.HB - 1.2 + E.DOOR_H, u), z), (-s, s, 0), "M4", E.DOOR_H + 0.1, ("back_cover",), "bed_sheet", "tap", C.S.t, "still")
     ch = E.CARRIER["h"][1]
     for u, z in ((13.0, 10.0), (13.0, 75.0), (322.0, -4.0), (322.0, 104.0)):
         add("carrier of the electronics", (*E.xy(ch, u), z), (-s, s, 0), "M4", ch - E.HB + 1.3, ("carrier",), "bed_sheet", "tap", C.S.t, "still")
@@ -179,7 +180,9 @@ def drill(parts, z0, xa, deg=0.0):
         a, at = np.array(s.axis, float), np.array(s.at, float)
         for n in s.through:
             if n in by:                                          # the bracket of the screen is off for shipping
-                _cyl(by[n], at - a, a, PASS[s.thread], max(7.0, 1.5 + s.clamp if s.thread == "M6" or "back_cover" in s.through else 0.0), "cut")
+                _cyl(by[n], at - a, a, PASS[s.thread], max(7.0, 1.5 + s.clamp if s.thread == "M6" else 0.0), "cut")
+        if s.holds == "rear cover" and "back_sheet" in by:
+            _cyl(by["back_sheet"], at, a, PASS_SPACER, s.clamp, "cut")
     for s in screws(z0, xa, deg):
         if s.into is None:
             continue
@@ -190,7 +193,7 @@ def drill(parts, z0, xa, deg=0.0):
 
 def spaced(s):
     """Length of the spacer between the sheet and the part with the thread, 0 for sheets that lie on it."""
-    return {"left cover": E.GAP + E.CAP_L - E.T, "rear cover": E.DOOR_H + 0.1 - E.T * len(s.through), "cover of the X belt": s.clamp - E.T}.get(s.holds, 0.0)
+    return {"left cover": E.GAP + E.CAP_L - E.T, "rear cover": E.DOOR_H + 0.1 - E.T, "cover of the X belt": s.clamp - E.T}.get(s.holds, 0.0)
 
 
 def bodies(z0, xa, deg=0.0, packed=False):

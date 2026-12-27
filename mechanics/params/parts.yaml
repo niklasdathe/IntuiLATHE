@@ -57,7 +57,8 @@ modules:
     - {what: "bellows, upper and lower", n: 2, type: "coated fabric, made to size", bodies: "x_bellows|x_bellows_low", note: "no maker chosen"}
   Turret:
     - {what: "disc", n: 1, type: "steel, drawing turret_disc", bodies: "turret_disc", made: true}
-    - {what: "housing with foot", n: 1, type: "aluminium, drawings housing and housing_worm", bodies: "turret_body|turret_foot", made: true}
+    - {what: "housing", n: 1, type: "aluminium, drawings housing and housing_worm", bodies: "turret_body", made: true}
+    - {what: "foot on the X carriages", n: 1, type: "steel plate 20 mm, drawing turret_foot", bodies: "turret_foot", made: true}
     - {what: "rear cover and motor plate", n: 2, type: "steel sheet", bodies: "turret_rear_cover|turret_motor_plate", made: true}
     - {what: "cover over the turret", n: 1, type: "sheet or print", bodies: "turret_cover", made: true}
     - {what: "shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier", n: 8, type: "steel, drawings in turret/drawings", bodies: "turret_(shaft|dog|roller_ring|groove_ring|bearing_seat|wheel_spacer|worm_shaft|worm_carrier)", made: true}
@@ -104,7 +105,7 @@ modules:
     - {what: "cable chains, 0.71 m in all", n: 2, type: "@coolant:chain.model", bodies: "chain_(left|right)"}
     - {what: "pipes through the bed for the cables of pump and lid, 14 mm inside", n: 2, type: "thin steel or plastic tube", bodies: "cable_(floor_pipe|lid_pipe)", made: true}
     - {what: "clamp of the turret cables", n: 1, type: "plastic, printed", bodies: "cable_clamp", made: true}
-    - {what: "rubber edges of the wall openings", n: 3, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
+    - {what: "rubber edges of the wall openings", n: 2, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
   Electronics:
     - {what: "main board with RP2350B, plug-in Linux module, driver of the turret and signals of the scanner", n: 1, type: "@cables:boxes.main_board.model", bodies: "main_board", made: true, note: "Mesa 7C81, Raspberry Pi 5, interface board, 5 V supply and bought stepper driver stand in for it in tests (params/control.yaml)"}
     - {what: "mains board with fuses", n: 1, type: "@cables:boxes.mains_board.model", bodies: "mains_board", made: true}

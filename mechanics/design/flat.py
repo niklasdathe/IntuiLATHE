@@ -492,6 +492,7 @@ def back_sheet():
     def along(h):                                              # a point of corner or roof, seen from above
         return up + r * math.acos(min(1.0, (h - cx) / r)) if h > cx else up + turn + cx - h
     holes = [Point(up - (E.TOP - E.R - q), z).buffer(d / 2, 24) for q, z, d in back_holes()]
+    holes += [Point(u - E.BACK_LOW, z).buffer(N.PASS_SPACER / 2, 24) for u, z in N.COVER if u > E.BACK_LOW]
     holes += [Point(along(h), z).buffer(d / 2, 24) for h, z, d in roof_holes("back_sheet")]
     notch = box(-1, E.NOTCH["z"][0], E.NOTCH["u"] - E.BACK_LOW, E.NOTCH["z"][1])          # for the cables that come over the fold of the bed
     return (g.difference(unary_union([*holes, notch])),)
