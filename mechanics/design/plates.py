@@ -50,10 +50,10 @@ def grids(points):
 class Plate:
     """frame: machine axes along X and Y of the sheet and towards the reader; box: lowest and highest corner in these axes, in machine coordinates."""
 
-    def __init__(self, name, title, frame, material=STEEL, scale=.5, at=(120, 185), side="right", say=None, side_say=None, x=(), y=(), depth=(), notes=(), finish=""):
+    def __init__(self, name, title, frame, material=STEEL, scale=.5, at=(120, 185), side="right", say=None, side_say=None, x=(), y=(), depth=(), notes=(), finish="", body=None, slanted=0):
         self.name, self.title, self.material, self.k, self.at, self.side, self.finish = name, title, material, scale, at, side, finish
         self.say, self.side_say, self.x, self.y, self.depth, self.notes = say or {}, side_say or {}, x, y, depth, notes
-        self.body = solids()[name]
+        self.body, self.slanted = body or solids()[name], slanted                # slanted: holes along no edge, told in the notes
         self.R = np.array([[{"X": 0, "Y": 1, "Z": 2}[a] == i for i in range(3)] for a in frame], float)
         assert np.linalg.det(self.R) > 0, "left-handed frame"
         self.lo, self.hi = self._box()
@@ -78,16 +78,21 @@ class Plate:
     def holes(self):
         """{"main" or "side": {key: [(x, y)]}}: key such as "5.5+10 top 14.5": diameters, each with side and depth unless it goes through."""
         stacks = {"main": defaultdict(list), "side": defaultdict(list)}
+        slant = 0
         flat = {"right": 0, "left": 0, "below": 1}[self.side]
         for base, axis, d, h in cylinders(self.body):
             p, u = self.R @ base - self.lo, self.R @ axis
             i = int(np.argmax(abs(u)))
+            if abs(u[i]) < .99:
+                slant += 1
+                continue
             a, b = sorted((p[i], p[i] + u[i] * h))
             view = "main" if i == 2 else "side" if i == flat else None
             assert view, f"{self.name}: hole Ø{d} along an axis that no view shows"
             low, high = a < .01, b > self.size[i] - .01
             how = "" if low and high else f" top {self.size[i] - a:.1f}" if high else f" bottom {b:.1f}" if low else f" inside {a:.1f}-{b:.1f}"
             stacks[view][tuple(round(float(q), 2) for j, q in enumerate(p) if j != i)].append((d, how))
+        assert slant == self.slanted, f"{self.name}: {slant} slanted holes, the sheet tells of {self.slanted}"
         out = {}
         for view, s in stacks.items():
             g = defaultdict(list)
@@ -143,7 +148,7 @@ class Plate:
         dim = lambda view, kind, **p: ops.append(cmd("drawing.dimension.add", view=views[view], kind=kind, decimals=1, **p))
         for pts, way in ((self.x, "horizontal"), (self.y, "vertical")):
             if not pts:
-                dim("main", {"overall": {"body": self.name, "direction": way}}, offset_mm=10)
+                dim("main", {"overall": {"body": self.name, "direction": way}}, line_through_mm=[cx, cy + v * k / 2 + 10] if way == "horizontal" else [cx - u * k / 2 - 10, cy])
         for pts, way in ((self.x, "horizontal"), (self.y, "vertical")):
             if pts:
                 o, *t = pts
@@ -159,7 +164,7 @@ class Plate:
                 note((q, y), t)
             y -= ROW + .6
             for letter, view, text, pts in rows:
-                for i, (gx, gy) in enumerate(grids(pts)):
+                for i, (gx, gy) in enumerate((x[j:j + 4], y) for x, y in grids(pts) for j in range(0, len(x), 4)):
                     cells = [letter if not i else "", str(len(gx) * len(gy)), text if not i else "same", "  ".join(f"{q:g}" for q in gx), "  ".join(f"{q:g}" for q in gy)]
                     if view == "side":
                         cells[3:] = [("" if self.side == "below" else "Y: ") + cells[3], "from the back: " + cells[4]]
@@ -175,7 +180,7 @@ class Plate:
                     ops.append(cmd("drawing.note.add", anchor={"view": views[view]}, at=[a[0] + off, a[1] + off], content=letter, cap_mm=CAP))
         c = self._paper("main", 0, 0)
         ops.append(cmd("drawing.note.add", anchor={"view": base}, at=[c[0] - 5, c[1] - 4.5], content="0", cap_mm=3.5))
-        head = "Surfaces Ra 3.2. X (right) and Y (up) count from corner 0, on the back: the origin of the STEP file too."
+        head = "Surfaces Ra 3.2. X (right) and Y (up) count from corner 0 of the rectangle around the part, on its back: the origin of the STEP file."
         note((25, 58), "\n".join([head, *self.notes]), wrap_mm=195, cap=3.0)
         cells = {"title": self.title, "identification_number": number or "", "material": self.material, "finish": self.finish, "general_tolerances": GENERAL, "legal_owner": "IntuiLATHE", "mass": " ",
                  "document_status": "draft, not made yet"}

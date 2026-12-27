@@ -29,6 +29,7 @@ python -m design.sim_model FOLDER        # STEP model for the simulator and Intu
 python -m design.whole_step FILE.step    # the whole lathe in one STEP file, 40 MB, about 5 min (needs solidcraft-cli)
 python -m design.drawings                # workshop drawings of the spindle parts (needs solidcraft-cli)
 python -m design.plates                  # the same for saddle, turret foot, blocks and motor plates, with a table of all holes
+python -m tailstock.drawings             # the same for the tailstock
 python -m design.parts_list              # parts list, docs/parts-list.md
 ```
 
