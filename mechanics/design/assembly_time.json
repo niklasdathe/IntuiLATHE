@@ -1,13 +1,13 @@
 {
  "today": {
-  "glue and rivet the body": 40.7,
+  "glue and rivet the body": 40.2,
   "headstock, align and pour": 17.2,
   "rails, screws, axis motors": 32.7,
   "spindle": 13.3,
   "turret": 16.7,
   "tailstock": 11.2,
   "scanner, with setting and calibration": 40.1,
-  "lid, tub, covers, seals": 38.1,
+  "lid, tub, covers, seals": 35.9,
   "fit bays, boards, drives": 7.0,
   "screen and controls": 5.4,
   "test run, first part, measuring": 25.0,
@@ -21,27 +21,27 @@
   "turret": 12.5,
   "tailstock": 10.1,
   "scanner, with setting and calibration": 11.9,
-  "lid, tub, covers, seals": 23.6,
+  "lid, tub, covers, seals": 26.3,
   "fit bays, boards, drives": 4.4,
   "screen and controls": 4.1,
   "test run, first part, measuring": 10.5,
   "pack": 8.4
  },
  "sum": {
-  "today": 255.7,
-  "after": 145.7
+  "today": 253.0,
+  "after": 148.4
  },
  "ways": [
   {
    "name": "fed screws",
-   "minutes": 33.6,
+   "minutes": 32.2,
    "kind": "line",
    "eur": 200000,
    "mill_min": 0.0
   },
   {
    "name": "glue by robot, nuts pressed in flat sheets",
-   "minutes": 20.0,
+   "minutes": 21.4,
    "kind": "line",
    "eur": 250000,
    "mill_min": 0.0
@@ -68,25 +68,25 @@
    "mill_min": 0.0
   },
   {
-   "name": "fewer screws and small parts",
-   "minutes": 6.7,
+   "name": "spacers pressed into the covers",
+   "minutes": 1.3,
    "kind": "part",
-   "eur": 20000,
+   "eur": 10000,
    "mill_min": 0.0
   }
  ],
  "steps_today": {
-  "screw": [
-   430,
-   70.2
-  ],
   "minute": [
    69.5,
    69.5
   ],
+  "screw": [
+   413,
+   67.5
+  ],
   "hold": [
-   158,
-   23.3
+   157,
+   23.2
   ],
   "gauge": [
    31,
@@ -96,13 +96,13 @@
    84,
    13.7
   ],
+  "fit": [
+   139,
+   12.7
+  ],
   "bead": [
    30,
    12.5
-  ],
-  "fit": [
-   133,
-   12.2
   ],
   "retorque": [
    82,
@@ -113,8 +113,8 @@
    5.3
   ],
   "rivet_nut": [
-   31,
-   5.1
+   28,
+   4.6
   ],
   "adjust": [
    9,
@@ -143,6 +143,10 @@
   "heavy": [
    9,
    2.0
+  ],
+  "place": [
+   4,
+   0.2
   ]
  }
 }

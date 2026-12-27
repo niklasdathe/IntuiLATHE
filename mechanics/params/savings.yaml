@@ -41,7 +41,7 @@ options:
     tools_eur: 220000
     set: {scale: {assembly_min: {"lid, tub, covers, seals": 30}, speed: {paint_min: 3.4}}, prices: {covers: {case and glass seal: {scale: 4.0}, filter basket: {scale: 1.2}, two cable chains: {scale: 6.0}}}}
     change:
-      sheets_out: [tank_weir, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, cable_shelf, x_frame, x_belt_cover, tub_plinth]
+      sheets_out: [tank_weir, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, x_frame, x_belt_cover, tub_plinth]
       extra: {moulded parts: [2, 8.8]}
   assembly:
     name: "Assembly from 256 to 146 minutes: screws fed, glue by robot, tests by machine"

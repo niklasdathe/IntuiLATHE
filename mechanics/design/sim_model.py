@@ -69,7 +69,7 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"z_nut|z_nut_block", "carriage_z", "z_nut"), (r"scan_cable_(?!arm).*", "carriage_z", "scanner_cables"), (r"scan_.*", "carriage_z", "scanner"),
     (r"apron|apron_lip|apron_rim", "carriage_z", "apron"), (r"xrail0", "carriage_z", "x_rail_1"), (r"xrail1", "carriage_z", "x_rail_2"), (r"x_shoulder", "carriage_z", "x_shoulder"),
     (r"x_screw", "carriage_z", "x_screw"), (r"x_(float|float_bearing|fixed|lock_nut)", "carriage_z", "x_screw_supports"),
-    (r"x_(motor|motor_bracket|belt|belt_cover|screw_pulley|motor_pulley)", "carriage_z", "x_motor"), (r"x_frame|cable_shelf|x_motor_plate|chain_arm|chain_end_.*|battery_box_x", "carriage_z", "cable_shelf"),
+    (r"x_(motor|motor_bracket|belt|belt_cover|screw_pulley|motor_pulley)", "carriage_z", "x_motor"), (r"x_frame|x_motor_plate|chain_arm|chain_end_.*|battery_box_x", "carriage_z", "cable_shelf"),
     (r"cable_clamp", "carriage_z", "cable_clamp"),
     # X slide with the turret
     (r"xblock.0", "cross_slide_x", "x_blocks_1"), (r"xblock.1", "cross_slide_x", "x_blocks_2"), (r"x_nut|x_nut_block", "cross_slide_x", "x_nut"),

@@ -470,6 +470,13 @@ def foot(g, z, y, reach, t):
     return unary_union([rest, part]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), f
 
 
+def shelf(g, z, y, reach, t):
+    """The same at the upper edge y, folded to the other side of the sheet."""
+    rest = g.difference(box(z[0], y - 3 * t, z[1], 1e4))
+    part, f = leg(g.intersection(box(z[0], -1e4, z[1], y)), (z[1], y), (z[0], y), [(0, 0), (z[1] - z[0], 0), (z[1] - z[0], reach), (0, reach)], 90, t)
+    return unary_union([rest, part]).buffer(0.005, join_style="mitre").buffer(-0.005, join_style="mitre"), f
+
+
 def corner(u, y):
     """Where a level line at height u meets a line parallel to the bed at machine Y y."""
     return (u * E.R2 + E.Q.BENCH - y, y)
@@ -687,17 +694,16 @@ def guide_parts():
         flat(n, t, axis)
     z0, grow = M.plane("cut"), lambda t: arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t)
     held = N.screws(z0)
-    # Plate behind the X rails: upright, with its foot on the saddle
+    # Plate behind the X rails: upright, with its foot on the saddle and the shelf for the turret cables at its upper edge
     g, folds, t, y = section(solid(s["x_motor_plate"]), (C.MOTOR_X + 0.5, 0, 0), (0, 0, 1.0), Y), [], 2, M.Y_SAD
     for q in C.PLATE_FEET:
         g, f = foot(g, [z0 + v for v in q], y, C.PLATE_FOOT, t)
         folds.append(f)
+    s0 = solid(s["x_motor_plate"]).bounding_box()[0]
+    g, f = shelf(g, [z0 + v for v in C.SHELF_Z], C.SHELF_Y + 1.5, C.MOTOR_X + t - s0, t)
+    folds.append(f)
     g = g.difference(unary_union([Point(h.at[2], y - (h.at[0] - C.MOTOR_X) - grow(t)).buffer(PASS4, 16) for h in held if "x_motor_plate" in h.through]))
     add("x_motor_plate", t, g, folds)
-    z = zspan("cable_shelf")
-    b = solid(s["cable_shelf"]).bounding_box()
-    g, lines = unfold(solid(s["cable_shelf"]), [(b[0], C.SHELF_Y + T / 2), (b[3] - T / 2, C.SHELF_Y + T / 2), (b[3] - T / 2, b[1])], z, T)
-    add("cable_shelf", T, g, [((x, z[0]), (x, z[1])) for x, _ in lines])
     # Sheet in front of the lower X bellows, two feet folded back onto the saddle
     Fr, folds = E.X_FRAME, []
     g = section(solid(s["x_frame"]), (Fr["x"] + T / 2, 0, 0), (0, 0, 1.0), Y)

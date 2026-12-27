@@ -1,6 +1,6 @@
 # Hand work of the assembly, step by step, for the lathe as the model shows it. Read by design/assembly_time.py, described in docs/assembly-time.md. Wiring stands in params/wiring.yaml.
 # tag of a time: read = printed in the source, assumed = no source. Nothing is built or timed. Waiting for glue or for a program is not hand work and stands under `waits`.
-version: "0.1.0"
+version: "0.2.0"
 date: "2026-12-27"
 times:                    # s for one, a trained person, tools within reach
   src: "Boothroyd and Dewhurst, manual handling and insertion, as printed in the worked example (piston, table 2 and 3) of ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf and, for large parts, table 4 of engineeringproductdesign.com/knowledge-base/design-for-assembly-classification-system, both read 2026-12-27; the book itself was not seen"
@@ -36,7 +36,7 @@ stations:
     motor box, duct, bays, pipes: [[fit, 11], [walk, 9]]
     rivets while the glue cures: [[rivet, 60]]
     turned and lifted off the plate: [[turn_over, 2]]
-    rivet nuts and nuts in the sheets: [[rivet_nut, 31]]
+    rivet nuts and nuts in the sheets: [[rivet_nut, 28]]
     feet and plugs: [[screw, 6], [snap, 6]]
     deburr, clean and check the body: [[minute, 5]]
   "headstock, align and pour":
@@ -77,19 +77,19 @@ stations:
     calibrated in the lathe on the gauge pin: [[minute, 5]]
   "lid, tub, covers, seals":
     inner sheets glued or sealed: [[hold, 14], [walk, 7], [bead, 7]]
-    sheets on the slides: [[hold, 8], [walk, 4], [screw, 26]]
+    sheets on the slides: [[hold, 7], [walk, 4], [screw, 22]]
     chains with trays and ends: [[hold, 6], [screw, 8]]
     bellows, three: [[fit, 3], [snap, 12]]
     pump, basket, hose, tube: [[hold, 6], [snap, 6], [screw, 2]]
     window in its frame, on the lid: [[hold, 3], [bead, 2], [walk, 2]]
     hinges: [[hold, 3], [rivet, 24]]
     lid put on: [[heavy, 1], [walk, 1]]
-    gas springs with feet, ears and pins: [[hold, 4], [screw, 16], [snap, 2]]
+    gas springs with feet, ears and pins: [[hold, 4], [place, 4], [screw, 6], [snap, 2]]      # one screw clamps pin and foot, one pin and ear, one ear and lid
     latch and sensor: [[hold, 5], [screw, 10]]
     handles: [[hold, 6], [screw, 4]]
     rubber on the edges: [[rubber, 6]]
-    back sheet: [[hold, 1], [walk, 1], [screw, 8]]
-    left cover and right plate: [[hold, 2], [walk, 2], [screw, 13]]
+    back sheet: [[hold, 1], [walk, 1], [screw, 6]]
+    left cover and right plate: [[hold, 2], [walk, 2], [fit, 6], [screw, 12]]      # six spacers behind the left cover
     rear cover with eight spacers: [[hold, 1], [walk, 1], [fit, 8], [screw, 8], [snap, 3]]
     tub, tank, drawer, plate with the name: [[hold, 4], [walk, 3]]
   "fit bays, boards, drives":
@@ -127,6 +127,8 @@ ways:
         seams, 16 m: [[minute, 1.5]]                              # load and watch, assumed
         rivets while the glue cures: [[fed_rivet, 60]]
         rivet nuts and nuts in the sheets: [[minute, 0.5]]
+      "lid, tub, covers, seals":
+        hinges: [[hold, 3], [fed_rivet, 24]]
   seat of the spindle bored in the body:
     kind: part
     eur: 0
@@ -154,16 +156,11 @@ ways:
         "bar turned and measured, spindle direction, tools set": [[minute, 3]]
         earth, insulation and stop circuit measured: [[minute, 2]]
         cleaned: [[minute, 3]]
-  fewer screws and small parts:
+  spacers pressed into the covers:
     kind: part
-    eur: 20000                 # assumed: punch tools
-    lose: "covers rest on tabs in slots, so they come off in one direction only"
+    eur: 10000                 # assumed: tool for the press that sets the nuts
+    lose: "nothing; the spacers come with a collar for pressing and are no longer loose"
     stations:
       "lid, tub, covers, seals":
-        sheets on the slides: [[hold, 5], [walk, 3], [fed_screw, 14]]       # plate, shelf and frame of the X bellows one sheet; sliding cover on two hooks and 2 screws
-        chains with trays and ends: [[hold, 6], [fed_screw, 4]]             # a tab in a slot and one screw each
-        hinges: [[hold, 3], [fed_rivet, 24]]
-        "gas springs with feet, ears and pins": [[hold, 4], [fed_screw, 4], [snap, 2]]      # each pin screws its foot down itself
-        back sheet: [[hold, 1], [walk, 1], [fed_screw, 4]]                  # lower edge behind tabs
-        left cover and right plate: [[hold, 2], [walk, 2], [fed_screw, 6]]
-        rear cover with eight spacers: [[hold, 1], [walk, 1], [fed_screw, 4], [snap, 3]]    # hooks below, spacers pressed into the cover
+        left cover and right plate: [[hold, 2], [walk, 2], [fed_screw, 12]]
+        rear cover with eight spacers: [[hold, 1], [walk, 1], [fed_screw, 8], [snap, 3]]

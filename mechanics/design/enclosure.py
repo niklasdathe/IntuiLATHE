@@ -109,8 +109,8 @@ def lid_line(inset=0.0):
 # Between them there is room for belts and foam of the packed machine. Two gas springs 15/6, 285 mm long, stroke 110, 100 N (sizes read at kaufland.de) end the way of the lid.
 HINGE = {"pieces": ((-175.0, -35.0), (116.0, 256.0), (405.0, 545.0)), "h": HB - R - 13.5, "u": TOP + 2.27, "knuckle": 4.5, "leaf": (12.5, 1.0), "rivets": (16.0, 52.0, 88.0, 124.0), "row": 7.5}
 OPEN_DEG = 78.0
-SPRING = {"long": 285.0, "stroke": 110.0, "N": 100.0, "rise": 1.27, "tube": 15.0, "rod": 6.0, "eye": (16.0, 10.0, 8.0), "wall": 18.0, "foot": ((-36.0, 18.0), (-20.5, 4.5)), "foot_screws": ((-31.0, 13.0), (-15.5, -0.5)),
-          "on_wall": ((131.6, 308.4), (32.0, 408.0)), "on_lid": ((215.0, 466.0), (195.0, 474.0))}      # (h, u) of the pins, left and right; foot: plate around the pin, machine X and Y from it, and its screws; rise: force when pushed in, share (assumed)
+SPRING = {"long": 285.0, "stroke": 110.0, "N": 100.0, "rise": 1.27, "tube": 15.0, "rod": 6.0, "eye": (16.0, 10.0, 8.0), "wall": 18.0, "foot": ((-36.0, 18.0), (-20.5, 4.5)), "plate": 5.0, "ear_web": (8.5, 4.0),
+          "on_wall": ((131.6, 308.4), (32.0, 408.0)), "on_lid": ((215.0, 466.0), (195.0, 474.0))}      # (h, u) of the pins, left and right; foot: plate around the pin, machine X and Y from it; plate: thickness of foot and ear; ear_web: from the middle of the spring to the web, and its thickness; rise: force when pushed in, share (assumed)
 TAB = {"h": (HB - R - 11.5, HB - R - 0.6), "out": 16.0, "screw": 9.5}      # of each side wall, folded inwards under the back sheet
 
 
@@ -210,17 +210,16 @@ def spring_ends(deg=0.0):
     return [(np.array(a), np.array(turned([b], deg)[0]), z, d) for a, b, z, d in zip(SPRING["on_wall"], SPRING["on_lid"], (Z[0] + SPRING["wall"], Z[1] - SPRING["wall"]), (1, -1))]
 
 
-PIN = {"l": 21.0, "thread": 6.0}              # smooth part and thread M6 of the four pins, one part for foot and ear
+PIN = {"l": 21.0, "deep": 10.0}               # length of the four pins, one part for foot and ear, and depth of the thread M4 in their end; the screw that clamps a pin holds the foot as well
 
 
-def pin(P, plate, at, z, up, length, t):
-    """Pin whose shoulder stands on the face of a plate at z and points along up; its thread fills the plate of thickness t and ends flush behind it."""
-    P.cyl([*at, z + up * 0.02], [0, 0, up], SPRING["eye"][2], length), P.cyl([*at, z + up * 0.03], [0, 0, -up], PIN["thread"] - 0.02, t - 0.1)
-    plate.cyl([*at, z + up], [0, 0, -up], PIN["thread"], t + 2, op="cut")
+def pin(P, at, z, up, length):
+    """Pin that stands on the face of a plate at z and points along up; hole and screw: fastening.screws."""
+    P.cyl([*at, z + up * 0.02], [0, 0, up], SPRING["eye"][2], length)
 
 
 def gas_springs(deg=0.0):
-    """Two gas springs with eyes, rod down; a foot of 5 mm steel with a pin on each wall, an ear with a pin under the lid."""
+    """Two gas springs with eyes, rod down; a foot of 5 mm steel under a pin on each wall, an ear with a pin under the lid."""
     S, F, H, PF, PE = (M.Part(n, kind=k, color=c) for n, k, c in (("gas_springs", "bought", BLACK), ("gas_feet", "machined", METAL), ("gas_ears", "machined", METAL), ("gas_foot_pins", "machined", STEEL), ("gas_ear_pins", "machined", STEEL)))
     D, wide, hole = SPRING["eye"]
     both = lambda z, d, a, b: tuple(sorted((z + d * a, z + d * b)))
@@ -235,16 +234,16 @@ def gas_springs(deg=0.0):
         S.cyl(at(full - 22.0 - tube), v, SPRING["tube"], tube), S.cyl(at(full - 22.5), v, 10.0, 22.5 - D / 2 + 1)
         for q in (a, b):
             S.cyl([*xy(*q), z - wide / 2 - 1], [0, 0, 1], hole + 0.1, wide + 2, op="cut")
-        # foot: plate on the wall, screwed from outside; the pin, 8 mm with an end M6, is screwed into it
-        (x0, x1), (y0, y1), (x, y), (lo, hi) = *SPRING["foot"], xy(*a), both(z, d, 0.03 - SPRING["wall"], 5.0 - SPRING["wall"])
+        n0, (h0, web) = SPRING["plate"] + 0.03 - SPRING["wall"], SPRING["ear_web"]
+        # foot: plate on the wall, under the pin of 8 mm; one sunk screw from outside clamps both on the wall and carries no turning moment, because the spring pushes through its axis
+        (x0, x1), (y0, y1), (x, y), (lo, hi) = *SPRING["foot"], xy(*a), both(z, d, 0.03 - SPRING["wall"], n0)
         F.box([x + x0, y + y0, lo], [x + x1, y + y1, hi])
-        n0 = 5.0 - SPRING["wall"]
-        pin(PF, F, xy(*a), z + d * n0, d, PIN["l"], 5.0)
-        # ear: plate under the roof of the lid, web beside the spring, pin towards the wall
+        pin(PF, xy(*a), z + d * n0, d, PIN["l"])
+        # ear: plate under the roof of the lid, one screw above the spring; web beside the spring, pin towards the wall
         r = 10.0
-        poly(H, turned(quad((hb - 20, hb + 20), (TOP - T - 5.0, TOP - T - 0.03)), deg), both(z, d, -5.0, 19.0))
-        poly(H, turned([(hb - r, TOP - T - 4.9), (hb - r, ub), (hb - r * 0.7, ub - r * 0.7), (hb, ub - r), (hb + r * 0.7, ub - r * 0.7), (hb + r, ub), (hb + r, TOP - T - 4.9)], deg), both(z, d, 8.5, 12.5))
-        pin(PE, H, xy(*b), z + d * 8.5, -d, PIN["l"], 4.0)
+        poly(H, turned(quad((hb - 20, hb + 20), (TOP - T - SPRING["plate"], TOP - T - 0.03)), deg), both(z, d, -5.0, 19.0))
+        poly(H, turned([(hb - r, TOP - T - 4.9), (hb - r, ub), (hb - r * 0.7, ub - r * 0.7), (hb, ub - r), (hb + r * 0.7, ub - r * 0.7), (hb + r, ub), (hb + r, TOP - T - 4.9)], deg), both(z, d, h0, h0 + web))
+        pin(PE, xy(*b), z + d * h0, -d, PIN["l"])
     return [(P.name, P, None, "enclosure") for P in (S, F, H, PF, PE)]
 
 
@@ -723,11 +722,11 @@ def cost():
     c.bends("rear cover, carrier of the electronics, holders of the fans", 5)
     c.laser("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
     c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
-    c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
-    c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
+    c.laser("belt cover, frame of the lower X bellows", "S235_sheet", T, 0.039, 1.2, 5, parts=2)      # flat.json
+    c.bends("belt cover, frame of the lower X bellows", 5)
     c.laser("bracket of the screen", "S235_sheet", 3, 0.1057, 2.29, 14)      # flat.json
     c.bends("bracket of the screen", 3)
-    c.op("feet and ears of the gas springs", "four pins of 8 mm screwed into 5 mm flats, 16 threads, minutes assumed", "assembly", 0, 6.0)
+    c.op("feet and ears of the gas springs", "four pins of 8 mm with a thread in one end, 5 mm flats, 6 threads and 6 screws, minutes assumed", "assembly", 0, 3.0)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
     c.op("covers", "45 threads M3 to M6, 22 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 27.0)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
