@@ -77,3 +77,12 @@ def test_three_jaws_make_the_chuck_jaws(scenes):
     for i in range(3):
         S.SP.jaw(one_by_one, i)
     assert json.dumps(one_by_one.cmds) == json.dumps(scenes["cut"]["chuck_jaws"][1].cmds)
+
+
+def test_stop_button_keeps_its_colours():
+    # Reference: IEC 60204-1, emergency stop: red actuator on a yellow background (clause number unverified). One part has one colour, so they must be two
+    assert S.rule("stop_button") != S.rule("stop_button_cup")
+    c = {p[0]: p[1].color.lstrip("#") for p in E.scene("cut") if p[0].startswith("stop_button")}
+    r, g, b = (int(c["stop_button"][k:k + 2], 16) for k in (0, 2, 4))
+    y = [int(c["stop_button_cup"][k:k + 2], 16) for k in (0, 2, 4)]
+    assert r > 2 * max(g, b) and min(y[:2]) > 2 * y[2]
