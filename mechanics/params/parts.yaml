@@ -109,7 +109,7 @@ modules:
     - {what: "clamp of the turret cables", n: 1, type: "plastic, printed", bodies: "cable_clamp", made: true}
     - {what: "rubber edges of the wall openings", n: 3, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
   Electronics:
-    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller", note: "for tests only; to be replaced by our own controller, docs/wiring.md"}
+    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller", note: "for tests only; to be replaced by our own controller"}
     - {what: "interface board", n: 1, type: "@control:interface.model", bodies: "interface_board", made: true}
     - {what: "24 V supply", n: 1, type: "@cables:boxes.power_supply.model", bodies: "power_supply"}
     - {what: "5 V supply", n: 1, type: "@control:supply_5v.model", bodies: "supply_5v"}

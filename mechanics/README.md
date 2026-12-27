@@ -25,6 +25,7 @@ python -m intuilathe.scene monoplate cut scan   # overlap check and renders (nee
 python -m intuilathe.figures             # comparison chart
 python -m design.sim_model FOLDER        # STEP model for the simulator and IntuiCAM (needs solidcraft-cli)
 python -m design.whole_step FILE.step    # the whole lathe in one STEP file, 40 MB, about 5 min (needs solidcraft-cli)
+python -m design.drawings                # workshop drawings of the spindle parts (needs solidcraft-cli)
 python -m design.parts_list              # parts list, docs/parts-list.md
 ```
 

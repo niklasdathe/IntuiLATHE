@@ -148,7 +148,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 
 | Pieces | Part | Type or material | |
 |---|---|---|---|
-| 1 | board and computer | Mesa 7C81 with a Raspberry Pi 5 on it | for tests only; to be replaced by our own controller, docs/wiring.md |
+| 1 | board and computer | Mesa 7C81 with a Raspberry Pi 5 on it | for tests only; to be replaced by our own controller |
 | 1 | interface board | Intui interface board 0.1 | ours |
 | 1 | 24 V supply | Mean Well LRS-100-24 |  |
 | 1 | 5 V supply | Mean Well RS-25-5 |  |
