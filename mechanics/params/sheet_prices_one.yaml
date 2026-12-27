@@ -1,5 +1,5 @@
 # Price of one piece of each sheet as a flat drawing, WITHOUT its bends, EUR without VAT, read on 2026-12-27 at kalkulator.laserteile-online.eu (steel S235, not painted, not deburred, without freight).
-# Files: design/flat/*.dxf. The same plate asked twice differs by up to a fifth. Not read, because the page gave no answer or the sheet is too thick: air_duct, apron_end, headstock_rear, headstock_side, left_cover_face, saddle.
+# Files: design/flat/*.dxf. The same plate asked twice differs by up to a fifth. Not read, because the page gave no answer or the sheet is too thick: air_duct, apron_end, headstock_rear, headstock_side, left_cover_face, saddle, fan_strap_axes, fan_strap_power.
 # design/price.py adds the bends with the three sheets that were also read as bent bodies (params/sheet_prices.yaml, 1 piece).
 apron: 29.62
 apron_rim: 16.79
@@ -66,3 +66,5 @@ x_motor_bracket: 21.97
 x_motor_plate: 19.58
 z_guard: 22.93
 z_motor_plate: 34.97
+back_cover: 40.02
+carrier: 18.12

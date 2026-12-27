@@ -1,18 +1,18 @@
 {
- "today": 2141,
+ "today": 1996,
  "same_machine_in": {
-  "Poland": 1506,
-  "Poland, 100,000 pieces": 1365
+  "Poland": 1510,
+  "Poland, 100,000 pieces": 1369
  },
  "after": {
-  "same machine": 1714,
-  "less in the box": 1359,
-  "where and how many": 1041
+  "same machine": 1718,
+  "less in the box": 1363,
+  "where and how many": 1045
  },
  "drivers": [
   [
    "other bought parts",
-   336
+   346
   ],
   [
    "motors and drives",
@@ -20,7 +20,7 @@
   ],
   [
    "assembly by hand",
-   280
+   270
   ],
   [
    "turning and milling with bars",
@@ -32,11 +32,7 @@
   ],
   [
    "planning, hall, fixtures",
-   186
-  ],
-  [
-   "wiring by hand",
-   167
+   189
   ],
   [
    "rails, screws, bellows",
@@ -57,19 +53,13 @@
   [
    "packing",
    38
+  ],
+  [
+   "wiring by hand",
+   19
   ]
  ],
  "options": [
-  {
-   "id": "wiring",
-   "name": "Electronics as one unit, finished cables with plugs",
-   "step": "same machine",
-   "alone": 157,
-   "in_order": 157,
-   "tools_eur": 100000,
-   "lose": "nothing; two relays on a board instead of contactors need a safety check",
-   "tag": "minutes from docs/wiring.md, calculated, not timed; boards and cables assumed"
-  },
   {
    "id": "machining",
    "name": "Machining around the clock: three shifts, one person for eight machines",
@@ -84,11 +74,11 @@
    "id": "assembly",
    "name": "Built to snap and drop in place: machined seats, clips, automatic setting and test",
    "step": "same machine",
-   "alone": 91,
+   "alone": 81,
    "in_order": 81,
    "tools_eur": 1000000,
    "lose": "nothing; needs a pilot line to prove the minutes",
-   "tag": "assumed: 283 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
+   "tag": "assumed: 273 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
   },
   {
    "id": "drives",
@@ -129,6 +119,16 @@
    "tools_eur": 0,
    "lose": "slower; LinuxCNC in real time on it is not tried",
    "tag": "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
+  },
+  {
+   "id": "relays",
+   "name": "Two relays on the mains board instead of the contactors",
+   "step": "same machine",
+   "alone": 8,
+   "in_order": 8,
+   "tools_eur": 0,
+   "lose": "nothing if the safety check passes (issue 251)",
+   "tag": "assumed: EUR 3 a relay with mirror contact"
   },
   {
    "id": "castings",
@@ -224,7 +224,7 @@
    "id": "volume",
    "name": "100,000 lathes instead of 30,000",
    "step": "where and how many",
-   "alone": 146,
+   "alone": 148,
    "in_order": 189,
    "tools_eur": 0,
    "lose": "nothing in the machine; the market must be there",
@@ -234,7 +234,7 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 439,
+   "alone": 336,
    "in_order": 129,
    "tools_eur": 0,
    "lose": "nothing in the machine",

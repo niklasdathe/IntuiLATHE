@@ -5,12 +5,12 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 
 | | EUR |
 |---|---|
-| Today | about 2,150 |
-| Same machine, all ten changes the buyer does not notice | about **1,710** |
-| ... built in Poland | about **1,500** |
-| ... and 100,000 of them | about **1,360** |
+| Today | about 2,000 |
+| Same machine, all ten changes the buyer does not notice | about **1,720** |
+| ... built in Poland | about **1,510** |
+| ... and 100,000 of them | about **1,370** |
 | Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,360 |
-| Everything together | about 1,040 |
+| Everything together | about 1,045 |
 
 ![Savings](../design/savings.png)
 
@@ -18,17 +18,19 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 
 | | EUR |
 |---|---|
-| Hands: assembly 280, wiring 165 | 445 |
+| Hands: assembly 270, wiring 20 | 290 |
 | Three servo motors with drives, turret motor | 280 |
 | Turning and milling with bars | 230 |
 | Sheet metal and paint | 225 |
-| Planning, hall, fixtures | 185 |
+| Planning, hall, fixtures | 190 |
 | Rails, screws, bellows | 130 |
 | Computer and touch screen | 75 |
 | Scanner parts | 100 |
 | Tools, chuck, collets | 90 |
 | Packing | 40 |
-| Some 60 small bought parts | 335 |
+| Some 60 small bought parts | 345 |
+
+**Done on 2026-12-27:** electronics as one unit, finished cables in an open channel ([wiring.md](wiring.md)). Wiring fell from 172 to 20 minutes of hand work and the price from 2,140 to 2,000.
 
 ## Same machine, cheaper
 
@@ -36,13 +38,13 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 
 | Change | Alone | In order | What it costs |
 |---|---|---|---|
-| Electronics as one unit, finished cables with plugs | 159 | 159 | two relays on a board instead of contactors need a safety check |
 | Machining around the clock, one person for eight machines | 94 | 94 | loaders and tool watch must run without people |
-| Built to snap and drop in place, scanner set and lathe tested by a bench | 91 | 81 | a pilot line must prove the minutes |
+| Built to snap and drop in place, scanner set and lathe tested by a bench | 81 | 81 | a pilot line must prove the minutes |
 | Bare servo motors with one own drive board | 36 | 36 | a year of development; EMC and safety at 230 V |
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
 | Finished RK3562 board (USD 28 at 10,000 read) instead of an own module with RK3566 | 9 | 9 | LinuxCNC in real time not tried on either |
+| Two relays on the mains board instead of the contactors | 8 | 8 | the safety check comes first ([issue 251](https://github.com/niklasdathe/IntuiLATHE/issues/251)) |
 | Nine turned parts on Intui lathes | 11 | 7 | nothing; needs a power chuck and a bar puller to run without a hand |
 | Turret housing die cast; disc and spindle blank near size | 21 | 6 | pores at machined seats could leak; the tailstock stays steel |
 | 17 small sheets as three moulded parts | 16 | 6 | plastic away from hot chips and out of the sand |
