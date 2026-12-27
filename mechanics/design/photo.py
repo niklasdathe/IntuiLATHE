@@ -16,16 +16,17 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True,
                                "tool_7", "tool_8", "scan_rx", "scan_tx", "scan_bridge", "scan_foot", "apron", "apron_lip", "fence", "gutter",
                                "chain_left", "chain_right", "chain_tray_left", "chain_tray_right", "chain_arm", "turret_foot", "plinth1", "reveal1", "back_sheet", "post_bracket", "hinge_fixed", "hinge_lid", "gas_springs", "gas_feet", "gas_foot_pins", "gas_ears", "gas_ear_pins", "cover_screws_lid", "cover_screws_still", "display_case", "display_bezel", "display_glass", "seal_wall1", "seal_wall0", "seal_hinge")},
          "lock": {"open_deg": 78.0, "hide": ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_ring", "dial_face")},
-         "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
+         "drive": {"hide": ("drive_cover", "bar_shutter", "name_plate", "plinth0", "reveal0")}}
 # pictures of docs/cables.md, exported with `mesh`: the electronics without the rear cover, and the cables with only the parts they join
-VIEWS |= {"bays": {}, "cables": {}, "panel": {}, "right": {}, "battery": {"hide": ("drive_cover", "cover_filter", "name_plate", "plinth0", "reveal0", "back_sheet", "hinge_fixed", "hinge_lid", "lid", "lid_bar", "lid_posts", "lid_balls", "window", "window_frame", "seal_hinge", "gas_springs", "gas_ears", "gas_ear_pins", "cover_screws_still", "cover_screws_lid")}}
+VIEWS |= {"bays": {}, "cables": {}, "panel": {}, "right": {}, "battery": {"hide": ("drive_cover", "bar_shutter", "cover_filter", "name_plate", "plinth0", "reveal0", "back_sheet", "hinge_fixed", "hinge_lid", "lid", "lid_bar", "lid_posts", "lid_balls", "window", "window_frame", "seal_hinge", "gas_springs", "gas_ears", "gas_ear_pins", "cover_screws_still", "cover_screws_lid")}}
+VIEWS |= {"left": {}}      # labels, shutter of the bar opening and lifting bars
 VIEWS |= {f"stage{k}": {"open_deg": 78.0} for k in range(1, 9)}      # docs/assembly.md, bodies from design/assembly.py
 PANEL = ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_")
 OPEN = ("back_cover", "bay_filter", "display_", "stop_button", "hand_wheel", "wheel_knob", "axis_switch", "dial_")
 JOINED = ("cable_", "battery_box", "spindle_drive", "axis_drive", "turret_body", "power_supply", "main_board", "mains_board", "carrier", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
           "chain_left", "chain_right", "pump", "stop_button", "lid_lock", "lid_sensor", "scan_r", "scan_t", "scan_bridge", "scan_box")
 # camera position and target in m, focal length in mm
-CAMS = {"battery": ((-1.25, 1.35, 1.05), (0.02, 0.10, 0.33), 75), "right": ((2.35, -1.75, 0.95), (0.42, -0.02, 0.30), 70), "panel": ((0.52, -1.050, 0.773), (0.700, -0.130, 0.480), 70), "transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((0.08, 1.5, 0.75), (0.225, 0.17, 0.2), 56), "cables": ((-0.6, 1.75, 0.85), (0.17, 0.06, 0.27), 58), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
+CAMS = {"left": ((-1.75, -1.25, 0.80), (0.12, 0.05, 0.27), 72), "battery": ((-1.25, 1.35, 1.05), (0.02, 0.10, 0.33), 75), "right": ((2.35, -1.75, 0.95), (0.42, -0.02, 0.30), 70), "panel": ((0.52, -1.050, 0.773), (0.700, -0.130, 0.480), 70), "transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((0.08, 1.5, 0.75), (0.225, 0.17, 0.2), 56), "cables": ((-0.6, 1.75, 0.85), (0.17, 0.06, 0.27), 58), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
 CAMS |= {f"stage{k}": ((-0.8, 2.3, 1.45), (0.2, 0.06, 0.28), 58) if k == 7 else CAMS["open"] for k in range(1, 9)}
@@ -33,7 +34,7 @@ CAMS |= {f"stage{k}": ((-0.8, 2.3, 1.45), (0.2, 0.06, 0.28), 58) if k == 7 else 
 
 def shown(view):
     """Bodies of a view."""
-    from design import enclosure as E, packing
+    from design import enclosure as E, handling, packing
     parts = E.scene({"tailstock": "tailstock", "packed": "packed", "transport": "packed"}.get(view, "cut"), **VIEWS[view])
     if view.startswith("stage"):
         from design import assembly
@@ -42,6 +43,8 @@ def shown(view):
         parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
     if view == "packed":
         parts += [*packing.cushions(), packing.pallet()]
+    if view == "left":
+        parts += handling.bars()
     if view in ("bays", "cables"):
         parts = [p for p in parts if (p[0].startswith(JOINED) if view == "cables" else not p[0].startswith(OPEN))]
     if view == "panel":
@@ -60,15 +63,17 @@ def export(view):
 
 def describe(view, parts):
     """Colours, bench height, name plate and dial of a view, for the pictures."""
-    from design import enclosure as E, packing
-    from intuilathe.scene import OUT
+    from design import enclosure as E, labels, packing
+    from intuilathe.scene import OUT, rot_to_world
     h, (u0, u1), (z0, z1) = E.HF - 1.8, E.PLATE["u"], E.PLATE["z"]
     foot, head = E.turned([(h, u0), (h, u1)], VIEWS[view].get("open_deg", 0.0))
     rise = E.Q.BENCH / E.R2                                              # bench frame -> picture frame
     plate = {"z": (z0 + z1) / 2, "foot": (foot[0], foot[1] + rise), "head": (head[0], head[1] + rise)}
+    on, turn = {p[0] for p in parts}, rot_to_world(45.0)
+    stuck = {n: [[float(sum(a * b for a, b in zip(row, q))) for row in turn[:3]] for q in c] for n, c in labels.corners(VIEWS[view].get("open_deg", 0.0)).items() if labels.LABELS[n][0] in on}
     (OUT / f"photo_{view}.json").write_text(json.dumps({
         "colors": {p[0].split(".")[0]: p[1].color for p in parts}, "bench": E.Q.BENCH / E.R2 - 18 - (packing.PALLET[2] + packing.LIFT if view == "packed" else 0),
-        "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2, "plate": plate, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
+        "dial_z": E.Z[0] - E.TW - E.GAP - E.CAP_L / 2, "plate": plate, "labels": stuck, "slope_y": (E.SLOPE + E.Q.BENCH / E.R2) / E.R2}))
 
 
 def export_mesh(view):
@@ -134,6 +139,25 @@ def show_screen(bpy):
     bpy.context.collection.objects.link(bpy.data.objects.new("screen", mesh))
 
 
+def stick(bpy, name, corners):
+    """A label of design/labels.py on its sheet, 0.3 mm above it so that the picture does not flicker."""
+    from mathutils import Vector
+    a, b, _, d = q = [Vector(p) / 1000 for p in corners]
+    out = (b - a).cross(d - a).normalized() * 0.0003
+    mesh = bpy.data.meshes.new(f"label_{name}")
+    mesh.from_pydata([tuple(p + out) for p in q], [], [(0, 1, 2, 3)])
+    for loop, uv in zip(mesh.uv_layers.new().data, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        loop.uv = uv
+    m = bpy.data.materials.new(f"label_{name}")
+    m.use_nodes = True
+    s, t = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(ROOT / "design" / "labels" / f"{name}.png"))
+    s.inputs["Roughness"].default_value = 0.4
+    m.node_tree.links.new(t.outputs["Color"], s.inputs["Base Color"])
+    mesh.materials.append(m)
+    bpy.context.collection.objects.link(bpy.data.objects.new(f"label_{name}", mesh))
+
+
 def picture(view, samples=96, scale=100):
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -188,6 +212,8 @@ def picture(view, samples=96, scale=100):
         c.materials.append(m)
         bpy.context.collection.objects.link(o)
     show_screen(bpy)
+    for n, c in info["labels"].items():
+        stick(bpy, n, c)
     z0 = info["bench"] / 1000
     if view in ("closed", "open", "packed"):
         (h0, v0), (h1, v1) = info["plate"]["foot"], info["plate"]["head"]

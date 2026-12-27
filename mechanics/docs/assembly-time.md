@@ -4,15 +4,15 @@ Every screw, rivet, seam and setting step of the lathe as the model shows it, co
 
 ![Minutes at each station](../design/assembly_time.png)
 
-**253 minutes today, 148 with all changes below.** The guess before the count was 268 and 161.
+**256 minutes today, 151 with all changes below.** The guess before the count was 268 and 161.
 
 ## Where the time goes today
 
 | Kind of step | Pieces | Minutes |
 |---|---|---|
-| Screws, picked up and driven by hand | 413 | 68 |
+| Screws, picked up and driven by hand | 419 | 68 |
 | Whole blocks that nobody can split yet: setting the scanner, test run, cleaning | | 70 |
-| Sheets and parts that are put on, aligned and held | 157 | 23 |
+| Sheets and parts that are put on, aligned and held | 160 | 24 |
 | Readings with the dial gauge | 31 | 21 |
 | Rivets | 84 | 14 |
 | Glue and sealant, 30 m | | 13 |
@@ -27,7 +27,7 @@ In this order, each on top of the ones before it.
 
 | Change | Minutes | Equipment, EUR (assumed) | Where | What it costs |
 |---|---|---|---|---|
-| Hand drivers that are fed with screws, one size at each station | 32 | 200,000 | line | nothing; lengths of screws are made alike |
+| Hand drivers that are fed with screws, one size at each station | 33 | 200,000 | line | nothing; lengths of screws are made alike |
 | Scanner modules set, locked and calibrated by a bench that turns the screws itself | 23 | 300,000 | line, IntuiSCAN | the bench has to be built and tried |
 | Glue and blasting by robot, nuts pressed into the flat sheets, rivets of the hinges fed | 21 | 250,000 | line | two sizes of nuts at most |
 | Test run by program; the lathe measures its first part with its own scanner | 15 | 200,000 | line | nothing |

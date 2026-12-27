@@ -51,8 +51,8 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"chain_(left|right)\..*", None, None),                          # roll
     (r"chain_tray_.*", "static", "cable_chain"),
     (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar|tub_posts", "static", "tub_handle"),
-    (r"back_sheet|hinge_fixed|gas_feet|gas_foot_pins|back_cover|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
-    (r"seal_.*|edge_strip_.*|battery_box_z|lid_release_plug|reveal.*|tub_plinth|plinth.*|foot.*|tub_balls", "static", "seals_and_feet"),
+    (r"back_sheet|hinge_fixed|gas_feet|gas_foot_pins|back_cover|end_cover", "static", "covers"), (r"drive_cover|bar_shutter", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
+    (r"seal_.*|edge_strip_.*|battery_box_z|lid_release_plug|reveal.*|tub_plinth|plinth.*|foot.*|front_foot.*|tub_balls", "static", "seals_and_feet"),
     (r"display_cable\d\.\d+|post_bracket", "static", "display_bracket"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
     (r"hand_wheel|dial_.*|wheel_knob|axis_switch", "static", "hand_wheel"), (r"stop_button_cup", "static", "stop_button_cup"), (r"stop_button", "static", "stop_button"),
     (r"ts_(rail|scale|pads|rail_screws|stops)", "static", "tailstock_rail"),

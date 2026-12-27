@@ -30,7 +30,7 @@ Both links were read by a program; compare with the data sheet that comes with t
 3. Leave it on the plate over night, or as long as the glue asks for.
 4. Glue on the shoulder strip for the Z rails. Mill the seats of rails, headstock and tailstock and the edge of the shoulder **in one clamping**, drill and tap the holes. Rails need 15 µm over 400 mm.
 5. Paint the outside. Faces towards the sand and milled faces stay bare. No oven: the glue does not stand 180 °C.
-6. Put in the six plugs and the feet.
+6. Put in the six plugs and the feet. The two front feet stand under the angles in the side walls (glue and 2 screws M3 each, from outside).
 
 **Check:** straightedge and gauge along both rail seats, before anything is mounted.
 
@@ -98,12 +98,15 @@ Each cable with its ends and length: [cables-list.md](cables-list.md), routes: [
 ## Before it leaves the workshop
 
 1. Turn the slides, spindle and turret slowly by themselves with the lid shut. Press the stop button and open the lid in every state ([safety.md](safety.md)).
-2. Limit the speed in the spindle drive itself: 3500 rpm at the chuck are 5250 rpm at the motor (belt 32 : 48). LinuxCNC has the same limit, the drive holds it when the program or a cable is wrong. Name of the setting: manual of the drive, not looked up yet.
+2. Limit the speed in the spindle drive itself: 3500 rpm at the chuck are 5250 rpm at the motor (belt 32 : 48). Set C03.26 = 0, C03.27 = C03.28 = 5250 and C06.03 = 5600 ([why](safety.md#speed-limit-in-the-drive)). Try it: ask for 3600 rpm with an empty chuck.
 3. Run the spindle in steps up to 3500 rpm and watch the temperature of both bearings.
 4. Turn a bar of 40 mm over 100 mm without the tailstock and measure both ends: that is the direction of the spindle against Z. Then with the tailstock.
 5. Set the tools ([tool-setting.md](tool-setting.md)), turn the jaws, clean, pack.
 
-What the buyer does: [unpacking](../design/README.md#unpacking).
+6. Block each fan once by hand: the lathe has to say so and start nothing. Warm each thermostat with a hot air gun: both contactors must open.
+7. Stick on the eight [labels](risk-assessment.md#labels). The shutter of the bar opening stays shut.
+
+What the buyer does: [unpacking](../design/README.md#unpacking), [lifting and the bench](moving.md).
 
 ## Filling the sand
 

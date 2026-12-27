@@ -1,18 +1,18 @@
 {
- "today": 1971,
+ "today": 2018,
  "same_machine_in": {
-  "Poland": 1504,
-  "Poland, 100,000 pieces": 1366
+  "Poland": 1548,
+  "Poland, 100,000 pieces": 1410
  },
  "after": {
-  "same machine": 1705,
-  "less in the box": 1354,
-  "where and how many": 1042
+  "same machine": 1751,
+  "less in the box": 1399,
+  "where and how many": 1087
  },
  "drivers": [
   [
    "other bought parts",
-   346
+   372
   ],
   [
    "motors and drives",
@@ -20,15 +20,15 @@
   ],
   [
    "assembly by hand",
-   246
+   248
+  ],
+  [
+   "sheet metal and paint",
+   243
   ],
   [
    "turning and milling with bars",
    232
-  ],
-  [
-   "sheet metal and paint",
-   225
   ],
   [
    "planning, hall, fixtures",
@@ -72,10 +72,10 @@
   },
   {
    "id": "assembly",
-   "name": "Assembly from 253 to 148 minutes: screws fed, glue by robot, tests by machine",
+   "name": "Assembly from 256 to 151 minutes: screws fed, glue by robot, tests by machine",
    "step": "same machine",
-   "alone": 68,
-   "in_order": 69,
+   "alone": 69,
+   "in_order": 70,
    "tools_eur": 960000,
    "lose": "nothing; needs a pilot line to prove the minutes",
    "tag": "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.96 million"
@@ -154,7 +154,7 @@
    "id": "moulded",
    "name": "16 small sheets become three moulded parts, screen case and basket too",
    "step": "same machine",
-   "alone": 13,
+   "alone": 16,
    "in_order": 6,
    "tools_eur": 220000,
    "lose": "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land and for all that sits in the sand",
@@ -165,7 +165,7 @@
    "name": "Scanner sold apart",
    "step": "less in the box",
    "alone": 163,
-   "in_order": 107,
+   "in_order": 108,
    "tools_eur": 0,
    "lose": "no measuring in the machine, tools are set by hand; the feature that no rival has",
    "tag": "calculated"
@@ -224,8 +224,8 @@
    "id": "volume",
    "name": "100,000 lathes instead of 30,000",
    "step": "where and how many",
-   "alone": 148,
-   "in_order": 189,
+   "alone": 147,
+   "in_order": 187,
    "tools_eur": 0,
    "lose": "nothing in the machine; the market must be there",
    "tag": "calculated; parts bought in larger numbers get cheaper too, not counted"
@@ -234,8 +234,8 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 320,
-   "in_order": 124,
+   "alone": 322,
+   "in_order": 125,
    "tools_eur": 0,
    "lose": "nothing in the machine",
    "tag": "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"

@@ -308,8 +308,8 @@
    537.0
   ],
   "kg": 2.77,
-  "cut_m": 3.76,
-  "openings": 12,
+  "cut_m": 3.79,
+  "openings": 14,
   "drilled": 1,
   "bends_deg": [
    90
@@ -325,8 +325,8 @@
    537.0
   ],
   "kg": 3.47,
-  "cut_m": 2.32,
-  "openings": 20,
+  "cut_m": 2.34,
+  "openings": 22,
   "drilled": 1,
   "bends_deg": [
    90
@@ -675,6 +675,38 @@
   "held": "glued into the bed"
  },
  {
+  "name": "front_foot",
+  "thickness_mm": 3,
+  "pieces": 2,
+  "blank_mm": [
+   83.3,
+   70.0
+  ],
+  "kg": 0.14,
+  "cut_m": 0.33,
+  "openings": 1,
+  "drilled": 2,
+  "bends_deg": [
+   90
+  ],
+  "held": "glue and 2 screws M3, countersunk, from outside through the side wall into its threads"
+ },
+ {
+  "name": "lift_bar",
+  "thickness_mm": 12,
+  "pieces": 2,
+  "blank_mm": [
+   660.0,
+   115.0
+  ],
+  "kg": 6.96,
+  "cut_m": 1.7,
+  "openings": 2,
+  "drilled": 0,
+  "bends_deg": [],
+  "held": "lies loose under the lathe between the feet; 2 screws M12 or shackles in its holes"
+ },
+ {
   "name": "back_cover",
   "thickness_mm": 1.5,
   "pieces": 1,
@@ -682,9 +714,9 @@
    619.2,
    472.6
   ],
-  "kg": 3.23,
-  "cut_m": 5.88,
-  "openings": 22,
+  "kg": 3.26,
+  "cut_m": 8.11,
+  "openings": 73,
   "drilled": 0,
   "bends_deg": [
    90,
@@ -765,11 +797,26 @@
    547.0
   ],
   "kg": 2.6,
-  "cut_m": 6.23,
-  "openings": 19,
+  "cut_m": 6.26,
+  "openings": 22,
   "drilled": 0,
   "bends_deg": [],
   "held": "6 screws M3, countersunk, on spacers, rivet nuts behind"
+ },
+ {
+  "name": "bar_shutter",
+  "thickness_mm": 2,
+  "pieces": 1,
+  "blank_mm": [
+   46.0,
+   106.0
+  ],
+  "kg": 0.08,
+  "cut_m": 0.3,
+  "openings": 0,
+  "drilled": 2,
+  "bends_deg": [],
+  "held": "2 screws M3, countersunk, from outside through the left cover into its threads"
  },
  {
   "name": "left_cover_rim",

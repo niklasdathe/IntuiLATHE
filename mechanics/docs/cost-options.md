@@ -9,8 +9,8 @@ nothing is built. Inputs: [`components.yaml`](../params/components.yaml), [`cost
 
 | | First design | **Full machine now** | Basic lathe, own bed | Converted hobby lathe |
 |---|---|---|---|---|
-| Parts at 100 pieces, EUR without VAT | 4040 | **3604** | 1655 | 1301 |
-| Price with VAT this leads to, EUR | 7140 | **6400** | 3090 | 2480 |
+| Parts at 100 pieces, EUR without VAT | 4040 | **3662** | 1653 | 1301 |
+| Price with VAT this leads to, EUR | 7140 | **6500** | 3080 | 2480 |
 | Tool change | turret, 8 | turret, 8 | 1 to 3 tools side by side, the rest by hand | by hand |
 | Scanner, tailstock, coolant | yes | yes | can be added | tailstock usually comes with it (not read) |
 | Closed cover | whole machine | whole machine | hood and chip drawer | guard only |
@@ -39,6 +39,8 @@ What changes on the machine:
 - a plain fan with a filter instead of a ready-made mist filter; whether it holds back the mist has to be tried
 
 Safety costs EUR 8 less than before 2026-12-25: a second contactor and a brake in the X motor cost less than the cheap latch and magnet sensor on the lid (14) save against the plain lock (65). The safety relay (56) is gone: [safety.md](safety.md).
+
+Finger guards, angles for the front feet, shutter, two lifting bars, main switch, thermostats and labels add EUR 58 on 2026-12-27; the bars (22) and the switch (24) are most of it.
 
 The control is no longer a guess of EUR 20 since 2026-12-26: Mesa 7C81 (64) and an interface board of our own (28) with the Raspberry Pi, and battery cables (20) that keep the position of the axes. Together with the missing relay the machine
 gets EUR 43 dearer: [control-board.md](control-board.md).

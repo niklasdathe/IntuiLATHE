@@ -89,6 +89,9 @@ stations:
     handles: [[hold, 6], [screw, 4]]
     rubber on the edges: [[rubber, 6]]
     back sheet: [[hold, 1], [walk, 1], [screw, 6]]
+    shutter of the bar opening: [[hold, 1], [screw, 2]]
+    angles of the front feet: [[hold, 2], [bead, 2], [screw, 4]]
+    labels: [[place, 8]]
     left cover and right plate: [[hold, 2], [walk, 2], [fit, 6], [screw, 12]]      # six spacers behind the left cover
     rear cover with eight spacers: [[hold, 1], [walk, 1], [fit, 8], [screw, 8], [snap, 3]]
     tub, tank, drawer, plate with the name: [[hold, 4], [walk, 3]]

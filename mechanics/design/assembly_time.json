@@ -7,7 +7,7 @@
   "turret": 16.7,
   "tailstock": 11.2,
   "scanner, with setting and calibration": 40.1,
-  "lid, tub, covers, seals": 35.9,
+  "lid, tub, covers, seals": 38.6,
   "fit bays, boards, drives": 7.0,
   "screen and controls": 5.4,
   "test run, first part, measuring": 25.0,
@@ -21,20 +21,20 @@
   "turret": 12.5,
   "tailstock": 10.1,
   "scanner, with setting and calibration": 11.9,
-  "lid, tub, covers, seals": 26.3,
+  "lid, tub, covers, seals": 28.5,
   "fit bays, boards, drives": 4.4,
   "screen and controls": 4.1,
   "test run, first part, measuring": 10.5,
   "pack": 8.4
  },
  "sum": {
-  "today": 253.0,
-  "after": 148.4
+  "today": 255.6,
+  "after": 150.6
  },
  "ways": [
   {
    "name": "fed screws",
-   "minutes": 32.2,
+   "minutes": 32.7,
    "kind": "line",
    "eur": 200000,
    "mill_min": 0.0
@@ -81,12 +81,12 @@
    69.5
   ],
   "screw": [
-   413,
-   67.5
+   419,
+   68.4
   ],
   "hold": [
-   157,
-   23.2
+   160,
+   23.6
   ],
   "gauge": [
    31,
@@ -96,13 +96,13 @@
    84,
    13.7
   ],
+  "bead": [
+   32,
+   13.3
+  ],
   "fit": [
    139,
    12.7
-  ],
-  "bead": [
-   30,
-   12.5
   ],
   "retorque": [
    82,
@@ -145,8 +145,8 @@
    2.0
   ],
   "place": [
-   4,
-   0.2
+   12,
+   0.6
   ]
  }
 }

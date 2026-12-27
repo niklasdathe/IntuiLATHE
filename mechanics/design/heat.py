@@ -40,6 +40,18 @@ def slots(name):
     return (int((v["u"][1] - v["u"][0]) / v["pitch"]) + 1) * v["slot"] * (v["z"][name][1] - v["z"][name][0])
 
 
+def guard():
+    """Open area of the finger guard over a fan, mm2."""
+    return sum((b - a) * (d - c) for (a, b), (c, d) in E.guard())
+
+
+def guard_loss():
+    """Loss of the guard, as a factor of the flow squared. A grid with sharp edges at the end of a pipe takes (1 + 0.707 sqrt(1 - f))^2 times the dynamic pressure in its slots, f = open share
+    (Idelchik, Handbook of Hydraulic Resistance, chapter 11, from memory, unverified); the outlet of the open pipe is already in the curve of the fan."""
+    a, hole = guard(), math.pi / 4 * E.FAN["hole"] ** 2
+    return orifice((1 + 0.707 * math.sqrt(1 - a / hole)) ** 2, a) - orifice(1.0, hole)
+
+
 def bay_way(name, dirty=False):
     """Slots and mat in the rear cover, the narrowest place beside the drive, the fan."""
     v, (z0, z1) = E.VENT, C.BAY[name][1]
@@ -51,7 +63,7 @@ def bay_way(name, dirty=False):
     level = Polygon(E.bay_shape(name, True)).intersection(Polygon([(0, u - .5), (E.HB + 10, u - .5), (E.HB + 10, u + .5), (0, u + .5)])).area * (z1 - z0 - 2 * C.BOX_T)
     free = level - sum((q[1][1] - q[1][0]) * (q[3][1] - q[3][0]) for q in drives)
     assert room > 0 and free > 0
-    return mat(area, dirty), orifice(LOSS["slots"], slots(name)) + orifice(LOSS["entry"] + LOSS["exit"], free), free
+    return mat(area, dirty), orifice(LOSS["slots"], slots(name)) + guard_loss() + orifice(LOSS["entry"] + LOSS["exit"], free), free
 
 
 def motor_way(dirty=False):
@@ -66,7 +78,7 @@ def motor_way(dirty=False):
     s = E.COVER_SLOTS
     w, h = s["h"][1] - s["h"][0] - 4, s["pitch"] * (s["n"] - 1) + s["wide"] + 12
     k = LOSS["entry"] + LOSS["exit"] + LOSS["friction"] * m["length"] * wet / (4 * gap)
-    return mat(w * h, dirty), orifice(LOSS["slots"], s["n"] * s["wide"] * (s["h"][1] - s["h"][0])) + orifice(k, gap) + orifice(LOSS["turn"] + LOSS["exit"], duct), gap
+    return mat(w * h, dirty), orifice(LOSS["slots"], s["n"] * s["wide"] * (s["h"][1] - s["h"][0])) + orifice(k, gap) + orifice(LOSS["turn"] + LOSS["exit"], duct) + guard_loss(), gap
 
 
 def warmer(w, q):
@@ -96,6 +108,20 @@ def bays():
                     "full_power_up_to_room_c": round(P["limits"]["motor_c"] - warmer(w, bad) / 2, 1)}
     w += P["small"]["w"]
     out["control"] = {"heat_w": round(w), "m3_h": out["motor"]["m3_h"], "warmer_k": round(warmer(w, q), 1), "warmer_k_old_mat": round(warmer(w, bad), 1), "closed_k": round(closed("control", P["small"]["w"]))}
+    return out
+
+
+def fan_stop():
+    """What happens when the fan of a bay with drives stands still at rated load: temperature it would end at, and minutes until the thermostat opens. Heat goes into the metal of the drives and
+    through the cover only; the air starts as warm as it is with an old mat."""
+    q, r, out = load("safety")["fan_stop"], bays(), {}
+    t = q["thermostat"]
+    for n in t["bays"]:
+        w, end = r[n]["heat_w"], r[n]["heat_w"] and closed(n, r[n]["heat_w"])
+        slow = q["drive_kg"][n] * q["j_kgk"] * end / w                    # seconds: heat capacity times resistance
+        until = lambda room, c: slow * math.log(end / (end - (c - room - r[n]["warmer_k_old_mat"]))) / 60 if c > room + r[n]["warmer_k_old_mat"] else 0.0
+        out[n] = {"ends_at_c": round(P["room_c"] + r[n]["warmer_k_old_mat"] + end), "opens_after_min": [round(until(P["room_c"], t["opens_c"] + s * t["tol_c"]), 1) for s in (-1, 1)],
+                  "at_55_after_min": round(until(P["room_c"], P["limits"]["drive_max_c"]), 1), "hot_room_c": round(q["room_hot_c"] + r[n]["warmer_k_old_mat"], 1)}
     return out
 
 
@@ -160,6 +186,7 @@ def main():
     r = bays()
     picture(r)
     (ROOT / "design" / "heat.json").write_text(json.dumps(r, indent=1) + "\n")
+    print("a fan stands still:", fan_stop())
     print(json.dumps(r, indent=1))
     return r
 

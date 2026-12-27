@@ -1,0 +1,60 @@
+{
+ "kg": 187,
+ "kg_of_the_bodies": 177.1,
+ "centre_lid_shut": [
+  124.2,
+  239.1,
+  179.0
+ ],
+ "centre_lid_open": [
+  128.4,
+  256.3,
+  179.0
+ ],
+ "standing_lid_shut": {
+  "tips_at_deg": {
+   "front": 46.8,
+   "back": 35.1,
+   "left": 53.4,
+   "right": 54.5
+  },
+  "pull_at_handle_n": 2924
+ },
+ "standing_lid_open": {
+  "tips_at_deg": {
+   "front": 45.4,
+   "back": 32.8,
+   "left": 51.6,
+   "right": 52.7
+  },
+  "pull_at_handle_n": 2968
+ },
+ "front_foot_n": 208,
+ "foot_angle_MPa": {
+  "standing": 44,
+  "person": 114
+ },
+ "wandering": {
+  "slide_n": 59,
+  "friction_n": 917
+ },
+ "lifting": {
+  "bar_kg": 7.0,
+  "share_left": 0.53,
+  "share_front": 0.44,
+  "empty": {
+   "kg": 187,
+   "sling_n": 536,
+   "MPa": 63,
+   "factor": 5.7,
+   "sinks_mm": 1.5
+  },
+  "with_sand": {
+   "kg": 239,
+   "sling_n": 685,
+   "MPa": 81,
+   "factor": 4.5,
+   "sinks_mm": 2.0
+  }
+ }
+}

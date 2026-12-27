@@ -44,12 +44,12 @@ options:
       sheets_out: [tank_weir, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, x_frame, x_belt_cover, tub_plinth]
       extra: {moulded parts: [2, 8.8]}
   assembly:
-    name: "Assembly from 253 to 148 minutes: screws fed, glue by robot, tests by machine"
+    name: "Assembly from 256 to 151 minutes: screws fed, glue by robot, tests by machine"
     step: same
     lose: "nothing; needs a pilot line to prove the minutes"
     tag: "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.96 million"
     tools_eur: 960000
-    set: {scale: {assembly_min: {"glue and rivet the body": 20.2, "headstock, align and pour": 4.0, "rails, screws, axis motors": 24.3, "spindle": 11.7, "turret": 12.5, "tailstock": 10.1, "scanner, with setting and calibration": 11.9, "lid, tub, covers, seals": 26.3, "fit bays, boards, drives": 4.4, "screen and controls": 4.1, "test run, first part, measuring": 10.5, "pack": 8.4}}}
+    set: {scale: {assembly_min: {"glue and rivet the body": 20.2, "headstock, align and pour": 4.0, "rails, screws, axis motors": 24.3, "spindle": 11.7, "turret": 12.5, "tailstock": 10.1, "scanner, with setting and calibration": 11.9, "lid, tub, covers, seals": 28.5, "fit bays, boards, drives": 4.4, "screen and controls": 4.1, "test run, first part, measuring": 10.5, "pack": 8.4}}}
     change: {minutes: {mill: 8.0}}
   machining:
     name: "Machining around the clock: three shifts, one person for eight machines"
