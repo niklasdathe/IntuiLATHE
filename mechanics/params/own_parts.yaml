@@ -48,7 +48,7 @@ parts:
   # housing
   spring_pin: {n: 4, group: housing, name: "Pin of the lid springs", material: 11smnpb30, stock: [8, 0], finished: true, threads: ["M6x1-6g"], change: spring_pin, price: "enclosure: feet and ears of the gas springs"}
   handle_post: {n: 4, group: housing, name: "Post of the handles", material: 11smnpb30, stock: [12, 0], finished: true, change: handle, price: enclosure}
-  door_spacer: {n: 12, group: housing, name: "Spacer of the bay doors", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
+  rear_cover_spacer: {n: 8, group: housing, name: "Spacer of the rear cover", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
   cover_long_spacer: {n: 6, group: housing, name: "Spacer of the left cover", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
   belt_cover_spacer: {n: 2, group: housing, name: "Spacer of the belt cover, X axis", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
   transport_bar: {n: 1, group: housing, name: "Red transport bar", material: s235, stock: [20, 0], finished: true, price: "packing, not in the machine", after: paint}

@@ -42,7 +42,7 @@ Blue: from bar of at most 22 mm through the chuck. Orange: blank changed by hand
 | Threaded plug M16 x 1 | `seat_screw` | 2 | 11smnpb30 bar 16 | 0.6 | 0.8 | bar | saw a slot instead of the hexagon |
 | Pin of the lid springs | `spring_pin` | 4 | 11smnpb30 bar 8 | 0.6 | 0.8 | bar |  |
 | Post of the handles | `handle_post` | 4 | 11smnpb30 bar 12 | 1.0 * | 1.2 | bar |  |
-| Spacer of the bay doors | `door_spacer` | 12 | 11smnpb30 bar 8 | 1.0 * | 1.2 | bar |  |
+| Spacer of the rear cover | `rear_cover_spacer` | 8 | 11smnpb30 bar 8 | 1.0 * | 1.2 | bar |  |
 | Spacer of the left cover | `cover_long_spacer` | 6 | 11smnpb30 bar 8 | 1.0 * | 1.2 | bar |  |
 | Spacer of the belt cover, X axis | `belt_cover_spacer` | 2 | 11smnpb30 bar 8 | 1.0 * | 1.2 | bar |  |
 | Red transport bar | `transport_bar` | 1 | s235 bar 20 | 0.5 | 0.7 | bar | paint |
@@ -52,7 +52,7 @@ Blue: from bar of at most 22 mm through the chuck. Orange: blank changed by hand
 | Tool bush 8/4 | `tool_bush_4` | 2 | 11smnpb30 bar 12 | 1.2 * | 1.4 | bar | ream, saw the slit |
 | Tool bush 8/6 | `tool_bush_6` | 1 | 11smnpb30 bar 12 | 1.2 * | 1.4 | bar | ream, saw the slit |
 
-29 of 32 parts come out complete in IntuiCAM. For one lathe they are 59 pieces, 84 minutes of machine time and 115 with handling; 44 of the pieces (16 parts, 48 minutes) can come from the bar without a hand. Machine time calculated, handling assumed.
+29 of 32 parts come out complete in IntuiCAM. For one lathe they are 55 pieces, 81 minutes of machine time and 111 with handling; 40 of the pieces (16 parts, 44 minutes) can come from the bar without a hand. Machine time calculated, handling assumed.
 <!-- end of table -->
 
 Sawn off means: the 2 mm blade reaches 14 mm deep, so more than 28 mm of solid material does not come off by itself. `centre`: the cone is turned in a second clamping. IntuiCAM refuses the plan in two setups,

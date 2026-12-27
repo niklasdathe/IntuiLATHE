@@ -29,7 +29,6 @@ LEAD = 30.0                                   # straight link before the bend st
 CHAINS = {"left": {"slide": -25.0, "bed": 190.0, "way": -1}, "right": {"slide": 75.0, "bed": 340.0, "way": 1}}
 LANE = H0 + (CH["outer"][0] - CH["inner"][0]) / 2 + 5.0        # the hose lies on the front side of the left chain
 HOLE_X = 277.3                                # middle of the openings in the bed face, between the foot of the gutter and the fold at the back
-CABLE_PIPE = {"z": (230.0, 256.0), "od": 22.0, "wall": 1.0, "h": 317.0, "bend": 30.0}       # from the strip under the chains into the bay with the axis drives, one for each chain
 PIPE = {"od": 16.0, "z": 287.0, "path": [(294.5, 382.9), (327.0, 350.4), (150.0, 173.3), (80.0, 62.0)], "z_out": 478.0, "out": (44.5, 56.0)}
 SOCKET = {"od": 20.0, "id": 10.2, "deep": 14.0}
 NIPPLE = {"od": 10.0, "len": 15.5}
@@ -204,12 +203,8 @@ def cut(parts):
     rear = np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))
     for n, p, *_ in parts:
         if n == "bed_sheet":
-            for z, d in ((PIPE["z"], PIPE["od"]), *((z, CABLE_PIPE["od"]) for z in CABLE_PIPE["z"])):
-                p.cyl([HOLE_X, M.Y_FACE - 8, z], [0, 1, 0], d + 0.2, 10, op="cut")
+            p.cyl([HOLE_X, M.Y_FACE - 8, PIPE["z"]], [0, 1, 0], PIPE["od"] + 0.2, 10, op="cut")
             p.cyl(at(40, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], SOCKET["od"] + 0.2, 20, op="cut")
-        if n == "bay_axes":
-            for z in CABLE_PIPE["z"]:
-                p.cyl(at(CABLE_PIPE["h"], C.BAY["axes"][0][1] - 10, z), [*up, 0], CABLE_PIPE["od"] - 2 * CABLE_PIPE["wall"], 20, op="cut")
         if n == "tank":
             p.cyl(at(E.TUB["h"][1] - 10, PIPE["out"][1], PIPE["z_out"]), [*rear, 0], NIPPLE["od"] + 0.1, 20, op="cut")
 
@@ -288,10 +283,6 @@ def parts(z0, xa):
         shelf, foot = tray()
         body(f"chain_tray_{name}", "#c98b2e", [(shelf, z), *[(foot, q) for q in TRAY_FEET[name]]])
     rear = [*(np.array(E.xy(1, 0)) - np.array(E.xy(0, 0))), 0]
-    f, top = (HOLE_X - M.Y_FACE) / E.R2, C.BAY["axes"][0][1] + 0.05                       # through the face at a right angle, then down
-    g, k = f + (2 * M.Y_FACE - E.Q.BENCH) / E.R2, CABLE_PIPE["h"] - f
-    for i, z in enumerate(CABLE_PIPE["z"]):
-        out.extend(pieces(f"cable_pipe{i}", rounded([[at(f - 10, g + 10, z), 0], [at(f + k, g - k, z), CABLE_PIPE["bend"]], [at(f + k, top, z), 0]], 5), CABLE_PIPE["od"], "#7d868e", "coolant"))
     pts = [at(*p, PIPE["z"]) for p in PIPE["path"]] + [at(*PIPE["path"][-1], PIPE["z_out"]), at(PIPE["out"][0] + SOCKET["deep"] + 2.6, PIPE["out"][1], PIPE["z_out"])]
     out.extend(pieces("coolant_pipe", rounded([[p, 0 if k in (0, len(pts) - 1) else 20.0 if k == len(pts) - 2 else 30.0] for k, p in enumerate(pts)], 5), PIPE["od"], "#7d868e", "coolant"))
     q = M.Part("coolant_socket", kind="machined", color="#c9a45b")
@@ -353,7 +344,7 @@ def main():
     (ROOT / "design" / "coolant.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
     cable_picture()
-    show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "cable_pipe": 1.0, "work": 1.0,
+    show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "work": 1.0,
             "chuck": 1.0, "headstock": 1.0, "pump": 1.0, "turret_cable": 1.0, "xrail": 1.0, "turret_foot": 1.0}
     names = [p for p in E.scene("cut") if p[0].startswith(tuple(show)) and not p[0].endswith("saddle_caps")]
     texts = ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner and turret:\nbends at 38 mm, its cables need 37.5 or less"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),

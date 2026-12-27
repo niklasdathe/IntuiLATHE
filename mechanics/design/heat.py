@@ -1,6 +1,6 @@
 """Heat in the bays and around the spindle motor, and the air that takes it away: flow, temperatures, a picture. python3 -m design.heat   writes heat.json, heat.png
 
-Three fans in the doors of the bays draw the air out. Two bays take theirs through a filter mat low in the door. The third, beside the headstock, draws it through
+Three fans behind the rear cover, one for each bay, blow the air out through it. Two bays take theirs through a filter mat low in the cover. The third, beside the headstock, draws it through
 the slots of the left cover, along the spindle motor and through a duct. Room air only: none of it comes from the wet side. Calculated from sizes, nothing is measured.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ def slots(name):
 
 
 def bay_way(name, dirty=False):
-    """Slots and mat in the door, the narrowest place beside the drive, the fan."""
+    """Slots and mat in the rear cover, the narrowest place beside the drive, the fan."""
     v, (z0, z1) = E.VENT, C.BAY[name][1]
     area = (v["u"][1] - v["u"][0] + 8) * (v["z"][name][1] - v["z"][name][0])
     room = Polygon(E.bay_shape(name, True)).intersection(Polygon([(0, 0), (E.HB - 1.3, 0), (E.HB - 1.3, 400), (0, 400)])).area
@@ -74,7 +74,7 @@ def warmer(w, q):
 
 
 def closed(name, w):
-    """K over the room in a closed bay: only its door gives heat to the room, the sand behind it does not."""
+    """K over the room in a closed bay: only the cover gives heat to the room, the sand behind it does not."""
     (u0, u1), (z0, z1) = C.BAY[name]
     return w / (P["closed"]["w_m2k"] * (u1 - u0 + 18) * (z1 - z0 + 12) * 1e-6)
 
@@ -128,8 +128,8 @@ def picture(r):
             a.text(sum(z) / 2, 3, f"in, {r[n]['m3_h']:.0f} m³/h", ha="center", va="top", fontsize=10, color=AIRC)
     a.annotate("", (-150, 160), (-235, 235), arrowprops=dict(arrowstyle="-|>", color=AIRC, lw=2)), a.annotate("", (18, 91), (-40, 155), arrowprops=dict(arrowstyle="-|>", color=HOT, lw=2))
     a.text(-240, 238, ha="right", s=f"in through the left cover,\n{r['motor']['m3_h']:.0f} m³/h", fontsize=10, color=AIRC)
-    a.text(45, 163, "small electronics", ha="center", fontsize=10, color=INK)
-    a.set(xlim=(525, -245), ylim=(-20, 312), aspect="equal"), a.set_title("From the back, doors transparent", loc="left", fontsize=12, color=INK)
+    a.text(45, 172, "small electronics", ha="center", fontsize=10, color=INK)
+    a.set(xlim=(525, -245), ylim=(-20, 312), aspect="equal"), a.set_title("From the back, cover transparent", loc="left", fontsize=12, color=INK)
     b = ax[1]                                                           # across the spindle, bay of the axis drives
     face = [(46.7, 118.1), (330.9, 402.3)]
     b.plot(*zip(*face), color=INK, lw=3), b.plot([330.9, 330.9], [300, 402.3], color=INK, lw=3), b.plot([46.7, 46.7, 330.9, 330.9], [118.1, 0, 0, 18], color=INK, lw=3)

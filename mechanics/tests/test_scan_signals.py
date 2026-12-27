@@ -26,21 +26,19 @@ def test_drive_pins():
 def test_five_volts_reach_the_scanner():
     # Reference: Ohm's law by hand: 2 m x 0.138 ohm/m x (1/2 + 1/2) = 0.276; 5.2 - 0.6 x 0.49 = 4.906 V; needed 4.75 V (issue 125)
     from design.coolant import scanner_cable_m
-    assert S.P["drop_ohm"]["cable"] == pytest.approx(0.276, abs=0.005) and scanner_cable_m()[1] == pytest.approx(1.8)      # counted with 2 m, 1.8 m are bought
+    assert S.P["drop_ohm"]["cable"] == pytest.approx(0.276, abs=0.005) and scanner_cable_m()[1] == pytest.approx(1.5)      # counted with 2 m; 1.5 m are bought: 1.09 m along the way, a tenth of slack and 0.2 m, rounded up
     assert S.volts_at_scanner() == pytest.approx(4.906) and S.volts_at_scanner() >= S.P["needs"]["volts"]
     lo, hi = S.P["supply"]["range"]
     assert lo <= S.P["supply"]["volts"] <= min(hi, 5.25)                # 5.25 V: most for the receiver chip, TI AM26LS32A data sheet
 
 
 def test_electronics_fit_their_bays():
-    # Reference: makers' sizes in params/scanner_signals.yaml; the bays are the model's own (regression)
+    # Reference: geometry of the model's own bays and of the channel behind the back wall (regression)
     from shapely.geometry import Polygon, box
-    t, door = C.BOX_T, E.HB - 1.3 + 0.1 + E.DOOR_H - E.T
+    t, cover = C.BOX_T, E.HB - 1.2 + E.DOOR_H - E.T
     for n, (bay, h, u, z) in E.BOXES.items():
-        z0, z1 = C.BAY[bay][1]
-        assert z0 + t <= z[0] < z[1] <= z1 - t and h[1] <= door, n
-        assert Polygon(E.bay_shape(bay, True)).covers(box(h[0], u[0], min(h[1], E.HB), u[1])), n
+        z0, z1 = E.COVER["z"] if bay == "channel" else C.BAY[bay][1]
+        assert z0 + t <= z[0] < z[1] <= z1 - t and (h[1] <= cover or n == "mains_inlet"), n
+        assert bay == "channel" or Polygon(E.bay_shape(bay, True)).covers(box(h[0], u[0], min(h[1], E.HB), u[1])), n
     for (n, (_, *p)), (m, (_, *q)) in itertools.combinations(E.BOXES.items(), 2):
         assert any(a[1] <= b[0] or b[1] <= a[0] for a, b in zip(p, q)), (n, m)
-    for name, key in (("scanner_board", "board"), ("supply_5v", "supply")):
-        assert sorted(b - a for a, b in E.BOXES[name][1:]) == pytest.approx(sorted(S.P[key]["size"]))

@@ -2,7 +2,7 @@
 # One row: what, count, type or material, bodies of the model (regular expression). "@file:path" takes the type from that params file, so it stands in one place only.
 # made: ours, not to buy. note: what is still open. Every body of the model belongs to exactly one row (tests/test_parts_list.py).
 version: "0.1.0"
-sheets: "bed_sheet|saddle|x_motor_bracket|headstock|rib51_.*|ts_cross_.*|base|wall_(left|right)|lid|tank|chip_drawer|tub_front|tub_plinth|motor_box_spindle|air_duct|bay_(control|axes|power)|bay_door_.*|end_cover|drive_cover|ramp|ramp_lip.*|motor_chute|gutter|fence|chute|drip\\d|z_guard|apron|apron_lip|apron_rim|spindle_collar|scan_pocket|back_sheet|post_bracket|chain_tray_.*|chain_end_.*|scan_cable_arm|chain_arm|scan_foot|x_lip|x_lip_up|x_motor_plate|cable_shelf|x_frame|x_belt_cover|head_lid\\d|z_motor_plate"
+sheets: "bed_sheet|saddle|x_motor_bracket|headstock|rib51_.*|ts_cross_.*|base|wall_(left|right)|lid|tank|chip_drawer|tub_front|tub_plinth|motor_box_spindle|air_duct|bay_(control|axes|power)|back_cover|carrier|fan_strap_.*|end_cover|drive_cover|ramp|ramp_lip.*|motor_chute|gutter|fence|chute|drip\\d|z_guard|apron|apron_lip|apron_rim|spindle_collar|scan_pocket|back_sheet|post_bracket|chain_tray_.*|chain_end_.*|scan_cable_arm|chain_arm|scan_foot|x_lip|x_lip_up|x_motor_plate|cable_shelf|x_frame|x_belt_cover|head_lid\\d|z_motor_plate"
 cables: "cable_[a-z0-9_]+\\.\\d+|display_cable\\d|strap_.*"
 screws: "cover_screws_.*"
 not_parts: "work|scan_beam"
@@ -64,7 +64,6 @@ modules:
     - {what: "shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier", n: 8, type: "steel, drawings in turret/drawings", bodies: "turret_(shaft|dog|roller_ring|groove_ring|bearing_seat|wheel_spacer|worm_shaft|worm_carrier)", made: true}
     - {what: "clamping wedges", n: 4, type: "steel", bodies: "turret_wedge_\\d", made: true}
     - {what: "stepper motor", n: 1, type: "@turret_parts:motor.type", bodies: "turret_motor"}
-    - {what: "driver of the stepper motor", n: 1, type: "@cables:boxes.turret_drive.model", bodies: "turret_drive"}
     - {what: "belt wheels, worm and motor", n: 2, type: "HTD 48-3M-09 and 15-3M-09F", bodies: "turret_pulley_.*"}
     - {what: "belt", n: 1, type: "@turret_parts:belt.type", bodies: "turret_timing_belt"}
     - {what: "worm", n: 1, type: "@turret_parts:worm.type", bodies: "turret_worm"}
@@ -95,7 +94,6 @@ modules:
     - {what: "scanner head, receiver and light, with bridge", n: 1, type: "IntuiSCAN v3", bodies: "scan_rx|scan_tx|scan_bridge"}
     - {what: "splice box with glands and cables", n: 1, type: "IntuiSCAN v3", bodies: "scan_box.*|scan_gland.*|scan_cable_(chain|rx|tx|usb)"}
     - {what: "clamps of the foot, shoulder screw and hand lever M6", n: 1, type: "set", bodies: "scan_foot_clamps"}
-    - {what: "scanner board", n: 1, type: "own board of IntuiSCAN", bodies: "scanner_board", made: true}
   Coolant and chips:
     - {what: "pump", n: 1, type: "diaphragm or gear pump, 24 V", bodies: "pump", note: "read as a class of pump, line between its end points assumed (params/coolant.yaml)"}
     - {what: "filter basket", n: 1, type: "100 um", bodies: "filter", note: "no maker chosen"}
@@ -105,21 +103,19 @@ modules:
     - {what: "gutter of the rails", n: 1, type: "plastic profile", bodies: "rail_gutter"}
   Cable ways:
     - {what: "cable chains, 0.71 m in all", n: 2, type: "@coolant:chain.model", bodies: "chain_(left|right)"}
-    - {what: "pipes through the bed for cables", n: 5, type: "thin steel or plastic tube", bodies: "cable_(pipe\\d|screen_pipe|floor_pipe|lid_pipe)", made: true}
-    - {what: "pipes between the bays", n: 5, type: "steel tube, glued in", bodies: "conduit_.*", made: true}
+    - {what: "pipes through the bed for the cables of pump and lid, 14 mm inside", n: 2, type: "thin steel or plastic tube", bodies: "cable_(floor_pipe|lid_pipe)", made: true}
     - {what: "clamp of the turret cables", n: 1, type: "plastic, printed", bodies: "cable_clamp", made: true}
-    - {what: "rubber edges of the wall openings", n: 3, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
+    - {what: "rubber edges of the wall openings", n: 2, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
   Electronics:
-    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller", note: "for tests only; to be replaced by our own controller"}
-    - {what: "interface board", n: 1, type: "@control:interface.model", bodies: "interface_board", made: true}
+    - {what: "main board with RP2350B, plug-in Linux module, driver of the turret and signals of the scanner", n: 1, type: "@cables:boxes.main_board.model", bodies: "main_board", made: true, note: "Mesa 7C81, Raspberry Pi 5, interface board, 5 V supply and bought stepper driver stand in for it in tests (params/control.yaml)"}
+    - {what: "mains board with fuses", n: 1, type: "@cables:boxes.mains_board.model", bodies: "mains_board", made: true}
+    - {what: "plug boards of the drives", n: 3, type: "own board, 50 x 25 mm, D-sub HD 44, not designed yet (issue 252)", bodies: "plug_board_.*", made: true}
     - {what: "24 V supply", n: 1, type: "@cables:boxes.power_supply.model", bodies: "power_supply"}
-    - {what: "5 V supply", n: 1, type: "@control:supply_5v.model", bodies: "supply_5v"}
-    - {what: "contactors", n: 2, type: "@cables:boxes.contactor_1.model", bodies: "contactor_\\d"}
-    - {what: "mains inlet with filter", n: 1, type: "@cables:boxes.mains_inlet.model", bodies: "", note: "not drawn in the model yet"}
+    - {what: "contactors", n: 2, type: "as in docs/safety.md, or two relays Panasonic AHES4192 when they are checked (issue 251)", bodies: "", note: "on the mains board"}
+    - {what: "mains inlet with filter", n: 1, type: "@cables:boxes.mains_inlet.model", bodies: "mains_inlet"}
     - {what: "encoder cables with battery box, X and Z", n: 2, type: "StepperOnline AS7-C-ENC076-BAT-3.0", bodies: "battery_box_[xz]"}
     - {what: "fans", n: 3, type: "60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa", bodies: "bay_fan_.*", note: "no maker chosen"}
     - {what: "filter mats", n: 3, type: "cut to size", bodies: "bay_filter_.*|cover_filter"}
-    - {what: "USB adapter to RS485", n: 1, type: "class", bodies: ""}
   Lid and covers:
     - {what: "window", n: 1, type: "polycarbonate 6 mm", bodies: "window"}
     - {what: "frame of the window", n: 1, type: "steel sheet", bodies: "window_frame", made: true}

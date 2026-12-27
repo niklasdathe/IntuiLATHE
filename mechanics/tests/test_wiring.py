@@ -16,8 +16,9 @@ def test_times_of_single_steps():
 
 
 def test_every_cable_of_the_list_is_counted_once():
-    # Reference: the cable list itself, params/cables.yaml
-    assert set(W.P["before"]) == set(load("cables")["cables"]) == set(W.BEFORE)
+    # Reference: the cable list itself, params/cables.yaml: each of its cables stands on one line, at the machine or in the unit
+    named = [n for c in (*W.P["after"].values(), *W.P["after_unit_cables"]) for n in (c["cables"] if isinstance(c, dict) else [c])]
+    assert sorted(named) == sorted(load("cables")["cables"]) and set(W.P["before"]) == set(W.BEFORE)
 
 
 def test_no_end_is_made_at_the_machine():

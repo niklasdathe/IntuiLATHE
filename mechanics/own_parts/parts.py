@@ -120,7 +120,7 @@ def housing():
     return {
         "spring_pin": _rel([(0, long, pin), (long, long + 5, 6)]),                      # changed: screwed into the plate instead of welded
         "handle_post": _rel([(0, reach - seat, post)], [(0, reach - seat, 5.5)]),
-        "door_spacer": bush("doors of the bays", 4.5), "cover_long_spacer": bush("left cover", 4.5), "belt_cover_spacer": bush("cover of the X belt", 5.5),
+        "rear_cover_spacer": bush("rear cover", 4.5), "cover_long_spacer": bush("left cover", 4.5), "belt_cover_spacer": bush("cover of the X belt", 5.5),
         "transport_bar": _rel([(a, b, T.D)]),
     }
 

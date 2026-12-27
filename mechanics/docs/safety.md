@@ -67,7 +67,7 @@ The battery lasts about two years (manual), its places are in [cables.md](cables
 | Pane gets brittle from coolant | Change it after 2 years when wet, 5 years when sealed (advice of window makers). Date goes on the pane | instructions |
 | Emergency | Stop button with two opening contacts, one in each channel of the stop circuit | designed |
 | Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand: pull the rubber plug in the right plate below the screen, push a 5 mm pin through to the latch. Only when the spindle stands still. Where the latch must be pushed is assumed, its maker shows no drawing | designed |
-| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). Doors need a tool and a label | open |
+| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). The rear cover needs a tool and a label | open |
 | Long bar whips out of the left end | Bars must not stick out of the left cover | instructions |
 | Coolant mist, oil fire | Water based coolant only, no magnesium | instructions |
 

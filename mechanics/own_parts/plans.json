@@ -1428,7 +1428,7 @@
   "tag": "handle_post.off.drills",
   "standard_set": false
  },
- "door_spacer": {
+ "rear_cover_spacer": {
   "findings": {
    "critical": [],
    "incomplete": [],
@@ -1487,7 +1487,7 @@
   "tools": "drills",
   "turned": false,
   "asked": "off",
-  "tag": "door_spacer.off.drills",
+  "tag": "rear_cover_spacer.off.drills",
   "standard_set": false
  },
  "cover_long_spacer": {

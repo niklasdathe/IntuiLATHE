@@ -19,21 +19,16 @@ D = {"M3": 3.0, "M4": 4.0, "M5": 5.0, "M6": 6.0, "3.2": 3.2}      # 3.2: blind r
 HEAD = {"M3": (6.0, 0.0), "M4": (7.6, 2.2), "M5": (8.5, 5.0), "M6": (10.5, 3.3), "3.2": (6.5, 1.1)}      # diameter and height; M3 is countersunk, M6 a flat round head (ISO 7380); M4 are low button heads. Both end covers have M3: sunk into the sheet they add nothing to the length on the pallet (issue 176)
 RIVET_NUT = {"M3": (5.0, 7.0, 9.0), "M4": (6.0, 9.0, 11.0)}                               # hole, width of the flange, depth behind the sheet; closed type, grips 0.5 to 3 mm (assumed)
 SPACER = 8.0                                                       # width of the round spacers
+PASS_SPACER = 9.0                                                  # holes of the back sheet for the upper spacers of the rear cover, which stand on the bed like the lower ones: one length for all eight
 
 # at: point on the outside of the uppermost sheet; axis: into the material; clamp: from there to the thread, spacer included; through: parts with a pass hole;
 # into: part with the thread; how: "tap", "rivet nut", "clinch nut", "nut" or "rivet"; bite: depth of the thread or thickness of the last sheet; moves: "still", "z" (with the slide), "x" (with the turret) or "lid"
 Screw = namedtuple("Screw", "holds at axis thread clamp through into how bite moves")
 SIDE_R = ((82.0, 46.0), (290.0, 46.0), (290.0, 250.0), (262.0, 476.0), (40.0, 450.0), (-72.0, 338.0), (-130.0, 270.0))        # (h, u) of the screws in the right plate
 SIDE_L = ((62.0, 90.0), (296.0, 46.0), (290.0, 250.0), (140.0, 472.0), (45.0, 446.0), (-155.0, 150.0))
-BACK_Z, BACK_U = (-165.0, -75.0, 45.0, 155.0, 235.0, 318.0, 400.0), 358.0      # back sheet on the back wall of the bed, between the cross plates and below its fold
+BACK_Z, BACK_U = (-165.0, -75.0, 45.0, 155.0, 347.0, 430.0), 358.0      # back sheet on the back wall of the bed, between the cross plates and below its fold
 GUARD_Z, GUARD_X = (-48.0, 6.0), 103.0
-DOOR = 7.0                                                         # screws of the bay doors from the edge of the opening
-
-
-def door_screws(name):
-    """(u, z) of the four screws of a door, beside the opening."""
-    (u0, u1), (z0, z1) = C.BAY[name]
-    return [(u, z) for u in (u0 + 22.0, u1 - 22.0) for z in (z0 - DOOR, z1 + DOOR)]
+COVER = [(12.0, z) for z in (-9.0, 99.0, 283.0, 523.0)] + [(356.0, 180.0), *((372.0, z) for z in (-9.0, 365.0, 445.0))]       # (u, z) of the screws of the rear cover: beside the bays, and below the fold of the bed, 10 mm clear of the bend itself (it starts 18 mm below the corner at u 403)
 
 
 def screws(z0=0.0, xa=0.0, deg=0.0):
@@ -76,9 +71,14 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
         for q in plate_screws(n):
             add(what, (*E.xy(*q), zr), (0, 0, -1.0), "M3", E.TW + 0.03, ("wall_right",), n, "tap", 3.5, "still")
     s = 2 ** -0.5
-    for n in C.BAY:
-        for u, z in door_screws(n):
-            add("doors of the bays", (*E.xy(E.HB - 1.2 + E.DOOR_H, u), z), (-s, s, 0), "M4", E.DOOR_H + 0.1, (f"bay_door_{n}",), "bed_sheet", "tap", C.S.t, "still")
+    for u, z in COVER:
+        add("rear cover", (*E.xy(E.HB - 1.2 + E.DOOR_H, u), z), (-s, s, 0), "M4", E.DOOR_H + 0.1, ("back_cover",), "bed_sheet", "tap", C.S.t, "still")
+    ch = E.CARRIER["h"][1]
+    for u, z in ((13.0, 10.0), (13.0, 75.0), (322.0, -4.0), (322.0, 104.0)):
+        add("carrier of the electronics", (*E.xy(ch, u), z), (-s, s, 0), "M4", ch - E.HB + 1.3, ("carrier",), "bed_sheet", "tap", C.S.t, "still")
+    for n in ("axes", "power"):
+        for dz in (-26.0, 26.0):
+            add("holders of the fans", (*E.xy(ch, E.FAN_SCREW), E.FAN["at"][n][1] + dz), (-s, s, 0), "M4", ch - E.HB + 1.3, (f"fan_strap_{n}",), "bed_sheet", "tap", C.S.t, "still")
     back = (-s, s, 0)
     for z in BACK_Z:
         add("back sheet", (*E.xy(E.BACK_H, BACK_U), z), back, "M4", E.T, ("back_sheet",), "bed_sheet", "tap", C.S.t, "still")
@@ -150,7 +150,7 @@ def held(sheet):
     if name == "scan_cable_arm":
         return "2 screws M5; 6 screws M4 hold the sliding cover under it"
     if name == "back_sheet":
-        return "7 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
+        return "6 screws M4 into the bed, 2 screws M4 into tabs of the side walls"
     if name == "lid":
         return "3 hinges with 4 blind rivets 3.2 on each side, 2 gas springs with 2 countersunk screws M3 each"
     if name == "post_bracket":
@@ -187,6 +187,8 @@ def drill(parts, z0, xa, deg=0.0):
         for n in s.through:
             if n in by:                                          # the bracket of the screen is off for shipping
                 _cyl(by[n], at - a, a, PASS[s.thread], max(7.0, 1.5 + s.clamp if s.thread == "M6" else 0.0), "cut")
+        if s.holds == "rear cover" and "back_sheet" in by:
+            _cyl(by["back_sheet"], at, a, PASS_SPACER, s.clamp, "cut")
     for s in screws(z0, xa, deg):
         if s.into is None:
             continue
@@ -197,7 +199,7 @@ def drill(parts, z0, xa, deg=0.0):
 
 def spaced(s):
     """Length of the spacer between the sheet and the part with the thread, 0 for sheets that lie on it."""
-    return {"left cover": E.GAP + E.CAP_L - E.T, "doors of the bays": E.DOOR_H + 0.1 - E.T, "cover of the X belt": s.clamp - E.T}.get(s.holds, 0.0)
+    return {"left cover": E.GAP + E.CAP_L - E.T, "rear cover": E.DOOR_H + 0.1 - E.T, "cover of the X belt": s.clamp - E.T}.get(s.holds, 0.0)
 
 
 def bodies(z0, xa, deg=0.0, packed=False):

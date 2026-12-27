@@ -5,9 +5,9 @@
 from intuilathe.params import ROOT, load
 
 P = load("scanner_signals")
-NEW = ("scanner_board", "supply_5v")
-LABEL = {"spindle_drive": "Spindle\ndrive", "axis_drive_x": "X drive", "axis_drive_z": "Z drive", "turret_drive": "Turret\ndrive", "power_supply": "24 V supply",
-         "controller": "", "scanner_board": "Scanner board", "supply_5v": "5 V supply"}
+NEW = ("main_board",)
+LABEL = {"spindle_drive": "Spindle\ndrive", "axis_drive_x": "X drive", "axis_drive_z": "Z drive", "power_supply": "24 V supply",
+         "main_board": "Main board with\nsignals and 5 V\nfor the scanner", "mains_board": "Mains board", "mains_inlet": "Inlet"}
 
 
 def z_um_per_count():
@@ -36,7 +36,7 @@ def picture():
         new = n in NEW
         a.add_patch(Rectangle((z[0], u[0]), z[1] - z[0], u[1] - u[0], fc="#2f7d5b" if new else "#d5d8db", ec="#333"))
         a.text(sum(z) / 2, sum(u) / 2, LABEL[n], ha="center", va="center", fontsize=9, color="white" if new else "#222", rotation=0 if z[1] - z[0] > 60 else 90)
-    a.set(xlim=(-5, 525), ylim=(5, 312), aspect="equal", xlabel="along the spindle, Z in mm", ylabel="height in mm", title="Bays in the lathe's back wall: the two new parts in green")
+    a.set(xlim=(-15, 525), ylim=(5, 325), aspect="equal", xlabel="along the spindle, Z in mm", ylabel="height in mm", title="Back wall of the lathe: the part that serves the scanner in green")
     b.set(xlim=(0, 10), ylim=(0, 10), title="Wiring")
     b.axis("off")
 
@@ -50,8 +50,8 @@ def picture():
     s = P["z_drive"]["settings"]["C00.28"]
     block(0, 7.4, 2.5, 1.6, f"Z drive\nC00.28 = {s}")
     block(0, 4.4, 2.5, 1.6, "Spindle\nencoder")
-    block(0, 1.4, 2.5, 1.6, f"5 V supply\nset to {P['supply']['volts']} V", True)
-    block(4.3, 1.4, 1.9, 7.6, "Scanner\nboard", True)
+    block(0, 1.4, 2.5, 1.6, f"5 V from 24 V\nset to {P['supply']['volts']} V", True)
+    block(4.3, 1.4, 1.9, 7.6, "Main\nboard,\nscanner\npart", True)
     block(8.1, 6.2, 1.9, 2.8, "Scanner")
     block(8.1, 1.4, 1.9, 2.2, "Lathe\ncontroller")
     wire((2.5, 8.2), (4.3, 8.2), "3 pairs")

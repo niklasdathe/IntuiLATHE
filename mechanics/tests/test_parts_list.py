@@ -21,7 +21,7 @@ def test_no_row_without_a_body():
     assert [r["what"] for _, r in L.rows() if r["bodies"] and not any(re.fullmatch(r["bodies"], n) for n in names)] == []
 
 
-@pytest.mark.parametrize("what, n", [("carriages", 4), ("rails", 2), ("contactors", 2), ("fans", 3), ("machine feet", 6), ("plugs of the sand holes", 6), ("clamping wedges", 4)])
+@pytest.mark.parametrize("what, n", [("carriages", 4), ("rails", 2), ("plug boards of the drives", 3), ("fans", 3), ("machine feet", 6), ("plugs of the sand holes", 6), ("clamping wedges", 4)])
 def test_pieces_are_those_of_the_model(what, n):
     # Reference: counting: each of these pieces is a body of its own in the model
     for _, r in L.rows():

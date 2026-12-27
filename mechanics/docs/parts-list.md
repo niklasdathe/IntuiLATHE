@@ -79,7 +79,6 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 8 | shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier | steel, drawings in turret/drawings | ours |
 | 4 | clamping wedges | steel | ours |
 | 1 | stepper motor | StepperOnline 17HS19-2004S1 |  |
-| 1 | driver of the stepper motor | Leadshine DM542T class |  |
 | 2 | belt wheels, worm and motor | HTD 48-3M-09 and 15-3M-09F |  |
 | 1 | belt | HTD 195-3M-09 |  |
 | 1 | worm | KHK SW1.5-R1 |  |
@@ -122,7 +121,6 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | scanner head, receiver and light, with bridge | IntuiSCAN v3 |  |
 | 1 | splice box with glands and cables | IntuiSCAN v3 |  |
 | 1 | clamps of the foot, shoulder screw and hand lever M6 | set |  |
-| 1 | scanner board | own board of IntuiSCAN | ours |
 
 ## Coolant and chips
 
@@ -140,25 +138,23 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | Pieces | Part | Type or material | |
 |---|---|---|---|
 | 2 | cable chains, 0.71 m in all | 15 x 20 mm, bend 38 mm, no brand |  |
-| 5 | pipes through the bed for cables | thin steel or plastic tube | ours |
-| 5 | pipes between the bays | steel tube, glued in | ours |
+| 2 | pipes through the bed for the cables of pump and lid, 14 mm inside | thin steel or plastic tube | ours |
 | 1 | clamp of the turret cables | plastic, printed | ours |
-| 3 | rubber edges of the wall openings | slit edging, 1 mm |  |
+| 2 | rubber edges of the wall openings | slit edging, 1 mm |  |
 
 ## Electronics
 
 | Pieces | Part | Type or material | |
 |---|---|---|---|
-| 1 | board and computer | Mesa 7C81 with a Raspberry Pi 5 on it | for tests only; to be replaced by our own controller |
-| 1 | interface board | Intui interface board 0.1 | ours |
+| 1 | main board with RP2350B, plug-in Linux module, driver of the turret and signals of the scanner | Intui main board, not designed yet (issues 250, 258) | ours; Mesa 7C81, Raspberry Pi 5, interface board, 5 V supply and bought stepper driver stand in for it in tests (params/control.yaml) |
+| 1 | mains board with fuses | Intui mains board, not designed yet (issue 251) | ours |
+| 3 | plug boards of the drives | own board, 50 x 25 mm, D-sub HD 44, not designed yet (issue 252) | ours |
 | 1 | 24 V supply | Mean Well LRS-100-24 |  |
-| 1 | 5 V supply | Mean Well RS-25-5 |  |
-| 2 | contactors | contactor 16 A, 24 V DC |  |
-| 1 | mains inlet with filter | Schaffner FN9222R-16-06, C20 with filter, 16 A | not drawn in the model yet |
+| 2 | contactors | as in docs/safety.md, or two relays Panasonic AHES4192 when they are checked (issue 251) | on the mains board |
+| 1 | mains inlet with filter | Schaffner FN9222R-16-06, C20 with filter, 16 A |  |
 | 2 | encoder cables with battery box, X and Z | StepperOnline AS7-C-ENC076-BAT-3.0 |  |
 | 3 | fans | 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa | no maker chosen |
 | 3 | filter mats | cut to size |  |
-| 1 | USB adapter to RS485 | class |  |
 
 ## Lid and covers
 
@@ -192,11 +188,11 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 
 ## Sheets and plates
 
-74 shapes, 81 pieces, 98 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
+75 shapes, 82 pieces, 99 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
 
 | Pieces | Part | Thickness mm | Blank mm | Bends | kg each | Held by |
 |---|---|---|---|---|---|---|
-| 1 | bed | 5 | 901 x 756 | 2 | 21.94 | frame |
+| 1 | bed | 5 | 901 x 756 | 2 | 21.98 | frame |
 | 1 | saddle | 25 | 279 x 294 | 0 | 13.10 | frame |
 | 1 | x motor bracket | 4 | 86 x 60 | 1 | 0.09 | frame |
 | 1 | z motor plate | 15 | 78 x 61 | 0 | 0.24 | frame |
@@ -205,8 +201,8 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 2 | headstock side | 5 | 111 x 131 | 3 | 0.52 | frame |
 | 1 | cross plate z-138 | 3 | 472 x 290 | 5 | 1.47 | frame |
 | 1 | cross plate z-20 | 3 | 472 x 290 | 5 | 1.76 | frame |
-| 1 | cross plate z109 | 3 | 472 x 290 | 8 | 1.81 | frame |
-| 1 | cross plate z274 | 3 | 472 x 290 | 8 | 1.85 | frame |
+| 1 | cross plate z109 | 3 | 472 x 290 | 8 | 1.88 | frame |
+| 1 | cross plate z274 | 3 | 472 x 290 | 8 | 1.88 | frame |
 | 1 | cross plate z530 | 3 | 472 x 290 | 8 | 1.85 | frame |
 | 1 | tailstock plate z195 | 3 | 232 x 179 | 2 | 0.47 | frame |
 | 1 | tailstock plate z360 | 3 | 232 x 230 | 2 | 0.73 | frame |
@@ -228,14 +224,15 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | motor box upper | 1.5 | 316 x 168 | 4 | 0.62 | glued into the bed |
 | 1 | motor box end | 1.5 | 208 x 116 | 0 | 0.15 | glued into the bed |
 | 1 | air duct | 1.5 | 352 x 28 | 6 | 0.11 | glued into the bed |
-| 1 | bay control | 1.5 | 369 x 438 | 4 | 0.79 | glued into the bed |
-| 1 | bay door control | 1.5 | 154 x 213 | 4 | 0.32 | 4 screws M4, on spacers |
-| 1 | bay axes around | 1.5 | 544 x 154 | 3 | 0.98 | glued into the bed |
-| 1 | bay axes left | 1.5 | 308 x 248 | 0 | 0.44 | glued into the bed |
-| 1 | bay axes right | 1.5 | 308 x 248 | 0 | 0.46 | glued into the bed |
-| 1 | bay door axes | 1.5 | 229 x 347 | 4 | 0.85 | 4 screws M4, on spacers |
-| 1 | bay power | 1.5 | 383 x 452 | 4 | 1.67 | glued into the bed |
-| 1 | bay door power | 1.5 | 292 x 351 | 4 | 1.11 | 4 screws M4, on spacers |
+| 1 | bay control | 1.5 | 369 x 438 | 4 | 0.82 | glued into the bed |
+| 1 | bay axes around | 1.5 | 544 x 154 | 3 | 0.99 | glued into the bed |
+| 1 | bay axes left | 1.5 | 308 x 248 | 0 | 0.47 | glued into the bed |
+| 1 | bay axes right | 1.5 | 308 x 248 | 0 | 0.47 | glued into the bed |
+| 1 | bay power | 1.5 | 383 x 452 | 4 | 1.69 | glued into the bed |
+| 1 | back cover | 1.5 | 619 x 473 | 4 | 3.23 | 8 screws M4, on spacers |
+| 1 | carrier | 1.5 | 242 x 319 | 1 | 0.53 | 4 screws M4 |
+| 1 | fan strap axes | 1.5 | 72 x 85 | 0 | 0.03 | 2 screws M4 |
+| 1 | fan strap power | 1.5 | 72 x 87 | 0 | 0.03 | 2 screws M4 |
 | 1 | end cover | 1.5 | 696 x 547 | 0 | 2.70 | 7 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it |
 | 1 | left cover face | 1.5 | 696 x 547 | 0 | 2.60 | 6 screws M3, countersunk, on spacers, rivet nuts behind |
 | 1 | left cover rim | 1.5 | 1840 x 35 | 6 | 0.72 | welded or glued to its neighbour |
@@ -254,8 +251,8 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | spindle collar | 1.5 | 554 x 44 | 0 | 0.29 | bead of elastic sealant along the edges |
 | 1 | collar roof | 1.5 | 44 x 167 | 1 | 0.09 | bead of elastic sealant along the edges |
 | 1 | scan pocket | 1.5 | 108 x 153 | 4 | 0.19 | bead of elastic sealant along the edges |
-| 1 | back sheet | 1.5 | 197 x 756 | 0 | 1.75 | 7 screws M4 into the bed, 2 screws M4 into tabs of the side walls |
-| 1 | post bracket | 3 | 421 x 531 | 3 | 2.49 | 4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed |
+| 1 | back sheet | 1.5 | 197 x 756 | 0 | 1.60 | 6 screws M4 into the bed, 2 screws M4 into tabs of the side walls |
+| 1 | post bracket | 3 | 387 x 531 | 3 | 2.28 | 4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed |
 | 1 | chain tray left | 1.5 | 54 x 168 | 1 | 0.07 | 2 screws M4 |
 | 1 | chain end left | 2 | 68 x 26 | 2 | 0.03 | 2 screws M4 |
 | 1 | chain tray right | 1.5 | 54 x 159 | 1 | 0.06 | 2 screws M4 |
@@ -281,7 +278,7 @@ Those of bought parts, turret and tailstock stand with their part. Lengths: `cla
 | 13 | M3 | rivet nut |
 | 22 | M3 | thread in the part |
 | 12 | M4 | rivet nut |
-| 47 | M4 | thread in the part |
+| 50 | M4 | thread in the part |
 | 2 | M5 | nut |
 | 48 | M5 | thread in the part |
 | 6 | M6 | clinch nut |
