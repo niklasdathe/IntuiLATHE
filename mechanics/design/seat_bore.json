@@ -1,0 +1,23 @@
+{
+ "reach_mm": {
+  "wall_top": 106.0,
+  "down": 161.0,
+  "to_wall": 44.0
+ },
+ "arc_deg": 127,
+ "tool_out_mm": 171.0,
+ "holder_to_wall_mm": 36.0,
+ "bend_um": 5.2,
+ "allowed_between_seats_um": 11.0,
+ "layer_1e6_N_per_mm": {
+  "resin today": [
+   3.7,
+   6.2
+  ],
+  "glue film": [
+   55.0,
+   92.5
+  ]
+ },
+ "model_1e6_N_per_mm": 3.0
+}
