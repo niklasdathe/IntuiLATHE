@@ -27,7 +27,7 @@ SIDE_R = ((82.0, 46.0), (290.0, 46.0), (290.0, 250.0), (262.0, 476.0), (40.0, 45
 SIDE_L = ((62.0, 90.0), (296.0, 46.0), (290.0, 250.0), (140.0, 472.0), (45.0, 446.0), (-155.0, 150.0))
 BACK_Z, BACK_U = (-165.0, -75.0, 45.0, 155.0, 347.0, 430.0), 358.0      # back sheet on the back wall of the bed, between the cross plates and below its fold
 GUARD_Z, GUARD_X = (-48.0, 6.0), 103.0
-COVER = [(12.0, z) for z in (-9.0, 99.0, 283.0, 523.0)] + [(388.0, z) for z in (-9.0, 170.0, 365.0, 445.0)]       # (u, z) of the screws of the rear cover: beside the bays, and below the fold
+COVER = [(12.0, z) for z in (-9.0, 99.0, 283.0, 523.0)] + [(356.0, 180.0), *((372.0, z) for z in (-9.0, 365.0, 445.0))]       # (u, z) of the screws of the rear cover: beside the bays, and below the fold of the bed, 10 mm clear of the bend itself (it starts 18 mm below the corner at u 403)
 
 
 def screws(z0=0.0, xa=0.0, deg=0.0):
@@ -73,7 +73,7 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
     for u, z in COVER:
         add("rear cover", (*E.xy(E.HB - 1.2 + E.DOOR_H, u), z), (-s, s, 0), "M4", E.DOOR_H + 0.1, ("back_cover", *(("back_sheet",) if u > E.BACK_LOW else ())), "bed_sheet", "tap", C.S.t, "still")
     ch = E.CARRIER["h"][1]
-    for u, z in ((13.0, 10.0), (13.0, 80.0), (322.0, -4.0), (322.0, 104.0)):
+    for u, z in ((13.0, 10.0), (13.0, 75.0), (322.0, -4.0), (322.0, 104.0)):
         add("carrier of the electronics", (*E.xy(ch, u), z), (-s, s, 0), "M4", ch - E.HB + 1.3, ("carrier",), "bed_sheet", "tap", C.S.t, "still")
     for n in ("axes", "power"):
         for dz in (-26.0, 26.0):

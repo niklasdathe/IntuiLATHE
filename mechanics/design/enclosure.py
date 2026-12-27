@@ -302,7 +302,7 @@ def drive():
 BOXES = {"spindle_drive": ("power", (246.2, 326.2), (62.0, 232.0), (303.0, 485.0)),
          "axis_drive_x": ("axes", (174.2, 324.2), (41.0, 211.0), (145.0, 185.0)), "axis_drive_z": ("axes", (174.2, 324.2), (41.0, 211.0), (195.0, 235.0)),
          # 24 V supply on the fold of the carrier. The room to its left stays free: a Mesa 7C81 with a Raspberry Pi (107 x 80 x 36) fits there for tests
-         "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (51.0, 81.0)),
+         "power_supply": ("control", (184.0, 281.0), (22.0, 151.0), (50.85, 80.85)),
          # Main board flat on the back wall above the bay "control", plugs along its edges; mains board in the bay of the spindle drive, below it, and the inlet above it
          "main_board": ("channel", (339.4, 356.4), (172.0, 317.0), (-8.0, 102.0)), "mains_board": ("power", (245.5, 318.5), (16.0, 61.0), (340.0, 500.0)),
          "mains_inlet": ("power", (303.5, 363.5), (246.0, 280.0), (455.0, 511.5))}
@@ -311,7 +311,7 @@ DOOR_H = 26.5                                 # depth of the rear cover, 361.9 a
 COVER = {"u": (5.0, 432.0), "z": (-16.0, 556.0)}      # rear cover: closes the three bays and the channel in which all cables cross the back wall; reaches over the rear fold of the bed (u 403), where the cables of the chains come over it
 NOTCH = {"z": (196.0, 334.0), "u": 424.0}      # opening in the lower edge of the back sheet, up to u, for the cables of both chains that come over the fold
 SIDE_GATE = {"h": 351.0, "u": (320.0, 348.0)}      # open slot in the right edge of the rear cover, filled with a slotted rubber: the cables of the screen
-CARRIER = {"h": (HB - 1.3 + 0.1, HB - 1.3 + 1.6), "u": (8.0, 326.0), "z": (-10.0, 109.0), "out": ((139.0, 171.0), (50.0, 110.0))}      # 1.5 mm sheet that holds main board, 24 V supply and fan, wired on a bench; "out": (u, z) of the corner cut out for the cables of the bay
+CARRIER = {"h": (HB - 1.3 + 0.1, HB - 1.3 + 1.6), "u": (7.0, 326.0), "z": (-10.0, 109.0), "out": ((139.0, 171.0), (50.0, 110.0))}      # 1.5 mm sheet that holds main board, 24 V supply and fan, wired on a bench; "out": (u, z) of the corner cut out for the cables of the bay
 FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (102.0, 40.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, against the inside of the rear cover but held by the carrier and by a strap across the opening, so that no wire goes to the cover
 VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
 
@@ -384,7 +384,7 @@ def carrier():
     (h0, h1), (u0, u1), (z0, z1), ((n0, _), (nz, _)) = (CARRIER[k] for k in ("h", "u", "z", "out"))
     uf, zf = FAN["at"]["control"]
     s = FAN["size"] / 2 + 0.3
-    folds = [(quad((BOXES["power_supply"][1][0], h1), (24.0, n0 - 4.0)), (81.05, 82.4))]
+    folds = [(quad((BOXES["power_supply"][1][0], h1), (24.0, n0 - 4.0)), (80.9, 82.4))]
     P = body("carrier", STEEL, [(quad((h0, h1), (u0, u1)), (z0, z1)), *folds], [(quad((h0 - 1, h1 + 1), (n0, CARRIER["out"][0][1])), (nz, z1 + 1)), (quad((h0 - 1, h1 + 1), (uf - s, uf + s)), (zf - s, zf + s)),
                                                                                         (quad((h0 - 1, h1 + 1), (u0 - 1, 17.6)), (z0 - 1, -1.0)),                      # clear of a screw of the rear cover
                                                                                         (quad((h0 - 1, h1 + 1), (u0 - 1, n0 + 1)), (82.4, z1 + 1))], group="drive")          # the fold is bent up from this edge
@@ -698,8 +698,10 @@ def cost():
     c.bends("tank", 5)
     c.laser("chip drawer", "S235_sheet", T, (L + .1) * 0.33, 12.0, 90)
     c.bends("chip drawer", 6)
-    c.laser("end covers, bay doors", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3 + 0.095, 11.0, 44, parts=4)
-    c.bends("end covers", 12)
+    c.laser("end covers", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3, 12.2, 33, parts=3)      # cut and openings: flat.json
+    c.bends("end covers", 6)
+    c.laser("rear cover, carrier of the electronics, holders of the fans", "S235_sheet", T, 0.382, 8.6, 33, parts=4)      # blanks of flat.json
+    c.bends("rear cover, carrier of the electronics, holders of the fans", 5)
     c.laser("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
     c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
     c.laser("belt cover, frame of the lower X bellows, shelf for the cables", "S235_sheet", T, 0.041, 1.45, 7, parts=3)      # flat.json; 0.52 kg
@@ -720,8 +722,8 @@ def cost():
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "read at GBP 93.06 a square metre cut to size (plasticbuildingsupplies.com, 2026-12-25), 0.152 m2"), ("three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle", 15.0, "a pair of small gas springs read at EUR 13.24 with VAT (250 N; 100 N assumed the same), hinge and handle 4 assumed; was 18"), ("latch of the lid with a contact, magnet sensor", safety.sensor_eur(), "latch at USD 3.85 and sensor at USD 2.77 for 100 read (params/safety.yaml), 7 EUR for magnet, striker, cover and cable assumed; was 192 for a coded lock"),
                  ("seals: beads of sealant, plugs", 9.0, "assumed; was 20 with rivets, feet and rubber profiles, which have their own lines"), ("about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers", 8.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats", 17.0, "fans of this size read at USD 0.70 to 1.84 each at 50 (winsinn, air flow not stated), 3 EUR each for one that states it and mats 2 EUR each assumed; was 27 with Sunon MF60252VX"), ("hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip", 37.0 + safety.P["prices"]["stop_contact"]["eur"], "hand wheel 60 mm with 100 pulses read at USD 14.20 with freight, stop button at EUR 7.83 with VAT (ebay, 2026-12-25), axis switch EUR 3 assumed, the rest 13 assumed; was 52"),
-                 ("two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits", 20.5, "chain read at USD 17.49 a metre with one pair of ends (params/coolant.yaml), second pair 2 and conduits 6 EUR assumed; was 34 with igus"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor", 68.0, "read at USD 59 each at 500 and 55 to 62 at 20 (alibaba.com, 2026-12-25); 15 % for freight and duty assumed; was 80 from a single price of USD 76.99"),
-                 ("case and glass seal of the screen", 20.0, "assumed; was 55 with the swivel arm"), ("rubber profiles for walls, tub, hinge and doors, 6 m", 14.0, "assumed")]
+                 ("two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends", 14.5, "chain read at USD 17.49 a metre with one pair of ends (params/coolant.yaml), second pair 2 EUR assumed; was 34 with igus"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor", 68.0, "read at USD 59 each at 500 and 55 to 62 at 20 (alibaba.com, 2026-12-25); 15 % for freight and duty assumed; was 80 from a single price of USD 76.99"),
+                 ("case and glass seal of the screen", 20.0, "assumed; was 55 with the swivel arm"), ("rubber profiles for walls, tub, hinge and rear cover, 6 m", 14.0, "assumed")]
     c.coat_m2 = 2 * (L * run + (L + .1) * 0.7 + 1.0)
     c.one_time += [("programs, fixtures", 250.0)]
     return c

@@ -10,7 +10,7 @@
   "kg": 21.98,
   "cut_m": 6.34,
   "openings": 13,
-  "drilled": 61,
+  "drilled": 65,
   "bends_deg": [
    45,
    135
@@ -700,7 +700,7 @@
   "pieces": 1,
   "blank_mm": [
    242.4,
-   318.0
+   319.0
   ],
   "kg": 0.53,
   "cut_m": 1.57,

@@ -7,10 +7,10 @@
    "wires": "4 x AWG 16, shielded",
    "d": 10.1,
    "chain": "",
-   "m": 0.86,
+   "m": 0.83,
    "cut_m": 3.0,
    "bend_needed": 30.3,
-   "bend_given": 31.0
+   "bend_given": 31.7
   },
   {
    "cable": "spindle motor encoder",
@@ -19,10 +19,10 @@
    "wires": "2 pairs and supply, shielded",
    "d": 6.5,
    "chain": "",
-   "m": 0.76,
+   "m": 0.74,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 21.8
+   "bend_given": 22.6
   },
   {
    "cable": "Z motor",
@@ -31,10 +31,10 @@
    "wires": "4 x AWG 20 + 2 x AWG 24",
    "d": 6.5,
    "chain": "",
-   "m": 1.06,
+   "m": 1.01,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 21.2
+   "bend_given": 23.1
   },
   {
    "cable": "Z motor encoder",
@@ -43,10 +43,10 @@
    "wires": "2 pairs and supply, shielded",
    "d": 6.5,
    "chain": "",
-   "m": 1.02,
+   "m": 0.96,
    "cut_m": 3.0,
    "bend_needed": 19.5,
-   "bend_given": 20.8
+   "bend_given": 21.8
   },
   {
    "cable": "X motor",
@@ -55,10 +55,10 @@
    "wires": "igus CF9.05.07, 7 x 0.5 mm2",
    "d": 7.0,
    "chain": "left",
-   "m": 1.08,
+   "m": 1.06,
    "cut_m": 1.4,
    "bend_needed": 21.0,
-   "bend_given": 21.9
+   "bend_given": 22.5
   },
   {
    "cable": "X motor encoder",
@@ -67,7 +67,7 @@
    "wires": "igus CF10.02.04, 4 x 0.25 mm2, shielded",
    "d": 6.5,
    "chain": "left",
-   "m": 1.13,
+   "m": 1.1,
    "cut_m": 1.4,
    "bend_needed": 19.5,
    "bend_given": 20.9
@@ -79,7 +79,7 @@
    "wires": "igus CF9.05.04, 4 x 0.5 mm2",
    "d": 6.0,
    "chain": "right",
-   "m": 1.08,
+   "m": 1.06,
    "cut_m": 1.4,
    "bend_needed": 18.0,
    "bend_given": 18.6
@@ -91,10 +91,10 @@
    "wires": "igus CF9.05.04, 4 x 0.5 mm2",
    "d": 6.0,
    "chain": "right",
-   "m": 1.09,
+   "m": 1.08,
    "cut_m": 1.4,
    "bend_needed": 18.0,
-   "bend_given": 19.0
+   "bend_given": 18.5
   },
   {
    "cable": "scanner supply",
@@ -103,10 +103,10 @@
    "wires": "igus CF10.01.12, 12 x 0.14 mm2, shielded",
    "d": 7.5,
    "chain": "right",
-   "m": 1.11,
+   "m": 1.09,
    "cut_m": 1.4,
    "bend_needed": 22.5,
-   "bend_given": 23.5
+   "bend_given": 24.9
   },
   {
    "cable": "scanner data",
@@ -115,10 +115,10 @@
    "wires": "LAPP UNITRONIC FD CP (TP) plus, 1 x 2 x 0.25 mm2",
    "d": 4.7,
    "chain": "right",
-   "m": 1.18,
+   "m": 1.17,
    "cut_m": 1.5,
    "bend_needed": 14.1,
-   "bend_given": 15.8
+   "bend_given": 14.3
   },
   {
    "cable": "spindle encoder",
@@ -127,10 +127,10 @@
    "wires": "5, shielded",
    "d": 5.0,
    "chain": "",
-   "m": 0.62,
+   "m": 0.61,
    "cut_m": 0.9,
    "bend_needed": 15.0,
-   "bend_given": 16.5
+   "bend_given": 15.4
   },
   {
    "cable": "control spindle",
@@ -139,10 +139,10 @@
    "wires": "16 x AWG 28, flat cable in a round shielded jacket",
    "d": 7.0,
    "chain": "",
-   "m": 0.57,
-   "cut_m": 0.9,
+   "m": 0.55,
+   "cut_m": 0.8,
    "bend_needed": 28.0,
-   "bend_given": 34.2
+   "bend_given": 34.9
   },
   {
    "cable": "control X",
@@ -151,10 +151,10 @@
    "wires": "16 x AWG 28, flat cable in a round shielded jacket",
    "d": 7.0,
    "chain": "",
-   "m": 0.12,
+   "m": 0.11,
    "cut_m": 0.4,
    "bend_needed": 28.0,
-   "bend_given": 33.6
+   "bend_given": 31.4
   },
   {
    "cable": "control Z",
@@ -163,10 +163,10 @@
    "wires": "16 x AWG 28, flat cable in a round shielded jacket",
    "d": 7.0,
    "chain": "",
-   "m": 0.18,
+   "m": 0.17,
    "cut_m": 0.5,
    "bend_needed": 28.0,
-   "bend_given": 35.6
+   "bend_given": 28.7
   },
   {
    "cable": "mains to the axis drives",
@@ -175,10 +175,10 @@
    "wires": "H05VV-F 3 G 0.75 mm2",
    "d": 6.5,
    "chain": "",
-   "m": 0.61,
+   "m": 0.59,
    "cut_m": 0.9,
    "bend_needed": 19.5,
-   "bend_given": 22.7
+   "bend_given": 22.8
   },
   {
    "cable": "mains to the 24 V supply",
@@ -187,10 +187,10 @@
    "wires": "H05VV-F 3 G 0.75 mm2",
    "d": 6.5,
    "chain": "",
-   "m": 0.62,
+   "m": 0.6,
    "cut_m": 0.9,
    "bend_needed": 19.5,
-   "bend_given": 19.8
+   "bend_given": 19.9
   },
   {
    "cable": "supply 24 V",
@@ -202,7 +202,7 @@
    "m": 0.11,
    "cut_m": 0.4,
    "bend_needed": 19.5,
-   "bend_given": 21.5
+   "bend_given": 21.3
   },
   {
    "cable": "relays",
@@ -211,10 +211,10 @@
    "wires": "LAPP UNITRONIC LiYY 6 x 0.25 mm2",
    "d": 5.1,
    "chain": "",
-   "m": 0.42,
+   "m": 0.41,
    "cut_m": 0.7,
    "bend_needed": 20.4,
-   "bend_given": 24.0
+   "bend_given": 29.2
   },
   {
    "cable": "screen controls",
@@ -226,7 +226,7 @@
    "m": 0.46,
    "cut_m": 0.8,
    "bend_needed": 24.0,
-   "bend_given": 24.4
+   "bend_given": 44.4
   },
   {
    "cable": "screen picture",
@@ -238,7 +238,7 @@
    "m": 0.48,
    "cut_m": 0.8,
    "bend_needed": 30.0,
-   "bend_given": 31.0
+   "bend_given": 33.9
   },
   {
    "cable": "screen touch",
@@ -250,7 +250,7 @@
    "m": 0.47,
    "cut_m": 0.8,
    "bend_needed": 22.5,
-   "bend_given": 23.1
+   "bend_given": 23.8
   },
   {
    "cable": "pump",
@@ -262,7 +262,7 @@
    "m": 0.92,
    "cut_m": 1.2,
    "bend_needed": 20.4,
-   "bend_given": 22.1
+   "bend_given": 21.7
   },
   {
    "cable": "lid latch",
@@ -271,10 +271,10 @@
    "wires": "LAPP UNITRONIC LiYY 6 x 0.25 mm2",
    "d": 5.1,
    "chain": "",
-   "m": 0.91,
+   "m": 0.9,
    "cut_m": 1.2,
    "bend_needed": 20.4,
-   "bend_given": 23.0
+   "bend_given": 22.6
   },
   {
    "cable": "lid sensor",
@@ -286,11 +286,11 @@
    "m": 0.2,
    "cut_m": 0.5,
    "bend_needed": 17.2,
-   "bend_given": 74.2
+   "bend_given": 41.7
   }
  ],
  "eur": {
-  "cables": 38.55,
+  "cables": 37.98,
   "straps": 2.2,
   "short wires": 9.5,
   "contactor": 14.97,
