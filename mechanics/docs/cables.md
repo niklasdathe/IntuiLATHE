@@ -14,6 +14,34 @@ Every cable of the lathe is drawn as a SolidCraft route, in the length and thick
 - Latch and sensor of the lid share one cable with six wires. The sensor's own cable plugs into it at the lid.
 - The sheath of a cable to the interface board ends in front of the floor pipe. From there its bare wires go along the edge of the board to their plugs. They are not drawn.
 
+### One cable to the screen's controls
+
+Stop button, hand wheel and axis switch share one cable of ten wires (LAPP LiYY 10 x 0.14 mm², 5.2 mm). On the interface board it ends in two plugs:
+
+| Wires | Plug on the board | At the screen |
+|---|---|---|
+| 1 to 4 | J11, pins 1 to 4 | both contacts of the stop button |
+| 5 to 8 | J14, pins 1 to 4 (5 V, ground, A, B) | hand wheel |
+| 9, 10 | J14, pins 5 and 6 | axis switch on X and on Z; its common contact goes to the ground of the hand wheel |
+
+The axis switch is a lever that stays left (X), upright (off) or right (Z), with a 12 mm thread and a rubber boot. A usual 22 mm switch with two contact blocks reaches about 45 mm behind
+the panel, but the case has only 28 mm of room. The cable has no shield, because the board filters the slow pulses of the wheel (100 a turn). A shielded one with 14 wires was tried: it is
+6.7 mm thick, bends at 40 mm only, and did not fit the pipe to the screen.
+
+### Battery boxes of the axis encoders
+
+![Both battery boxes, left cover and back sheet taken off](../design/photo_battery.png)
+
+X and Z keep their position with a battery while the drives have no power. The two battery wires go to the motor only, not to the drive. So each box sits near its motor:
+
+- **X:** on the slide, under the shelf that holds the end of the left chain. Take off the back sheet to reach it. In the bay it would have needed six wires through the chain, and the cable there has four;
+  the thicker cable with enough wires does not fit the chain beside the motor cable.
+- **Z:** on the left wall behind the left cover, beside its cable.
+
+Both are the maker's cable AS7-C-ENC076-BAT, cut behind the box and joined to the chain cable (X) or the kit cable (Z). For Z the cable is also cut in front of the box, drawn through the wall
+and joined again, because neither box nor motor plug passes the hole of 28 mm. The box is 54.5 x 27.5 mm, measured on the maker's drawing against the cable; its depth of 20 mm is assumed.
+The battery may get 40 °C warm at most (manual). Neither place has been measured.
+
 ### Bus or single wires
 
 One bus is used: RS485, for settings and alarms of the three drives and for the sensor board of the turret. It runs inside the control cables and adds none.

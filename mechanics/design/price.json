@@ -1,10 +1,10 @@
 {
  "one_off": {
-  "net": 9995,
-  "with_vat": 11895,
+  "net": 9865,
+  "with_vat": 11739,
   "span_with_vat": [
-   8500.0,
-   16300.0
+   8400.0,
+   16100.0
   ],
   "read_share": 0.16,
   "own_hours": 45,
@@ -12,8 +12,8 @@
    "sheet metal": 3146,
    "turned and milled parts": 2887,
    "bought mechanics, tools": 1244,
-   "motors and drives": 550,
-   "electronics, cables, screen": 799,
+   "motors and drives": 536,
+   "electronics, cables, screen": 683,
    "scanner, bought parts": 494,
    "assembly and wiring": 0,
    "fixtures, factory, freight": 875
@@ -423,14 +423,14 @@
    ],
    [
     "motors and drives",
-    "driver",
-    17,
+    "motor",
+    12,
     "assumed"
    ],
    [
     "motors and drives",
-    "motor",
-    12,
+    "driver",
+    2.6,
     "assumed"
    ],
    [
@@ -438,12 +438,6 @@
     "interface board",
     110,
     "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "board",
-    89,
-    "read"
    ],
    [
     "electronics, cables, screen",
@@ -532,25 +526,13 @@
    [
     "electronics, cables, screen",
     "short wires",
-    12.3,
+    13.7,
     "assumed"
    ],
    [
     "electronics, cables, screen",
     "24 V supply",
     12,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "cooler and card",
-    12,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "5 V supply",
-    9,
     "assumed"
    ],
    [
@@ -567,20 +549,38 @@
    ],
    [
     "electronics, cables, screen",
+    "straps",
+    3.6,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "board",
+    2.6,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "5 V supply",
+    0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cooler and card",
+    0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
     "RS485 adapter",
-    6,
+    0,
     "assumed"
    ],
    [
     "electronics, cables, screen",
     "cables between the boards",
-    4,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "straps",
-    3.6,
+    0,
     "assumed"
    ],
    [
@@ -658,20 +658,20 @@
   ]
  },
  "at_scale": {
-  "net": 2148,
+  "net": 2141,
   "span": [
-   1450.0,
-   3050.0
+   1430.0,
+   3060.0
   ],
-  "read_share": 0.05,
+  "read_share": 0.02,
   "groups": {
    "sheet metal": 225,
    "turned and milled parts": 232,
    "bought mechanics, tools": 432,
-   "motors and drives": 285,
-   "electronics, cables, screen": 252,
+   "motors and drives": 281,
+   "electronics, cables, screen": 202,
    "scanner, bought parts": 98,
-   "assembly and wiring": 400,
+   "assembly and wiring": 447,
    "fixtures, factory, freight": 224
   },
   "lines": [
@@ -1062,20 +1062,20 @@
    [
     "motors and drives",
     "driver",
-    6.1,
+    2.6,
     "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "computer",
-    67.7,
-    "read"
    ],
    [
     "electronics, cables, screen",
     "touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor",
     40.4,
     "read"
+   ],
+   [
+    "electronics, cables, screen",
+    "computer",
+    35.4,
+    "assumed"
    ],
    [
     "electronics, cables, screen",
@@ -1091,19 +1091,13 @@
    ],
    [
     "electronics, cables, screen",
-    "board",
-    14.1,
+    "interface board",
+    10.1,
     "assumed"
    ],
    [
     "electronics, cables, screen",
     "spindle_encoder",
-    9.1,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "interface board",
     9.1,
     "assumed"
    ],
@@ -1145,6 +1139,12 @@
    ],
    [
     "electronics, cables, screen",
+    "short wires",
+    5.3,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
     "inlet and filter",
     5.0,
     "assumed"
@@ -1153,12 +1153,6 @@
     "electronics, cables, screen",
     "plugs",
     5.0,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "short wires",
-    4.8,
     "assumed"
    ],
    [
@@ -1175,20 +1169,14 @@
    ],
    [
     "electronics, cables, screen",
-    "5 V supply",
-    3.5,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
-    "cooler and card",
-    3.5,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
     "glands and grommets",
     3.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "board",
+    2.6,
     "assumed"
    ],
    [
@@ -1205,14 +1193,26 @@
    ],
    [
     "electronics, cables, screen",
+    "5 V supply",
+    0.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "cooler and card",
+    0.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
     "RS485 adapter",
-    0.5,
+    0.0,
     "assumed"
    ],
    [
     "electronics, cables, screen",
     "cables between the boards",
-    0.5,
+    0.0,
     "assumed"
    ],
    [
@@ -1266,7 +1266,7 @@
    [
     "assembly and wiring",
     "wiring",
-    120.7,
+    167.0,
     "assumed"
    ],
    [
@@ -1290,7 +1290,7 @@
    [
     "fixtures, factory, freight",
     "hall",
-    32.8,
+    33.1,
     "calculated"
    ]
   ]
@@ -1302,10 +1302,10 @@
   "equipment_left_eur": 2571875,
   "all_of_it_on_the_run_adds": 85.7,
   "wear_per_lathe": 68.2,
-  "people_in_making": 58,
-  "floor_m2": 4885,
-  "assembly_h": 8.1,
-  "wiring_min": 124,
+  "people_in_making": 63,
+  "floor_m2": 4930,
+  "assembly_h": 9.0,
+  "wiring_min": 172,
   "machines": {
    "laser": {
     "minutes": 19.4,
@@ -1338,10 +1338,9 @@
   }
  },
  "what_if": {
-  "10,000 lathes": 2548,
-  "100,000 lathes": 2004,
-  "labour at EUR 20 an hour": 1833,
-  "Mesa board kept": 2202
+  "10,000 lathes": 2541,
+  "100,000 lathes": 1997,
+  "labour at EUR 20 an hour": 1798
  },
  "default": [
   "tailstock: honed tube 45 x 35",

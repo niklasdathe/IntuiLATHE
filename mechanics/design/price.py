@@ -189,9 +189,9 @@ def minutes_many():
 
 
 def wiring_min():
-    """Minutes of wiring for one lathe at scale, from the cables, straps and loose wires in the design."""
-    w = MANY["wiring"]
-    return w.get("fixed_min", 0.0) + w["min_per_cable"] * len(L.P["cables"]) + w["min_per_strap"] * len(L.STRAPS) + w["min_per_metre_loose"] * sum(s["m"] for s in L.P["short"])
+    """Minutes of wiring for one lathe at scale: every step of design/wiring.json whose name starts with the chosen state of the design; hands only, not the machines of the cable maker."""
+    steps = json.loads((ROOT / "design" / "wiring.json").read_text())["minutes"]
+    return sum(t for k, t in steps.items() if k.startswith(MANY["wiring"]["step"]) and "maker" not in k)
 
 
 def factory(units=None, years=None, labour=None):
@@ -269,7 +269,6 @@ def report():
     one, many, f = one_off(), at_scale(), factory()
     vat, q = 1 + P["vat"], MANY["equipment"]
     lines = lambda rows: [[GROUPS[g], n, round(e, 1), t] for g, n, e, t in sorted(rows, key=lambda r: (r[0], -r[2]))]
-    bought_boards = sum(e - price_of(s, n, e)[1] for s, n, e in bought() if s == "control" and P["prices"][s].get(n, {}).get("of_design"))
     left = f["equipment_eur"] * (1 - MANY["years"] / q["life_years"])
     return {"one_off": {"net": round(total(one)), "with_vat": round(total(one) * vat), "span_with_vat": [round(v * vat, -2) for v in span(one)], "read_share": round(sum(r[2] for r in one if r[3] == "read") / total(one), 2),
                         "own_hours": ONE["own_hours"]["h"], "groups": by_group(one), "lines": lines(one)},
@@ -277,8 +276,7 @@ def report():
             "factory": {"units": MANY["units"], "a_year": round(MANY["units"] / MANY["years"]), "equipment_eur": f["equipment_eur"], "equipment_left_eur": round(left), "all_of_it_on_the_run_adds": round(left / MANY["units"], 1),
                         "wear_per_lathe": round(f["wear"], 1), "people_in_making": round(f["people"]), "floor_m2": round(f["floor_m2"]), "assembly_h": round(f["assembly_h"], 1), "wiring_min": round(wiring_min()),
                         "machines": {k: {"minutes": round(v["minutes"], 1), "machines": v["machines"]} for k, v in f["machines"].items()}},
-            "what_if": {"10,000 lathes": round(total(at_scale(units=10000))), "100,000 lathes": round(total(at_scale(units=100000))), "labour at EUR 20 an hour": round(total(at_scale(labour=20.0))),
-                        "Mesa board kept": round(total(many) + bought_boards)},
+            "what_if": {"10,000 lathes": round(total(at_scale(units=10000))), "100,000 lathes": round(total(at_scale(units=100000))), "labour at EUR 20 an hour": round(total(at_scale(labour=20.0)))},
             "default": [f"{s}: {n}" for s, n, e in bought() if not price_of(s, n, e)[3]],
             "unused": [f"{s}: {k}" for s, q in P["prices"].items() for k in q if not any(s == t and n.startswith(k) for t, n, _ in bought())]}
 

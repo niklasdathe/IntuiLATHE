@@ -4,10 +4,10 @@ Two prices of the same machine, both from the parts lists of the design. **Calcu
 
 | | One machine, ordered part by part | One of 30,000 from an own factory |
 |---|---|---|
-| Price | about **EUR 11,900 with VAT** (10,000 without) | about **EUR 2,150 without VAT** |
-| If all prices are off the same way | 8,500 to 16,300 | 1,450 to 3,050 |
-| Resting on prices read from a page | 16 % | 5 % |
-| Who puts it together | you, about 45 hours, not paid in the price | 8.1 paid hours, 2 of them wiring |
+| Price | about **EUR 11,700 with VAT** (9,850 without) | about **EUR 2,140 without VAT** |
+| If all prices are off the same way | 8,400 to 16,100 | 1,430 to 3,060 |
+| Resting on prices read from a page | 16 % | 2 % |
+| Who puts it together | you, about 45 hours, not paid in the price | 9 paid hours, 3 of them wiring |
 | Not in it | your hours, spare parts, mistakes | profit, development, warranty, freight to the buyer, VAT |
 
 ![Both prices](../design/price.png)
@@ -23,7 +23,7 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 - **Sheets, 3,150 with paint:** 74 different sheets. Bed, one cross plate and lid have a price read for one piece; the others follow the curve through these three (`p1 = 7.6 x p100^0.75`). Three points are few, small sheets lie outside them.
 - Machined parts are priced like a cheap maker in China. Held against one read price: a simple aluminium bracket costs USD 66 there without freight ([comparison of 2026-03](https://www.otronatlas.com/price-comparison/is-xometry-expensive/)).
 - Own boards: five are the least order, so one lathe pays for five.
-- Things you already have (tools, Mesa 7C81) are counted in full.
+- Things you already have (tools) are counted in full. The Mesa 7C81 and the Raspberry Pi 5 are for tests only and are not in either price.
 
 ## One of 30,000
 
@@ -39,16 +39,17 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 | Drilling and tapping centre | 23 | 2 |
 | Paint line | 4 | 1 |
 
-- **Equipment: EUR 4.1 million**, about 4,900 m² and 58 people in making. Each lathe carries EUR 68 for three of the machines' eight years, with 5 % interest. After the run the equipment still belongs to the owner
+- **Equipment: EUR 4.1 million**, about 4,900 m² and 63 people in making. Each lathe carries EUR 68 for three of the machines' eight years, with 5 % interest. After the run the equipment still belongs to the owner
   and is worth about 2.6 million on paper; writing all of it off on this run adds EUR 86 to each lathe.
-- **Work is now the big part:** assembly and wiring 400, of which wiring about 120 (26 cables, two hours, assumed 3 minutes a cable). Over 30,000 lathes the wiring alone is EUR 3.6 million, so simpler wiring pays.
-- Motors and drives stay at 285. The Mesa board is replaced by an own board that is **not proven** ([issue 210](https://github.com/niklasdathe/IntuiLATHE/issues/210)); with the Mesa it is EUR 54 more.
+- **Work is now the big part:** assembly and wiring 445, of which wiring about 165 (172 minutes, calculated step by step in [wiring.md](wiring.md)). Over 30,000 lathes the wiring alone is EUR 5 million, so simpler wiring pays.
+- Motors and drives stay at 280.
+- **Own controller**, chosen by the owner and **not proven** ([issue 210](https://github.com/niklasdathe/IntuiLATHE/issues/210)): an RP2350B moves the axes (about EUR 3 with its parts), a module with an RK3566 runs Linux (about 35, more than half of it memory), both on one main board (about 10).
 
 | What if | EUR |
 |---|---|
-| 10,000 lathes in all | 2,550 |
+| 10,000 lathes in all | 2,540 |
 | 100,000 lathes in all | 2,000 |
-| work at EUR 20 an hour | 1,830 |
+| work at EUR 20 an hour | 1,800 |
 
 How it gets cheaper: [savings.md](savings.md).
 

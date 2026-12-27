@@ -54,7 +54,7 @@ LinuxCNC (`linuxcnc-lathe-sim`, `configs/intui_lathe_7c81`).
 
 The X and Z drives lose their power, their encoders keep the position with a battery. Before the machine goes on again the computer reads both over RS485, about 6 s after the start.
 No homing is needed. Tried in the simulator: both slides were pushed by some millimetres with the lid open, and LinuxCNC knew it afterwards. Not tried on real drives.
-The battery lasts about two years (manual); after an empty one the lathe stays off until the zero is set again.
+The battery lasts about two years (manual), its places are in [cables.md](cables.md#battery-boxes-of-the-axis-encoders); after an empty one the lathe stays off until the zero is set again.
 
 ## Dangers and answers
 

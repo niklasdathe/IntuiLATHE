@@ -62,7 +62,7 @@ scale:
     screen and controls: 8
     test run, first part, measuring: 25
     pack: 10
-  wiring: {min_per_cable: 3.0, min_per_strap: 0.4, min_per_metre_loose: 4.0, tag: "assumed: thread a cable through its holes and plug both ends. Counts the cables and straps of params/cables.yaml"}
+  wiring: {step: "before, at the machine", tag: "calculated step by step in design/wiring.py, read from design/wiring.json: the wiring as the model shows it"}
   packing: {eur: 38, tag: "assumed: EUR 71 at 100 (params/packing_prices.yaml); foam cut from blocks, hood made to size"}
 
 # parts we make that no other list times: kg of the blank, minutes for a hundred, part numbers
@@ -121,21 +121,21 @@ prices:
     hand lever: {one: 5, scale: 1.2, tag: assumed}
   turret:
     motor: {one: 12, scale: 6, tag: assumed}
-    driver: {one: 17, scale: 6, tag: assumed}
+    driver: {one: 2.6, scale: 2.6, tag: "assumed: a chip on the main board instead of the DM542T"}
     pulleys: {one: 15.46, scale: 4, tag: "one read"}
     timing_belt: {one: 5.67, scale: 1.5, tag: "one read"}
     worm_and_wheel: {one: 17.65, scale: 9, tag: "one read"}
     station_board: {one: 60, scale: 3.5, tag: "assumed: five boards are the least order"}
   tailstock: {}
   control:
-    computer: {one: 78, scale: 67, tag: "read: USD 77.50; the maker gives next to no discount, so at scale without freight"}
-    board: {one: 89, scale: 14, of_design: true, tag: "one read: Mesa 7C81 USD 89. Scale: the same function on an own board, not proven (issue 210)"}
-    interface board: {one: 110, scale: 9, tag: "assumed: five boards are the least order; standard assembly USD 25.56 to set up and 8.21 for the stencil read (jlcpcb.com)"}
+    computer: {one: 78, scale: 35, tag: "one read: USD 78, a bought module with RK3566 and 2 GB (Luckfox Core3566). Scale: USD 40 for an own module: chip 9.84 at 102 pieces (LCSC) and 2 GB of memory 21.93 (memoryindex.io) read, the rest 8 assumed"}
+    board: {one: 2.6, scale: 2.6, tag: "own motion control instead of the Mesa 7C81, not proven (issue 210): RP2350B USD 1.10 read (LCSC), flash, crystal, line drivers 2 assumed; sits on the main board"}
+    interface board: {one: 110, scale: 10, tag: "the main board, 145 x 110 mm, with its own 5 V converter, assumed: five boards are the least order; standard assembly USD 25.56 to set up and 8.21 for the stencil read (jlcpcb.com)"}
     24 V supply: {one: 12, scale: 6.5, tag: assumed}
-    5 V supply: {one: 9, scale: 3.5, tag: assumed}
-    cooler and card: {one: 12, scale: 3.5, tag: assumed}
-    RS485 adapter: {one: 6, scale: 0.5, of_design: true, tag: "assumed; a chip on the own board"}
-    cables between the boards: {one: 4, scale: 0.5, of_design: true, tag: assumed}
+    5 V supply: {one: 0, scale: 0, tag: "assumed: on the main board"}
+    cooler and card: {one: 0, scale: 0, tag: "assumed: memory is on the module"}
+    RS485 adapter: {one: 0, scale: 0, tag: "assumed: a chip on the main board"}
+    cables between the boards: {one: 0, scale: 0, tag: "assumed: nothing left to join"}
   cables:
     cables: {one: 75, scale: 16, tag: "assumed: short lengths cost more"}
     cables counted with the turret: {one: -10, scale: -2, tag: assumed}

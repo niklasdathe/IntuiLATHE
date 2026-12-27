@@ -37,6 +37,6 @@ cables:                        # d = outer diameter, moving = smallest bend whil
   scanner data: {chain: right, d: 4.7, moving: 7.5, tag: "read: LAPP UNITRONIC FD CP (TP) plus 1 x 2 x 0.25, 0030962, product information PRO241; 4 x d where it does not move; the dealer letronic.de says 4.9, which needs 36.8 mm"}
   turret motor: {chain: right, d: 6.0, moving: 5.0, tag: "params/turret.yaml, chainflex CF9.05.04"}
   turret sensors: {chain: right, d: 6.0, moving: 5.0, tag: "as above"}
-  X motor: {chain: left, d: 6.5, moving: 5.0, tag: "read: chainflex CF9.07.05, 5 x 0.75 mm2, 6.5 mm, 5 x d (RS data sheet 0900766b805db5fa); no shield, keep it off the encoder cable or take the shielded type"}
-  X encoder: {chain: left, d: 6.0, moving: 5.0, tag: "assumed: shielded chainflex CF10 of this size"}
+  X motor: {chain: left, d: 7.0, moving: 5.0, tag: "read: chainflex CF9.05.07, 7 x 0.5 mm2, 7.0 mm, 5 x d (tme.eu, params/cables.yaml); no shield, keep it off the encoder cable or take the shielded type"}
+  X encoder: {chain: left, d: 6.5, moving: 5.0, tag: "read: chainflex CF10.02.04, 4 x 0.25 mm2, shielded, 6.5 mm at most, 5 x d (igus data sheet CF10); four wires are enough because the battery of the encoder rides on the slide"}
   coolant: {chain: left, d: 8.0, hose: true}

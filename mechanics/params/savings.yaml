@@ -8,21 +8,19 @@ options:
     name: "Electronics as one unit, finished cables with plugs"
     step: same
     lose: "nothing; two relays on a board instead of contactors need a safety check"
-    tag: "minutes and parts from the wiring plan (docs of the wiring, calculated, not timed); boards and cables assumed"
+    tag: "minutes from docs/wiring.md, calculated, not timed; boards and cables assumed"
     tools_eur: 100000
     set:
-      scale: {wiring: {fixed_min: 18.0, min_per_cable: 0.0, min_per_strap: 0.0, min_per_metre_loose: 0.0}, assembly_min: {"fit bays, boards, drives": 5}}
+      scale: {wiring: {step: after}, assembly_min: {"fit bays, boards, drives": 5}}
       prices:
         cables: {contactor: {scale: 1.0}, second contactor: {scale: 1.0}, cables: {scale: 21.0}, fuses and terminals: {scale: 2.0}}
-        control: {5 V supply: {scale: 1.5}, RS485 adapter: {scale: 0.3}}
-        turret: {driver: {scale: 2.0}}
     change: {extra: {mains board and drive plug boards: [4, 7.0]}}
   computer:
-    name: "Computer board with RK3562 instead of the Raspberry Pi 5"
+    name: "Finished computer board with RK3562 instead of an own module with RK3566"
     step: same
     lose: "slower; LinuxCNC in real time on it is not tried"
     tag: "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
-    set: {prices: {control: {computer: {scale: 26.0}, cooler and card: {scale: 1.5}}}}
+    set: {prices: {control: {computer: {scale: 26.0}}}}
   drives:
     name: "Bare servo motors, one own drive board for all three"
     step: same

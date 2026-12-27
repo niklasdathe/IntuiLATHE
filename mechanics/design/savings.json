@@ -1,22 +1,22 @@
 {
- "today": 2148,
+ "today": 2141,
  "same_machine_in": {
-  "Poland": 1512,
-  "Poland, 100,000 pieces": 1372
+  "Poland": 1499,
+  "Poland, 100,000 pieces": 1359
  },
  "after": {
-  "same machine": 1725,
-  "less in the box": 1371,
-  "where and how many": 1056
+  "same machine": 1711,
+  "less in the box": 1357,
+  "where and how many": 1042
  },
  "drivers": [
   [
    "other bought parts",
-   354
+   336
   ],
   [
    "motors and drives",
-   285
+   281
   ],
   [
    "assembly by hand",
@@ -35,16 +35,12 @@
    186
   ],
   [
+   "wiring by hand",
+   167
+  ],
+  [
    "rails, screws, bellows",
    131
-  ],
-  [
-   "wiring by hand",
-   121
-  ],
-  [
-   "computer and touch screen",
-   108
   ],
   [
    "scanner parts",
@@ -53,6 +49,10 @@
   [
    "tools, chuck, collets",
    91
+  ],
+  [
+   "computer and touch screen",
+   76
   ],
   [
    "packing",
@@ -64,11 +64,11 @@
    "id": "wiring",
    "name": "Electronics as one unit, finished cables with plugs",
    "step": "same machine",
-   "alone": 119,
-   "in_order": 119,
+   "alone": 159,
+   "in_order": 159,
    "tools_eur": 100000,
    "lose": "nothing; two relays on a board instead of contactors need a safety check",
-   "tag": "minutes and parts from the wiring plan (docs of the wiring, calculated, not timed); boards and cables assumed"
+   "tag": "minutes from docs/wiring.md, calculated, not timed; boards and cables assumed"
   },
   {
    "id": "machining",
@@ -89,16 +89,6 @@
    "tools_eur": 1000000,
    "lose": "nothing; needs a pilot line to prove the minutes",
    "tag": "assumed: 283 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
-  },
-  {
-   "id": "computer",
-   "name": "Computer board with RK3562 instead of the Raspberry Pi 5",
-   "step": "same machine",
-   "alone": 43,
-   "in_order": 43,
-   "tools_eur": 0,
-   "lose": "slower; LinuxCNC in real time on it is not tried",
-   "tag": "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
   },
   {
    "id": "drives",
@@ -129,6 +119,16 @@
    "tools_eur": 20000,
    "lose": "nothing",
    "tag": "assumed"
+  },
+  {
+   "id": "computer",
+   "name": "Finished computer board with RK3562 instead of an own module with RK3566",
+   "step": "same machine",
+   "alone": 9,
+   "in_order": 9,
+   "tools_eur": 0,
+   "lose": "slower; LinuxCNC in real time on it is not tried",
+   "tag": "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
   },
   {
    "id": "own_lathes",
@@ -174,8 +174,8 @@
    "id": "turret",
    "name": "Plate for one to three tools instead of the turret",
    "step": "less in the box",
-   "alone": 152,
-   "in_order": 105,
+   "alone": 149,
+   "in_order": 106,
    "tools_eur": 0,
    "lose": "no automatic change of eight tools; the rest by hand, so no parts without a person",
    "tag": "calculated, plate assumed"
@@ -234,7 +234,7 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 409,
+   "alone": 440,
    "in_order": 131,
    "tools_eur": 0,
    "lose": "nothing in the machine",

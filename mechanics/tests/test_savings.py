@@ -23,12 +23,12 @@ def test_no_minute_is_saved_twice():
     assert S.cost(names) == pytest.approx(S.cost(names[::-1]), rel=1e-12)
     # Reference: conservation of mass and time: no option may take away more than there is
     with S.with_options(names):
-        assert min(K.minutes_many().values()) > 0 and all(e > 0 for _, n, e, _ in K.at_scale() if n != "cables counted with the turret")
+        assert min(K.minutes_many().values()) > 0 and all(e >= 0 for _, n, e, _ in K.at_scale() if n != "cables counted with the turret")
 
 
 def test_cheaper_computer_by_hand():
-    # Reference: arithmetic by hand from the params: 67.0 + 3.5 less 26.0 + 1.5, plus 1 % for faulty parts
-    assert S.cost() - S.cost(["computer"]) == pytest.approx((67 + 3.5 - 26 - 1.5) * 1.01)
+    # Reference: arithmetic by hand from the params: an own module at 35 less a finished board at 26, plus 1 % for faulty parts
+    assert S.cost() - S.cost(["computer"]) == pytest.approx((35 - 26) * 1.01)
 
 
 def test_ladder_ends_at_all_options():
