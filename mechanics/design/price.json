@@ -664,10 +664,10 @@
   ]
  },
  "at_scale": {
-  "net": 1996,
+  "net": 1974,
   "span": [
-   1340.0,
-   2850.0
+   1320.0,
+   2820.0
   ],
   "read_share": 0.02,
   "groups": {
@@ -677,7 +677,7 @@
    "motors and drives": 281,
    "electronics, cables, screen": 211,
    "scanner, bought parts": 98,
-   "assembly and wiring": 289,
+   "assembly and wiring": 267,
    "fixtures, factory, freight": 227
   },
   "lines": [
@@ -1272,7 +1272,7 @@
    [
     "assembly and wiring",
     "assembly and test",
-    269.8,
+    248.3,
     "assumed"
    ],
    [
@@ -1302,7 +1302,7 @@
    [
     "fixtures, factory, freight",
     "hall",
-    32.2,
+    32.1,
     "calculated"
    ]
   ]
@@ -1314,9 +1314,9 @@
   "equipment_left_eur": 2571875,
   "all_of_it_on_the_run_adds": 85.7,
   "wear_per_lathe": 68.2,
-  "people_in_making": 45,
-  "floor_m2": 4795,
-  "assembly_h": 5.8,
+  "people_in_making": 43,
+  "floor_m2": 4780,
+  "assembly_h": 5.4,
   "wiring_min": 20,
   "machines": {
    "laser": {
@@ -1350,9 +1350,9 @@
   }
  },
  "what_if": {
-  "10,000 lathes": 2402,
-  "100,000 lathes": 1847,
-  "labour at EUR 20 an hour": 1747
+  "10,000 lathes": 2381,
+  "100,000 lathes": 1826,
+  "labour at EUR 20 an hour": 1738
  },
  "default": [
   "tailstock: honed tube 45 x 35",

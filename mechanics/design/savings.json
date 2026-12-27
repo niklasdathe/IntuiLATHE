@@ -1,13 +1,13 @@
 {
- "today": 1996,
+ "today": 1974,
  "same_machine_in": {
-  "Poland": 1510,
-  "Poland, 100,000 pieces": 1369
+  "Poland": 1504,
+  "Poland, 100,000 pieces": 1365
  },
  "after": {
-  "same machine": 1718,
-  "less in the box": 1363,
-  "where and how many": 1045
+  "same machine": 1703,
+  "less in the box": 1351,
+  "where and how many": 1041
  },
  "drivers": [
   [
@@ -20,7 +20,7 @@
   ],
   [
    "assembly by hand",
-   270
+   248
   ],
   [
    "turning and milling with bars",
@@ -72,13 +72,13 @@
   },
   {
    "id": "assembly",
-   "name": "Built to snap and drop in place: machined seats, clips, automatic setting and test",
+   "name": "Assembly from 256 to 146 minutes: screws fed, glue by robot, tests by machine",
    "step": "same machine",
-   "alone": 81,
-   "in_order": 81,
-   "tools_eur": 1000000,
+   "alone": 73,
+   "in_order": 74,
+   "tools_eur": 970000,
    "lose": "nothing; needs a pilot line to prove the minutes",
-   "tag": "assumed: 273 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
+   "tag": "minutes counted step by step (docs/assembly-time.md), not timed; equipment assumed, EUR 0.97 million"
   },
   {
    "id": "drives",
@@ -161,31 +161,31 @@
    "tag": "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
   },
   {
-   "id": "turret",
-   "name": "Plate for one to three tools instead of the turret",
-   "step": "less in the box",
-   "alone": 149,
-   "in_order": 112,
-   "tools_eur": 0,
-   "lose": "no automatic change of eight tools; the rest by hand, so no parts without a person",
-   "tag": "calculated, plate assumed"
-  },
-  {
    "id": "scanner",
    "name": "Scanner sold apart",
    "step": "less in the box",
-   "alone": 162,
-   "in_order": 106,
+   "alone": 163,
+   "in_order": 107,
    "tools_eur": 0,
    "lose": "no measuring in the machine, tools are set by hand; the feature that no rival has",
    "tag": "calculated"
   },
   {
+   "id": "turret",
+   "name": "Plate for one to three tools instead of the turret",
+   "step": "less in the box",
+   "alone": 141,
+   "in_order": 105,
+   "tools_eur": 0,
+   "lose": "no automatic change of eight tools; the rest by hand, so no parts without a person",
+   "tag": "calculated, plate assumed"
+  },
+  {
    "id": "tailstock",
    "name": "Tailstock sold apart",
    "step": "less in the box",
-   "alone": 88,
-   "in_order": 64,
+   "alone": 84,
+   "in_order": 66,
    "tools_eur": 0,
    "lose": "long thin parts need the extra",
    "tag": "calculated"
@@ -234,8 +234,8 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 336,
-   "in_order": 129,
+   "alone": 322,
+   "in_order": 122,
    "tools_eur": 0,
    "lose": "nothing in the machine",
    "tag": "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"

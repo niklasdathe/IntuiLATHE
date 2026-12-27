@@ -1,0 +1,169 @@
+# Hand work of the assembly, step by step, for the lathe as the model shows it. Read by design/assembly_time.py, described in docs/assembly-time.md. Wiring stands in params/wiring.yaml.
+# tag of a time: read = printed in the source, assumed = no source. Nothing is built or timed. Waiting for glue or for a program is not hand work and stands under `waits`.
+version: "0.1.0"
+date: "2026-12-27"
+times:                    # s for one, a trained person, tools within reach
+  src: "Boothroyd and Dewhurst, manual handling and insertion, as printed in the worked example (piston, table 2 and 3) of ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf and, for large parts, table 4 of engineeringproductdesign.com/knowledge-base/design-for-assembly-classification-system, both read 2026-12-27; the book itself was not seen"
+  place: {s: 3.0, tag: "read: 1.5 to take an easy part + 1.5 to put it down without resistance"}
+  fit: {s: 5.5, tag: "read: 1.5 to take + 4.0 to put it in where access or resistance hinders"}
+  hold: {s: 8.86, tag: "read: 2.36 to take + 6.5 to put on, align and hold until the next step"}
+  heavy: {s: 13.0, tag: "read: 9 for a large heavy part for two hands or a hoist + 4.0 to put it in"}
+  screw: {s: 9.8, tag: "read: 1.8 to take + 8.0 to put in and tighten"}
+  fed_screw: {s: 4.9, tag: "read: a driver that is fed with screws is 50 % faster than by hand (assemblymag.com/articles/94136, DTI); M2 to M8, 5 to 60 mm long; one size a station"}
+  snap: {s: 3.5, tag: "read: 1.5 to take + 2.0 to snap in"}
+  walk: {s: 3.0, tag: "assumed: two steps to the rack and back, for a sheet or a heavy part"}
+  rivet: {s: 9.8, tag: "assumed like a screw"}
+  rivet_nut: {s: 9.8, tag: "assumed like a screw"}
+  retorque: {s: 4.0, tag: "assumed: one more round with the wrench at a screw"}
+  wipe: {s: 20.0, tag: "assumed: 1 m of a seam blasted and wiped"}
+  bead: {s: 25.0, tag: "assumed: 1 m of glue or sealant by hand gun"}
+  rubber: {s: 20.0, tag: "assumed: 1 m of rubber profile pushed onto an edge"}
+  grease: {s: 15.0, tag: "assumed: one place greased"}
+  gauge: {s: 40.0, tag: "assumed: one reading with the dial gauge, axis moved, value written down"}
+  adjust: {s: 30.0, tag: "assumed: one correction with a mallet or screw"}
+  turn_over: {s: 60.0, tag: "assumed: body turned with a hoist"}
+  fed_rivet: {s: 4.9, tag: "assumed like a fed screw"}
+  minute: {s: 60.0, tag: "assumed as a whole"}
+
+# station (names of params/price.yaml assembly_min) -> group -> [[step, how many], ...]
+stations:
+  glue and rivet the body:
+    seams, 16 m: [[wipe, 16], [bead, 16]]                         # 0.13 kg of glue at 0.3 x 20 mm, design/concept.py GLUE_KG
+    bars and shoulder: [[fit, 9]]
+    bed sheet and floor: [[heavy, 1], [hold, 1], [walk, 2]]
+    cross plates: [[fit, 8], [walk, 8]]
+    side walls with eight loose angles: [[hold, 10], [walk, 2]]
+    motor box, duct, bays, pipes: [[fit, 11], [walk, 9]]
+    rivets while the glue cures: [[rivet, 60]]
+    turned and lifted off the plate: [[turn_over, 2]]
+    rivet nuts and nuts in the sheets: [[rivet_nut, 31]]
+    feet and plugs: [[screw, 6], [snap, 6]]
+    deburr, clean and check the body: [[minute, 5]]
+  "headstock, align and pour":
+    box of four plates: [[hold, 4], [screw, 8], [bead, 1]]
+    on the bed: [[heavy, 1], [screw, 4], [bead, 1]]
+    set to 10 µm over 100 mm with the test bar: [[fit, 2], [gauge, 12], [adjust, 5], [retorque, 4], [gauge, 4]]
+  "rails, screws, axis motors":
+    Z rails: [[hold, 2], [screw, 18], [retorque, 36], [gauge, 4]]
+    Z carriages and saddle: [[fit, 4], [heavy, 1], [screw, 16], [snap, 16]]
+    Z screw with its supports: [[hold, 5], [screw, 12], [retorque, 12], [grease, 1]]
+    Z motor: [[hold, 3], [screw, 8]]
+    X rails and foot: [[hold, 3], [screw, 26], [retorque, 20], [gauge, 3], [heavy, 1]]
+    X screw with its supports: [[hold, 5], [screw, 14], [retorque, 10], [grease, 1]]
+    X motor, wheels, belt: [[hold, 5], [screw, 8], [adjust, 1]]
+  spindle:
+    bearings into the cartridge: [[fit, 5], [grease, 2], [minute, 1.5]]
+    covers, circlip, set screw: [[fit, 3], [screw, 1]]
+    nut and preload: [[fit, 2], [gauge, 2], [adjust, 2]]
+    encoder with belt: [[hold, 5], [screw, 6]]
+    belt wheel, rings: [[fit, 4], [screw, 6]]
+    motor into its box: [[heavy, 1], [hold, 2], [screw, 8], [adjust, 1]]
+    chuck: [[heavy, 1], [screw, 6]]
+    runout of the ring checked: [[gauge, 2]]
+  turret:
+    parts put together on a bench: [[fit, 32], [screw, 22], [grease, 4], [bead, 1]]
+    onto the foot: [[heavy, 1], [screw, 4], [hold, 2], [screw, 6]]
+    holders and tools: [[fit, 16], [screw, 19]]
+    turned and checked: [[minute, 2]]
+  tailstock:
+    rail: [[hold, 3], [screw, 7], [gauge, 2]]
+    body glued and screwed: [[hold, 5], [screw, 6], [bead, 1]]
+    quill, centre, knob: [[fit, 18], [snap, 3], [grease, 1]]
+    seat and sleeve cast on the test bar: [[fit, 3], [bead, 1], [gauge, 2], [minute, 2]]
+  "scanner, with setting and calibration":
+    parts put together: [[hold, 14], [screw, 56]]                 # 64 screws in all, IntuiSCAN docs/bom/v3-cost.md, 8 of them on the slide
+    set and locked on the optics bench: [[minute, 22]]
+    foot, head, box on the slide: [[hold, 4], [screw, 8]]
+    calibrated in the lathe on the gauge pin: [[minute, 5]]
+  "lid, tub, covers, seals":
+    inner sheets glued or sealed: [[hold, 14], [walk, 7], [bead, 7]]
+    sheets on the slides: [[hold, 8], [walk, 4], [screw, 26]]
+    chains with trays and ends: [[hold, 6], [screw, 8]]
+    bellows, three: [[fit, 3], [snap, 12]]
+    pump, basket, hose, tube: [[hold, 6], [snap, 6], [screw, 2]]
+    window in its frame, on the lid: [[hold, 3], [bead, 2], [walk, 2]]
+    hinges: [[hold, 3], [rivet, 24]]
+    lid put on: [[heavy, 1], [walk, 1]]
+    gas springs with feet, ears and pins: [[hold, 4], [screw, 16], [snap, 2]]
+    latch and sensor: [[hold, 5], [screw, 10]]
+    handles: [[hold, 6], [screw, 4]]
+    rubber on the edges: [[rubber, 6]]
+    back sheet: [[hold, 1], [walk, 1], [screw, 8]]
+    left cover and right plate: [[hold, 2], [walk, 2], [screw, 13]]
+    rear cover with eight spacers: [[hold, 1], [walk, 1], [fit, 8], [screw, 8], [snap, 3]]
+    tub, tank, drawer, plate with the name: [[hold, 4], [walk, 3]]
+  "fit bays, boards, drives":
+    drives, boards, supply, inlet, fans: [[hold, 9], [screw, 24]]
+    carrier and fan holders: [[hold, 3], [screw, 8]]
+  screen and controls:
+    screen in its case on the bracket: [[hold, 2], [screw, 10], [walk, 1]]
+    hand wheel, switch, dial, stop button: [[fit, 5], [screw, 6]]
+    set up and tried: [[minute, 2]]
+  "test run, first part, measuring":
+    earth, insulation and stop circuit measured: [[minute, 5]]
+    first start, slides, turret, leaks: [[minute, 5]]
+    spindle run in, looked at: [[minute, 2]]
+    bar turned and measured, spindle direction, tools set: [[minute, 9]]
+    cleaned: [[minute, 4]]
+  pack:
+    slides locked, foam, hood, tools: [[hold, 8], [screw, 8], [minute, 5]]
+    pallet: [[heavy, 1], [screw, 4]]
+
+# What changes: way -> how, what it costs, and the groups above that it replaces. Applied in this order; a later way sees the steps the earlier ones left.
+# kind: line = equipment, nothing changes in the lathe; part = drawings change. eur: equipment once. mill_min: minutes more on the milling machine for 100 pieces.
+ways:
+  fed screws:
+    kind: line
+    eur: 200000                # assumed: 20 hand drivers with feeder
+    lose: "nothing; one size of screw at each station, so lengths are made alike"
+    fed: [screw]               # every `screw` in the groups not named here becomes `fed_screw`
+    by_hand: ["set to 10 µm over 100 mm with the test bar", chuck, "bearings into the cartridge", "covers, circlip, set screw", "slides locked, foam, hood, tools", pallet, "window in its frame, on the lid"]
+  glue by robot, nuts pressed in flat sheets:
+    kind: line
+    eur: 250000                # assumed: robot with blasting and glue head, press with feeder
+    lose: "nothing; the feeder press needs nuts of two sizes at most"
+    stations:
+      glue and rivet the body:
+        seams, 16 m: [[minute, 1.5]]                              # load and watch, assumed
+        rivets while the glue cures: [[fed_rivet, 60]]
+        rivet nuts and nuts in the sheets: [[minute, 0.5]]
+  seat of the spindle bored in the body:
+    kind: part
+    eur: 0
+    mill_min: 8.0              # assumed: both bores and faces, in the clamping of the rails
+    lose: "the headstock is glued on before milling, so the milling machine must reach the bores; no setting afterwards, but none is needed as long as the machine bores true"
+    stations:
+      "headstock, align and pour":
+        set to 10 µm over 100 mm with the test bar: [[fit, 1], [gauge, 2]]
+  scanner set by a machine:
+    kind: line
+    eur: 300000                # assumed: three benches that turn the screws themselves and cure the glue
+    lose: "nothing; the bench has to be built and tried (IntuiSCAN)"
+    stations:
+      "scanner, with setting and calibration":
+        set and locked on the optics bench: [[minute, 3]]         # put in, take out
+        calibrated in the lathe on the gauge pin: [[minute, 1]]   # a program, one person at five lathes
+  test run by program:
+    kind: line
+    eur: 200000                # assumed: ten test places
+    lose: "nothing; the lathe measures its own first part with its scanner"
+    stations:
+      "test run, first part, measuring":
+        "first start, slides, turret, leaks": [[minute, 2]]
+        "spindle run in, looked at": [[minute, 0.5]]
+        "bar turned and measured, spindle direction, tools set": [[minute, 3]]
+        earth, insulation and stop circuit measured: [[minute, 2]]
+        cleaned: [[minute, 3]]
+  fewer screws and small parts:
+    kind: part
+    eur: 20000                 # assumed: punch tools
+    lose: "covers rest on tabs in slots, so they come off in one direction only"
+    stations:
+      "lid, tub, covers, seals":
+        sheets on the slides: [[hold, 5], [walk, 3], [fed_screw, 14]]       # plate, shelf and frame of the X bellows one sheet; sliding cover on two hooks and 2 screws
+        chains with trays and ends: [[hold, 6], [fed_screw, 4]]             # a tab in a slot and one screw each
+        hinges: [[hold, 3], [fed_rivet, 24]]
+        "gas springs with feet, ears and pins": [[hold, 4], [fed_screw, 4], [snap, 2]]      # each pin screws its foot down itself
+        back sheet: [[hold, 1], [walk, 1], [fed_screw, 4]]                  # lower edge behind tabs
+        left cover and right plate: [[hold, 2], [walk, 2], [fed_screw, 6]]
+        rear cover with eight spacers: [[hold, 1], [walk, 1], [fed_screw, 4], [snap, 3]]    # hooks below, spacers pressed into the cover
