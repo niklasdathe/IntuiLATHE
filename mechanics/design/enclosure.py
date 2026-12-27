@@ -419,7 +419,7 @@ def walls():
         P = body(name, INNER, [(profile(T), z)], [(q, (z[0] - 1, z[1] + 1)) for q in EDGE], group="structure")
         poly(P[1], quad(TAB["h"], (TOP - T - TW - 0.03, TOP - T - 0.03)), (z[0] - TAB["out"] + TW, z[1]) if z[0] > 0 else (z[0], z[1] + TAB["out"] - TW))
         if name == "wall_left":
-            P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
+            P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], list(concept.spindle_opening().exterior.coords)[:-1], TW + 2, op="cut")
             P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
             P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle", -BOX_T), TW + 2, op="cut")
             P[1].cyl([44, SP.G["encoder_at"]["xy"][1] - 30, z[0] - 1], [0, 0, 1], 9, 6, op="cut")          # cable of the spindle encoder, grommet

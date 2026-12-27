@@ -124,7 +124,7 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
 # Everything else: (sheets, how, why). No holes.
 GLUED = [
     (("fence", "gutter", "chute", "drip_edge"), "glue under foot or leg", "structural epoxy as on the bed; never come off"),
-    (("ramp", "ramp_lip0", "ramp_lip1", "motor_chute", "collar_roof", "spindle_collar", "scan_pocket", "head_lid"), "bead of elastic sealant along the edges", "can be cut open for service of motor, belt or encoder"),
+    (("ramp", "ramp_lip0", "ramp_lip1", "motor_chute", "collar_roof", "spindle_collar", "scan_pocket", "head_lid"), "bead of elastic sealant along the edges", "can be cut open for service; bearings, encoder and belts are reached through the left wall"),
     (("motor_box_lower", "motor_box_upper", "motor_box_end", "air_duct", "bay_control", "bay_axes_around", "bay_axes_left", "bay_axes_right", "bay_power"), "glued into the bed", "part of the structure"),
     (("apron_rim", "apron_end", "tank_weir", "left_cover_rim", "tub_plinth"), "welded or glued to its neighbour", "one part with the apron, the tank, the left cover, the front of the tub"),
     (("tank", "chip_drawer", "tub_front"), "pulls out", "no tool needed"),

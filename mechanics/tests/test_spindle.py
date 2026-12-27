@@ -117,3 +117,20 @@ def test_rear_cover_fits_seat_and_lathe():
     tip = fd / 2 - v["groove"]
     assert tip + v["l"] <= c["od"] / 2 and (fd - r["inside"]) / 2 - v["groove"] >= 1.5   # flush outside; wall left under the groove
     assert r["inside"] > S.P["washer"]["od"]
+
+
+def test_bearings_and_encoder_come_out_through_the_left_wall():
+    # Reference: plane geometry: a part leaves along the spindle when its outline lies inside the opening; clearance for the hand assumed 1 mm
+    from shapely.affinity import translate
+    from shapely.geometry import Point, box
+    from design import concept as C
+    from design import enclosure as E
+    hole, G, B = C.spindle_opening(), S.G, S.P["bearing"]
+    for d in (G["rear_cover"]["od"], S.P["washer"]["od"], S.P["nut"]["od"], B["D"], G["end_ring"]["od"]):
+        assert hole.contains(Point(0, 0).buffer(d / 2 + 1))
+    (x, y), e = G["encoder_at"]["xy"], G["encoder_at"]
+    plate = box(x - e["plate_x"], e["plate_y"][0], x + e["plate_x"], e["plate_y"][1])
+    for part in (plate, Point(x, y).buffer(34.0)):                                       # plate with the encoder; its belt wheel with rims. Lifted by 12 mm first
+        assert hole.contains(translate(part, 0, 12.0).buffer(0.5))
+    assert E.Polygon(E.collar()).buffer(-E.T).contains(hole)                             # opens only into the dry room
+    assert hole.distance(Point(44, y - 30).buffer(4.5)) >= 5                             # web left at the cable's grommet
