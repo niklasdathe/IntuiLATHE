@@ -32,11 +32,11 @@ Harm: 1 heals, 2 stays or needs hospital, 3 can kill. Chance: with the measures 
 | # | When | Danger | Harm | What the design does | Chance left | Still to do |
 |---|---|---|---|---|---|---|
 | 1 | cutting | hand or sleeve caught by chuck or part | 3 | lid held shut until the spindle stands; two contactors | low | **1** try latch, stop circuit and stopping time on the real parts; **2** lock question above |
-| 2 | cutting | jaw or part flies out | 3 | 6 mm polycarbonate, chuck to 18.3 m/s, clamping check in the CAM program | medium | **1** chuck speed limit set in drive and control; **2** prove the edge of the pane, by calculation or impact test |
+| 2 | cutting | jaw or part flies out | 3 | 6 mm polycarbonate, chuck to 18.3 m/s, clamping check in the CAM program | medium | **1** speed limit set in the drive too, 5250 rpm at the motor; **2** prove the edge of the pane, by calculation or impact test |
 | 3 | setting | slides, turret or spindle start with the lid open | 3 | no mains for the drives with the lid open; "on" needs a new press | low | **1** try every fault of the list in safety.md once |
 | 4 | setting | the X slide sinks onto a hand | 2 | motor brake holds 1596 N against 77 N | low | **1** test the brake; note in the manual |
 | 5 | setting | cuts from inserts and chips | 1 | tools parked away from the chuck | high | gloves only when nothing turns, hook for chips; manual |
-| 6 | setting | chuck key left in the chuck | 2 | lid cannot shut or key hits the guard: **not checked** | medium | **1** check in the model; key with a spring that pushes it out |
+| 6 | setting | chuck key left in the chuck | 2 | the lid stays open only when the key points at it, in about 3 of 10 directions ([calculated](../design/chuck_key.png)), so the lid does **not** protect | medium | **1** only a key with a spring sleeve that pushes it out, on the parts list |
 | 7 | running | long bar whips out at the left | 3 | bars must end inside the left cover | medium | **2** a closed cap over the bar opening, so that a bar cannot stick out |
 | 8 | running | belts of spindle and X motor | 2 | behind covers that need a tool | low | screws that stay on the cover would help |
 | 9 | running | fingers in the fans | 1 | openings in the rear cover | medium | **1** finger guards ([#279](https://github.com/niklasdathe/IntuiLATHE/issues/279)) |
@@ -45,7 +45,7 @@ Harm: 1 heals, 2 stays or needs hospital, 3 can kill. Chance: with the measures 
 | 12 | running | fire | 2 | water based coolant, fuses, fans | low | **2** what happens when a fan stops: drives and control must switch off |
 | 13 | running | noise | 1 | sealed cover; 51 dB(A) calculated, give or take 10 | low | measure (ISO 3746 or alike) |
 | 14 | running | coolant mist, germs, skin rash | 2 | sealed cover | medium | wait before opening the lid; change of coolant and gloves in the manual |
-| 15 | filling | dust of quartz sand harms the lungs | 3 | filled once, by the customer | medium | **1** washed, dry sand without fines, mask FFP2 or better, outdoors or with a vacuum cleaner at the hole; or sand without quartz |
+| 15 | filling | dust of quartz sand harms the lungs | 3 | filled once, by the customer | medium | **1** washed, fire-dried filter sand, as written in the [assembly guide](assembly.md#filling-the-sand); mask FFP2 or better, outdoors or with a vacuum cleaner at the hole; or sand without quartz |
 | 16 | moving | about 190 kg: crushed foot, hurt back | 2 | half pallet, slides locked by the red bar | medium | **1** never by hand; lifting points or straps drawn in the manual |
 | 17 | moving | tips over | 3 | stands on a pallet, tips at 27° sideways | low | **2** stand or bench: fixing to it, and check with the lid open |
 | 18 | opening | lid falls on head or hand | 2 | two gas springs; it stays open from about 52° on | low | swap both springs together; edge of the lid with a rubber profile |

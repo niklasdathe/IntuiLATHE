@@ -11,7 +11,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 2 | shoulders for the reference edges of the rails, Z and X | ground flat steel | ours |
 | 6 | plugs of the sand holes | rubber or plastic plugs | size in the model, no maker |
 | 6 | machine feet | rubber feet with thread | no maker chosen |
-| 1 | dry sand | quartz sand, filled in by the customer |  |
+| 1 | dry sand | washed, fire-dried quartz filter sand 0.4 to 0.8 mm, filled in by the customer |  |
 
 ## Spindle and headstock
 
@@ -26,6 +26,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | circlip of the front cover | DIN 472 - 95 x 3 |  |
 | 3 | spacer, end ring, ring for the encoder belt | steel; encoder ring aluminium | ours |
 | 1 | chuck with jaws, nuts and studs | Paulimot 4031, 3 jaws (pattern K11-100) |  |
+| 1 | chuck key with a spring sleeve that pushes it out | Hoffmann 317810 100, 8 mm square, 130 long | check the square on the real chuck |
 | 1 | spindle servo motor with its drive | StepperOnline A6M100-1500H2A1-M17 | kit A6-RS1500H2A1-M17 |
 | 1 | motor plate with screws and nuts | steel plate | ours |
 | 1 | belt of the spindle | HTD 5M, 142 teeth, 15 mm wide |  |

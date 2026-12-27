@@ -12,7 +12,7 @@ modules:
     - {what: "shoulders for the reference edges of the rails, Z and X", n: 2, type: "ground flat steel", bodies: "[xz]_shoulder", made: true}
     - {what: "plugs of the sand holes", n: 6, type: "rubber or plastic plugs", bodies: "sand_plug\\d", note: "size in the model, no maker"}
     - {what: "machine feet", n: 6, type: "rubber feet with thread", bodies: "foot\\d", note: "no maker chosen"}
-    - {what: "dry sand", n: 1, type: "quartz sand, filled in by the customer", bodies: ""}
+    - {what: "dry sand", n: 1, type: "washed, fire-dried quartz filter sand 0.4 to 0.8 mm, filled in by the customer", bodies: ""}
   Spindle and headstock:
     - {what: "spindle shaft", n: 1, type: "steel, turned and ground", bodies: "spindle_shaft", made: true}
     - {what: "cartridge", n: 1, type: "steel tube 110, bored", bodies: "cartridge", made: true}
@@ -23,6 +23,7 @@ modules:
     - {what: "circlip of the front cover", n: 1, type: "DIN 472 - 95 x 3", bodies: "cover_circlip"}
     - {what: "spacer, end ring, ring for the encoder belt", n: 3, type: "steel; encoder ring aluminium", bodies: "tail_spacer|end_ring|encoder_ring", made: true}
     - {what: "chuck with jaws, nuts and studs", n: 1, type: "@spindle:chuck.model", bodies: "chuck|chuck_jaws|chuck_nuts|chuck_studs"}
+    - {what: "chuck key with a spring sleeve that pushes it out", n: 1, type: "Hoffmann 317810 100, 8 mm square, 130 long", bodies: "", note: "check the square on the real chuck"}
     - {what: "spindle servo motor with its drive", n: 1, type: "@spindle:motor.model", bodies: "spindle_motor|spindle_drive", note: "kit A6-RS1500H2A1-M17"}
     - {what: "motor plate with screws and nuts", n: 1, type: "steel plate", bodies: "motor_plate|motor_screws|motor_nuts", made: true}
     - {what: "belt of the spindle", n: 1, type: "HTD 5M, 142 teeth, 15 mm wide", bodies: "spindle_belt"}

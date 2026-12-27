@@ -98,11 +98,20 @@ Each cable with its ends and length: [cables-list.md](cables-list.md), routes: [
 ## Before it leaves the workshop
 
 1. Turn the slides, spindle and turret slowly by themselves with the lid shut. Press the stop button and open the lid in every state ([safety.md](safety.md)).
-2. Run the spindle in steps up to 3500 rpm and watch the temperature of both bearings.
-3. Turn a bar of 40 mm over 100 mm without the tailstock and measure both ends: that is the direction of the spindle against Z. Then with the tailstock.
-4. Set the tools ([tool-setting.md](tool-setting.md)), turn the jaws, clean, pack.
+2. Limit the speed in the spindle drive itself: 3500 rpm at the chuck are 5250 rpm at the motor (belt 32 : 48). LinuxCNC has the same limit, the drive holds it when the program or a cable is wrong. Name of the setting: manual of the drive, not looked up yet.
+3. Run the spindle in steps up to 3500 rpm and watch the temperature of both bearings.
+4. Turn a bar of 40 mm over 100 mm without the tailstock and measure both ends: that is the direction of the spindle against Z. Then with the tailstock.
+5. Set the tools ([tool-setting.md](tool-setting.md)), turn the jaws, clean, pack.
 
 What the buyer does: [unpacking](../design/README.md#unpacking).
+
+## Filling the sand
+
+About 52 kg, filled once by the buyer through the six holes in the bed.
+
+- **Take** washed, fire-dried quartz filter sand of 0.4 to 0.8 mm, as sold for pool filters. It is sold almost free of dust (from memory, unverified). Not play sand and not blasting sand: moist sand rusts the bed, fine dust harms the lungs.
+- **Wear** a dust mask FFP2 or better. Fill slowly through a funnel, outdoors or with a vacuum cleaner at the hole. Do not sweep up dry what fell beside it.
+- Tap the bed while filling, so that it settles. Top up, then put in the plugs.
 
 ## Still open
 
