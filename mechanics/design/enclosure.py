@@ -120,19 +120,29 @@ def turned(pts, deg):
     return [(ho + (h - ho) * math.cos(a) + (u - uo) * math.sin(a), uo - (h - ho) * math.sin(a) + (u - uo) * math.cos(a)) for h, u in pts]
 
 
-def handle(name, u, length, deg=0.0):
-    """Bright bar with black balls at both ends on two posts, on the front."""
-    zm, h = (Z[0] + Z[1]) / 2, HF - 30.0
+HANDLE = {"bar": 14.0, "post": 12.0, "hole": 5.5, "reach": 28.5, "length": 300.0, "in": 28.0,          # reach: outside of the sheet to the middle of the bar; in: posts from the ends of the bar
+          "on": {"lid": (HF, SILL + 36), "tub": (HF - T, 72.0)}}                    # outside of the sheet, height
+HANDLE["seat"] = math.sqrt(HANDLE["bar"] ** 2 - HANDLE["post"] ** 2) / 2             # the post stands on a flat of its own width: distance of the flat from the middle of the bar
+
+
+def handle(name, deg=0.0):
+    """Bright bar with black balls at both ends on two posts, on the front. One screw M5 from inside passes sheet and post and holds in the bar (fastening.screws);
+    a post may turn about its own axis, the bar can not."""
+    H = HANDLE
+    (face, u), length = H["on"][name], H["length"]
+    zm, h = (Z[0] + Z[1]) / 2, face - H["reach"]
     ax = lambda p: xy(*turned([p], deg)[0])
-    bar, balls = M.Part(f"{name}_bar", kind="bought", color=STEEL), M.Part(f"{name}_balls", kind="bought", color=BLACK)
-    bar.cyl([*ax((h, u)), zm - length / 2], [0, 0, 1], 14, length)
-    a, b = ax((h, u)), ax((HF - T - 0.05, u))
+    bar, posts, balls = (M.Part(f"{name}_{n}", kind=k, color=c) for n, k, c in (("bar", "machined", STEEL), ("posts", "machined", STEEL), ("balls", "bought", BLACK)))
+    bar.cyl([*ax((h, u)), zm - length / 2], [0, 0, 1], H["bar"], length)
+    a, b = ax((h, u)), ax((face - 0.05, u))
     d = [(b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b), 0]
     for q in (-1, 1):
-        bar.cyl([*a, zm + q * (length / 2 - 28)], d, 12, math.dist(a, b))
+        p = np.array([*a, zm + q * (length / 2 - H["in"])]) + np.array(d) * H["seat"]
+        bar.prism(list(p), [0, 0, 1], [d[1], -d[0], 0], [(-6.2, -8), (6.2, -8), (6.2, 8), (-6.2, 8)], 8, op="cut")
+        posts.cyl(list(p), d, H["post"], math.dist(a, b) - H["seat"]), posts.cyl(list(p - np.array(d)), d, H["hole"], 40, op="cut")
         balls.sphere([*a, zm + q * (length / 2 + 9)], 14) if q < 0 else balls.sphere([*a, zm + q * (length / 2 + 9)], 14)
     balls.cyl([*a, zm - length / 2 - 9], [0, 0, 1], 7, length + 18)
-    return [(bar.name, bar, None, "enclosure"), (balls.name, balls, None, "enclosure")]
+    return [(q.name, q, None, "enclosure") for q in (bar, posts, balls)]
 
 
 def round_hole(P, ends, z, r):
@@ -181,7 +191,7 @@ def lid(deg=0.0):
     F = body("window_frame", BLACK, [(turned(band(a, b, -T - 6.6, -T - 6.01), deg), w)])
     round_hole(F[1], turned([(a[0] + 2 * k, a[1] + 2 * k), (b[0] - 2 * k, b[1] - 2 * k)], deg), (w[0] + 28, w[1] - 28), 14.0)
     N = body("name_plate", STEEL, [(turned(quad((HF - 1.6, HF - 0.01), PLATE["u"]), deg), PLATE["z"])])
-    return [L, G, F, N, *handle("lid", SILL + 36, 300.0, deg)]
+    return [L, G, F, N, *handle("lid", deg)]
 
 
 def hinges(deg=0.0):
@@ -201,9 +211,18 @@ def spring_ends(deg=0.0):
     return [(np.array(a), np.array(turned([b], deg)[0]), z, d) for a, b, z, d in zip(SPRING["on_wall"], SPRING["on_lid"], (Z[0] + SPRING["wall"], Z[1] - SPRING["wall"]), (1, -1))]
 
 
+PIN = {"l": 21.0, "thread": 6.0}              # smooth part and thread M6 of the four pins, one part for foot and ear
+
+
+def pin(P, plate, at, z, up, length, t):
+    """Pin whose shoulder stands on the face of a plate at z and points along up; its thread fills the plate of thickness t and ends flush behind it."""
+    P.cyl([*at, z + up * 0.02], [0, 0, up], SPRING["eye"][2], length), P.cyl([*at, z + up * 0.03], [0, 0, -up], PIN["thread"] - 0.02, t - 0.1)
+    plate.cyl([*at, z + up], [0, 0, -up], PIN["thread"], t + 2, op="cut")
+
+
 def gas_springs(deg=0.0):
     """Two gas springs with eyes, rod down; a foot of 5 mm steel with a pin on each wall, an ear with a pin under the lid."""
-    S, F, H = (M.Part(n, kind=k, color=c) for n, k, c in (("gas_springs", "bought", BLACK), ("gas_feet", "machined", METAL), ("gas_ears", "machined", METAL)))
+    S, F, H, PF, PE = (M.Part(n, kind=k, color=c) for n, k, c in (("gas_springs", "bought", BLACK), ("gas_feet", "machined", METAL), ("gas_ears", "machined", METAL), ("gas_foot_pins", "machined", STEEL), ("gas_ear_pins", "machined", STEEL)))
     D, wide, hole = SPRING["eye"]
     both = lambda z, d, a, b: tuple(sorted((z + d * a, z + d * b)))
     for (a, b, z, d), (hb, ub) in zip(spring_ends(deg), SPRING["on_lid"]):
@@ -217,17 +236,17 @@ def gas_springs(deg=0.0):
         S.cyl(at(full - 22.0 - tube), v, SPRING["tube"], tube), S.cyl(at(full - 22.5), v, 10.0, 22.5 - D / 2 + 1)
         for q in (a, b):
             S.cyl([*xy(*q), z - wide / 2 - 1], [0, 0, 1], hole + 0.1, wide + 2, op="cut")
-        # foot: plate on the wall, screwed from outside, with the welded pin
+        # foot: plate on the wall, screwed from outside; the pin, 8 mm with an end M6, is screwed into it
         (x0, x1), (y0, y1), (x, y), (lo, hi) = *SPRING["foot"], xy(*a), both(z, d, 0.03 - SPRING["wall"], 5.0 - SPRING["wall"])
         F.box([x + x0, y + y0, lo], [x + x1, y + y1, hi])
-        lo, hi = both(z, d, 4.9 - SPRING["wall"], wide / 2 + 3)
-        F.cyl([*xy(*a), lo], [0, 0, 1], hole, hi - lo)
+        n0 = 5.0 - SPRING["wall"]
+        pin(PF, F, xy(*a), z + d * n0, d, PIN["l"], 5.0)
         # ear: plate under the roof of the lid, web beside the spring, pin towards the wall
-        r, lo, hi = 10.0, *both(z, d, -wide / 2 - 3, 9.0)
+        r = 10.0
         poly(H, turned(quad((hb - 20, hb + 20), (TOP - T - 5.0, TOP - T - 0.03)), deg), both(z, d, -5.0, 19.0))
         poly(H, turned([(hb - r, TOP - T - 4.9), (hb - r, ub), (hb - r * 0.7, ub - r * 0.7), (hb, ub - r), (hb + r * 0.7, ub - r * 0.7), (hb + r, ub), (hb + r, TOP - T - 4.9)], deg), both(z, d, 8.5, 12.5))
-        H.cyl([*xy(*b), lo], [0, 0, 1], hole, hi - lo)
-    return [(P.name, P, None, "enclosure") for P in (S, F, H)]
+        pin(PE, H, xy(*b), z + d * 8.5, -d, PIN["l"], 4.0)
+    return [(P.name, P, None, "enclosure") for P in (S, F, H, PF, PE)]
 
 
 def lid_forces():
@@ -244,7 +263,7 @@ def lid_forces():
             r, d = np.array([HINGE["h"], HINGE["u"]]) - a, (b - a) / n
             push += N * (d[1] * r[0] - d[0] * r[1])
             force += N * d
-        grip = math.dist((HF - 30.0, SILL + 36), (HINGE["h"], HINGE["u"]))
+        grip = math.dist((HF - HANDLE["reach"], SILL + 36), (HINGE["h"], HINGE["u"]))
         out.append((float(deg), float(weight), float(push), float((weight - push) / grip), float(np.hypot(*force))))
     return out
 
@@ -267,7 +286,7 @@ def tub():
     l, w, hi = coolant.P["pump"]["size"]
     pump = body("pump", DRY, [(quad((-88 - w, -88), (u[0] + T + 1, u[0] + T + 1 + hi)), (Z[1] - 15 - l, Z[1] - 15))])
     filt = body("filter", "#d9d2b0", [(quad((-60, 10), (u[0] + T + 1, u[0] + 50)), (Z[1] - 80.5, Z[1] - 5.5))])
-    return [tank, dr, front, stops, plinth, *handle("tub", 72.0, 300.0), pump, filt]
+    return [tank, dr, front, stops, plinth, *handle("tub"), pump, filt]
 
 
 HS = M.HS_X + M.HS_TS / 2                    # half width of the headstock
@@ -419,7 +438,7 @@ def walls():
         P = body(name, INNER, [(profile(T), z)], [(q, (z[0] - 1, z[1] + 1)) for q in EDGE], group="structure")
         poly(P[1], quad(TAB["h"], (TOP - T - TW - 0.03, TOP - T - 0.03)), (z[0] - TAB["out"] + TW, z[1]) if z[0] > 0 else (z[0], z[1] + TAB["out"] - TW))
         if name == "wall_left":
-            P[1].cyl([0, 0, z[0] - 1], [0, 0, 1], 60, 6, op="cut")
+            P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], list(concept.spindle_opening().exterior.coords)[:-1], TW + 2, op="cut")
             P[1].box([POCKET["x"][0] + T, POCKET["y"][0] + T, z[0] - 1], [POCKET["x"][1] - T, POCKET["y"][1] - T, z[1] + 1], op="cut")
             P[1].prism([0, 0, z[0] - 1], [1, 0, 0], [0, 1, 0], outline("spindle", -BOX_T), TW + 2, op="cut")
             P[1].cyl([44, SP.G["encoder_at"]["xy"][1] - 30, z[0] - 1], [0, 0, 1], 9, 6, op="cut")          # cable of the spindle encoder, grommet
@@ -664,7 +683,7 @@ def cost():
     c.bends("belt cover, frame of the lower X bellows, shelf for the cables", 6)
     c.laser("bracket of the screen", "S235_sheet", 3, 0.1057, 2.29, 14)      # flat.json
     c.bends("bracket of the screen", 3)
-    c.op("feet and ears of the gas springs", "four pins of 8 mm welded to 5 mm flats, 12 threads, minutes assumed", "assembly", 0, 6.0)
+    c.op("feet and ears of the gas springs", "four pins of 8 mm screwed into 5 mm flats, 16 threads, minutes assumed", "assembly", 0, 6.0)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
     c.op("covers", "45 threads M3 to M6, 22 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 27.0)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
@@ -720,7 +739,7 @@ FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
                                    ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("transport_bar", "chuck_jaws")]
 
 
-OUTSIDE = ("lid_bar", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
+OUTSIDE = ("lid_bar", "lid_posts", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
            "reveal", "plinth", "foot", "back_sheet", "sand_plug", "conduit", "motor_box", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 

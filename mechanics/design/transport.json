@@ -13,11 +13,11 @@
   "kg": 11.1,
   "brake_alone_slips_at_g": 20.8,
   "on_foam": {
-   "peak_g": 8.6,
-   "N": 660,
+   "peak_g": 8.5,
+   "N": 652,
    "bar_MPa": 40,
    "bar_bends_mm": 0.015,
-   "turret_seat_needs_N": 2912,
+   "turret_seat_needs_N": 2878,
    "share_of_bearing_C0": 0.01
   },
   "without_foam": {

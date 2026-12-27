@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import math
 import sys
-from functools import cached_property
+from functools import cache, cached_property
 
 import numpy as np
 from shapely.geometry import Point, Polygon, box
@@ -114,7 +114,17 @@ def in_air(z):
 
 SAND_X, SAND_D, SAND_Z = 276.5, 24.0, (-165.0, -83.0, 40.0, 190.0, 340.0, 474.0)       # filling holes in the bed face beside the fold at the back: 10 mm (2 x thickness) from hole to bend
 # Four more holes of 16 to 20 mm for cables and coolant stand in design/coolant.py (CABLE_PIPE, PIPE, SOCKET). The stiffness model leaves them out: small and away from the rails.
-SHAFT_HOLE = 60.0                             # in the left wall, for the spindle
+# Opening in the left wall around the spindle: (diameter, two boxes below it (x0, y0, x1, y1), corner radius). Rear cover, bearing nut, rear bearing, encoder and
+# its belt come out through it. Both sides are dry, so it needs no lid. The corner at the lower right stays for the grommet of the encoder cable.
+SPINDLE_OPENING = (104.0, ((-48.0, -118.0, 48.0, 0.0), (-48.0, -126.0, 36.0, -100.0)), 4.0)
+
+
+@cache
+def spindle_opening():
+    """Its outline in the machine frame."""
+    d, boxes, r = SPINDLE_OPENING
+    g = unary_union([Point(0, 0).buffer(d / 2, 24), *[box(*b) for b in boxes]])
+    return g.buffer(-r, 8).buffer(r, 8)                          # corners a tube laser likes, and none that starts a crack
 SCAN_WINDOW = ((63.5, 150.5), (-66.5, 65.5))  # in the left wall: x and y of the pocket for the scanner's receiver, enclosure.POCKET less its sheet
 WALL = ((-172.0, 0.0), (333.0, 0.0), (335.0, 466.5), (305.0, 496.5), (66.0, 487.0), (-172.0, 251.0), (-172.0, 118.0), (-162.0, 32.0))        # outline of the side walls, (h, u), corners cut straight
 BARS_X = (30.0, 12.0)                         # steel bars glued behind the bed face: thread for rail screws, 2 x M5 needs 10 mm
@@ -211,7 +221,7 @@ def panels_with_boxes(extra=None):
             g = g.difference(Polygon([on_sheet(*xy(*q)) for q in air_hole(BOX_T)]))
         if z == Q.ZA:
             (x0, x1), (y0, y1) = SCAN_WINDOW
-            g = g.difference(unary_union([disc(0, 0, SHAFT_HOLE), box(x0, y0 + S.t / 2, x1, y1 + S.t / 2)]))
+            g = g.difference(unary_union([Polygon([on_sheet(*q) for q in spindle_opening().simplify(1.0).exterior.coords]), box(x0, y0 + S.t / 2, x1, y1 + S.t / 2)]))
         add(sheet_panels(g if end else g.difference(unary_union(notches(z))), z, T_WALL if end else S.te, "wall" if end else "plate"))
     for pts, (z0, z1) in MOTOR_BOX.values():
         add([shell.rect_panel((*p0, z0), (p1[0] - p0[0], p1[1] - p0[1], 0), (0, 0, z1 - z0), BOX_T, name="motor box") for p0, p1 in zip(pts, pts[1:] + pts[:1])])
