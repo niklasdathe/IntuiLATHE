@@ -31,25 +31,24 @@ options:
     tools_eur: 600000
     set: {prices: {components: {spindle_servo_1k5: {scale: 89.0}, axis_servos_2x400: {scale: 126.0}}}}
   castings:
-    name: "Turret housing die cast, disc, tailstock and spindle blank cast or forged near size"
+    name: "Turret housing die cast, disc and spindle blank cast or forged near size"
     step: same
-    lose: "nothing; the housing of aluminium must hold the stiffness of the milled one"
+    lose: "nothing; seats and sealing faces are still machined, pores there could leak. The tailstock stays steel: grey iron is half as stiff and it is already soft"
     tag: "assumed: minutes saved, cast iron EUR 1.90 and die casting 4.50 a kg, forging 1.90"
     tools_eur: 120000
-    set: {scale: {assembly_min: {tailstock: 10}}}
     change:
       minutes: {mill: -42.0, lathe: -12.0}
       kg: {alu_6082_plate: -2.7, bar: -14.7}
       extra: {"castings: turret housing 1.1 kg": [1, 5.0], "castings: turret disc 4 kg": [1, 7.6], "forging: spindle blank 7 kg": [1, 13.3]}
   moulded:
-    name: "20 small sheets become three moulded parts, screen case and basket too"
+    name: "17 small sheets become three moulded parts, screen case and basket too"
     step: same
-    lose: "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land"
+    lose: "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land and for all that sits in the sand"
     tag: "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
     tools_eur: 220000
     set: {scale: {assembly_min: {"lid, tub, covers, seals": 24}, speed: {paint_min: 3.4}}, prices: {covers: {case and glass seal: {scale: 4.0}, filter basket: {scale: 1.2}, two cable chains: {scale: 6.0}}}}
     change:
-      sheets_out: [tank_weir, air_duct, motor_box_end, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, cable_shelf, x_frame, x_belt_cover, tub_plinth, x_motor_plate]
+      sheets_out: [tank_weir, ramp_lip0, ramp_lip1, gutter, fence, drip_edge, z_guard, collar_roof, scan_pocket, chain_tray_left, chain_end_left, chain_tray_right, chain_end_right, cable_shelf, x_frame, x_belt_cover, tub_plinth]
       extra: {moulded parts: [2, 8.8]}
   assembly:
     name: "Built to snap and drop in place: machined seats, clips, automatic setting and test"

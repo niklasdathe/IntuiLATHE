@@ -1,13 +1,13 @@
 {
  "today": 2148,
  "same_machine_in": {
-  "Poland": 1511,
-  "Poland, 100,000 pieces": 1371
+  "Poland": 1512,
+  "Poland, 100,000 pieces": 1372
  },
  "after": {
-  "same machine": 1724,
-  "less in the box": 1370,
-  "where and how many": 1053
+  "same machine": 1725,
+  "less in the box": 1371,
+  "where and how many": 1056
  },
  "drivers": [
   [
@@ -142,22 +142,22 @@
   },
   {
    "id": "castings",
-   "name": "Turret housing die cast, disc, tailstock and spindle blank cast or forged near size",
+   "name": "Turret housing die cast, disc and spindle blank cast or forged near size",
    "step": "same machine",
-   "alone": 26,
+   "alone": 21,
    "in_order": 7,
    "tools_eur": 120000,
-   "lose": "nothing; the housing of aluminium must hold the stiffness of the milled one",
+   "lose": "nothing; seats and sealing faces are still machined, pores there could leak. The tailstock stays steel: grey iron is half as stiff and it is already soft",
    "tag": "assumed: minutes saved, cast iron EUR 1.90 and die casting 4.50 a kg, forging 1.90"
   },
   {
    "id": "moulded",
-   "name": "20 small sheets become three moulded parts, screen case and basket too",
+   "name": "17 small sheets become three moulded parts, screen case and basket too",
    "step": "same machine",
-   "alone": 17,
-   "in_order": 7,
+   "alone": 16,
+   "in_order": 6,
    "tools_eur": 220000,
-   "lose": "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land",
+   "lose": "nothing; the plastic must bear coolant and hot chips, so steel stays where chips land and for all that sits in the sand",
    "tag": "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
   },
   {
@@ -225,7 +225,7 @@
    "name": "100,000 lathes instead of 30,000",
    "step": "where and how many",
    "alone": 145,
-   "in_order": 186,
+   "in_order": 185,
    "tools_eur": 0,
    "lose": "nothing in the machine; the market must be there",
    "tag": "calculated; parts bought in larger numbers get cheaper too, not counted"

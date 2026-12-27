@@ -44,8 +44,8 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
 | Turned parts on Intui lathes | 28 | 7 | nothing |
-| Turret housing die cast; disc, tailstock, spindle blank near size | 26 | 7 | stiffness of the housing to be checked |
-| 20 small sheets as three moulded parts | 17 | 7 | plastic away from hot chips |
+| Turret housing die cast; disc and spindle blank near size | 26 | 7 | pores at machined seats could leak; the tailstock stays steel |
+| 17 small sheets as three moulded parts | 17 | 7 | plastic away from hot chips and out of the sand |
 
 The last three shrink because the machining and assembly before them have already become cheap.
 
