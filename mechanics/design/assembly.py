@@ -17,7 +17,7 @@ STAGES = [            # (title, bodies of the model), names before the first dot
     ("X axis", r"xrail\d|xblock\d\d|x_(shoulder|screw|nut|nut_block|fixed|float|float_bearing|lock_nut|motor|motor_bracket|motor_pulley|screw_pulley|belt|block_screws)|turret_foot"),
     ("Headstock, spindle and its drive", r"headstock|cartridge|front_cover|rear_cover|rear_cover_screw|cover_circlip|bearing_.*|lock_washer|spindle_(shaft|motor|belt|collar)|tail_spacer|end_ring|end_ring_screws|encoder.*|pulley_.*|motor_(plate|screws|nuts)|chuck.*|head_lid\d"),
     ("Turret, tools and tailstock", r"turret_(?!foot$|drive$|cable_).*|turret_foot_bolts|tool_.*|ts_(?!cross|bars).*"),
-    ("Covers inside, coolant and scanner", r"ramp.*|motor_chute|chute|fence|gutter|rail_gutter|drip.*|sill_stops|z_guard|apron.*|x_(lip|lip_up|frame|motor_plate|belt_cover)|cable_shelf|chain_.*|bellows|x_bellows.*|scan_.*|coolant_.*|tank|chip_drawer|pump|filter|cover_screws_[xz]"),
+    ("Covers inside, coolant and scanner", r"ramp.*|motor_chute|chute|fence|gutter|rail_gutter|drip.*|sill_stops|z_guard|apron.*|x_(lip|lip_up|frame|motor_plate|belt_cover)|chain_.*|bellows|x_bellows.*|scan_.*|coolant_.*|tank|chip_drawer|pump|filter|cover_screws_[xz]"),
     ("Electronics and cables", r"spindle_drive|axis_drive_.|power_supply|main_board|mains_board|mains_inlet|plug_board_.*|carrier|fan_strap_.*|bay_fan_.*|battery_box_.|cable_.*|turret_cable_.*|strap_.*|edge_strip_.*"),
     ("Tub, lid, doors and screen", r"tub_.*|plinth\d|lid.*|window.*|hinge_.*|gas_.*|name_plate|seal_.*|back_sheet|back_cover|bay_filter_.*|cover_filter|drive_cover|end_cover|reveal\d|post_bracket|display_.*|hand_wheel|wheel_knob|axis_switch|dial_.*|stop_button(_cup)?|cover_screws_(still|lid)"),
 ]

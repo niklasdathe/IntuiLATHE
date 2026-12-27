@@ -454,7 +454,8 @@ def delta_cost_eur():
 X_TIP = (M.X_BORE, M.X_BACK)                  # drills reach the axis at -32, the smallest thread bar needs -33.3; at the other end the X bellows is closed
 BAR_L = 90.0                                  # holder_max.bar_out in params/turret.yaml: longest drill or boring bar in front of the disc
 SWING = {"swing": ("scan", M.plane("scan")), "swing_master": ("master", M.plane("master"))}   # indexing at X_TIP[1]
-SHELF_Y = M.Y_SAD + 49.5                      # under side of the 1.5 mm shelf, 2 mm above the lips; the cables roll 2 mm above it
+SHELF_Y = M.Y_SAD + 49.5                      # top of the plate behind the X rails; the shelf folded from it reaches from 0.5 below to 1.5 above, 1.5 mm above the lips; the cables roll 2 mm above it
+SHELF_Z, SHELF_OVER = (132.0, 159.0), 14.0   # the shelf along the spindle, and how far it reaches past the ends of the cables
 MOTOR_X = 241.0                               # inner face of the plate behind the X rails
 PLATE_FOOT, PLATE_FEET = 14.0, ((134.0, 161.0),)      # its folded foot beside BK12: how far it reaches, and where along the spindle; on the other side the saddle ends at X 250
 # Mounting parts: sizes in params/bought_parts.yaml
@@ -741,8 +742,8 @@ def scene(pose):
     for a, b in PLATE_FEET:
         plate[1].box([MOTOR_X + 1, M.Y_SAD, z0 + a], [MOTOR_X + PLATE_FOOT, M.Y_SAD + 2, z0 + b])
     from turret.model import CB, P as TP
-    shelf = B("cable_shelf", (CB["end"][0][0] - 14, SHELF_Y, z0 + 132), (MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159), "#55606b")     # the two moving cables of the turret roll over it
-    shelf[1].box([MOTOR_X + 2, SHELF_Y - 11, z0 + 132], [MOTOR_X + 3.5, SHELF_Y + 1.5, z0 + 159])       # folded down behind the motor plate
+    a, b = SHELF_Z                                          # folded towards the turret: the shelf, over which its two moving cables roll
+    plate[1].box([MOTOR_X, SHELF_Y - 1, z0 + a], [MOTOR_X + 2, SHELF_Y + 1.5, z0 + b]), plate[1].box([CB["end"][0][0] - SHELF_OVER, SHELF_Y - 0.5, z0 + a], [MOTOR_X + 1, SHELF_Y + 1.5, z0 + b])
     clamp = B("cable_clamp", (CB["end"][0][0] - 12, SHELF_Y + 1.5, z0 + 132), (CB["end"][0][0], SHELF_Y + 13, z0 + 155), "#23272a", 1, "saddle")
     for _, y, z in CB["end"]:
         clamp[1].cyl([CB["end"][0][0] - 13, y, z0 + z], [1, 0, 0], TP["cables"]["od"] + 0.1, 14, op="cut")
@@ -756,7 +757,7 @@ def scene(pose):
     for x, z in block_screws(xa, z0):
         screws.cyl([x, M.Y_XB, z], [0, 1, 0], 4, 13), screws.cyl([x, M.Y_XB + 12.05, z], [0, 1, 0], 7, 4)
     foot[1].box([187.9, top - 1, z0 - M.BEAM_D - 100.1 + shift], [194.1, top + 6, z0 - M.BEAM_D - 69.9 + shift], op="cut")  # slot for the post
-    return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [shelf, clamp, (caps.name, caps, None, "saddle"), (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
+    return parts + tailstock(pose) + mounts(z0, xa) + turret(pose, xa, z0, lifted) + [clamp, (caps.name, caps, None, "saddle"), (screws.name, screws, None, "cross"), up, plate, ("saddle", sd, None, "saddle"), foot, *ap, fence, be, xb, *lids, roof]
 
 
 FIT_IGNORE = M.FIT_IGNORE + [("spindle_shaft", "scan_beam"), *[(f"bearing_front{q}", "scan_beam") for q in ("", "_cup", "_rollers", "_cage")], ("chuck_studs", "scan_beam"), ("chuck_nuts", "scan_beam"), ("chuck_jaws", "work"), ("x_belt", "x_motor_pulley"), ("x_belt", "x_screw_pulley"), ("x_motor", "x_motor_pulley"), ("x_screw", "x_screw_pulley"), ("z_coupling", "z_screw"), ("ts_centre", "work")]

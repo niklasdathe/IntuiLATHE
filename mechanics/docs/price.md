@@ -7,7 +7,7 @@ Two prices of the same machine, both from the parts lists of the design. **Calcu
 | Price | about **EUR 12,400 with VAT** (10,450 without) | about **EUR 1,975 without VAT** |
 | If all prices are off the same way | 9,000 to 16,900 | 1,320 to 2,820 |
 | Resting on prices read from a page | 19 % | 2 % |
-| Who puts it together | you, about 45 hours, not paid in the price | 5.4 paid hours, 25 minutes of them wiring |
+| Who puts it together | you, about 45 hours, not paid in the price | 5.3 paid hours, 25 minutes of them wiring |
 | Not in it | your hours, spare parts, mistakes | profit, development, warranty, freight to the buyer, VAT |
 
 ![Both prices](../design/price.png)
@@ -20,7 +20,7 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 ## One machine
 
 - **Setting up is the price, not cutting.** 42 different turned and milled parts at EUR 50 each are 2,100, their machine time is 210. Fewer different parts help more than shorter cutting.
-- **Sheets, 3,650 with paint:** 75 different sheets, 67 of them with a price read for one piece at an online maker ([`sheet_prices_one.yaml`](../params/sheet_prices_one.yaml)). It takes our drawings only flat, so sheets with bends count 1.8 times:
+- **Sheets, 3,650 with paint:** 74 different sheets, 66 of them with a price read for one piece at an online maker ([`sheet_prices_one.yaml`](../params/sheet_prices_one.yaml)). It takes our drawings only flat, so sheets with bends count 1.8 times:
   the mean of bed, cross plate and lid, read bent and flat. Three are few, and the lid alone is 2.7. The other eight follow the curve from their price at 100.
 - **Even a sheet the size of a hand costs EUR 12 to 20.** Every sheet less saves that much, or twice it with bends ([issue 244](https://github.com/niklasdathe/IntuiLATHE/issues/244)).
 - Machined parts are priced like a cheap maker in China. Held against one read price: a simple aluminium bracket costs USD 66 there without freight ([comparison of 2026-03](https://www.otronatlas.com/price-comparison/is-xometry-expensive/)).
@@ -43,7 +43,7 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 
 - **Equipment: EUR 4.1 million**, about 4,800 m² and 43 people in making. Each lathe carries EUR 68 for three of the machines' eight years, with 5 % interest. After the run the equipment still belongs to the owner
   and is worth about 2.6 million on paper; writing all of it off on this run adds EUR 86 to each lathe.
-- **Work is now the big part:** assembly 250 (256 minutes, counted step by step in [assembly-time.md](assembly-time.md)), wiring 20 (20 minutes of hands, calculated step by step in [wiring.md](wiring.md)). The cables come finished, with plugs at both ends (21 for all, assumed).
+- **Work is now the big part:** assembly 246 (253 minutes, counted step by step in [assembly-time.md](assembly-time.md)), wiring 20 (20 minutes of hands, calculated step by step in [wiring.md](wiring.md)). The cables come finished, with plugs at both ends (21 for all, assumed).
 - Motors and drives stay at 280.
 - **Own controller**, chosen by the owner and **not proven** ([issue 210](https://github.com/niklasdathe/IntuiLATHE/issues/210)): an RP2350B moves the axes (about EUR 3 with its parts), a module with an RK3566 runs Linux (about 35, more than half of it memory), both on one main board (about 10).
 

@@ -2,7 +2,7 @@
 # One row: what, count, type or material, bodies of the model (regular expression). "@file:path" takes the type from that params file, so it stands in one place only.
 # made: ours, not to buy. note: what is still open. Every body of the model belongs to exactly one row (tests/test_parts_list.py).
 version: "0.1.0"
-sheets: "bed_sheet|saddle|x_motor_bracket|headstock|rib51_.*|ts_cross_.*|base|wall_(left|right)|lid|tank|chip_drawer|tub_front|tub_plinth|motor_box_spindle|air_duct|bay_(control|axes|power)|back_cover|carrier|fan_strap_.*|end_cover|drive_cover|ramp|ramp_lip.*|motor_chute|gutter|fence|chute|drip\\d|z_guard|apron|apron_lip|apron_rim|spindle_collar|scan_pocket|back_sheet|post_bracket|chain_tray_.*|chain_end_.*|scan_cable_arm|chain_arm|scan_foot|x_lip|x_lip_up|x_motor_plate|cable_shelf|x_frame|x_belt_cover|head_lid\\d|z_motor_plate"
+sheets: "bed_sheet|saddle|x_motor_bracket|headstock|rib51_.*|ts_cross_.*|base|wall_(left|right)|lid|tank|chip_drawer|tub_front|tub_plinth|motor_box_spindle|air_duct|bay_(control|axes|power)|back_cover|carrier|fan_strap_.*|end_cover|drive_cover|ramp|ramp_lip.*|motor_chute|gutter|fence|chute|drip\\d|z_guard|apron|apron_lip|apron_rim|spindle_collar|scan_pocket|back_sheet|post_bracket|chain_tray_.*|chain_end_.*|scan_cable_arm|chain_arm|scan_foot|x_lip|x_lip_up|x_motor_plate|x_frame|x_belt_cover|head_lid\\d|z_motor_plate"
 cables: "cable_[a-z0-9_]+\\.\\d+|display_cable\\d|strap_.*"
 screws: "cover_screws_.*"
 not_parts: "work|scan_beam"
@@ -123,8 +123,8 @@ modules:
     - {what: "posts of the handles", n: 4, type: "bar 12, bored 5.5, 24.9 long", bodies: "lid_posts|tub_posts", made: true}
     - {what: "hinges, 140 mm", n: 3, type: "rolled hinge 25 x 1, cut", bodies: "hinge_fixed|hinge_lid"}
     - {what: "gas springs", n: 2, type: "15/6, 100 N, with eyes", bodies: "gas_springs"}
-    - {what: "feet and ears of the gas springs", n: 4, type: "steel 5 mm, thread M6", bodies: "gas_feet|gas_ears", made: true}
-    - {what: "pins of the gas springs", n: 4, type: "bar 8 with an end M6, screwed in", bodies: "gas_foot_pins|gas_ear_pins", made: true}
+    - {what: "feet and ears of the gas springs", n: 4, type: "steel 5 mm; the ear with a thread M4", bodies: "gas_feet|gas_ears", made: true}
+    - {what: "pins of the gas springs", n: 4, type: "bar 8, 21 long, thread M4 in one end", bodies: "gas_foot_pins|gas_ear_pins", made: true}
     - {what: "latch with contact, and its striker", n: 1, type: "@safety:lock.model", bodies: "lid_lock|lid_key"}
     - {what: "magnet sensor with magnet", n: 1, type: "@safety:sensor.model", bodies: "lid_sensor|lid_magnet"}
     - {what: "plate of the latch, foot of the sensor", n: 2, type: "steel sheet", bodies: "lid_lock_plate|lid_sensor_foot", made: true}

@@ -91,7 +91,7 @@ def reach():
 def picture(r):
     from . import sketch
     parts, _, _ = scene("cut")
-    show = ("mill_", "work", "chuck", "turret_foot", "saddle", "xrail", "xblock", "headstock", "cable_shelf", "x_motor", "zrail")
+    show = ("mill_", "work", "chuck", "turret_foot", "saddle", "xrail", "xblock", "headstock", "x_motor", "zrail")
     sketch.draw([q for q in parts if q[0].startswith(show) and q[0] != "saddle_caps"], ROOT / "design" / "milling.png",
                 ((0.40, 0.77, "Room for a small milling spindle (blue)"), (0.14, 0.245, "Work, held at an angle\nby the lathe spindle"), (0.63, 0.30, "Turret foot: the same four screws M8")),
                 f"Only the room is kept free, the head is not designed. Cutter axis {r['z_from_jaws_mm'][0]:.0f} to {r['z_from_jaws_mm'][1]:.0f} mm from the jaws")

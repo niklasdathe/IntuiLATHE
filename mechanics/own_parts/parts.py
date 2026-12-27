@@ -108,7 +108,7 @@ def housing():
     from design import enclosure as E
     from design import fastening as F
     from design import transport as T
-    d, long = F.SPACER, 21.1                                                            # length of the pins in enclosure.gas_springs
+    d, long = F.SPACER, E.PIN["l"]                                                     # length of the pins in enclosure.gas_springs
     z0 = 100.0
     a, b = T.ends(z0)
     pin = E.SPRING["eye"][2]
@@ -118,7 +118,7 @@ def housing():
     sp = cover_spacers()
     bush = lambda key, hole: _rel([(0, sp[key][2], d)], [(0, sp[key][2], hole)])
     return {
-        "spring_pin": _rel([(0, long, pin), (long, long + 5, 6)]),                      # changed: screwed into the plate instead of welded
+        "spring_pin": _rel([(0, long, pin)], [(long - E.PIN["deep"] - 2, long, core(4, 0.7))]),      # changed: clamped by a screw instead of welded
         "handle_post": _rel([(0, reach - seat, post)], [(0, reach - seat, 5.5)]),
         "rear_cover_spacer": bush("rear cover", 4.5), "cover_long_spacer": bush("left cover", 4.5), "belt_cover_spacer": bush("cover of the X belt", 5.5),
         "transport_bar": _rel([(a, b, T.D)]),

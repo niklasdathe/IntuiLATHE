@@ -46,7 +46,7 @@ parts:
   seat_plug: {n: 2, group: tailstock, name: "Brass plug that presses the quill down", material: cuzn39pb3, stock: [14, 0], finished: true, price: "tailstock: springs, plugs, seal", after: "hollow of 35 mm at the end, slot for the key"}
   seat_screw: {n: 2, group: tailstock, name: "Threaded plug M16 x 1", material: 11smnpb30, stock: [16, 0], finished: true, threads: ["M16x1-6g"], price: "tailstock: springs, plugs, seal", after: "saw a slot instead of the hexagon"}
   # housing
-  spring_pin: {n: 4, group: housing, name: "Pin of the lid springs", material: 11smnpb30, stock: [8, 0], finished: true, threads: ["M6x1-6g"], change: spring_pin, price: "enclosure: feet and ears of the gas springs"}
+  spring_pin: {n: 4, group: housing, name: "Pin of the lid springs", material: 11smnpb30, stock: [8, 0], finished: true, threads: ["M4x0.7-6H"], change: spring_pin, price: "enclosure: feet and ears of the gas springs"}
   handle_post: {n: 4, group: housing, name: "Post of the handles", material: 11smnpb30, stock: [12, 0], finished: true, change: handle, price: enclosure}
   rear_cover_spacer: {n: 8, group: housing, name: "Spacer of the rear cover", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
   cover_long_spacer: {n: 6, group: housing, name: "Spacer of the left cover", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}

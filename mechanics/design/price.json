@@ -1,15 +1,15 @@
 {
  "one_off": {
-  "net": 10426,
-  "with_vat": 12407,
+  "net": 10410,
+  "with_vat": 12387,
   "span_with_vat": [
-   9000.0,
-   16900.0
+   8900.0,
+   16800.0
   ],
   "read_share": 0.19,
   "own_hours": 45,
   "groups": {
-   "sheet metal": 3649,
+   "sheet metal": 3632,
    "turned and milled parts": 2887,
    "bought mechanics, tools": 1244,
    "motors and drives": 536,
@@ -22,7 +22,7 @@
    [
     "sheet metal",
     "laser-cut and bent sheets",
-    2365.0,
+    2348.8,
     "calculated"
    ],
    [
@@ -201,7 +201,7 @@
    ],
    [
     "bought mechanics, tools",
-    "about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers",
+    "about 70 screws M3 to M6, 19 closed rivet nuts M3 and M4, 24 blind rivets, 20 spacers for the covers",
     25,
     "assumed"
    ],
@@ -664,10 +664,10 @@
   ]
  },
  "at_scale": {
-  "net": 1974,
+  "net": 1971,
   "span": [
    1320.0,
-   2820.0
+   2810.0
   ],
   "read_share": 0.02,
   "groups": {
@@ -677,7 +677,7 @@
    "motors and drives": 281,
    "electronics, cables, screen": 211,
    "scanner, bought parts": 98,
-   "assembly and wiring": 267,
+   "assembly and wiring": 265,
    "fixtures, factory, freight": 227
   },
   "lines": [
@@ -690,7 +690,7 @@
    [
     "sheet metal",
     "laser and bending",
-    57.4,
+    57.1,
     "calculated"
    ],
    [
@@ -893,7 +893,7 @@
    ],
    [
     "bought mechanics, tools",
-    "about 85 screws M3 to M6, 22 closed rivet nuts M4, 24 blind rivets, 20 spacers for the covers",
+    "about 70 screws M3 to M6, 19 closed rivet nuts M3 and M4, 24 blind rivets, 20 spacers for the covers",
     3.5,
     "assumed"
    ],
@@ -1272,7 +1272,7 @@
    [
     "assembly and wiring",
     "assembly and test",
-    248.3,
+    245.7,
     "assumed"
    ],
    [
@@ -1316,15 +1316,15 @@
   "wear_per_lathe": 68.2,
   "people_in_making": 43,
   "floor_m2": 4780,
-  "assembly_h": 5.4,
+  "assembly_h": 5.3,
   "wiring_min": 20,
   "machines": {
    "laser": {
-    "minutes": 19.1,
+    "minutes": 18.9,
     "machines": 2
    },
    "brake": {
-    "minutes": 57.6,
+    "minutes": 57.3,
     "machines": 4
    },
    "mill": {
@@ -1350,9 +1350,9 @@
   }
  },
  "what_if": {
-  "10,000 lathes": 2381,
-  "100,000 lathes": 1826,
-  "labour at EUR 20 an hour": 1738
+  "10,000 lathes": 2378,
+  "100,000 lathes": 1823,
+  "labour at EUR 20 an hour": 1737
  },
  "default": [
   "tailstock: honed tube 45 x 35",

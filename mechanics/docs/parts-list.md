@@ -166,8 +166,8 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 4 | posts of the handles | bar 12, bored 5.5, 24.9 long | ours |
 | 3 | hinges, 140 mm | rolled hinge 25 x 1, cut |  |
 | 2 | gas springs | 15/6, 100 N, with eyes |  |
-| 4 | feet and ears of the gas springs | steel 5 mm, thread M6 | ours |
-| 4 | pins of the gas springs | bar 8 with an end M6, screwed in | ours |
+| 4 | feet and ears of the gas springs | steel 5 mm; the ear with a thread M4 | ours |
+| 4 | pins of the gas springs | bar 8, 21 long, thread M4 in one end | ours |
 | 1 | latch with contact, and its striker | SM7580 or alike |  |
 | 1 | magnet sensor with magnet | KMS-30-HP |  |
 | 2 | plate of the latch, foot of the sensor | steel sheet | ours |
@@ -188,7 +188,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 
 ## Sheets and plates
 
-75 shapes, 82 pieces, 99 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
+74 shapes, 81 pieces, 100 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
 
 | Pieces | Part | Thickness mm | Blank mm | Bends | kg each | Held by |
 |---|---|---|---|---|---|---|
@@ -214,7 +214,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 2 | glue angle back | 3 | 352 x 34 | 1 | 0.28 | frame |
 | 2 | glue angle floor | 3 | 234 x 34 | 1 | 0.19 | frame |
 | 2 | glue angle front | 3 | 68 x 34 | 1 | 0.05 | frame |
-| 1 | lid | 1.5 | 737 x 760 | 2 | 4.94 | 3 hinges with 4 blind rivets 3.2 on each side, 2 gas springs with 2 countersunk screws M3 each |
+| 1 | lid | 1.5 | 737 x 760 | 2 | 4.94 | 3 hinges with 4 blind rivets 3.2 on each side, 2 gas springs with a screw M4 each |
 | 1 | tank | 1.5 | 860 x 310 | 4 | 2.98 | pulls out |
 | 1 | tank weir | 1.5 | 195 x 46 | 0 | 0.10 | welded or glued to its neighbour |
 | 1 | chip drawer | 1.5 | 806 x 270 | 4 | 2.36 | pulls out |
@@ -233,7 +233,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | carrier | 1.5 | 242 x 319 | 1 | 0.53 | 4 screws M4 |
 | 1 | fan strap axes | 1.5 | 72 x 85 | 0 | 0.03 | 2 screws M4 |
 | 1 | fan strap power | 1.5 | 72 x 87 | 0 | 0.03 | 2 screws M4 |
-| 1 | end cover | 1.5 | 696 x 547 | 0 | 2.70 | 7 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it |
+| 1 | end cover | 1.5 | 696 x 547 | 0 | 2.70 | 6 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it |
 | 1 | left cover face | 1.5 | 696 x 547 | 0 | 2.60 | 6 screws M3, countersunk, on spacers, rivet nuts behind |
 | 1 | left cover rim | 1.5 | 1840 x 35 | 6 | 0.72 | welded or glued to its neighbour |
 | 1 | ramp | 1.5 | 215 x 88 | 2 | 0.17 | bead of elastic sealant along the edges |
@@ -245,25 +245,24 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | chute | 1.5 | 756 x 40 | 1 | 0.35 | glue under foot or leg |
 | 2 | drip edge | 1.5 | 175 x 22 | 1 | 0.05 | glue under foot or leg |
 | 1 | z guard | 1.5 | 133 x 184 | 4 | 0.21 | 2 screws M4 |
-| 1 | apron | 2 | 251 x 439 | 5 | 0.72 | hangs on 6 screws M4 under the sheet for the scanner cables, rivet nuts in it |
+| 1 | apron | 2 | 251 x 439 | 5 | 0.72 | hangs on 4 screws M4 under the sheet for the scanner cables, rivet nuts in it |
 | 1 | apron rim | 2 | 206 x 21 | 0 | 0.04 | welded or glued to its neighbour |
 | 1 | apron end | 2 | 68 x 11 | 0 | 0.01 | welded or glued to its neighbour |
 | 1 | spindle collar | 1.5 | 554 x 44 | 0 | 0.29 | bead of elastic sealant along the edges |
 | 1 | collar roof | 1.5 | 44 x 167 | 1 | 0.09 | bead of elastic sealant along the edges |
 | 1 | scan pocket | 1.5 | 108 x 153 | 4 | 0.19 | bead of elastic sealant along the edges |
-| 1 | back sheet | 1.5 | 197 x 756 | 0 | 1.60 | 6 screws M4 into the bed, 2 screws M4 into tabs of the side walls |
+| 1 | back sheet | 1.5 | 197 x 756 | 0 | 1.60 | 4 screws M4 into the bed, 2 screws M4 into tabs of the side walls |
 | 1 | post bracket | 3 | 387 x 531 | 3 | 2.28 | 4 screws M6 into nuts in the right wall, 2 into nuts in the angle that joins wall and bed |
 | 1 | chain tray left | 1.5 | 54 x 168 | 1 | 0.07 | 2 screws M4 |
 | 1 | chain end left | 2 | 68 x 26 | 2 | 0.03 | 2 screws M4 |
 | 1 | chain tray right | 1.5 | 54 x 159 | 1 | 0.06 | 2 screws M4 |
 | 1 | chain end right | 2 | 68 x 45 | 2 | 0.03 | 2 screws M4 |
-| 1 | scan cable arm | 5 | 384 x 81 | 0 | 0.73 | 2 screws M5; 6 screws M4 hold the sliding cover under it |
+| 1 | scan cable arm | 5 | 384 x 81 | 0 | 0.74 | 2 screws M5; 4 screws M4 hold the sliding cover under it |
 | 1 | chain arm | 3 | 62 x 143 | 0 | 0.09 | 2 screws M4 |
 | 1 | scan foot | 5 | 199 x 47 | 0 | 0.33 | slides to two stops: shoulder screw and hand lever M6 in slots |
 | 1 | x lip | 2 | 120 x 17 | 0 | 0.03 | 2 screws M3, countersunk |
 | 1 | x lip up | 2 | 120 x 17 | 0 | 0.03 | 2 screws M3, countersunk |
-| 1 | x motor plate | 2 | 128 x 60 | 1 | 0.10 | 2 screws M4 |
-| 1 | cable shelf | 1.5 | 84 x 27 | 1 | 0.03 | 2 screws M4 |
+| 1 | x motor plate | 2 | 128 x 130 | 2 | 0.13 | 2 screws M4 |
 | 1 | x frame | 1.5 | 158 x 70 | 2 | 0.08 | 2 screws M4 |
 | 1 | x belt cover | 1.5 | 208 x 88 | 3 | 0.19 | 2 screws M5, on spacers |
 | 2 | head lid | 2 | 90 x 24 | 0 | 0.03 | bead of elastic sealant along the edges |
@@ -275,10 +274,11 @@ Those of bought parts, turret and tailstock stand with their part. Lengths: `cla
 | Pieces | Thread | Holds in |
 |---|---|---|
 | 24 | 3.2 | blind rivet |
-| 13 | M3 | rivet nut |
-| 22 | M3 | thread in the part |
-| 12 | M4 | rivet nut |
+| 12 | M3 | rivet nut |
+| 10 | M3 | thread in the part |
+| 10 | M4 | rivet nut |
 | 50 | M4 | thread in the part |
+| 2 | M4 sunk | thread in the part |
 | 2 | M5 | nut |
 | 48 | M5 | thread in the part |
 | 6 | M6 | clinch nut |

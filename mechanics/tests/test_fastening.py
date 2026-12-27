@@ -61,7 +61,7 @@ def test_every_cover_screw_passes_and_finds_its_thread(solids):
 def test_distance_of_cover_screws_from_edges_and_bends(flats):
     # Reference: shop rules: a hole stands 1 d from the edge of its sheet, and its edge clear of the bend itself (common rules of thumb, no standard found)
     seen = 0
-    for n in ("x_lip", "x_motor_plate", "cable_shelf", "x_frame", "x_belt_cover", "z_guard", "chain_arm", "scan_cable_arm", "scan_foot", "apron", "end_cover", "left_cover_face", "chain_tray_left", "chain_tray_right", "chain_end_left", "chain_end_right", "post_bracket", "back_cover", "carrier"):
+    for n in ("x_lip", "x_motor_plate", "x_frame", "x_belt_cover", "z_guard", "chain_arm", "scan_cable_arm", "scan_foot", "apron", "end_cover", "left_cover_face", "chain_tray_left", "chain_tray_right", "chain_end_left", "chain_end_right", "post_bracket", "back_cover", "carrier"):
         p = flats[n]
         rings = list(F.rings(p["shape"]))
         for q in rings[1:]:
@@ -77,20 +77,36 @@ def test_distance_of_cover_screws_from_edges_and_bends(flats):
 
 
 def test_flat_blanks_have_the_holes_of_the_solids(flats):
-    # Reference: the list of screws itself, counted by hand below: feet 2, shelf 2, frame 2, belt cover 2, guard 2, rear cover 8, carrier of the electronics 4, right plate 7, left cover 6 (M3, countersunk), plate of the lid latch 4 and foot of its sensor 2, beside the 2 x 2 of the gas springs in the right wall,
-    # one more rivet nut in the tab of each wall; back sheet 6 + 2 and 4 of 9 mm for spacers of the rear cover; bracket of the screen 4 in the wall, 2 in the angle, 4 in the case of which 2 go through its tab as well; 3 hinges with 4 rivets on each side; 2 screws for each ear of the gas springs; 2 for each handle
+    # Reference: the list of screws itself, counted by hand below: feet 2, frame 2, belt cover 2, guard 2, rear cover 8, carrier of the electronics 4, right plate 6, left cover 6 (M3, countersunk), plate of the lid latch 4 and foot of its sensor 2, and one M4 for the foot of a gas spring in each side wall,
+    # one more rivet nut in the tab of each wall; back sheet 4 + 2 and 4 of 9 mm for spacers of the rear cover; bracket of the screen 4 in the wall, 2 in the angle, 4 in the case of which 2 go through its tab as well; 3 hinges with 4 rivets on each side; 1 screw for each ear of the gas springs; 2 for each handle
     def count(n, d):
         return sum(1 for q in list(F.rings(flats[n]["shape"]))[1:] if (c := F.circle(q)) and abs(2 * c[1] - d) < 0.1)
-    for n, d, k in (("x_motor_plate", 4.5, 2), ("chain_arm", 4.5, 2), ("cable_shelf", 4.5, 2), ("x_frame", 4.5, 2), ("x_belt_cover", 5.5, 2), ("z_guard", 4.5, 2), ("x_lip", 3.4, 2), ("scan_cable_arm", 5.5, 2), ("scan_cable_arm", 4.5, 6),
-                    ("apron", 6.0, 6), ("end_cover", 3.4, 7), ("left_cover_face", 3.4, 6), ("lid", 5.5, 2), ("tub_front", 5.5, 2), ("wall_right", 5.0, 7), ("wall_right", 3.4, 10), ("wall_right", 6.0, 1), ("wall_right", 9.0, 1), ("end_cover", 15.0, 1), ("wall_left", 5.0, 6), ("wall_left", 6.0, 1), ("back_sheet", 4.5, 8), ("back_sheet", 9.0, 4), ("wall_right", 8.75, 4), ("wall_right", 6.6, 2), ("end_cover", 6.6, 6), ("post_bracket", 6.6, 6), ("post_bracket", 4.5, 6), ("glue_angle_face", 8.75, 2), ("lid", 3.35, 16), ("back_sheet", 3.3, 12), ("chain_tray_left", 4.5, 2), ("chain_end_right", 4.5, 2), ("back_cover", 4.5, 8), ("carrier", 4.5, 4)):
+    for n, d, k in (("x_motor_plate", 4.5, 2), ("chain_arm", 4.5, 2), ("x_frame", 4.5, 2), ("x_belt_cover", 5.5, 2), ("z_guard", 4.5, 2), ("x_lip", 3.4, 2), ("scan_cable_arm", 5.5, 2), ("scan_cable_arm", 4.5, 4),
+                    ("apron", 6.0, 4), ("end_cover", 3.4, 6), ("left_cover_face", 3.4, 6), ("lid", 5.5, 2), ("tub_front", 5.5, 2), ("wall_right", 5.0, 6), ("wall_right", 3.4, 6), ("wall_right", 4.5, 1), ("wall_left", 4.5, 1), ("lid", 4.5, 2), ("wall_right", 6.0, 1), ("wall_right", 9.0, 1), ("end_cover", 15.0, 1), ("wall_left", 5.0, 6), ("wall_left", 6.0, 1), ("back_sheet", 4.5, 6), ("back_sheet", 9.0, 4), ("wall_right", 8.75, 4), ("wall_right", 6.6, 2), ("end_cover", 6.6, 6), ("post_bracket", 6.6, 6), ("post_bracket", 4.5, 6), ("glue_angle_face", 8.75, 2), ("lid", 3.35, 12), ("back_sheet", 3.3, 12), ("chain_tray_left", 4.5, 2), ("chain_end_right", 4.5, 2), ("back_cover", 4.5, 8), ("carrier", 4.5, 4)):
         assert count(n, d) == k, n
 
 
 def test_folded_foot_by_hand(flats):
     # Reference: DIN 6935, r = t: arc 90 deg = pi/2 x 1.325 t, outside legs less 2 t each. A hole 8.5 from the inner face of the 2 mm plate lies 8.5 - 4 + 4.163 - 4 below the edge. Clause unverified.
     holes = [F.circle(q)[0] for q in list(F.rings(flats["x_motor_plate"]["shape"]))[1:] if F.circle(q) and abs(2 * F.circle(q)[1] - 4.5) < 0.1]
-    feet = sorted(c[1] - M.Y_SAD for c in holes)[:2]                             # the other two hold the shelf
+    feet = sorted(c[1] - M.Y_SAD for c in holes)
     assert feet == pytest.approx([-(8.5 + 4.163 - 8.0)] * 2, abs=0.02)
+    # the whole strip through foot and shelf: outside lengths 14 + 51 + 73 less 2 x (8 - 4.163)
+    y = flats["x_motor_plate"]["shape"].bounds
+    assert y[3] - y[1] == pytest.approx(14.0 + 51.0 + 73.0 - 2 * (8.0 - 4.163), abs=0.02)
+
+
+def test_one_screw_holds_the_foot_of_a_gas_spring():
+    # Reference: statics: a round joint under preload F starts to open at the moment F d / 8 (pressure F / A against M / W of a full circle). Preload of a socket countersunk M4 of class 8.8 at 3 Nm,
+    # M / (0.2 d) = 3.7 kN, 80 % of it for the sunk head (ISO 898-1 notes a reduced load for these heads; share unverified). Turning: the spring pushes through the axis of the screw; 1 mm beside it against friction 0.12 at the radius of the pin
+    preload = 0.8 * 3000.0 / (0.2 * 4.0)
+    force = E.SPRING["N"] * E.SPRING["rise"]
+    arm = E.SPRING["wall"] - E.SPRING["plate"]
+    assert preload * E.SPRING["eye"][2] / 8 > 1.5 * force * arm
+    assert 0.12 * preload * E.SPRING["eye"][2] / 3 > 5 * force * 1.0
+    for s in N.screws():
+        if s.holds == "feet of the gas springs":
+            assert any(np.allclose(s.at[:2], E.xy(*a)) for a, *_ in E.spring_ends())
 
 
 def test_every_sheet_says_how_it_is_held(flats):

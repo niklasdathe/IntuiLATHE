@@ -97,7 +97,7 @@ def bodies():
         a, b, c = (V[[q[k] for q in t]] for k in range(3))
         v = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6
         p = V[list(seen[n])]
-        kg = 0.0 if n.startswith(("scan_cable_", "coolant_loop", "coolant_slide", "coolant_pipe", "cable_", "coolant_tank_hose")) and n not in ("scan_cable_arm", "cable_shelf", "cable_clamp") else KG.get(n)          # cables and hoses with their pipes are part of LOOSE_KG
+        kg = 0.0 if n.startswith(("scan_cable_", "coolant_loop", "coolant_slide", "coolant_pipe", "cable_", "coolant_tank_hose")) and n not in ("scan_cable_arm", "cable_clamp") else KG.get(n)          # cables and hoses with their pipes are part of LOOSE_KG
         out[n] = (kg if kg is not None else abs(v.sum()) * STEEL, (v[:, None] * (a + b + c) / 4).sum(axis=0) / v.sum(), p.min(axis=0), p.max(axis=0))
     return out
 

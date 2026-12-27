@@ -344,7 +344,7 @@ def main():
     (ROOT / "design" / "coolant.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
     cable_picture()
-    show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "cable_shelf": 1.0, "work": 1.0,
+    show = {"coolant": 1.0, "turret_body": 1.0, "turret_cover": 1.0, "turret_disc": 1.0, "tool_": 1.0, "chain_": 1.0, "saddle": 1.0, "x_motor": 1.0, "scan_cable_arm": 1.0, "x_motor_plate": 1.0, "work": 1.0,
             "chuck": 1.0, "headstock": 1.0, "pump": 1.0, "turret_cable": 1.0, "xrail": 1.0, "turret_foot": 1.0}
     names = [p for p in E.scene("cut") if p[0].startswith(tuple(show)) and not p[0].endswith("saddle_caps")]
     texts = ((0.20, 0.93, "Chain for the X motor and the hose"), (0.70, 0.93, "Chain for scanner and turret:\nbends at 38 mm, its cables need 37.5 or less"), (0.14, 0.68, "Bent tube with two jets,\nmoves with the turret"),
