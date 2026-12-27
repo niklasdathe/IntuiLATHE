@@ -57,7 +57,8 @@ modules:
     - {what: "bellows, upper and lower", n: 2, type: "coated fabric, made to size", bodies: "x_bellows|x_bellows_low", note: "no maker chosen"}
   Turret:
     - {what: "disc", n: 1, type: "steel, drawing turret_disc", bodies: "turret_disc", made: true}
-    - {what: "housing with foot", n: 1, type: "aluminium, drawings housing and housing_worm", bodies: "turret_body|turret_foot", made: true}
+    - {what: "housing", n: 1, type: "aluminium, drawings housing and housing_worm", bodies: "turret_body", made: true}
+    - {what: "foot on the X carriages", n: 1, type: "steel plate 20 mm, drawing turret_foot", bodies: "turret_foot", made: true}
     - {what: "rear cover and motor plate", n: 2, type: "steel sheet", bodies: "turret_rear_cover|turret_motor_plate", made: true}
     - {what: "cover over the turret", n: 1, type: "sheet or print", bodies: "turret_cover", made: true}
     - {what: "shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier", n: 8, type: "steel, drawings in turret/drawings", bodies: "turret_(shaft|dog|roller_ring|groove_ring|bearing_seat|wheel_spacer|worm_shaft|worm_carrier)", made: true}
@@ -109,7 +110,7 @@ modules:
     - {what: "clamp of the turret cables", n: 1, type: "plastic, printed", bodies: "cable_clamp", made: true}
     - {what: "rubber edges of the wall openings", n: 3, type: "slit edging, 1 mm", bodies: "edge_strip_.*"}
   Electronics:
-    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller", note: "for tests only; to be replaced by our own controller, docs/wiring.md"}
+    - {what: "board and computer", n: 1, type: "@cables:boxes.controller.model", bodies: "controller", note: "for tests only; to be replaced by our own controller"}
     - {what: "interface board", n: 1, type: "@control:interface.model", bodies: "interface_board", made: true}
     - {what: "24 V supply", n: 1, type: "@cables:boxes.power_supply.model", bodies: "power_supply"}
     - {what: "5 V supply", n: 1, type: "@control:supply_5v.model", bodies: "supply_5v"}

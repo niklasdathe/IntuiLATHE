@@ -703,7 +703,7 @@ def scene(pose):
             holes.drill(q[1], holes.nut_foot(sys.modules[__name__], xa), M.Y_XB, M.Y_XB + M.T_FOOT, z0)
             from turret.model import FOOT_BOLTS
             for x, z in FOOT_BOLTS:
-                q[1].cyl([xa + x, M.Y_XB + 1.5, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret
+                q[1].cyl([xa + x, M.Y_XB - 1, z0 + z], [0, 1, 0], 8.1, 30, op="cut")     # M8 thread for the turret, through; its screws end 2 mm before the X blocks
         if q[0] == "bed_sheet":
             holes.drill(q[1], holes.bed(sys.modules[__name__]), M.Y_FACE - S.t, M.Y_FACE)
         if q[0] == "headstock":

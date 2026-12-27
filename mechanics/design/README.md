@@ -25,7 +25,7 @@ The accepted limit of EUR 235 for the structure and the 45 kg limit are **missed
 
 ![Flex](simulation.png)
 
-Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot, wet ageing not covered). On the version 2 bed, glue cost
+Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide ([a real one](#glue) reaches that up to 48 °C; wet ageing not covered). On the version 2 bed, glue cost
 4 % radial stiffness against welds, rivets every 40 mm 23 %, M6 screws every 60 mm 33 %.
 
 ## Modules
@@ -107,6 +107,27 @@ tool; it carries the bed below the parked tailstock. A face of 6 mm would bring 
 
 The table shows the bed with the turret of that time; with today's turret and the [larger bays](#heat-of-drives-and-spindle-motor) it is 6.9 / 6.0 / 6.8 N/µm. R01, R02, R03 (11.5 / 8 / 8 N/µm) and the 45 kg are still **missed**. A steel turret housing, a 6 mm face and 4 mm cross plates
 together would reach 8.1 along Z, for about 10 kg more, and 6.8 along Y.
+
+### Glue
+
+![Stiffness over the temperature of the glue](glue.png)
+
+Choice: **Araldite 2015-2**, a two-part paste, data in [`params/glue.yaml`](../params/glue.yaml) (read in Huntsman's data sheet). Its shear modulus is 861 N/mm² at 23 °C, 577 at 50 °C and 29 at 75 °C, so the 600 of the bed
+model hold up to 48 °C and stay (`python3 -m design.glue`). A force of 1 kN at the tool pulls at the worst spot of a seam with 2.8 N/mm² (calculated); a seam that has set for 7 hours at 23 °C holds 10 N/mm² (read).
+
+- The bed must stay below about 60 °C: no powder coat or other paint from the oven.
+- Working time is 30 to 35 minutes for 10 g, so the seams are glued in more than one go or by two people. Warming to 40 °C shortens the wait from 7 to 2 hours.
+- Not known: strength on zinc-coated sheet and after weeks in water, which the sheet shows as charts only, creep under a lasting load, and the price by the kilogram. The covers have no glued seam that carries a load.
+
+### Screwed joints
+
+![Screwed joints beside the other parts](bolted_joints.png)
+
+The model holds turret, slides and chuck on their faces as if the screws made them one piece. `python3 -m design.bolted_joints` checks that with the closing of two ground steel faces, 0.6 p^0.4 µm with p in N/cm²
+(Weck/Brecher, Werkzeugmaschinen 2, pp. 38 to 40; even pressure and torque factor 0.2 assumed; the aluminium housing of the turret is taken as steel, so its joint is a little softer). The four joints together give way by 3.2, 4.3 and 1.4 µm/kN in X, Y and Z, so the lathe would have 6.8 / 5.9 / 6.7 instead of
+6.9 / 6.0 / 6.8 N/µm. Larger or more screws are therefore not worth it. The figures elsewhere stay without these 2 %.
+
+The face between chuck and flange tilts with 7.0e6 Nm/rad, about 70 times stiffer than the 1.0e5 assumed for the whole chuck. If the chuck is as soft as assumed, that comes from its jaws and their guides, not from how it is mounted. Only a measurement shows it (#215).
 
 ## Room for a milling head
 
