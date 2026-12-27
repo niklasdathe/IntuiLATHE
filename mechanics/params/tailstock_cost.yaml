@@ -7,7 +7,7 @@ bought:
   "bearings 7001, two": {eur: 9.0, tag: assumed}
   hardened centre: {eur: 9.0, tag: "assumed: turned, hardened and ground outside"}
   "clamping levers M8, two": {eur: 5.0, tag: assumed}
-  screw and nut Tr12 x 3: {eur: 5.0, tag: "assumed: 60 mm of rolled screw, bronze nut"}
+  screw and nut M12 x 1.75: {eur: 5.0, tag: "assumed: turned pin of the cup, bronze nut"}
   "springs, plugs, seal, washers": {eur: 8.0, tag: "assumed: 32 disc springs, 2 brass plugs, 2 turned threaded plugs M16 x 1, lip seal, snap ring, plastic washers"}
   "screws, knob, resin": {eur: 6.0, tag: assumed}
   scale engraved on the rail: {eur: 2.0, tag: "assumed: fibre laser, 251 lines and 26 numbers"}

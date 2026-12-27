@@ -36,7 +36,7 @@ AT = {"cut": 20.0, "chuck": 20.0, "bore": C.X_TIP[0]}          # X of the tip in
 RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     # not part of the machine, hidden, or not rigid
     (r"work|scan_beam", None, None),
-    (r"bearing_.*|lock_washer|rear_cover_screws|cover_circlip|sand_plug.*|fan_strap_.*|bay_fan_.*|bay_filter_.*|cover_filter|encoder.*|x_block_screws|cover_screws_.*|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|mains_inlet|mains_board|main_board|carrier|cable_(?!shelf|clamp).*|strap_.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
+    (r"bearing_.*|lock_washer|rear_cover_screw|cover_circlip|sand_plug.*|fan_strap_.*|bay_fan_.*|bay_filter_.*|cover_filter|encoder.*|x_block_screws|cover_screws_.*|saddle_caps|sill_stops|drip_stop.*|turret_foot_bolts|pump|filter|mains_inlet|mains_board|main_board|plug_board_.*|carrier|cable_(?!shelf|clamp).*|strap_.*|coolant_(loop|slide|pipe|socket|nipple|tank_hose).*", None, None),
     (r"spindle_drive|axis_drive_.*|power_supply|tail_spacer|pulley_.*|end_ring.*|spindle_belt|motor_(plate|screws|nuts)|spindle_motor", None, None),
     (r"ts_(balls|cages|spacers|bearings|resin|thrust_.*|seat_.*|washer.*|screw_nut|snap_ring|cup|plugs|centre_nut|seal)", None, None),
     (r"turret_(roller.*|ring_bolts|dog.*|magnet|worm.*|groove.*|bush|ball_plunger.*|cover_spacer.*|bearing.*|snap_ring|station_board|o_ring|disc_spring|thrust.*|wheel_spacer|pulley.*|timing_belt|motor.*|plate_screws|cable_(motor|sensor))", None, None),
@@ -50,16 +50,16 @@ RULES = [(re.compile(f"(?:{a})$"), b, c) for a, b, c in (
     (r"z_guard|gutter|rail_gutter|fence", "static", "z_covers"), (r"ramp|ramp_lip.*|motor_chute|chute|drip.*", "static", "chutes"), (r"scan_pocket", "static", "scanner_pocket"),
     (r"chain_(left|right)\..*", None, None),                          # roll
     (r"chain_tray_.*", "static", "cable_chain"),
-    (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar", "static", "tub_handle"),
-    (r"back_sheet|hinge_fixed|gas_feet|back_cover|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
+    (r"tank|chip_drawer", "static", "chip_drawer"), (r"tub_front", "static", "tub_front"), (r"tub_bar|tub_posts", "static", "tub_handle"),
+    (r"back_sheet|hinge_fixed|gas_feet|gas_foot_pins|back_cover|end_cover", "static", "covers"), (r"drive_cover", "static", "drive_cover"), (r"spindle_collar", "static", "spindle_collar"),
     (r"seal_.*|edge_strip_.*|battery_box_z|lid_release_plug|reveal.*|tub_plinth|plinth.*|foot.*|tub_balls", "static", "seals_and_feet"),
     (r"display_cable\d\.\d+|post_bracket", "static", "display_bracket"), (r"display_(case|bezel)", "static", "display"), (r"display_glass", "static", "display_glass"),
-    (r"hand_wheel|dial_.*|wheel_knob|axis_switch", "static", "hand_wheel"), (r"stop_button", "static", "stop_button"),
+    (r"hand_wheel|dial_.*|wheel_knob|axis_switch", "static", "hand_wheel"), (r"stop_button.*", "static", "stop_button"),
     (r"ts_(rail|scale|pads|rail_screws|stops)", "static", "tailstock_rail"),
     (r"lid_lock|lid_lock_plate|lid_sensor|lid_sensor_foot", "static", "lid_lock"), (r"lid_key|lid_magnet", "lid", "lid_key"),
     # the lid, shut; a program runs only like this. The simulator hides it
     (r"gas_springs", None, None),                                       # they turn while the lid opens
-    (r"lid|hinge_lid|gas_ears|window_frame|lid_balls|lid_bar|name_plate", "lid", "lid"), (r"window", "lid", "window"),
+    (r"lid|hinge_lid|gas_ears|gas_ear_pins|window_frame|lid_balls|lid_bar|lid_posts|name_plate", "lid", "lid"), (r"window", "lid", "window"),
     (r"spindle_shaft", "spindle", "spindle_shaft"), (r"chuck|chuck_studs|chuck_nuts", "spindle", "chuck"), (r"chuck_jaws", "spindle", "chuck_jaw"),
     # tailstock where it is parked, quill drawn in
     (r"ts_(plate.*|ties|jaw|sleeve|grip)", "tailstock", "tailstock"), (r"ts_levers", "tailstock", "tailstock_levers"), (r"ts_quill", "tailstock", "tailstock_quill"),

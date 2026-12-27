@@ -141,7 +141,7 @@ and keyways. The room for a spindle of 52 mm with ER11 collet is free in the cut
 
 ![On a half pallet](photo_packed.png)
 
-`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 589 mm, about 200 kg packed and 833 mm high
+`python3 -m design.packing`: the machine lies on its feet on a half pallet (800 x 600 mm), assembled and wired, 793 x 589 mm, about 200 kg packed and 842 mm high
 (estimate from the CAD volumes). Under every foot lie a 3 mm steel plate and a foam pad of 90 x 90 x 50 mm (Plastazote LD70). A screw goes through foot, pad and deck; its head can move down
 below the deck when the foam gives way. The screen lies face up on four foam pads on the roof, and two belts around the machine hold it. The screws of both end covers are
 countersunk (M3), so nothing stands out at the ends: 3.7 mm are left at each, enough for a hood of 3 mm cardboard with 0.7 mm to spare. That is tight, so the machine must stand in the middle of the pallet.
@@ -175,7 +175,7 @@ bracket in the machine. About EUR 2.60 with paint and tag, calculated with assum
 
 | | load | what holds it |
 |---|---|---|
-| X slide, 11.1 kg on 45° | 660 N in the drop on foam (8.6 g) | the bar with 40 N/mm² (S235 yields at 235), bending by 0.02 mm. The brake of the X motor alone would hold too, up to 21 g |
+| X slide, 11.1 kg on 45° | 652 N in the drop on foam (8.5 g) | the bar with 40 N/mm² (S235 yields at 235), bending by 0.02 mm. The brake of the X motor alone would hold too, up to 21 g |
 | Z slide, 29.3 kg, motor without brake | 230 N when the truck brakes (0.8 g); friction alone holds about 100 N (assumed) | two set screws M8 in the station, 5 Nm: 1.9 kN. Each jaw of the chuck must press with 510 N |
 
 - The clamped turret takes the load with 2.9 of its 8 kN, the front bearing of the spindle sees 1 % of its static rating.

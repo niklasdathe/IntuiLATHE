@@ -3,14 +3,14 @@
  "name": "Bent sheet, version 3",
  "summary": "one 5 mm sheet with two folds is face, front and back of the machine; seven equal cross plates and a floor glued in, no welds",
  "metrics": {
-  "k_xx": 6.9244,
-  "k_yy": 6.0535,
-  "k_zz": 6.761,
+  "k_xx": 6.9228,
+  "k_yy": 6.0509,
+  "k_zz": 6.7566,
   "c_xx_structure": 0.0423,
-  "b_lim": 1.1119,
-  "f1": 23.2485,
-  "f1_cut": 174.1482,
-  "mass_structure": 65.509,
+  "b_lim": 1.1224,
+  "f1": 23.2509,
+  "f1_cut": 174.1553,
+  "mass_structure": 65.2973,
   "cost_1": 1528.6484,
   "cost_10": 542.7656,
   "cost_100": 412.0704,
@@ -21,38 +21,38 @@
  },
  "flexibility_um_per_N": [
   [
-   0.14442,
-   0.00217,
-   -0.03974
+   0.14445,
+   0.00213,
+   -0.03971
   ],
   [
-   0.00217,
-   0.16519,
-   -0.02278
+   0.00213,
+   0.16527,
+   -0.02286
   ],
   [
-   -0.03974,
-   -0.02278,
-   0.14791
+   -0.03971,
+   -0.02286,
+   0.148
   ]
  ],
  "modes_hz": [
-  23.2,
-  25.5,
-  31.4,
-  37.0,
-  38.9,
-  49.7,
-  61.2,
+  23.3,
+  23.4,
+  31.5,
+  36.8,
+  37.2,
+  49.6,
+  59.1,
   64.0,
-  70.5,
+  70.6,
   70.7,
   71.0,
   93.1
  ],
  "c_xx_owners": {
   "chuck": 0.03169,
-  "bed": 0.03043,
+  "bed": 0.03048,
   "x screw": 0.01538,
   "tool holder": 0.01422,
   "spindle": 0.0124,
@@ -60,50 +60,50 @@
   "saddle": 0.0064,
   "x blocks": 0.005,
   "turret coupling": 0.00456,
-  "headstock epoxy": 0.00392,
+  "headstock epoxy": 0.00391,
   "turret housing": 0.00317,
   "z blocks": 0.00308,
   "work": 0.00218,
   "rail seats": 0.00155,
   "turret disc": 0.00123,
-  "headstock": 0.00114,
+  "headstock": 0.00113,
   "rigid": 5e-05,
-  "z screw": -0.0
+  "z screw": 0.0
  },
  "b_lim": {
-  "facing": 3.142,
-  "turning": 1.112
+  "facing": 3.225,
+  "turning": 1.122
  },
  "displacement_um": {
   "hard_finish": [
-   20.62,
-   -10.6,
-   -0.19
+   20.63,
+   -10.61,
+   -0.18
   ],
   "hard_finish_hi": [
-   40.68,
-   -20.7,
-   -0.29
+   40.69,
+   -20.73,
+   -0.27
   ],
   "steel_day": [
-   18.53,
-   -53.65,
-   22.65
+   18.55,
+   -53.7,
+   22.69
   ],
   "steel_rough": [
-   21.17,
-   -61.37,
-   25.91
+   21.19,
+   -61.42,
+   25.96
   ],
   "steel_peak": [
-   56.3,
-   -143.92,
-   60.36
+   56.36,
+   -144.04,
+   60.48
   ],
   "drill_d10": [
-   -114.01,
-   -65.35,
-   424.34
+   -113.94,
+   -65.58,
+   424.62
   ]
  },
  "cost_100": {
@@ -124,7 +124,7 @@
    "name": "Radial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.9244,
+   "value": 6.9228,
    "evidence": "calculated"
   },
   {
@@ -132,7 +132,7 @@
    "name": "Tangential stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.0535,
+   "value": 6.0509,
    "evidence": "calculated"
   },
   {
@@ -140,7 +140,7 @@
    "name": "Axial stiffness at the tool",
    "status": "fail",
    "mandatory": true,
-   "value": 6.761,
+   "value": 6.7566,
    "evidence": "calculated"
   },
   {
@@ -156,7 +156,7 @@
    "name": "Chatter-free roughing depth",
    "status": "pass",
    "mandatory": true,
-   "value": 1.1119,
+   "value": 1.1224,
    "evidence": "calculated"
   },
   {
@@ -164,7 +164,7 @@
    "name": "First mode that moves tool against work",
    "status": "pass",
    "mandatory": true,
-   "value": 174.1482,
+   "value": 174.1553,
    "evidence": "calculated"
   },
   {
@@ -172,7 +172,7 @@
    "name": "Empty shipped mass of the structure",
    "status": "fail",
    "mandatory": true,
-   "value": 65.509,
+   "value": 65.2973,
    "evidence": "calculated"
   },
   {
@@ -292,7 +292,7 @@
    "name": "Sealed enclosure",
    "status": "pass",
    "mandatory": true,
-   "value": "rubber on side walls, tub, hinge joint and bay doors, drip lip on the lid; leaks assumed",
+   "value": "rubber on side walls, tub, hinge joint and rear cover, drip lip on the lid; leaks assumed",
    "evidence": "sketch"
   },
   {

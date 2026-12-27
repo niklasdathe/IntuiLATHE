@@ -353,7 +353,9 @@ def cover_parts():
     at = lambda p: run[:slope].sum() + float((np.array(p) - line[slope]) @ (line[slope + 1] - line[slope]) / run[slope])
     hole = box(at((b[0] - k, b[1] - k)), Z[0] + 74, at((a[0] + k, a[1] + k)), Z[1] - 74)
     holes = unary_union([Point(line[0][0] - h, z).buffer(d / 2, 24) for h, z, d in roof_holes("lid")])
-    add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)).difference(holes), f)
+    grip = [((Z[0] + Z[1]) / 2 + k * (E.HANDLE["length"] / 2 - E.HANDLE["in"]), E.HANDLE["hole"]) for k in (-1, 1)]                # screws of a handle: z, diameter
+    grips = lambda x: unary_union([Point(x, z).buffer(d / 2, 24) for z, d in grip])
+    add("lid", T, g.difference(hole.buffer(-20).buffer(20, 24)).difference(holes).difference(grips(full - (E.HANDLE["on"]["lid"][1] - E.SILL))), f)
     l, w = tub["z"][1] - tub["z"][0], tub["h"][1] - tub["h"][0]
     g, f = tray(l, w, [tub["u"][1] - tub["u"][0]] * 4, T)
     on_wall = lambda side, high, t: side + arc(90, RADIUS[t], t) - 2 * (RADIUS[t] + t) + high          # place on the far wall of a tray, `high` over the outside of its floor
@@ -366,7 +368,8 @@ def cover_parts():
     m = section(solid(s["chip_drawer"]), (*E.xy(E.DRAWER_H[0], a + T / 2), tub["z"][0]), (0, 0, 1.0), (1 / E.R2, -1 / E.R2, 0))
     slots = unary_union([Polygon(q) for q in list(rings(m))[1:]])
     add("chip_drawer", T, g.difference(slots), f)
-    add("tub_front", T, *strips([(E.SILL_IN + T, wide), (E.SILL - E.GAP - 30.0, wide), (E.TOE + 2 * T, (Z[0] + 0.5, Z[1] - 0.5))], T))
+    g, f = strips([(E.SILL_IN + T, wide), (E.SILL - E.GAP - 30.0, wide), (E.TOE + 2 * T, (Z[0] + 0.5, Z[1] - 0.5))], T)
+    add("tub_front", T, g.difference(grips(on_wall(E.SILL_IN + T, E.SILL - E.GAP - E.HANDLE["on"]["tub"][1], T))), f)
     add("tub_plinth", T, box(0, 0, wide[1] - wide[0], 30.0 - tub["u"][0] + 4))
     # Box of the spindle motor in two halves, cut at the middle of the long channel, so a press brake reaches every bend; plus its end
     q = C.MOTOR_BOX["spindle"]

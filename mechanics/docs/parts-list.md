@@ -34,7 +34,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | spindle encoder | Omron E6B2-CWZ6C 600P/R | the cost counts one of this class without a brand |
 | 1 | belt and wheel of the encoder | 2GT, 200 teeth, 6 mm wide, wheel 100 teeth |  |
 | 1 | plate and spacers of the encoder, with screws | aluminium plate, steel spacers | ours |
-| 10 | screws of end ring and rear cover | end ring 6 x M4 x 12 ISO 10642; rear cover 4 |  |
+| 7 | screws of end ring and rear cover | end ring 6 x M4 x 12 ISO 10642; rear cover 1 set screw M4 x 8 ISO 4027 |  |
 
 ## Z axis
 
@@ -162,10 +162,12 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 |---|---|---|---|
 | 1 | window | polycarbonate 6 mm |  |
 | 1 | frame of the window | steel sheet | ours |
-| 2 | handle bars with ball ends, lid and tub | bright steel bar, black balls |  |
+| 2 | handle bars with ball ends, lid and tub | bright steel bar 14, two flats and threads M5, black balls; the screws get a sealing washer inside |  |
+| 4 | posts of the handles | bar 12, bored 5.5, 24.9 long | ours |
 | 3 | hinges, 140 mm | rolled hinge 25 x 1, cut |  |
 | 2 | gas springs | 15/6, 100 N, with eyes |  |
-| 4 | feet and ears of the gas springs | steel 5 mm with pin | ours |
+| 4 | feet and ears of the gas springs | steel 5 mm, thread M6 | ours |
+| 4 | pins of the gas springs | bar 8 with an end M6, screwed in | ours |
 | 1 | latch with contact, and its striker | SM7580 or alike |  |
 | 1 | magnet sensor with magnet | KMS-30-HP |  |
 | 2 | plate of the latch, foot of the sensor | steel sheet | ours |
@@ -182,11 +184,11 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | hand wheel with knob | 60 mm, 100 pulses, 5 V |  |
 | 1 | axis switch | lever switch ON-OFF-ON, 12 mm thread, rubber boot | no maker chosen |
 | 1 | load dial | ring and face, small meter |  |
-| 1 | stop button with two opening contacts | 22 mm | may be deeper than the case (issue 238) |
+| 1 | stop button with two opening contacts | 22 mm, head 40 mm, on a yellow cup 52 x 20 mm | depth of the contacts 45 mm assumed, measure the bought one |
 
 ## Sheets and plates
 
-75 shapes, 82 pieces, 100 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
+75 shapes, 82 pieces, 99 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
 
 | Pieces | Part | Thickness mm | Blank mm | Bends | kg each | Held by |
 |---|---|---|---|---|---|---|
@@ -206,7 +208,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | tailstock plate z360 | 3 | 232 x 230 | 2 | 0.73 | frame |
 | 1 | tailstock plate z445 | 3 | 232 x 230 | 2 | 0.73 | frame |
 | 1 | floor | 2 | 311 x 756 | 2 | 3.60 | frame |
-| 1 | wall left | 2 | 704 x 537 | 1 | 2.98 | frame |
+| 1 | wall left | 2 | 704 x 537 | 1 | 2.77 | frame |
 | 1 | wall right | 2 | 704 x 537 | 1 | 3.47 | frame |
 | 2 | glue angle face | 3 | 352 x 34 | 1 | 0.28 | frame |
 | 2 | glue angle back | 3 | 352 x 34 | 1 | 0.28 | frame |
@@ -278,6 +280,6 @@ Those of bought parts, turret and tailstock stand with their part. Lengths: `cla
 | 12 | M4 | rivet nut |
 | 50 | M4 | thread in the part |
 | 2 | M5 | nut |
-| 44 | M5 | thread in the part |
+| 48 | M5 | thread in the part |
 | 6 | M6 | clinch nut |
 | 23 | M6 | thread in the part |

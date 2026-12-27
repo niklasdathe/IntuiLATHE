@@ -8,9 +8,6 @@ bay_axes_around: 23.55
 bay_axes_left: 16.14
 bay_axes_right: 15.77
 bay_control: 23.59
-bay_door_axes: 21.7
-bay_door_control: 16.31
-bay_door_power: 23.66
 bay_power: 19.24
 bed: 137.8
 cable_shelf: 9.23

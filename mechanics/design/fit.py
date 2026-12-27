@@ -21,7 +21,7 @@ from . import enclosure as E
 CHORD, STEP = 0.02, 0.5                       # mm: mesh of the lathe's bodies, slices of the swept ring
 NEAR = 6.0                                    # gaps above this are not looked for
 AROUND = ("cable_floor_pipe", "cable_lid_pipe", "chain_")          # drawn solid: cables run inside. That they fit is checked in tests/test_cables.py and design/coolant.py
-PLUGS = ("z_motor", "x_motor", "encoder", "controller")           # cables start inside the plugs drawn on these
+PLUGS = ("z_motor", "x_motor", "encoder", "main_board", "plug_board_x", "plug_board_z", "plug_board_spindle")           # cables start inside the plugs drawn on these, up to 0.4 mm deep
 SEAT = ("cable_clamp", "turret_foot", "x_block_screws", "x_lip", "x_lip_up")
 
 

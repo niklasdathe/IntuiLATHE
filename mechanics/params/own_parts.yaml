@@ -67,7 +67,7 @@ not_turned_here:
   spindle_shaft: "D96 x 216: longer than the 200 mm between chuck and centre, and its bearing seats 60 k5 and h5 (IT5) are ground"
   cartridge: "D110 x 128: thicker than the chuck and the swing of 100"
   front_cover: "D95: the chuck grips 90 mm at most from outside; a ring blank held in its bore would do, see change rear_cover"
-  rear_cover: "D110: thicker than the chuck; the change makes it 98"
+  rear_cover: "D98 since version 3.1 and held in its bore for the second side; not planned in IntuiCAM yet"
   turret_disc: "D146"
   roller_ring: "D88 x 8: only 8 mm to hold, less than the 12 mm the jaws need; laser-cut blank in bored soft jaws, not planned"
   turret_dog: "a sector, milled or laser-cut"

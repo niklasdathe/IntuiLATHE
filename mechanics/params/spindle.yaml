@@ -27,10 +27,10 @@ design:                        # ours
   stud: {z: [-19.5, 11.5], hole: 8.4, nut_af: 13, nut_h: 6.8}                    # ISO 4032 M8; holes ISO 273 fine
   shoulder: 68                 # runs from the front bearing to the flange; the nuts of the chuck turn beside it
   bearing_back: {front: -27.5, rear: -149.5}              # back faces of the inner rings
-  cartridge: {od: 110, z: [-150, -22], seat: 95, land: 85}
+  cartridge: {od: 110, z: [-158, -22], seat: 95, land: 85}
   front_cover: {z: [-31, -22], rim: [94.95, -25.25], hub: 78, inside: [80, -27], gap: 0.25}
   circlip: {od: 98.5, id: 82, t: 3, groove: [98.5, 3.15], tag: "DIN 472 - 95 x 3, handbook"}      # holds the front cover, so the tube reaches into the front plate
-  rear_cover: {inside: 90, z: [-165.5, -150], wall: 3, bore: 58}
+  rear_cover: {od: 98, inside: 90, z: [-165.5, -158], fit: [95, -147], wall: 3, bore: 58, screw: {z: -155, l: 8, at: 255, groove: 1.0}}   # slides into the rear seat, held by one set screw M4 ISO 4027; no glue, no press fit: the nut of the bearings is behind it
   tail: {d: 45, z: [-213.2, -166], relief: 57}
   encoder_ring: {z: [-178, -166]}
   spacer: {od: 54}

@@ -196,14 +196,12 @@ def cartridge():
     q = Part("cartridge", kind="machined", color="#8fa3b5")
     q.cyl([0, 0, c["z"][0]], ZX, c["od"], c["z"][1] - c["z"][0]), q.cyl([0, 0, c["z"][0] - 1], ZX, c["land"], 200, op="cut")
     q.cyl([0, 0, z["front"] - B["T"]], ZX, c["seat"] + 0.01, 40, op="cut"), q.cyl([0, 0, -190], ZX, c["seat"] + 0.01, 190 + z["rear"] + B["T"], op="cut")
-    for x, y in COVER_SCREWS:
-        q.cyl([x, y, c["z"][0] - 1], ZX, 4, 12, op="cut")
+    v = G["rear_cover"]["screw"]
+    d = polar(1, v["at"])
+    q.cyl([d[0] * c["seat"] / 2 * 0.98, d[1] * c["seat"] / 2 * 0.98, v["z"]], [*d, 0], 4, 12, op="cut")
     gd, gw = G["circlip"]["groove"]
     q.cyl([0, 0, G["front_cover"]["rim"][1]], ZX, gd, gw, op="cut")
     return (q.name, q, None, "headstock")
-
-
-COVER_SCREWS = [polar(51.25, 45 + 90 * i) for i in range(4)]
 
 
 def covers():
@@ -221,12 +219,17 @@ def covers():
     cl = Part("cover_circlip", kind="bought", color=DARK)
     cl.cyl([0, 0, zr + 0.05], ZX, k["od"] - 0.1, k["t"]), cl.cyl([0, 0, zr - 1], ZX, k["id"], 6, op="cut"), cl.box([-8, 30, zr - 1], [8, 60, zr + 5], op="cut")
     b = Part("rear_cover", kind="machined", color=ALU)               # pot over the nut
-    b.cyl([0, 0, r["z"][0]], ZX, c["od"], r["z"][1] - r["z"][0]), b.cyl([0, 0, r["z"][0] + r["wall"]], ZX, r["inside"], 30, op="cut"), b.cyl([0, 0, r["z"][0] - 1], ZX, r["bore"], 30, op="cut")
-    for x, y in COVER_SCREWS:
-        z = r["z"][0]
-        b.cyl([x, y, z - 1], ZX, 4.5, 30, op="cut"), b.cone([x, y, z - 0.01], ZX, 8.1, 4.4, 2.4, op="cut")
+    fd, fz = r["fit"]
+    b.cyl([0, 0, r["z"][0]], ZX, r["od"], r["z"][1] - r["z"][0])
+    v, w = r["screw"], 2.2                                           # the tip of the screw stands in a groove all round, so the cover can not walk out
+    for a0, a1, dia in ((r["z"][1] - 1, v["z"] - w, fd - 0.05), (v["z"] - w - 0.1, v["z"] + w + 0.1, fd - 2 * v["groove"]), (v["z"] + w, fz, fd - 0.05)):
+        b.cyl([0, 0, a0], ZX, dia, a1 - a0)
+    b.cyl([0, 0, r["z"][0] + r["wall"]], ZX, r["inside"], 30, op="cut"), b.cyl([0, 0, r["z"][0] - 1], ZX, r["bore"], 30, op="cut")
+    d = np.array([*polar(1, v["at"]), 0.0])
+    sc = Part("rear_cover_screw", kind="bought", color=BLACK)
+    sc.cyl(list(d * (fd / 2 - v["groove"] + 0.02) + [0, 0, v["z"]]), list(d), 4, v["l"])
     return [(a.name, a, None, "headstock"), (cl.name, cl, None, "headstock"), (b.name, b, None, "headstock"),
-            screws("rear_cover_screws", COVER_SCREWS, r["z"][0], 1, 4, 25, 8, 2.3, "headstock", True)]
+            (sc.name, sc, None, "headstock")]
 
 
 def tail():
@@ -350,7 +353,7 @@ def cut_headstock(q, z):
 
 
 # pairs that share space on purpose: threads, press seats and rollers drawn without clearance
-TOUCH = [("chuck_studs", "chuck"), ("end_ring_screws", "spindle_shaft"), ("rear_cover_screws", "cartridge"), ("encoder_screws", "encoder"), ("encoder_screws", "headstock")]
+TOUCH = [("chuck_studs", "chuck"), ("end_ring_screws", "spindle_shaft"), ("rear_cover_screw", "cartridge"), ("encoder_screws", "encoder"), ("encoder_screws", "headstock")]
 
 
 def turning_parts():

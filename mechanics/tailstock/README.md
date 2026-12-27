@@ -70,7 +70,7 @@ Threads are drawn plain, as in ISO 6410-1. The seal behind the snap ring is a cu
 | Thrust set / at the work | 800 N / 468 to 1132 N | friction of the seat 332 N either way; needed in the heaviest cut the motor can do for a moment: 233 N |
 | A 200 mm shaft gets 30 K warmer | +0.07 mm, +43 N | springs; a quill clamped solid would load the bearings with far more |
 | Clamp, 100 N at each lever | slips at 2.5, tips at 1.7, turns at 2.6 times the load | friction 0.15 and hand force assumed |
-| Torque at the knob | 2.9 Nm | the screw holds by itself |
+| Torque at the knob | 2.8 Nm | screw M12 x 1.75, holds by itself; 1.75 mm a turn |
 | Quill on its seat | least contact force 39 N in `steel_rough` | the measured 1.5 mm peak cut would lift it, but the motor cannot do that cut |
 | Centre bearings | 570 h in the heaviest cut at 3500 rpm | ISO 281, L10 |
 | Mass that moves | about 5.8 kg | rail, bars and extra plates 5.3 kg |

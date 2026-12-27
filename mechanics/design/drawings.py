@@ -44,7 +44,7 @@ def cartridge():
     front, rear = z["front"] - S.B["T"], z["rear"] + S.B["T"]
     s = Sheet(part("cartridge"), "Cartridge", C45, "", at=(78, 185), sec_x=265, notes=(
         "Bore both seats and their shoulders in one clamping. The seats set the bearings: Ra 0.8, shoulders square to A within 0.005.",
-        "4 threads M4 x 11 on Ø102.5 at 45° in the rear face. Groove for the circlip DIN 472 - 95 x 3 at the front.")).over(z0, z1, 55)
+        "1 thread M4 through the wall for the set screw of the rear cover, 3 in front of the rear face, square to the axis. Groove for the circlip DIN 472 - 95 x 3 at the front.")).over(z0, z1, 55)
     s.dia(-80, -55, 12, (0, -.05), "od").dia(-40, 47.505, 26, "JS6", "front", "Ø95").dia(-140, 47.505, -14, "JS6", "rear", "Ø95").dia(-90, 42.5, -28, (.2, 0))
     s.dia(-23.5, G["circlip"]["groove"][0] / 2, 40, (.3, 0))
     s.len((front, -45), (z1, -52), 10, (.05, 0)).len((rear, -45), (front, -45), 10, (.02, -.02), "gap").len((z0, -52), (rear, -45), 10, (.05, 0)).len((z0, -52), (z1, -52), 19)
@@ -65,9 +65,12 @@ def front_cover():
 
 def rear_cover():
     r = G["rear_cover"]
-    s = Sheet(part("rear_cover"), "Rear cover", ALU, "", at=(80, 185), sec_x=240, notes=("4 holes Ø4.5, countersunk 90° to Ø8.1 from behind, on Ø102.5 at 45°.",)).over(*r["z"], 55)
-    s.dia(-155, -55, 14).dia(-155, 45, 25).dia(-164, 29, -14, (.1, 0))
-    return s.len((r["z"][0], -52), (r["z"][1], -52), 10).len((r["z"][0], -52), (r["z"][0] + r["wall"], -40), -10)
+    (z0, z1), (fd, fz), v = r["z"], r["fit"], r["screw"]
+    s = Sheet(part("rear_cover"), "Rear cover", ALU, "", at=(80, 185), sec_x=240, notes=(
+        f"Groove 4.4 wide and {v['groove']:g} deep in the Ø{fd:g}, its middle {v['z'] - z1:g} in front of the shoulder: the tip of the set screw M4 stands in it.",
+        "Slides into the rear seat by hand and comes off by hand: no glue, no press fit. Turned from Ø100 bar, second side held in its bore.")).over(z0, fz, r["od"] / 2)
+    s.dia(z0 + 4, -r["od"] / 2, 14).dia(fz - 3, -fd / 2 + 0.025, 26, "f7", "fit", f"Ø{fd:g}").dia(fz - 3, r["inside"] / 2, -28).dia(z0 + 1.5, r["bore"] / 2, -14, (.1, 0))
+    return s.len((z0, -46), (z1, -48), 10).len((z0, -46), (fz, -46), 19).len((z0, -46), (z0 + r["wall"], -40), -10)
 
 
 def end_ring():

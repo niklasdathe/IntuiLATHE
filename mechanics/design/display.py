@@ -40,9 +40,13 @@ SHIP = ((E.Z[0] + E.Z[1]) / 2, 172.0)
 REST = [(z, h) for h in ((100.0, 135.0), (296.0, 324.0)) for z in ((-9.0, 26.0), (346.0, 381.0))]
 BELT = {"z": ((-8.0, 12.0), (360.0, 380.0)), "t": 1.0}
 # Axis switch beside the hand wheel: a lever that stays left (X), upright (off) or right (Z), one common contact and two others, 12 mm thread, rubber boot. A finger's width
-# stays free to the wheel (64 mm) and to the stop button (38 mm). A 22 mm switch with contact blocks reaches about 45 mm back, the case has 28 mm of room; this one takes about 20.
+# stays free to the wheel (64 mm) and to the cup of the stop button (52 mm). A 22 mm switch with contact blocks reaches about 45 mm back, the case has 28 mm of room; this one takes about 20.
 # Sizes of the usual class of lever switches, assumed. X, 0 and Z are lasered into the case around it.
 SWITCH = {"x": 62.0, "nut": 17.0, "boot": 13.0, "lever": 5.0, "out": 26.0, "hole": 12.2, "behind": 20.0, "room": 28.0}
+
+# Stop button: usual 22 mm button with two opening contacts, (diameter, how far behind the plate it sits in) of its contacts and (diameter, height) of its head, assumed for the
+# common class. It stands on a yellow cup, (diameter, height), because the case has only 28 mm of room behind its front
+STOP = {"x": 112.0, "head": (40.0, 24.0), "contacts": (32.0, 45.0), "cup": (52.0, 20.0)}
 
 
 def at(z, h, u):
@@ -85,7 +89,11 @@ def screen(centre, turn, lean):
     disc(W, 0, 34, 0.02, 10), disc(W, 0, 64, 9, 18), disc(W, 0, 52, 14, 19, "cut"), disc(W, 0, 20, 9, 20)
     K.cyl(list(pos(19, yc, 14.01)), list(n), 8, 12), K.sphere(list(pos(19, yc, 28)), 7)
     disc(R, -110, 60, 0.02, 8), disc(R, -110, 52, 3, 9, "cut"), disc(F, -110, 51.8, 3, 4)
-    disc(N, 110, 24, 0.02, 10), disc(N, 110, 38, 9, 20)
+    Y = new("stop_button_cup", "#f2c200")                        # yellow behind the red head (ISO 13850, clause unverified); gives the contacts their room (issue 238)
+    b, top = STOP["x"], STOP["cup"][1]
+    disc(Y, b, STOP["cup"][0], 0.02, top), disc(Y, b, STOP["cup"][0] - 5, -1, top - 2.5, "cut"), disc(Y, b, 22.3, top - 4, top + 1, "cut")
+    disc(C, b, STOP["contacts"][0] + 2, -5, 1, "cut")
+    disc(N, b, STOP["contacts"][0], top - STOP["contacts"][1], top - 2.52), disc(N, b, 22, top - 4, top + 5), disc(N, b, STOP["head"][0], top + 4, top + STOP["head"][1])
     A = new("axis_switch", E.BLACK)                              # which axis the hand wheel moves: X, off, Z from left to right (issue 209)
     disc(A, SWITCH["x"], SWITCH["nut"], 0.02, 3), disc(A, SWITCH["x"], SWITCH["boot"], 2, 9), disc(A, SWITCH["x"], SWITCH["lever"], 8, SWITCH["out"] - 3)
     A.sphere(list(pos(SWITCH["x"], yc, SWITCH["out"] - 4)), 4)

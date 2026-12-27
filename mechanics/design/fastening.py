@@ -112,6 +112,12 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
                 add("feet of the gas springs", (px + x, py + q, side), (0, 0, float(d)), "M3", E.TW + 0.03, (wall,), "gas_feet", "tap", 5.0, "still")
         for h in (-15.0, 15.0):
             on_lid(hb + h, E.TOP, z + d, "ears of the gas springs", "M3", E.T + 0.03, ("lid",), "gas_ears", "tap", 5.0)
+    H = E.HANDLE
+    for n, sheet in (("lid", "lid"), ("tub", "tub_front")):                  # from inside through sheet and post into the bar
+        face, u = H["on"][n]
+        for q in (-1, 1):
+            p, k = (np.array(E.xy(*v)) for v in E.turned([(face + E.T, u), (face, u)], deg if n == "lid" else 0.0))
+            add("handles", (*p, (E.Z[0] + E.Z[1]) / 2 + q * (H["length"] / 2 - H["in"])), (*((k - p) / E.T), 0.0), "M5", E.T + H["reach"] - H["seat"], (sheet,), f"{n}_bar", "tap", 8.0, "lid" if n == "lid" else "still")
     for n, feet in K.TRAY_FEET.items():
         for q in feet:
             add("trays of the cable chains", (K.TRAY_X[1], M.Y_FACE + 0.05 + E.T, sum(q) / 2), dn, "M4", E.T + 0.05, (f"chain_tray_{n}",), "bed_sheet", "tap", C.S.t, "still")
@@ -124,7 +130,7 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
 # Everything else: (sheets, how, why). No holes.
 GLUED = [
     (("fence", "gutter", "chute", "drip_edge"), "glue under foot or leg", "structural epoxy as on the bed; never come off"),
-    (("ramp", "ramp_lip0", "ramp_lip1", "motor_chute", "collar_roof", "spindle_collar", "scan_pocket", "head_lid"), "bead of elastic sealant along the edges", "can be cut open for service of motor, belt or encoder"),
+    (("ramp", "ramp_lip0", "ramp_lip1", "motor_chute", "collar_roof", "spindle_collar", "scan_pocket", "head_lid"), "bead of elastic sealant along the edges", "can be cut open for service; bearings, encoder and belts are reached through the left wall"),
     (("motor_box_lower", "motor_box_upper", "motor_box_end", "air_duct", "bay_control", "bay_axes_around", "bay_axes_left", "bay_axes_right", "bay_power"), "glued into the bed", "part of the structure"),
     (("apron_rim", "apron_end", "tank_weir", "left_cover_rim", "tub_plinth"), "welded or glued to its neighbour", "one part with the apron, the tank, the left cover, the front of the tub"),
     (("tank", "chip_drawer", "tub_front"), "pulls out", "no tool needed"),
@@ -138,7 +144,7 @@ BODY = ("bed", "saddle", "x_motor_bracket", "z_motor_plate", "headstock", "cross
 def held(sheet):
     """How the sheet of a cutting file is held, in a few words."""
     name = {"left_cover_face": "drive_cover"}.get(sheet, sheet)
-    n = [s for s in screws() if name in s.through]
+    n = [s for s in screws() if name in s.through and s.holds != "handles"]          # those hold the bar on the sheet
     if name == "scan_foot":
         return "slides to two stops: shoulder screw and hand lever M6 in slots"
     if name == "scan_cable_arm":
