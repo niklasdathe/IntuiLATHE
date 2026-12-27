@@ -31,9 +31,9 @@ def test_least_thrust_on_a_cone():
 
 
 def test_screw_torque():
-    # Reference: ISO 2904, Tr 12 x 3 has the pitch diameter 10.5; lifting torque F d2 / 2 tan(lead + friction angle)
-    F, d2 = P["thrust"]["force"], 10.5
-    a, r = math.atan(3 / math.pi / d2), math.atan(P["friction"]["thread"] / math.cos(math.radians(15)))
+    # Reference: ISO 724, M12 x 1.75 has the pitch diameter 10.863; lifting torque F d2 / 2 tan(lead + friction angle), flanks of 60 deg
+    F, d2 = P["thrust"]["force"], 10.863
+    a, r = math.atan(1.75 / math.pi / d2), math.atan(P["friction"]["thread"] / math.cos(math.radians(30)))
     thread = F * d2 / 2 * math.tan(a + r)
     collar = F * P["friction"]["collar"] * (P["knob"]["flange_d"] + P["knob"]["cup"][1]) / 4
     assert K.thrust()["knob_Nm"] == pytest.approx((thread + collar) * 1e-3, abs=0.06)

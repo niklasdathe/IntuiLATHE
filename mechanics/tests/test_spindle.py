@@ -104,3 +104,16 @@ def test_motor_can_slide_in_its_box():
     room = 58 - E.BOX_T - S.MO["flange"] / 2
     c = math.hypot(*S.MOTOR_XY)
     assert max(abs(s) for s in S.MOTOR_SLIDE) * abs(S.MOTOR_XY[1]) / c < room
+
+
+def test_rear_cover_fits_seat_and_lathe():
+    # Reference: ISO 4027 set screw M4 (socket and cone need 4 mm at least; l = 8 is a listed length); SKF 32012 X, C = 17.5 of T = 23; the lathe's own chuck, 100 mm
+    c, r, b = S.G["cartridge"], S.G["rear_cover"], S.P["bearing"]
+    fd, fz = r["fit"]
+    v = r["screw"]
+    assert r["od"] < 100 and fd == c["seat"] == b["D"] and r["z"][1] == c["z"][0]
+    assert fz + 1 <= S.G["bearing_back"]["rear"] + b["T"] - b["C"]                       # stays clear of the outer ring, which only the seat's shoulder holds
+    assert c["z"][0] + 2 <= v["z"] - 2 + 1 and v["z"] + 2 < -148.0 - 2                   # the thread is in the part of the cartridge that looks out of the headstock
+    tip = fd / 2 - v["groove"]
+    assert tip + v["l"] <= c["od"] / 2 and (fd - r["inside"]) / 2 - v["groove"] >= 1.5   # flush outside; wall left under the groove
+    assert r["inside"] > S.P["washer"]["od"]

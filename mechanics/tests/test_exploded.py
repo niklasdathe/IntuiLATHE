@@ -22,5 +22,5 @@ def test_parts_exist_and_are_labelled():
     # No outside reference: regression; a part renamed in the lathe model must not drop out of the picture unseen
     names = [p[0] for p in X.parts()]
     assert names == list(X.MOVES)
-    small = {n for n in names if n.endswith(("_cage", "_rollers", "_spacers", "_nuts", "_jaws")) or n in ("motor_screws", "encoder_screws", "rear_cover_screws", "encoder_belt", "head_lid0", "head_lid1")}
+    small = {n for n in names if n.endswith(("_cage", "_rollers", "_spacers", "_nuts", "_jaws")) or n in ("motor_screws", "encoder_screws", "rear_cover_screw", "encoder_belt", "head_lid0", "head_lid1")}
     assert {b for *_, b, _ in X.items()} == set(names) - small | {"chuck_nuts"}

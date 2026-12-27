@@ -50,10 +50,10 @@ The same on the saddle: master rail against its shoulder, second rail behind the
 ## 4 Headstock, spindle and its drive
 
 1. On the bench: press the outer rings of both 32012 X into the cartridge, back to back. Warm the front inner ring and push it against its shoulder (60 k5); the rear one slides (60 h5), because the nut has to move it. Grease, front cover with its circlip.
-2. Set the bearings with the nut KM 12 at the rear. Turn the shaft in both directions all the time, so that the rollers go to their rib ([Schaeffler, mounting](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/mh1_mounting_angular_concept_de_en.pdf)). **How much preload is not decided yet.** Bend a tab of the washer into the nut.
+2. Set the bearings with the nut KM 12 at the rear. Turn the shaft in both directions all the time, so that the rollers go to their rib ([Schaeffler, mounting](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/mh1_mounting_angular_concept_de_en.pdf)). **How much preload is not decided yet.** Bend a tab of the washer into the nut. Slide the rear cover into its seat and hold it with the set screw M4. This has to be done on the bench: later the left wall stands in front of the cover, its opening is only 62 mm wide.
 3. Screw the box of the headstock together with eight M5 from inside, wet with glue, and set it with the cartridge on the bed with its four M5, also wet and only finger-tight.
 4. Put the test bar into the spindle and the gauge onto the saddle. Move Z and turn the spindle by half a turn at each place: the mean of both readings counts, so the bar's own runout falls out. Bring the spindle to 10 µm over 100 mm in both directions, tighten the four screws, read again, let it cure.
-5. Encoder with its belt, then spacer, ring and belt wheel with the end ring and six M4. Rear cover, collar.
+5. Encoder with its belt, then spacer, ring and belt wheel with the end ring and six M4. Then the collar.
 6. Spindle motor into its box from the left, onto its plate with loose screws. Put the belt on, pull the motor back in its slots, tighten.
 7. Chuck with its three nuts.
 

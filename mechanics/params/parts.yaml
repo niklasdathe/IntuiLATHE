@@ -31,7 +31,7 @@ modules:
     - {what: "spindle encoder", n: 1, type: "@spindle:encoder.model", bodies: "encoder", note: "the cost counts one of this class without a brand"}
     - {what: "belt and wheel of the encoder", n: 1, type: "2GT, 200 teeth, 6 mm wide, wheel 100 teeth", bodies: "encoder_belt|encoder_pulley"}
     - {what: "plate and spacers of the encoder, with screws", n: 1, type: "aluminium plate, steel spacers", bodies: "encoder_plate|encoder_spacers|encoder_screws", made: true}
-    - {what: "screws of end ring and rear cover", n: 10, type: "end ring 6 x M4 x 12 ISO 10642; rear cover 4", bodies: "end_ring_screws|rear_cover_screws"}
+    - {what: "screws of end ring and rear cover", n: 7, type: "end ring 6 x M4 x 12 ISO 10642; rear cover 1 set screw M4 x 8 ISO 4027", bodies: "end_ring_screws|rear_cover_screw"}
   Z axis:
     - {what: "rails, 500 mm", n: 2, type: "@bought_parts:guides.20.rail", bodies: "zrail\\d", note: "the cost counts copies of this size"}
     - {what: "carriages", n: 4, type: "@bought_parts:guides.20.block", bodies: "zblock\\d\\d"}

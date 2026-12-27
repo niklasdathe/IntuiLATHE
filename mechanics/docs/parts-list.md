@@ -34,7 +34,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | spindle encoder | Omron E6B2-CWZ6C 600P/R | the cost counts one of this class without a brand |
 | 1 | belt and wheel of the encoder | 2GT, 200 teeth, 6 mm wide, wheel 100 teeth |  |
 | 1 | plate and spacers of the encoder, with screws | aluminium plate, steel spacers | ours |
-| 10 | screws of end ring and rear cover | end ring 6 x M4 x 12 ISO 10642; rear cover 4 |  |
+| 7 | screws of end ring and rear cover | end ring 6 x M4 x 12 ISO 10642; rear cover 1 set screw M4 x 8 ISO 4027 |  |
 
 ## Z axis
 

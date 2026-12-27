@@ -50,8 +50,8 @@ def thrust():
     rate = (q["force"] - q["light"]) / (s - s1)
     drag = seat_drag()
     d, pitch = P["knob"]["screw"]
-    d2 = d - pitch / 2
-    a, r = math.atan(pitch / math.pi / d2), math.atan(P["friction"]["thread"] / math.cos(math.radians(15)))
+    d2 = d - 0.75 * math.sqrt(3) / 2 * pitch                # ISO metric thread, pitch diameter of ISO 724
+    a, r = math.atan(pitch / math.pi / d2), math.atan(P["friction"]["thread"] / math.cos(math.radians(30)))
     collar = (P["knob"]["flange_d"] + P["knob"]["cup"][1]) / 4
     M = q["force"] * (d2 / 2 * math.tan(a + r) + collar * P["friction"]["collar"])
     grow = 200 * 11.5e-6 * 30

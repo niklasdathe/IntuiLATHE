@@ -48,7 +48,7 @@ def centre():
 def cup():
     f1, end = L + N["washer"], N["end_z"] - N["grip_l"]
     s = Sheet(find(M.knob(), "ts_cup"), "Cup with screw", STEEL, "", at=(75, 185), sec_x=240, scale=1.5, notes=(
-        f"Thread Tr12 x {N['screw'][1]:g}-7e on the whole pin. Turn pin, bore and flange in one clamping, or solder the pin in and turn the flange after it.",
+        f"Thread M12 x {N['screw'][1]:g}-6g on the whole pin. Turn pin, bore and flange in one clamping, or solder the pin in and turn the flange after it.",
         "Flange runs between two plastic washers: Ra 0.8, both faces.", "The grip is pressed onto the cup and pinned.")).over(37, end, N["flange_d"] / 2)
     s.dia(73, 27, 12).dia(83, 22, -12, "h9", "od", "Ø44").dia(76, 18.5, -24)
     s.len((37, 3), (end, 10), 10).len((f1 + .02, 25), (f1 + 3.98, 25), 18, (0, -.05)).len((82, 12), (end, 12), -10)

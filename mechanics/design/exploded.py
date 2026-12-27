@@ -21,7 +21,7 @@ TARGET, WIDTH = (-5.0, 0.0, -100.0), 1130.0              # centre of the picture
 MOVES = {
     "end_ring_screws": (-345, 0), "end_ring": (-318, 0), "spindle_belt": (-330, 0), "pulley_spindle": (-285, 0), "pulley_motor": (-285, 0), "motor_screws": (-292, 0), "motor_plate": (-262, 0),
     "spindle_motor": (-225, 0), "motor_nuts": (-225, 0), "tail_spacer": (-255, 0), "encoder_ring": (-225, 0), "encoder_belt": (-225, 0), "encoder_pulley": (-225, 0), "encoder_screws": (-190, 0),
-    "encoder_plate": (-165, 0), "encoder_spacers": (-150, 0), "encoder": (-120, 0), "rear_cover_screws": (-195, 0), "rear_cover": (-165, 0), "bearing_nut": (-125, 0), "lock_washer": (-108, 0),
+    "encoder_plate": (-165, 0), "encoder_spacers": (-150, 0), "encoder": (-120, 0), "rear_cover_screw": (-165, 60), "rear_cover": (-165, 0), "bearing_nut": (-125, 0), "lock_washer": (-108, 0),
     "bearing_rear": (-82, 0), "bearing_rear_cage": (-82, 0), "bearing_rear_rollers": (-82, 0), "bearing_rear_cup": (-42, 0),
     "cartridge": (0, 0), "headstock": (0, -235), "head_lid0": (0, 95), "head_lid1": (0, 95),
     "bearing_front_cup": (42, 0), "bearing_front": (82, 0), "bearing_front_cage": (82, 0), "bearing_front_rollers": (82, 0), "front_cover": (115, 0), "cover_circlip": (135, 0),
