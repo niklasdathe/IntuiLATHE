@@ -69,3 +69,26 @@ def test_nothing_gets_too_hot_at_rated_load():
     assert r["power"]["full_power_up_to_room_c"] >= 30.0 and r["axes"]["full_power_up_to_room_c"] >= 30.0 and r["motor"]["full_power_up_to_room_c"] >= 30.0
     assert r["power"]["closed_k"] > 45.0                               # why the closed bay of the earlier design could not work
     assert r == json.loads((ROOT / "design" / "heat.json").read_text())
+
+
+def test_no_finger_reaches_a_fan():
+    # Reference: ISO 13857, table 4: slots up to 4 mm need 2 mm to the danger (from memory, unverified). Blades start behind the cover sheet
+    # Area by hand: 2 halves of n slots, each as long as the chord of the circle at the far edge of the slot less half the web
+    g = E.guard()
+    assert all(min(b - a, d - c) <= 4.0 + 1e-9 for (a, b), (c, d) in g)
+    assert E.GUARD["pitch"] - E.GUARD["slot"] >= 1.5                       # bars as thick as the sheet
+    r = E.FAN["hole"] / 2
+    assert all(math.hypot(max(map(abs, u)), max(map(abs, z))) <= r + 1e-6 for u, z in g)
+    assert H.guard() < math.pi * r * r * E.GUARD["slot"] / E.GUARD["pitch"] * 1.05
+
+
+def test_a_fan_that_stands_still_is_noticed():
+    # Reference: first-order heating, T = T_end (1 - exp(-t / RC)): at the time given the metal has just reached the thermostat
+    from intuilathe.params import load
+    q, r = load("safety")["fan_stop"], H.bays()
+    for n, s in H.fan_stop().items():
+        w, start = r[n]["heat_w"], H.P["room_c"] + r[n]["warmer_k_old_mat"]
+        end = H.closed(n, w)
+        for t, c in zip(s["opens_after_min"], (55.0, 65.0)):
+            assert start + end * (1 - math.exp(-t * 60 * w / (q["drive_kg"][n] * q["j_kgk"] * end))) == pytest.approx(c, abs=0.6)
+        assert s["ends_at_c"] > 65 and s["hot_room_c"] < 55                # it opens without a fan, and never in normal use

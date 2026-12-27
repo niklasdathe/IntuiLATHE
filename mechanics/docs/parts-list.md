@@ -154,7 +154,9 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 2 | contactors | as in docs/safety.md, or two relays Panasonic AHES4192 when they are checked (issue 251) | on the mains board |
 | 1 | mains inlet with filter | Schaffner FN9222R-16-06, C20 with filter, 16 A |  |
 | 2 | encoder cables with battery box, X and Z | StepperOnline AS7-C-ENC076-BAT-3.0 |  |
-| 3 | fans | 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa | no maker chosen |
+| 1 | main switch that takes a padlock, in a box in the mains cable | Kraus & Naimer KG10A.T103/GBA010.FT2, 3 poles, 20 A, red and yellow, takes a padlock when off | screwed to the bench |
+| 2 | thermostats of the bays with drives | KSD9700, opens at 60 degC, 5 A 250 V | clipped to the holders of the fans, in series with the coils of the contactors |
+| 3 | fans | 60 x 60 x 25, 24 V, with speed signal, at least 45 m3/h and 77 Pa | no maker chosen |
 | 3 | filter mats | cut to size |  |
 
 ## Lid and covers
@@ -175,6 +177,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | plug of the release hole | plastic plug |  |
 | 1 | seals of walls, tub, hinge and front | rubber profile, 6 m in all | no maker chosen |
 | 3 | shadow lines and plinth | black sheet or profile | ours |
+| 1 | labels | set of 8, plastic film with a clear cover, files in design/labels | ours |
 | 1 | name plate | steel, engraved | ours |
 
 ## Screen and controls
@@ -189,7 +192,7 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 
 ## Sheets and plates
 
-74 shapes, 81 pieces, 100 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
+77 shapes, 86 pieces, 114 kg (calculated). All ours, laser-cut and bent, steel. Cutting files: `python3 -m design.flat`.
 
 | Pieces | Part | Thickness mm | Blank mm | Bends | kg each | Held by |
 |---|---|---|---|---|---|---|
@@ -230,12 +233,15 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | 1 | bay axes left | 1.5 | 308 x 248 | 0 | 0.47 | glued into the bed |
 | 1 | bay axes right | 1.5 | 308 x 248 | 0 | 0.47 | glued into the bed |
 | 1 | bay power | 1.5 | 383 x 452 | 4 | 1.69 | glued into the bed |
-| 1 | back cover | 1.5 | 619 x 473 | 4 | 3.23 | 8 screws M4, on spacers |
+| 2 | front foot | 3 | 83 x 70 | 1 | 0.14 | glue and 2 screws M3, countersunk, from outside through the side wall into its threads |
+| 2 | lift bar | 12 | 660 x 115 | 0 | 6.96 | lies loose under the lathe between the feet; 2 screws M12 or shackles in its holes |
+| 1 | back cover | 1.5 | 619 x 473 | 4 | 3.26 | 8 screws M4, on spacers |
 | 1 | carrier | 1.5 | 242 x 319 | 1 | 0.53 | 4 screws M4 |
 | 1 | fan strap axes | 1.5 | 72 x 85 | 0 | 0.03 | 2 screws M4 |
 | 1 | fan strap power | 1.5 | 72 x 87 | 0 | 0.03 | 2 screws M4 |
 | 1 | end cover | 1.5 | 696 x 547 | 0 | 2.70 | 6 screws M3, countersunk, rivet nuts behind, 6 screws M6 of the parts that stand on it |
 | 1 | left cover face | 1.5 | 696 x 547 | 0 | 2.60 | 6 screws M3, countersunk, on spacers, rivet nuts behind |
+| 1 | bar shutter | 2 | 46 x 106 | 0 | 0.08 | 2 screws M3, countersunk, from outside through the left cover into its threads |
 | 1 | left cover rim | 1.5 | 1840 x 35 | 6 | 0.72 | welded or glued to its neighbour |
 | 1 | ramp | 1.5 | 215 x 88 | 2 | 0.17 | bead of elastic sealant along the edges |
 | 1 | ramp lip0 | 1.5 | 108 x 23 | 0 | 0.01 | bead of elastic sealant along the edges |
@@ -276,7 +282,7 @@ Those of bought parts, turret and tailstock stand with their part. Lengths: `cla
 |---|---|---|
 | 24 | 3.2 | blind rivet |
 | 12 | M3 | rivet nut |
-| 10 | M3 | thread in the part |
+| 16 | M3 | thread in the part |
 | 10 | M4 | rivet nut |
 | 50 | M4 | thread in the part |
 | 2 | M4 sunk | thread in the part |

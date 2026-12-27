@@ -5,12 +5,12 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 
 | | EUR |
 |---|---|
-| Today | about 1,975 |
-| Same machine, all ten changes the buyer does not notice | about **1,700** |
-| ... built in Poland | about **1,505** |
-| ... and 100,000 of them | about **1,365** |
-| Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,350 |
-| Everything together | about 1,040 |
+| Today | about 2,020 |
+| Same machine, all ten changes the buyer does not notice | about **1,750** |
+| ... built in Poland | about **1,550** |
+| ... and 100,000 of them | about **1,410** |
+| Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,400 |
+| Everything together | about 1,085 |
 
 ![Savings](../design/savings.png)
 
@@ -21,14 +21,14 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 | Hands: assembly 250, wiring 20 | 270 |
 | Three servo motors with drives, turret motor | 280 |
 | Turning and milling with bars | 230 |
-| Sheet metal and paint | 225 |
+| Sheet metal and paint | 245 |
 | Planning, hall, fixtures | 190 |
 | Rails, screws, bellows | 130 |
 | Computer and touch screen | 75 |
 | Scanner parts | 100 |
 | Tools, chuck, collets | 90 |
 | Packing | 40 |
-| Some 60 small bought parts | 345 |
+| Some 60 small bought parts | 370 |
 
 **Done on 2026-12-27:** electronics as one unit, finished cables in an open channel ([wiring.md](wiring.md)). Wiring fell from 172 to 20 minutes of hand work and the price from 2,140 to 2,000.
 
@@ -39,7 +39,7 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Change | Alone | In order | What it costs |
 |---|---|---|---|
 | Machining around the clock, one person for eight machines | 94 | 94 | loaders and tool watch must run without people |
-| Assembly from 253 to 148 minutes ([assembly-time.md](assembly-time.md)) | 68 | 69 | a pilot line must prove the minutes |
+| Assembly from 256 to 151 minutes ([assembly-time.md](assembly-time.md)) | 69 | 70 | a pilot line must prove the minutes |
 | Bare servo motors with one own drive board | 36 | 36 | a year of development; EMC and safety at 230 V |
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
@@ -64,7 +64,7 @@ Parts made on Intui lathes save little money. Spindle, cartridge and turret disc
 
 | Sold apart | Alone | In order | What is lost |
 |---|---|---|---|
-| Scanner | 163 | 107 | measuring in the machine, setting tools by scan |
+| Scanner | 163 | 108 | measuring in the machine, setting tools by scan |
 | Turret (a plate for one to three tools instead) | 141 | 105 | eight tools by themselves, so no parts without a person |
 | Tailstock | 84 | 66 | long thin parts |
 | Starter tools | 48 | 48 | cutting out of the box |

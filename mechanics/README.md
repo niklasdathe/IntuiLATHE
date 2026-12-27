@@ -15,6 +15,7 @@
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
 | `design/price.py` | [the two prices of the lathe](docs/price.md): one machine as a one-off, and one of 30,000 from an own factory |
 | `docs/assembly-time.md` | [minutes of assembly](docs/assembly-time.md), step by step, and what would shorten them |
+| `design/handling.py`, `design/labels.py` | [lifting, bench and tipping](docs/moving.md), [labels to print](docs/risk-assessment.md#labels) |
 | `docs/wiring.md` | [plan of wiring and boards](docs/wiring.md): open channels, electronics unit, what goes on which board, minutes |
 | `docs/` | reports and research notes, [parts list](docs/parts-list.md), [order of assembly](docs/assembly.md) |
 

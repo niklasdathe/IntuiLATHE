@@ -121,12 +121,12 @@ FAULTS = {"latch contact stuck": "lid", "magnet sensor stuck": "lid", "stop cont
           "K2 welded": "both", "return shorted": "both", "mirror contacts bridged": "both"}          # single faults that keep something closed, and the demand that needs the part
 
 
-def circuit(lid_shut, pressed, wanted, faults=()):
+def circuit(lid_shut, pressed, wanted, faults=(), hot=False):
     """(K1, K2, what the mirror contacts say): the wiring alone. A broken wire or a dead coil opens a contactor, which is the safe side."""
     on = lambda name, value: value or name in faults
     r1 = on("R1 welded", on("latch contact stuck", lid_shut) and on("stop contact 1 stuck", not pressed))
     r2 = on("R2 welded", on("magnet sensor stuck", lid_shut) and on("stop contact 2 stuck", not pressed))
-    back = on("return shorted", wanted)
+    back = on("return shorted", wanted and not hot)                                                  # a thermostat in the bay of the drives opens the same wire
     k1, k2 = on("K1 welded", r1 and back), on("K2 welded", r2 and back)
     return k1, k2, on("mirror contacts bridged", not (k1 or k2))
 

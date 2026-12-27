@@ -201,7 +201,7 @@ About **EUR 71** per machine without VAT and freight, not in the price of the ma
 1. Take off hood, belts, screen and foam. Screw the bracket of the screen (it lies in the chip drawer) to the right side, plug in the three cables that come out at the right edge of the rear cover and screw the screen on. Open the lid (without current: pull the rubber plug in the right plate and push a 5 mm pin in, [safety.md](../docs/safety.md)).
 2. **Take out the red bar before the first switching on**, a tag on the mains plug says so: open the chuck with its key, push the slide slowly to the right by hand until the bar is out of the chuck,
    loosen the two set screws of station 8 and pull the bar out to the left. The brake keeps the X slide where it is. Keep the bar for the next move.
-3. Fill sand and coolant.
+3. Put the lathe on its bench with the two lifting bars ([moving.md](../docs/moving.md)), then fill sand and coolant.
 
 To move the lathe again: tool 8 out, station 8 to the spindle axis, chuck open. Send the slide out until the tool plane stands 150 mm in front of the jaws: at the parked place only 48 mm are left between jaws and disc, and the bar is 120 mm long.
 Push the bar into the station from the left and tighten its two set screws. Move slowly to 40 mm in front of the jaws, so that the bar enters the chuck, close the chuck on it by hand, then switch off.
@@ -308,12 +308,12 @@ Still open: preload value and how to measure it, fits (chosen, tables unverified
 
 | | Heat at rated load | Air | Warmer than the room | Full power up to a room of |
 |---|---|---|---|---|
-| Spindle drive | 89 W | 28 m³/h | 10 K | 33 °C |
-| X and Z drive | 66 W | 25 m³/h | 8 K | 35 °C |
-| Spindle motor | 140 W | 29 m³/h | 15 K when it leaves, half of that around the motor | 32 °C |
+| Spindle drive | 89 W | 23 m³/h | 12 K | 31 °C |
+| X and Z drive | 66 W | 21 m³/h | 10 K | 33 °C |
+| Spindle motor | 140 W | 25 m³/h | 18 K when it leaves, half of that around the motor | 31 °C |
 
 - **Before**, the bays were closed and the drives were drawn smaller than they are. Closed, the spindle drive would have heated its bay by more than 100 K; its maker allows 55 °C and takes 10 % off for every 5 K above 45 °C.
-- **Now** the drives stand upright with their real sizes, and a fan of 60 mm for each bay, held by a sheet on the back wall, blows the air out through the rear cover. Two bays take it in through a filter mat low in the cover. The bay beside the headstock has the small
+- **Now** the drives stand upright with their real sizes, and a fan of 60 mm for each bay, held by a sheet on the back wall, blows the air out through slots of 4 mm in the rear cover, too narrow for a finger. Two bays take it in through a filter mat low in the cover. The bay beside the headstock has the small
   electronics; its fan draws air through the slots of the left cover, along the spindle motor and through a duct in the cross plate. All of it is room air, none comes from the wet side.
 - **Price:** three bays instead of two and the hole for the duct make the lathe softer: 0.9 % in X, 1.4 % in Y, 2.4 % in Z (7.0, 6.2 and 7.05 N/µm after that) and 3 % less chatter-free depth. 52 kg of sand fit instead of 61.
   The parts of the machine cost EUR 15 more, with the fans.
@@ -422,7 +422,7 @@ Sound at 1 m, **from assumed source levels, ±10 dB**: about 51 dB(A) cutting wi
 
 ![Every euro](machine_cost.png)
 
-`python3 -m design.machine_cost`: about EUR 3604 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. 19 sheets at prices read online (`python3 -m design.sheet_prices`), no written quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
+`python3 -m design.machine_cost`: about EUR 3662 per machine (4040 before the first round of cost cutting) at 100 pieces, without assembly, testing, freight and VAT. 19 sheets at prices read online (`python3 -m design.sheet_prices`), no written quotes yet. What changed, what is left and two smaller lathes: [cost-options.md](../docs/cost-options.md).
 
 ## Why X keeps its belt
 
@@ -459,6 +459,8 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Rear cover | 8 M4 with spacers of 25 mm on the back wall; the back sheet has 9 mm holes for the upper four |
 | Carrier of the electronics, holders of the fans | 4 and 2 x 2 M4 into the back wall |
 | Left cover, right plate | 6 M3 with spacers of 28 mm, 6 M3, all countersunk; closed rivet nuts in the side walls |
+| Shutter behind the bar opening of the left cover | 2 M3 countersunk from outside; the upper one comes out to turn it aside |
+| Angles over the front feet | glue and 2 M3 countersunk from outside through the side wall |
 | Latch of the lid, its magnet sensor | plate with 4 M3, foot with 2 M3, countersunk from outside through the right wall, hidden by the right plate |
 | Holes for cables in bare sheet (spindle encoder, Z motor) | rubber strip pushed onto the edge, open so that it goes on after the cables |
 | Back sheet | 4 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |

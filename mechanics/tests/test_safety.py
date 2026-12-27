@@ -116,3 +116,33 @@ def test_screws_hold_the_latch():
     # Reference: ISO 898-1: M3, stress area 5.03 mm2, tensile strength of class 8.8 800 N/mm2; VDI 2230: shear strength 0.6 of it (unverified). The latch gives way at 100 kg (its maker)
     n = len(S.plate_screws("lid_lock_plate"))
     assert n == 4 and n * 5.03 * 800 * 0.6 > 5 * S.P["lock"]["hold_kg"] * 9.81
+
+
+def test_a_hot_bay_stops_the_drives():
+    # Reference: wiring: a thermostat that opens in series with the coils of both contactors is a broken return wire
+    assert S.circuit(True, False, True, hot=True) == S.circuit(True, False, False) == (False, False, True)
+
+
+def test_the_drive_itself_limits_the_chuck():
+    # Reference: 3500 rpm of the chuck (its label) times 48 / 32 teeth = 5250 rpm of the motor. Order of the settings, A6-RS manual C03.26 to C03.28 and C06.03: limit below the alarm, alarm below the motor's 6000
+    from design import spindle as SP
+    from intuilathe.params import load
+    q, chuck = S.P["speed_limit"], load("components")["chuck"]
+    assert q["C03.27"] == q["C03.28"] == chuck["rpm"] * 1.5 == 5250
+    assert q["C03.27"] < q["C06.03"] < 6000 and q["C03.26"] == 0
+
+
+def test_shutter_closes_the_bar_opening():
+    # Reference: geometry: shut, the strip covers the whole opening; open, none of it. The belt runs free behind it
+    from design import enclosure as E
+    from design.flat import solid
+    import manifold3d as m3
+    r = E.BAR_SHUT["hole"] / 2
+    pin = m3.Manifold.cylinder(400.0, r, r, 64).translate((0, 0, -200.0 + E.Z[0]))
+    shut, opened = solid(E.bar_shutter()[1]), solid(E.bar_shutter(True)[1])
+    assert (pin ^ shut).volume() == pytest.approx(math.pi * r * r * E.BAR_SHUT["t"], rel=0.01)
+    assert (pin ^ opened).volume() < 1e-6
+    around = {n: solid(p) for n, p, *_ in E.scene("cut") if n.startswith(("spindle_belt", "pulley_spindle", "pulley_motor", "drive_cover", "wall_left", "encoder", "motor_plate", "tail_spacer"))}
+    for s in (shut, opened):
+        for n, q in around.items():
+            assert (s ^ q).volume() < 0.5, n

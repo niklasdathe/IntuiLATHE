@@ -64,6 +64,13 @@ def screws(z0=0.0, xa=0.0, deg=0.0):
         add("right plate", (*E.xy(*q), zr + E.GAP_R + E.CAP_R), (0, 0, -1.0), "M3", E.GAP_R + E.CAP_R, ("end_cover",), "wall_right", "rivet nut", E.TW, "still")
     for q in SIDE_L:
         add("left cover", (*E.xy(*q), zl - E.GAP - E.CAP_L), (0, 0, 1.0), "M3", E.GAP + E.CAP_L, ("drive_cover",), "wall_left", "rivet nut", E.TW, "still")
+    for q in E.bar_screws():
+        add("shutter of the bar opening", (*q, zl - E.GAP - E.CAP_L), (0, 0, 1.0), "M3", E.T + E.BAR_SHUT["gap"], ("drive_cover",), "bar_shutter", "tap", E.BAR_SHUT["t"], "still")
+    from .handling import P as SAFE
+    a = SAFE["front_foot"]
+    for z, d, wall, n in ((zl, 1.0, "wall_left", "front_foot0"), (zr, -1.0, "wall_right", "front_foot1")):
+        for h in a["screws_h"]:
+            add("angles of the front feet", (*E.xy(h, a["screws_u"]), z), (0, 0, d), "M3", E.TW + 0.03, (wall,), n, "tap", a["t"], "still")
     from .safety import plate_screws
     for n, what in (("lid_lock_plate", "latch of the lid"), ("lid_sensor_foot", "magnet sensor of the lid")):
         for q in plate_screws(n):
@@ -142,7 +149,7 @@ BODY = ("bed", "saddle", "x_motor_bracket", "z_motor_plate", "headstock", "cross
 def held(sheet):
     """How the sheet of a cutting file is held, in a few words."""
     name = {"left_cover_face": "drive_cover"}.get(sheet, sheet)
-    n = [s for s in screws() if name in s.through and s.holds != "handles"]          # those hold the bar on the sheet
+    n = [s for s in screws() if name in s.through and s.holds not in ("handles", "shutter of the bar opening", "angles of the front feet")]          # those hold the bar on the sheet
     if name == "scan_foot":
         return "slides to two stops: shoulder screw and hand lever M6 in slots"
     if name == "scan_cable_arm":
@@ -158,6 +165,12 @@ def held(sheet):
         n = [s for s in n if s.thread == n[0].thread]
         k = len(n) // (2 if name in ("x_lip", "x_lip_up") else 1)
         return f"{k} screws {n[0].thread}" + (", countersunk" if n[0].thread == "M3" else "") + (", on spacers" if spaced(n[0]) else "") + (", rivet nuts behind" if n[0].how == "rivet nut" else "") + more
+    if name == "front_foot":
+        return "glue and 2 screws M3, countersunk, from outside through the side wall into its threads"
+    if name == "lift_bar":
+        return "lies loose under the lathe between the feet; 2 screws M12 or shackles in its holes"
+    if name == "bar_shutter":
+        return "2 screws M3, countersunk, from outside through the left cover into its threads"
     if name == "apron":
         return "hangs on 4 screws M4 under the sheet for the scanner cables, rivet nuts in it"
     for names, how, _ in GLUED:

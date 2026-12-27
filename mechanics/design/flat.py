@@ -422,10 +422,19 @@ def cover_parts():
             if n == "control":
                 g = g.difference(Polygon([put(h, u, False) for h, u in C.air_hole()]))
             add(f"bay_{n}", t2, g, f)
+    from . import handling as Hd                               # angles of the front feet, and the two bars for lifting and for the bench
+    a = Hd.P["front_foot"]
+    long, th = a["h"][1] - a["h"][0], int(a["t"])
+    g, f = strips([(a["up"] + 3.1, (0.0, long)), (a["reach"], (0.0, long))], th)
+    far = lambda q: g.bounds[2] - (a["reach"] - q)
+    g = g.difference(Point(far(25.0), Hd.K.FEET_H[0] - a["h"][0]).buffer(3.3, 24))
+    p = dict(name="front_foot", t=th, n=2, shape=g, folds=f, bends=[90], drill=[(a["up"] - a["screws_u"], h - a["h"][0], N.CORE["M3"]) for h in a["screws_h"]])
+    out.append(p)
+    out.append(dict(name="lift_bar", t=int(Hd.P["lifting"]["t"]), n=2, shape=Hd.bar_shape(), folds=[], bends=[]))
     # Rear cover over all three bays: slots and holes of the fans, opening of the mains inlet, screws
     (lo, hi), (a, b) = E.COVER["u"], E.COVER["z"]
     g, f = tray(b - a, hi - lo, (E.DOOR_H, E.DOOR_H, E.DOOR_H, E.DOOR_H - E.T - 0.1), T)          # its upper edge stands on the back sheet
-    cut = [Point(z - a, u - lo).buffer(E.FAN["hole"] / 2, 32) for u, z in E.FAN["at"].values()]
+    cut = [box(z + za - a, u + ua - lo, z + zb - a, u + ub - lo) for u, z in E.FAN["at"].values() for (ua, ub), (za, zb) in E.guard()]
     for n, (za, zb) in E.VENT["z"].items():
         va, vb = E.VENT["u"]
         cut += [box(za - a, v - lo - E.VENT["slot"] / 2, zb - a, v - lo + E.VENT["slot"] / 2) for v in np.arange(va, vb + 1, E.VENT["pitch"])]
@@ -585,6 +594,9 @@ def guide_parts():
     zl = Z[0] - E.TW - E.GAP
     a, b = zl - E.CAP_L, zl
     add("left_cover_face", T, section(solid(s["drive_cover"]), (0, 0, a + T / 2), X, Y))
+    p = dict(name="bar_shutter", t=int(E.BAR_SHUT["t"]), shape=section(solid(s["bar_shutter"]), (0, 0, a + T + E.BAR_SHUT["gap"] + 1.0), X, Y), folds=[], bends=[])
+    split_drill(p)
+    out.append(p)
     line = [(E.HF + E.TOE + T, 29.0 + T / 2), (E.HF + T / 2, 29.0 + T / 2)]
     o = E.profile(T / 2)                                      # starts at the front below, goes along the floor, up the back, over the roof
     i = next(k for k in range(len(o)) if o[k][0] > E.HF + E.TOE)

@@ -331,7 +331,18 @@ NOTCH = {"z": (196.0, 334.0), "u": 424.0}      # opening in the lower edge of th
 SIDE_GATE = {"h": 351.0, "u": (320.0, 348.0)}      # open slot in the right edge of the rear cover, filled with a slotted rubber: the cables of the screen
 CARRIER = {"h": (HB - 1.3 + 0.1, HB - 1.3 + 1.6), "u": (7.0, 326.0), "z": (-10.0, 109.0), "out": ((139.0, 171.0), (50.0, 110.0))}      # 1.5 mm sheet that holds main board, 24 V supply and fan, wired on a bench; "out": (u, z) of the corner cut out for the cables of the bay
 FAN = {"size": 60.0, "deep": 25.0, "hole": 56.0, "at": {"control": (102.0, 40.0), "axes": (268.0, 191.0), "power": (266.0, 407.5)}}          # u and z of the middle, against the inside of the rear cover but held by the carrier and by a strap across the opening, so that no wire goes to the cover
+GUARD = {"slot": 4.0, "pitch": 5.5, "web": 2.0}         # finger guard over each fan: slots cut into the cover itself. ISO 13857, table 4: a slot up to 4 mm wide lets a finger tip in by less than 2 mm (from memory, unverified)
 VENT = {"u": (22.0, 54.0), "pitch": 8.0, "slot": 4.0, "mat": 8.0, "z": {"axes": (131.0, 251.0), "power": (330.0, 486.0)}}                   # inlets below the drives, filter mat behind them
+
+
+def guard():
+    """Slots of the finger guard over a fan: [((u0, u1), (z0, z1))] from the middle of the fan, inside a circle of FAN["hole"], in two halves with a web between them."""
+    r, w, out = FAN["hole"] / 2, GUARD["slot"] / 2, []
+    n = int((r - w) / GUARD["pitch"])
+    for d in (GUARD["pitch"] * k for k in range(-n, n + 1)):
+        end = math.sqrt(r * r - (abs(d) + w) ** 2)
+        out += [((d - w, d + w), z) for z in ((-end, -GUARD["web"] / 2), (GUARD["web"] / 2, end))]
+    return out
 
 
 def bay_shape(name, inside=False):
@@ -357,7 +368,8 @@ def bays():
         if name == "control":
             poly(P[1], concept.air_hole(), (z0 - 1, z0 + t + 1), "cut")
         uf, zf = FAN["at"][name]
-        D[1].cyl([*xy(o + DOOR_H - T - 1, uf), zf], rear, FAN["hole"], T + 2, op="cut")
+        for (ua, ub), (za, zb) in guard():
+            poly(D[1], quad((o + DOOR_H - T - 1, o + DOOR_H + 1), (uf + ua, uf + ub)), (zf + za, zf + zb), "cut")
         F = body(f"bay_fan_{name}", BLACK, [(quad((o + DOOR_H - T - FAN["deep"] - 0.05, o + DOOR_H - T - 0.05), (uf - FAN["size"] / 2, uf + FAN["size"] / 2)), (zf - FAN["size"] / 2, zf + FAN["size"] / 2))], group="drive")
         F[1].cyl([*xy(o - 20, uf), zf], rear, FAN["hole"], 40, op="cut")
         F[1].cyl([*xy(o + DOOR_H - T - 20, uf), zf], rear, 24, 16)
@@ -449,11 +461,32 @@ def cap(name, z, wall_at_low):
     poly(P[1], quad((HF - 1, HF + TOE), (BOT - 1, 29.0)), (a - 1, b + 1), "cut")
     poly(P[1], quad((HF + 0.5, HF + TOE + T), (29.0, 29.0 + T)), (a, b))
     if wall_at_low:
-        P[1].cyl([0, 0, a - 1], [0, 0, 1], 35, 4, op="cut")
+        P[1].cyl([0, 0, a - 1], [0, 0, 1], BAR_SHUT["hole"], 4, op="cut")
+        P[1].cyl([*bar_screws(True)[1], a - 1], [0, 0, 1], 3.4, 4, op="cut")          # for the screw of the shutter while it is open
         for k in range(COVER_SLOTS["n"]):                    # air for the spindle motor, with a filter mat behind
             u = COVER_SLOTS["u"] + COVER_SLOTS["pitch"] * k
             poly(P[1], quad(COVER_SLOTS["h"], (u, u + COVER_SLOTS["wide"])), (a - 1, a + 4), "cut")
     return P
+
+
+# Shutter behind the bar opening of the left cover (#287): a strip on two screws M3. A bar can not stick out while it is shut. For a long bar in a support tube: take out the upper screw,
+# turn the strip by 90 degrees about the lower one with a finger through the opening and put the screw into the hole beside it. Nothing stands out and nothing gets lost.
+BAR_SHUT = {"hole": 35.0, "t": 2.0, "wide": 46.0, "end": 8.0, "r": 45.0, "gap": 0.05}      # r: screws from the spindle axis, outside the belt; end: from a screw to the end of the strip
+
+
+def bar_screws(opened=False):
+    """(pivot, lock) of the shutter in machine x and y."""
+    r = BAR_SHUT["r"]
+    return (0.0, -r), ((2 * r, -r) if opened else (0.0, r))
+
+
+def bar_shutter(opened=False):
+    B, (px, py), (qx, qy) = BAR_SHUT, *bar_screws(opened)
+    n, w, e = np.array([qx - px, qy - py]) / (2 * B["r"]), B["wide"] / 2, B["end"]
+    s, a, b = np.array([-n[1], n[0]]), np.array([px, py]) - n * e, np.array([qx, qy]) + n * e
+    P = M.Part("bar_shutter", kind="machined", color=STEEL)
+    P.prism([0, 0, Z[0] - TW - GAP - CAP_L + T + B["gap"]], [1, 0, 0], [0, 1, 0], [tuple(map(float, q)) for q in (a - s * w, b - s * w, b + s * w, a + s * w)], B["t"])
+    return ("bar_shutter", P, None, "enclosure")
 
 
 def trim():
@@ -666,10 +699,12 @@ def scene(pose, open_deg=0.0, hide=(), folded=False):
         x, y = xy(h, -18)
         P.cyl([x, y, z], [1 / R2, 1 / R2, 0], 36, 14.8)
         feet.append((P.name, P, None, "enclosure"))
+    from .handling import front_feet
+    feet += front_feet()
     t = tub()
     zl, zr = Z[0] - TW, Z[1] + TW
     xa = next(p[2] for p in parts if p[0] == "turret_body")[0][3]
-    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), safety.release_plug(), *cables.edge_strips(), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), _end_plate(zr + GAP_R), *trim(), *feet]
+    parts += [*walls(), *motor_boxes(), scan_pocket(), *strip, *lid(open_deg), *safety.lock(open_deg), safety.release_plug(), *cables.edge_strips(), *hinges(open_deg), *gas_springs(open_deg), *t, *coolant.parts(z0, xa), *seals(open_deg), *bays(), cover_mat(), *display.parts(folded), *drive(), cap("drive_cover", (zl - GAP - CAP_L, zl - GAP), True), bar_shutter(), _end_plate(zr + GAP_R), *trim(), *feet]
     parts += [*cables.pipes(), *cables.bodies(z0), *cables.straps(), *cables.battery_boxes(z0)]
     coolant.cut(parts), cables.cut(parts), display.cut(parts), safety.cut(parts)
     parts += [*slide_covers(z0, xa)]
@@ -716,9 +751,9 @@ def cost():
     c.bends("tank", 5)
     c.laser("chip drawer", "S235_sheet", T, (L + .1) * 0.33, 12.0, 90)
     c.bends("chip drawer", 6)
-    c.laser("end covers", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3, 12.2, 33, parts=3)      # cut and openings: flat.json
+    c.laser("end covers", "S235_sheet", T, 2 * 0.25 + CAP_L * 1.65e-3, 12.2, 36, parts=3)      # cut and openings: flat.json
     c.bends("end covers", 6)
-    c.laser("rear cover, carrier of the electronics, holders of the fans", "S235_sheet", T, 0.382, 8.6, 33, parts=4)      # blanks of flat.json
+    c.laser("rear cover, carrier of the electronics, holders of the fans", "S235_sheet", T, 0.382, 10.9, 84, parts=4)      # blanks of flat.json
     c.bends("rear cover, carrier of the electronics, holders of the fans", 5)
     c.laser("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", "S235_sheet", T, 0.29, 11.5, 14, parts=14)      # sums of design/flat/flat.json
     c.bends("collar, ramp, gutter, chute, back sheet, scanner pocket, drip edges, chain arm", 16)
@@ -727,6 +762,10 @@ def cost():
     c.laser("bracket of the screen", "S235_sheet", 3, 0.1057, 2.29, 14)      # flat.json
     c.bends("bracket of the screen", 3)
     c.op("feet and ears of the gas springs", "four pins of 8 mm with a thread in one end, 5 mm flats, 6 threads and 6 screws, minutes assumed", "assembly", 0, 3.0)
+    c.laser("angles of the front feet", "S235_sheet", 3, 0.0117, 0.66, 4, parts=2)      # flat.json
+    c.bends("angles of the front feet", 2)
+    c.laser("shutter of the bar opening", "S235_sheet", 2, 0.0049, 0.3, 1)      # flat.json
+    c.op("front feet and shutter", "6 threads M3, 0.3 min each, assumed", "assembly", 0, 1.8)
     c.laser("foot of the scanner", "S235_sheet", 5, 0.0094, 0.7, 11)
     c.op("covers", "41 threads M3 to M6, 19 rivet nuts, 24 rivets, 0.3 min each, assumed", "assembly", 0, 25.2)
     c.laser("bracket of the X motor", "S235_sheet", 4, 0.0055, 0.6, 7)
@@ -738,6 +777,9 @@ def cost():
     c.laser("guard of the Z drive", "S235_sheet", T, 0.018, 0.7, 2)
     c.bends("guard of the Z drive", 3)
     c.op("modules", "rivet and seal, fit window, hinges, seals", "assembly", 10, 45)
+    c.bought += [("main switch with padlock, in a box in the mains cable", safety.P["main_switch"]["eur"], "params/safety.yaml, switch read, box assumed"),
+                 ("two thermostats for the bays of the drives", 2 * safety.P["fan_stop"]["thermostat"]["eur"], "params/safety.yaml, read"),
+                 ("set of 8 labels", 4.0, "assumed: printed film with a clear cover"), ("two bars for lifting and for the bench", safety.P["lifting"]["eur"], "params/safety.yaml, assumed")]
     c.bought += [("6 mm polycarbonate 690 x 220", 16.0, "read at GBP 93.06 a square metre cut to size (plasticbuildingsupplies.com, 2026-12-25), 0.152 m2"), ("three hinges of 140 mm cut from rolled hinge 25 x 1, 2 gas springs 15/6 of 100 N, handle", 15.0, "a pair of small gas springs read at EUR 13.24 with VAT (250 N; 100 N assumed the same), hinge and handle 4 assumed; was 18"), ("latch of the lid with a contact, magnet sensor", safety.sensor_eur(), "latch at USD 3.85 and sensor at USD 2.77 for 100 read (params/safety.yaml), 7 EUR for magnet, striker, cover and cable assumed; was 192 for a coded lock"),
                  ("seals: beads of sealant, plugs", 9.0, "assumed; was 20 with rivets, feet and rubber profiles, which have their own lines"), ("about 70 screws M3 to M6, 19 closed rivet nuts M3 and M4, 24 blind rivets, 20 spacers for the covers", 8.0, "assumed"), ("filter basket 100 um, hose coupling", 12.0, "assumed"), ("three fans 60 x 60 x 25, 24 V, at least 45 m3/h and 77 Pa, no brand; four filter mats", 17.0, "fans of this size read at USD 0.70 to 1.84 each at 50 (winsinn, air flow not stated), 3 EUR each for one that states it and mats 2 EUR each assumed; was 27 with Sunon MF60252VX"), ("hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip", 37.0 + safety.P["prices"]["stop_contact"]["eur"], "hand wheel 60 mm with 100 pulses read at USD 14.20 with freight, stop button at EUR 7.83 with VAT (ebay, 2026-12-25), axis switch EUR 3 assumed, the rest 13 assumed; was 52"),
                  ("two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends", 14.5, "chain read at USD 17.49 a metre with one pair of ends (params/coolant.yaml), second pair 2 EUR assumed; was 34 with igus"), ("coupling of the Z screw, D30 x 35, bores 14 and 10 (KTR ROTEX GS 14 or the same size), cable gland", 9.0, "assumed; a copy of this size is read at USD 39.99 for one"), ("two pulleys 21-5M-09 bored, belt 300 5M 9", 16.0, "pulleys read at GBP 8.02 for one, GBP 5 each at 100 and the belt assumed; was missing"), ("touch screen 15.6 inch, 1920 x 1080, 10 points, portable monitor", 68.0, "read at USD 59 each at 500 and 55 to 62 at 20 (alibaba.com, 2026-12-25); 15 % for freight and duty assumed; was 80 from a single price of USD 76.99"),
@@ -782,7 +824,7 @@ FIT_IGNORE = concept.FIT_IGNORE + [("z_motor", "z_coupling"), *SP.TOUCH,
                                    ("lid_bar", "lid_balls"), ("tub_bar", "tub_balls"), ("transport_bar", "chuck_jaws")]
 
 
-OUTSIDE = ("lid_bar", "lid_posts", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
+OUTSIDE = ("lid_bar", "lid_posts", "lid_balls", "window_frame", "tub_", "tank", "pump", "filter", "drive_cover", "bar_shutter", "end_cover", "hand_wheel", "wheel_knob", "axis_switch", "dial_", "stop_button", "name_plate", "hinge_", "post_bracket",
            "reveal", "plinth", "foot", "back_sheet", "sand_plug", "motor_box", "back_cover", "carrier", "fan_strap", "rib", "base", "bay_", "display_", "seal_tub", "seal_front")
 
 

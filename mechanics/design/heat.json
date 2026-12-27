@@ -1,32 +1,32 @@
 {
  "power": {
   "heat_w": 89.0,
-  "m3_h": 28.0,
-  "warmer_k": 9.9,
-  "warmer_k_old_mat": 12.0,
+  "m3_h": 22.8,
+  "warmer_k": 12.1,
+  "warmer_k_old_mat": 14.0,
   "closed_k": 128,
-  "full_power_up_to_room_c": 33.0
+  "full_power_up_to_room_c": 31.0
  },
  "axes": {
   "heat_w": 66.0,
-  "m3_h": 24.9,
-  "warmer_k": 8.2,
-  "warmer_k_old_mat": 10.3,
+  "m3_h": 21.1,
+  "warmer_k": 9.7,
+  "warmer_k_old_mat": 11.6,
   "closed_k": 133,
-  "full_power_up_to_room_c": 34.7
+  "full_power_up_to_room_c": 33.4
  },
  "motor": {
   "heat_w": 140,
-  "m3_h": 30.6,
-  "warmer_k": 14.3,
-  "warmer_k_old_mat": 15.1,
-  "full_power_up_to_room_c": 32.5
+  "m3_h": 24.5,
+  "warmer_k": 17.8,
+  "warmer_k_old_mat": 18.5,
+  "full_power_up_to_room_c": 30.7
  },
  "control": {
   "heat_w": 175,
-  "m3_h": 30.6,
-  "warmer_k": 17.8,
-  "warmer_k_old_mat": 18.8,
+  "m3_h": 24.5,
+  "warmer_k": 22.2,
+  "warmer_k_old_mat": 23.2,
   "closed_k": 232
  }
 }

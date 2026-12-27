@@ -1,4 +1,4 @@
-# Safety of the lathe (2026-12-26)
+# Safety of the lathe (2026-12-27)
 
 A design with calculated values. Nothing is built, measured or certified. A first draft of the risk assessment (ISO 12100) is in [risk-assessment.md](risk-assessment.md).
 From 20 January 2027 the Machinery Regulation (EU) 2023/1230 applies to machines sold in the EU. Inputs: [`safety.yaml`](../params/safety.yaml), numbers: `python3 -m design.safety`.
@@ -50,6 +50,35 @@ Two faults together, one in each channel, keep the drives on. The second would h
 This follows the idea of category 3 in ISO 13849-1 (from memory, unverified). It is no certificate, and the noticing is software. The same circuit runs in the simulator with
 LinuxCNC (`linuxcnc-lathe-sim`, `configs/intui_lathe_7c81`).
 
+## A fan stops
+
+![Air through the bays](../design/heat.png)
+
+Without its fan a bay with a drive would end near 170 °C at full power; the maker allows 55. Two things act, `python3 -m design.heat` prints the times:
+
+1. **The fan says that it turns** (a third wire). When it stops, the computer finishes the cut, stops the spindle and lets nothing start again. This is software.
+2. **A thermostat in both bays with drives** (60 °C, EUR 1.22) sits in the common return of the contactor coils. It takes the mains from all drives by itself after 5 to 8 minutes in the bay of the spindle drive and 7 to 12 minutes in the other. It never opens in normal use, even in a room of 40 °C (54 °C in the bay).
+
+The third fan cools the spindle motor and the control. It has only the speed signal; the spindle drive also reports the temperature of its motor.
+
+## Speed limit in the drive
+
+The chuck holds 3500 rpm, which are 5250 at the motor (belt 32 : 48). LinuxCNC has this limit, and the drive gets it too, so that it holds when a program or a cable is wrong. Settings read in the A6-RS manual, 4.2.5:
+
+| Setting | Value | What it does |
+|---|---|---|
+| C03.26 | 0 | the limit comes from the drive itself |
+| C03.27, C03.28 | 5250 | highest speed forwards and backwards; 6000 when delivered |
+| C06.03 | 5600 | above it the drive stops with the fault Er46.0 |
+
+## Main switch
+
+A red and yellow switch in the mains cable, in a small box at the front of the bench. A padlock holds it in "off", so that children cannot switch the lathe on. Switch with IP65 for 20 A read at GBP 13.80, box assumed.
+
+## Bar opening
+
+A 2 mm steel shutter closes the opening of 35 mm in the left cover from inside. For a long bar in a support tube: take out the upper screw, turn the shutter aside with a finger and put the screw into the hole beside it.
+
 ## Axis positions after the lid was open
 
 The X and Z drives lose their power, their encoders keep the position with a battery. Before the machine goes on again the computer reads both over RS485, about 6 s after the start.
@@ -67,8 +96,12 @@ The battery lasts about two years (manual), its places are in [cables.md](cables
 | Pane gets brittle from coolant | Change it after 2 years when wet, 5 years when sealed (advice of window makers). Date goes on the pane | instructions |
 | Emergency | Stop button with two opening contacts, one in each channel of the stop circuit | designed |
 | Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand: pull the rubber plug in the right plate below the screen, push a 5 mm pin through to the latch. Only when the spindle stands still. Where the latch must be pushed is assumed, its maker shows no drawing | designed |
-| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). The rear cover needs a tool; its label is not made yet | cover designed, label open |
-| Long bar whips out of the left end | Bars must not stick out of the left cover | instructions |
+| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). The rear cover needs a tool and has a label | designed |
+| Long bar whips out of the left end | A shutter closes the opening of the left cover | designed |
+| Fingers in a fan | Slots of 4 mm in the rear cover over each fan | designed |
+| A fan stops | Speed signal, and a thermostat in the return of the contactors | designed |
+| Chuck too fast | Limit in the control and in the drive | designed |
+| Somebody else switches it on | Main switch with a padlock | designed |
 | Coolant mist, oil fire | Water based coolant only, no magnesium | instructions |
 
 ## What it costs
@@ -87,6 +120,8 @@ Version 0.1 with the coded lock cost 222, version 0.2 with the relay 48.
 
 ## Open
 
+- **Residual current device:** the drive manual (13.1) asks for type B, at least 100 mA for one drive and 300 mA for several together. Houses usually have type A with 30 mA. It may trip without reason, or not see a smooth direct current. An electrician has to decide.
+- Fan signals and thermostats have no input on the boards yet, and the simulator does not know them.
 - Latch and sensor carry no safety certificate, so no performance level (ISO 13849-1) can be claimed. The [draft](risk-assessment.md) accepts them for the builder only.
 - The latch is made for dry lockers. Whether it lives in coolant mist under its drip cover has to be tried, and so does what its contact really reports.
 - That the auxiliary contacts of the contactors are mirror contacts (IEC 60947-4-1, annex F) is not confirmed for the priced type. What current latch and magnet sensor bear is not stated; the small relays keep it near 15 mA.
