@@ -175,7 +175,7 @@ bracket in the machine. About EUR 2.60 with paint and tag, calculated with assum
 
 | | load | what holds it |
 |---|---|---|
-| X slide, 11.1 kg on 45° | 660 N in the drop on foam (8.6 g) | the bar with 40 N/mm² (S235 yields at 235), bending by 0.02 mm. The brake of the X motor alone would hold too, up to 21 g |
+| X slide, 11.1 kg on 45° | 652 N in the drop on foam (8.5 g) | the bar with 40 N/mm² (S235 yields at 235), bending by 0.02 mm. The brake of the X motor alone would hold too, up to 21 g |
 | Z slide, 29.3 kg, motor without brake | 230 N when the truck brakes (0.8 g); friction alone holds about 100 N (assumed) | two set screws M8 in the station, 5 Nm: 1.9 kN. Each jaw of the chuck must press with 510 N |
 
 - The clamped turret takes the load with 2.9 of its 8 kN, the front bearing of the spindle sees 1 % of its static rating.
