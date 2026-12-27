@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("manifold3d")
 from shapely.geometry import LineString, Point, Polygon  # noqa: E402
 
 from design import concept as C  # noqa: E402

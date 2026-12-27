@@ -1,7 +1,6 @@
 """Workshop drawings of the spindle parts (design/drawings.py)."""
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import drawings as D  # noqa: E402
 from design import spindle as S  # noqa: E402
 

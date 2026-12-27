@@ -3,7 +3,6 @@ import math
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from tailstock import model as K
 from design import concept as C  # noqa: E402
 from design import flat as F  # noqa: E402

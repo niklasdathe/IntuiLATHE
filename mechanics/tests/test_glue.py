@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix
 
-pytest.importorskip("gmsh")
 from design import concept as C, glue as W  # noqa: E402
 from intuilathe.params import ROOT  # noqa: E402
 

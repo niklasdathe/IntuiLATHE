@@ -22,7 +22,6 @@ def _load(name):
 
 D, sx = _load("design"), _load("sx")
 N = {r: p["nets"] for r, p in D.PARTS.items()}
-CONTROL = ROOT / "params" / "control.yaml"
 
 
 def test_ribbon_headers():
@@ -35,7 +34,6 @@ def test_ribbon_headers():
         assert not set(N[j]) & {"18", "20", "22", "24", "26"}
 
 
-@pytest.mark.skipif(not CONTROL.exists(), reason="params/control.yaml comes with issue 195")
 def test_pins_match_the_wiring_list():
     # Reference: params/control.yaml, the wiring list that LinuxCNC's setup follows too
     from intuilathe.params import load

@@ -5,7 +5,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("gmsh")
 from design import concept as C  # noqa: E402
 from design import enclosure as E  # noqa: E402
 from intuilathe.params import ROOT, load  # noqa: E402
@@ -23,7 +22,6 @@ def test_committed_check_is_clear_in_every_position():
 
 def test_swept_ring_of_a_box():
     # Reference: geometry: a box from radius 10 to 20, 6 wide, sweeps to the radius of its outer corner, sqrt(20^2 + 3^2)
-    pytest.importorskip("manifold3d")
     import manifold3d as m3
     from design.fit import envelope, swept
     q = m3.Manifold.cube((10, 6, 4)).translate((10, -3, 0)).to_mesh()
@@ -34,7 +32,6 @@ def test_swept_ring_of_a_box():
 
 def test_envelope_of_a_leaning_edge():
     # Reference: geometry: a cone of radius 0 to 10 over height 10 has the radius z at the top of each slice
-    pytest.importorskip("manifold3d")
     import manifold3d as m3
     from design.fit import envelope
     q = m3.Manifold.cylinder(10, 0.0, 10.0, quality=360).to_mesh()

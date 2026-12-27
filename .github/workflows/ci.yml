@@ -16,6 +16,14 @@ jobs:
           python-version: "3.12"
       - run: pip install -r mechanics/requirements.txt
       - run: sudo apt-get update -q && sudo apt-get install -yq libglu1-mesa libxft2 libxinerama1 libxcursor1
+      - name: solidcraft-cli (release asset, checked against its SHA-256)
+        run: |
+          n=solidcraft-cli-0.72.0-linux-x86_64
+          cd "$RUNNER_TEMP"
+          curl -sSfLO https://github.com/tangency-labs/solidcraft/releases/download/v0.72.0/$n.tar.gz
+          echo "aa2f790bba631ac9d3760b31ae58901d9f8fe043df7d9323fe83077f76f3ec47  $n.tar.gz" | sha256sum -c
+          tar xzf $n.tar.gz
+          echo "SOLIDCRAFT_CLI=$PWD/$n/solidcraft-cli" >> "$GITHUB_ENV"
       - name: reference tests
         working-directory: mechanics
         run: python -m pytest -q

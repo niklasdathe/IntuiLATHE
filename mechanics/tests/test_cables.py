@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import cable_router as R  # noqa: E402
 from design import cables as Q  # noqa: E402
 from design import coolant as K  # noqa: E402

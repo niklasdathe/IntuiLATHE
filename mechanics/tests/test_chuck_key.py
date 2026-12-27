@@ -2,7 +2,6 @@
 import numpy as np
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import chuck_key as K  # noqa: E402
 
 

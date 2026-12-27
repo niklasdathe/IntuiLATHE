@@ -75,12 +75,11 @@ def room(poses=None):
     """Least gap in mm between lock or key and every other part, at most 20, and the part: {pose: (gap, own part, other)}; and
     the parts it could not look at. Needs manifold3d.
     While the turret swings, its longest outside tool sweeps a circle; there the distance from the index axis counts."""
-    import manifold3d as m3
     import numpy as np
 
     from . import concept as C
     from . import enclosure as E
-    from .flat import solid as build
+    from .flat import NotKnown, solid as build
     built = {}
 
     def solid(p):                                              # most parts stand still: each is built once for all poses
@@ -101,7 +100,7 @@ def room(poses=None):
                 continue
             try:
                 s = solid(p) if a is None else solid(p).transform(np.asarray(a)[:3])
-            except (ValueError, m3.ManifoldError):    # turned rings and balls of handles, tailstock and turret
+            except NotKnown:    # turned rings and balls of handles, tailstock and turret
                 skipped.add(n)
                 continue
             b = np.array(s.bounding_box())

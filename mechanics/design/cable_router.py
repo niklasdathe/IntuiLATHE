@@ -42,7 +42,7 @@ def solids(pose):
             continue                                              # pipes are added as rings below
         try:
             s = F.solid(p, 32)
-        except Exception:                                         # bodies this mesher does not know (balls, inserts): none of them is near a cable; design/fit.py sees them
+        except F.NotKnown:                                        # bodies this mesher does not know (balls, inserts): none of them is near a cable; design/fit.py sees them
             continue
         s = s if m is None else s.transform(np.asarray(m, float)[:3, :4])
         out[n] = s.transform(np.column_stack([TURN, LIFT]))

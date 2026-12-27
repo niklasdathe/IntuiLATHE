@@ -4,7 +4,6 @@ import math
 
 import pytest
 
-pytest.importorskip("gmsh")
 from design import concept as C  # noqa: E402
 from design import enclosure as E  # noqa: E402
 from design import transport as X  # noqa: E402

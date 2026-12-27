@@ -3,7 +3,6 @@ import math
 
 import pytest
 
-pytest.importorskip("shapely")
 from methods.bending import CANDIDATES, best, flanges, play  # noqa: E402
 
 

@@ -3,7 +3,6 @@ import re
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import parts_list as L  # noqa: E402
 from intuilathe.params import ROOT  # noqa: E402
 

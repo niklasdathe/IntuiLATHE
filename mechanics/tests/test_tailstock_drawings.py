@@ -1,7 +1,6 @@
 """Workshop drawings of the tailstock's own parts (tailstock/drawings.py)."""
 import pytest
 
-pytest.importorskip("manifold3d")
 from tailstock import drawings as D, model as M  # noqa: E402
 
 

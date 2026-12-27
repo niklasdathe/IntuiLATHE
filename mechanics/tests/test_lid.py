@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("manifold3d")
 
 from design import concept as C  # noqa: E402
 from design import coolant as K  # noqa: E402
@@ -15,13 +14,16 @@ from design import flat as F  # noqa: E402
 G = 9.81
 
 
+LEFT_OUT = ("lid_balls", "tub_balls", "wheel_knob", "axis_switch")   # balls and turned rings, away from springs and hinges
+
+
 def bodies(deg=0.0, pose="cut"):
     out = {}
     for n, P, A, _ in E.scene(pose, open_deg=deg):
         try:
             out[n] = F.solid(P) if A is None else F.solid(P).transform(np.asarray(A)[:3])
-        except Exception:                                        # balls and turned rings, not known to the light mesher
-            pass
+        except F.NotKnown:                                       # design/fit.py sees these
+            assert n in LEFT_OUT or n.startswith(("ts_", "tool_", "turret_")), n
     return out
 
 
