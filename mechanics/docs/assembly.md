@@ -26,7 +26,7 @@ Both links were read by a program; compare with the data sheet that comes with t
 ## 1 Body, glued and milled
 
 1. Grind or blast the bond areas and wipe them. Lay the bed sheet face down on the flat plate.
-2. Glue and rivet in the thread bars, the bar below the headstock, seven cross plates and the three small ones below the tailstock, then the motor box, air duct, the three bays and all pipes for cables. After that the floor and both side walls with their loose angles.
+2. Glue and rivet in the thread bars, the bar below the headstock, seven cross plates and the three small ones below the tailstock, then the motor box, air duct, the three bays and the two pipes for cables. After that the floor and both side walls with their loose angles.
 3. Leave it on the plate over night, or as long as the glue asks for.
 4. Glue on the shoulder strip for the Z rails. Mill the seats of rails, headstock and tailstock and the edge of the shoulder **in one clamping**, drill and tap the holes. Rails need 15 µm over 400 mm.
 5. Paint the outside. Faces towards the sand and milled faces stay bare. No oven: the glue does not stand 180 °C.
@@ -76,7 +76,15 @@ The same on the saddle: master rail against its shoulder, second rail behind the
 
 ## 7 Electronics and cables
 
-The wiring is being made simpler right now, so this stage only names the order: boards and drives into their bays, cables of the slides through the chains, the rest through the pipes, protective earth to every metal part, straps. Each cable with its ends and length: [cables-list.md](cables-list.md), routes: [cables.md](cables.md).
+No end of a wire is made here: every cable comes finished, with its plugs on, and is laid in from behind ([wiring.md](wiring.md)).
+
+1. On a bench: main board with its Linux module, 24 V supply and fan onto the carrier, wire and test them.
+2. Drives, mains board and mains inlet into their bays, plug boards onto the drives, the other two fans on their holders.
+3. Cables of the motors at the left: through the holes of the left wall and the wide opening of the motor box. Then the carrier over them, four screws.
+4. Cables of the slides into the chains and over the fold of the bed. Pump and lid through their two pipes.
+5. The short cables from bay to bay, protective earth to every metal part, then the straps.
+
+Each cable with its ends and length: [cables-list.md](cables-list.md), routes: [cables.md](cables.md).
 
 **Work on mains only by a qualified person.** Before the first switching on: protective earth, insulation and the stop circuit are measured ([safety.md](safety.md)).
 
@@ -84,8 +92,8 @@ The wiring is being made simpler right now, so this stage only names the order: 
 
 1. Rubber profiles on all edges, back sheet with the fixed halves of the hinges, lid, gas springs. The lid stays open only with both springs.
 2. Latch and sensor from outside through the right wall, then the end cover over them. Drive cover on the left with its filter mat.
-3. Doors of the bays with their fans, tub with drawer, tank, basket and pump.
-4. Screen on its bracket. For shipping it comes off again: [shipping](../design/README.md#shipping).
+3. Tub with drawer, tank, basket and pump.
+4. Screen on its bracket, its three cables around the right rear corner. Then the rear cover with its filter mats, eight screws. For shipping it comes off again: [shipping](../design/README.md#shipping).
 
 ## Before it leaves the workshop
 

@@ -1,6 +1,6 @@
 # How the lathe is wired: the way it was laid until 2026-12-26 against finished cables in an open channel, in seconds of hand work. Read by design/wiring.py, described in docs/wiring.md.
 # tag: read = printed in the source, chosen = ours, assumed = no source. Nothing is built or timed.
-version: "0.1.0"
+version: "0.2.0"                  # 0.2.0: as modelled (issue 249): drives stay in their bays, main board with our own controller, driver of the turret on it, no board with a driver in the turret
 date: "2026-12-27"
 times:            # s for one, hand work of a trained person with the parts within reach
   src: "Boothroyd, Dewhurst, Knight, Product Design for Manufacture and Assembly, chapter 4 (electrical connections and wire harness assembly), read from lecture slides at slidetodoc.com/1252020 on 2026-12-26; the book itself was not seen"
@@ -21,7 +21,7 @@ times:            # s for one, hand work of a trained person with the parts with
   label: {s: 11.4, what: "label on a wire"}
   ribbon_plug: {s: 30.0, what: "flat cable plug pressed on by hand; 2 s in a press"}
 ready_made:        # what a maker of cables needs on machines for the same ends, s
-  {wire_end: 1.8, contact_in: 4.9, unit_wires: 26, tag: "read on the same slides: cut, strip and crimp on an automatic machine, contact into its housing; unit_wires = round wires inside the electronics unit, counted from after_unit"}
+  {wire_end: 1.8, contact_in: 4.9, unit_wires: 7, tag: "read on the same slides: cut, strip and crimp on an automatic machine, contact into its housing; unit_wires = round wires of the carrier: 24 V 2, mains 3, fan 2"}
 strips: {thick_mm: 30.0, tag: "chosen: length of the pipes between two bays, design/concept.py BAY"}
 
 # Each step: [what, how many, contacts]. `contacts` only where a time grows with them. Cables are those of params/cables.yaml; their lengths and pipes come from the model.
@@ -58,50 +58,54 @@ before_short:     # wires inside one bay, not in the cable list; counted from do
   fans: [[crimp_plug, 3, 2], [plug, 3]]
   supply, encoder and bus between the small boards: [[crimp_plug, 3, 4], [plug, 3], [terminal, 12]]
   two ribbon cables: [[ribbon_plug, 4], [plug, 4]]
-after_unit:       # the electronics unit, wired and tested on a bench with finished leads
-  mains board to spindle drive: [[plug, 1], [lug, 5]]
-  spindle drive to the socket of the motor cable: [[lug, 4]]
-  mains board to X and Z drive: [[plug, 3]]
-  mains board to 24 V supply: [[plug, 1], [lug, 3]]
+after_unit:       # on a bench: the carrier with main board, 24 V supply and fan
+  Linux module into the main board: [[plug, 1]]
   24 V supply to main board: [[plug, 1], [lug, 2]]
-  mains board to main board, ribbon: [[plug, 2]]
-  main board to the three drives, ribbon with plug board: [[plug, 3], [plug_screwed, 3]]
-  settings bus from drive to drive: [[plug, 6]]
-  fans: [[plug, 3]]
-  earth of the unit: [[lug, 2]]
-  leads held in the unit: [[tie, 6]]
-after:            # at the machine: finished cables laid in from behind, plugs at both ends. m = length, pipes = [mm of each], wires = wires with a contact at both ends, put on by the maker of the cables
-  spindle motor: {wires: 4, m: 0.95, steps: [[plug_round, 1], [plug, 1]]}
-  spindle motor encoder: {wires: 6, m: 0.95, steps: [[plug_round, 1], [plug, 1]]}
-  Z motor: {wires: 4, m: 0.9, pipes: [2], steps: [[plug, 2]]}
-  Z motor encoder with battery box: {wires: 6, m: 0.9, pipes: [2], steps: [[plug, 2]]}
-  spindle encoder: {wires: 5, m: 0.6, pipes: [2], steps: [[plug, 1]]}
-  X motor and brake, in the chain: {wires: 6, m: 0.5, steps: [[plug, 3]]}
-  X motor encoder with battery box, in the chain: {wires: 6, m: 0.5, steps: [[plug, 2]]}
-  turret, in the chain: {wires: 4, m: 0.5, steps: [[plug, 2]]}
-  scanner supply, in the chain: {wires: 10, m: 0.5, steps: [[plug, 2]]}
-  scanner data, in the chain: {wires: 4, m: 0.5, steps: [[plug, 2]]}
-  screen, one bundle of three: {wires: 20, m: 0.8, steps: [[plug, 6]]}
-  pump: {wires: 2, m: 1.0, pipes: [240], steps: [[plug, 1], [plug_round, 1]]}
-  lid latch and sensor: {wires: 6, m: 1.0, pipes: [240], steps: [[plug, 2], [plug_round, 1]]}
-  earth to body, lid, slide, motor plates: {wires: 3, m: 1.0, steps: [[lug, 6]]}
-  bundles held in the channel: {m: 0.0, steps: [[tie, 6]]}
+  mains lead of the 24 V supply: [[lug, 3]]
+  fan of the carrier: [[plug, 1]]
+  earth of the carrier: [[lug, 2]]
+  leads held on the carrier: [[tie, 2]]
+after_unit_cables: ["supply 24 V"]                       # cables of params/cables.yaml that are finished on the bench
+after:            # at the machine: finished cables laid in from behind, plugs at both ends. cables = names in params/cables.yaml, m = calculated length along its route (design/cables.py) where the cable is drawn, else assumed; pipes = [mm of each hole or pipe that is only as wide as the plug], wires = wires with a contact at both ends, put on by the maker of the cables
+  spindle motor: {cables: ["spindle motor"], wires: 4, m: 0.83, steps: [[plug_round, 1], [lug, 4]]}
+  spindle motor encoder: {cables: ["spindle motor encoder"], wires: 6, m: 0.74, steps: [[plug_round, 1], [plug, 1]]}
+  Z motor: {cables: ["Z motor"], wires: 4, m: 1.01, pipes: [2], steps: [[plug, 2]]}
+  Z motor encoder with battery box: {cables: ["Z motor encoder"], wires: 6, m: 0.96, pipes: [2], steps: [[plug, 2]]}
+  spindle encoder: {cables: ["spindle encoder"], wires: 5, m: 0.61, pipes: [2], steps: [[plug, 1]]}
+  X motor and brake, in the chain: {cables: ["X motor"], wires: 6, m: 1.06, steps: [[plug, 4]]}
+  X motor encoder with battery box, in the chain: {cables: ["X motor encoder"], wires: 4, m: 1.10, steps: [[plug, 2]]}
+  turret motor, in the chain: {cables: ["turret motor"], wires: 4, m: 1.06, steps: [[plug, 2]]}
+  turret sensors, in the chain: {cables: ["turret sensors"], wires: 4, m: 1.08, steps: [[plug, 2]]}
+  scanner supply, in the chain: {cables: ["scanner supply"], wires: 10, m: 1.09, steps: [[plug, 2]]}
+  scanner data, in the chain: {cables: ["scanner data"], wires: 4, m: 1.17, steps: [[plug, 2]]}
+  main board to the spindle drive: {cables: ["control spindle"], wires: 16, m: 0.55, steps: [[plug, 2], [plug_screwed, 1]]}
+  main board to the X drive: {cables: ["control X"], wires: 16, m: 0.11, steps: [[plug, 2], [plug_screwed, 1]]}
+  main board to the Z drive: {cables: ["control Z"], wires: 16, m: 0.17, steps: [[plug, 2], [plug_screwed, 1]]}
+  mains to X and Z drive: {cables: ["mains to the axis drives"], wires: 3, m: 0.59, steps: [[plug, 3]]}
+  mains to the 24 V supply: {cables: ["mains to the 24 V supply"], wires: 3, m: 0.60, steps: [[plug, 1]]}
+  relays: {cables: ["relays"], wires: 6, m: 0.41, steps: [[plug, 2]]}
+  screen, three cables: {cables: ["screen controls", "screen picture", "screen touch"], wires: 12, m: 1.41, steps: [[plug, 6]]}
+  pump: {cables: ["pump"], wires: 2, m: 0.92, pipes: [237], steps: [[plug, 1], [plug_round, 1]]}
+  lid latch and sensor: {cables: ["lid latch", "lid sensor"], wires: 10, m: 1.10, pipes: [237], steps: [[plug, 2], [plug_round, 1]]}
+  mains inlet to mains board: {cables: [], wires: 3, m: 0.3, steps: [[flat_plug, 3], [plug, 1]]}
+  mains board to spindle drive: {cables: [], wires: 3, m: 0.2, steps: [[plug, 1], [lug, 3]]}
+  fans of the other two bays: {cables: [], wires: 4, m: 0.8, steps: [[plug, 2]]}
+  earth to body, rear cover, lid, slide, motor plates: {cables: [], wires: 4, m: 1.4, steps: [[lug, 8]]}
+  bundles held by straps: {cables: [], m: 0.0, steps: [[tie, 11]]}
 
-boards:           # every circuit board of the electronics after the change; eur at 100 pieces without VAT
+boards:           # every circuit board of the electronics after the change; none is laid out yet
   main board:
-    {n: 1, size: [160, 110], layers: 4, where: "lid of the bay control: plugs outside, Raspberry Pi 5 and Mesa 7C81 inside", tag: "size and layers chosen, to be confirmed by the layout",
-     holds: ["interface board 0.1", "lathe board of IntuiSCAN (spindle and Z for the scanner)", "24 V to 5.2 V, 5 A", "USB to RS485", "fuses of the 24 V side", "plugs of all cables"],
-     replaces: ["interface board", "lathe board of IntuiSCAN", "Mean Well RS-25-5", "USB to RS485 adapter"]}
+    {n: 1, size: [145, 110], layers: 4, where: "on the back wall above the bay control, on the carrier", tag: "size and layers chosen, to be confirmed by the layout",
+     holds: ["RP2350B: step pulses, encoders, inputs and outputs", "plug-in Linux module, 55 x 40 mm, RK3566 class", "driver of the turret's stepper motor", "interface to the drives (interface board 0.1)", "lathe board of IntuiSCAN (spindle and Z for the scanner)", "24 V to 5 V", "RS485", "fuses of the 24 V side", "plugs of all cables"],
+     replaces: ["Mesa 7C81", "Raspberry Pi 5", "interface board", "lathe board of IntuiSCAN", "Mean Well RS-25-5", "USB to RS485 adapter", "stepper driver DM542T"]}
   mains board:
-    {n: 1, size: [160, 55], layers: 2, where: "below the spindle drive, one side of it carries mains only", tag: "size chosen",
-     holds: ["mains inlet with filter on its edge", "fuses", "two relays with mirror contact, Panasonic AHES4192", "plugs to drives and 24 V supply"],
+    {n: 1, size: [160, 45], layers: 2, where: "below the spindle drive", tag: "size chosen; 73 mm high, so that two contactors fit until the relays are checked",
+     holds: ["fuses", "two relays with mirror contact, Panasonic AHES4192, or two contactors", "plugs to drives, inlet and 24 V supply"],
      replaces: ["contactor 1", "contactor 2", "20 screwed wire ends"]}
   drive plug board:
     {n: 3, size: [50, 25], layers: 2, where: "on plug CN1 of each drive", tag: "size chosen",
-     holds: ["D-sub HD 44", "plug for a flat cable of 16 wires", "bridges that sat in the hood of the plug"], replaces: ["three soldered D-sub plugs"]}
-  turret board:
-    {n: 1, size: [50, 40], layers: 4, where: "behind the shaft of the turret, under its rear cover", tag: "size to be checked in the turret",
-     holds: ["8 Hall sensors (params/turret.yaml)", "driver for the stepper motor, 2 A at 24 V", "controller with RS485"], replaces: ["DM542T", "one cable through chain and loop", "turret driver supply and signals"]}
+     holds: ["D-sub HD 44", "plug for a cable of 16 wires", "bridges that sat in the hood of the plug"], replaces: ["three soldered D-sub plugs"]}
+  sensor board of the turret: {n: 1, size: [0, 0], layers: 0, where: "in the turret, issue 197", tag: "params/turret.yaml", holds: ["8 Hall sensors, RS485"], replaces: []}
   scanner boards: {n: 3, size: [0, 0], layers: 0, where: "in the scanner, unchanged (IntuiSCAN: sensor, carrier, temperature)", tag: "IntuiSCAN", holds: [], replaces: []}
 relay: {model: "Panasonic AHES4192", form: "2 closing, 1 opening", amps: 40, coil_w: 1.88, hold_w: 0.17, mirror: "opening contact stays 0.5 mm open when a closing one is welded, EN 60947-4-1",
         src: "Panasonic data sheet mech_eng_hes.pdf and industry.panasonic.com, read 2026-12-26", tag: read}

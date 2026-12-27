@@ -4,9 +4,9 @@ Issue 125. Status: **designed, nothing built or measured.** Values: [`params/sca
 
 ![Bays and wiring](figures/scanner_signals.png)
 
-The Z drive gives its position only as differential pairs (manual of the StepperOnline A6-RS, sections 3.7 and 4.1.6). A small board in the control
-bay turns them into single 5 V lines and copies the spindle encoder for the scanner, so a damaged cable in the chain does not take the spindle signal
-from the controller. Circuit, plugs and the tests before ordering:
+The Z drive gives its position only as differential pairs (manual of the StepperOnline A6-RS, sections 3.7 and 4.1.6). The main board
+turns them into single 5 V lines and copies the spindle encoder for the scanner, so a damaged cable in the chain does not take the spindle signal
+from the controller. This part of the [main board](wiring.md#boards) is the lathe board of IntuiSCAN, which stays a board of its own for tests. Circuit, plugs and the tests before ordering:
 [IntuiSCAN lathe board](https://github.com/niklasdathe/IntuiSCAN/blob/main/docs/electronics/lathe-board.md).
 
 | | value | needed | kind |
@@ -17,8 +17,7 @@ from the controller. Circuit, plugs and the tests before ordering:
 
 **Setting up:** C00.1A = 0, C00.28 = 1250, C00.2A = 0, then switch the drive off and on. Set the 5 V supply to 5.2 V with a meter at the board.
 
-**Room:** the board (70 × 44 mm) lies above the interface board, the 5 V supply (Mean Well RS-25-5) stands beside the spindle drive, 5 mm away. How much air
-the spindle drive needs for cooling was not checked. The controller's own size is still assumed.
+**Room:** no board and no supply of its own any more: both are part of the main board on the back wall. For tests, lathe board (70 × 44 mm) and 5 V supply (Mean Well RS-25-5) fit into the bay "control".
 
 **Cost:** the board is in the scanner's cost. The 5 V supply is EUR 7.50 without VAT (read), feeds the computer too and is in the line of the controller.
 

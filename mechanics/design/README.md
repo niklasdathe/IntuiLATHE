@@ -36,14 +36,14 @@ Glue lines: two-part epoxy, G 600 N/mm², 0.3 mm thick, 20 mm wide (assumed; hot
 | Tub | chip drawer (4.7 l) with slotted floor, settling tank (5.6 l), weir, filter basket, pump | pulls out to the front |
 | Left cover, 25.5 mm | spindle belt, bar tube, room for the scanner's receiver | six screws M4 with spacers, rivet nuts in the side wall |
 | Right plate, 1.5 mm | closes the end | seven screws M4, rivet nuts in the side wall |
-| Three bays in the back wall | spindle drive; X and Z drive; turret drive, controller, supplies, [signals and 5 V for the scanner](../docs/scanner-signals.md) | doors on rubber, a fan in each |
+| Three bays in the back wall, open to one cable channel behind them | spindle drive with mains board and inlet; X and Z drive; 24 V supply, main board above it on the back wall ([wiring and boards](../docs/wiring.md)) | one rear cover on rubber, eight screws; a fan for each bay |
 | Screen | 15.6 inch touch screen, hand wheel with a switch for its axis (X, off, Z), load dial, stop button | fixed to the right side; for shipping it lies on the roof |
 
 The spindle motor sits in a closed 1.5 mm box inside the bed, glued into the cross plates. Its flange stands 22 mm inside the left wall, so only its
 shaft and the belt lie outside. The Z motor lies beside the headstock and turns the screw through a coupling, without a belt; coupling and screw bearing have a
 small guard, the apron steps up over all of it. Coolant from the back runs behind the motor and then forward between motor and headstock. The bays lie
 between the cross plates, so none of them is cut. Bars pass through the left cover and the spindle (bore 27). Cables run in two chains in the dry upper corner and
-through two conduits in the sand.
+in the open channel behind the back wall; only those of pump and lid go through a pipe in the sand.
 
 ## Size and working volume
 
@@ -177,7 +177,7 @@ About **EUR 71** per machine without VAT and freight, not in the price of the ma
 
 ### Unpacking
 
-1. Take off hood, belts, screen and foam. Screw the bracket of the screen (it lies in the chip drawer) to the right side, pull the three cables out of the slot, plug them in and screw the screen on. Open the lid (without current: pull the rubber plug in the right plate and push a 5 mm pin in, [safety.md](../docs/safety.md)).
+1. Take off hood, belts, screen and foam. Screw the bracket of the screen (it lies in the chip drawer) to the right side, plug in the three cables that come out at the right edge of the rear cover and screw the screen on. Open the lid (without current: pull the rubber plug in the right plate and push a 5 mm pin in, [safety.md](../docs/safety.md)).
 2. **Take out the red bar before the first switching on**, a tag on the mains plug says so: open the chuck with its key, push the slide slowly to the right by hand until the bar is out of the chuck,
    loosen the two set screws of station 8 and pull the bar out to the left. The brake keeps the X slide where it is. Keep the bar for the next move.
 3. Fill sand and coolant.
@@ -187,11 +187,11 @@ Push the bar into the station from the left and tighten its two set screws. Move
 
 ## Seal
 
-EPDM profiles sit on the edges of both side walls under the lid, on the tub, on the back sheet under the lid, between tub and walls, and behind the bay doors. The lower edge of the
+EPDM profiles sit on the edges of both side walls under the lid, on the tub, on the back sheet under the lid, between tub and walls, and behind the rear cover. The lower edge of the
 lid is folded inwards and drips into the chip drawer, so the tub comes out only with the lid open. Bulb 9 mm, pressed to 7 mm (assumed).
 With 0.2 mm leaks along 5 m (assumed) instead of 2 mm gaps, the sound at 1 m falls by about 4 dB.
 
-![Back with one bay open](photo_back.png)
+![Back with its cover](photo_back.png)
 
 ## Lid
 
@@ -221,10 +221,10 @@ One sheet of 3 mm holds it (`post_bracket`, 2.5 kg): a level shelf runs along th
 of the first lies behind the second under the same screws, so the corner is closed. Four of its six screws M6 sit in nuts in the 2 mm wall, the last two in the angle that is glued into the bed.
 These two matter: a smaller bracket that only held on the wall moved 20 mm at the corner under 50 N, because the wall bent.
 
-`python3 -m design.screen_flex` (shell elements, wall included, mass of the screen 4.3 kg assumed, nothing measured): own weight lowers it by 2.6 mm, 50 N on the outer corner move it by 1.5 mm, first
-vibration at 10 Hz. Somebody who leans on it with 250 N can leave a small dent: 356 N/mm2 at one spot.
+`python3 -m design.screen_flex` (shell elements, wall included, mass of the screen 4.3 kg assumed, nothing measured): own weight lowers it by 2.9 mm, 50 N on the outer corner move it by 1.7 mm, first
+vibration at 9 Hz. Somebody who leans on it with 250 N can leave a small dent: 345 N/mm2 at one spot.
 
-Supply, network and stop button cables leave the machine through a slot in the right wall, the only place that slide, chain and gutter leave free, and lie on the shelf
+The three cables of the screen (picture, touch, controls with 24 V) leave the rear cover at its right edge and go around the corner outside, so no wall has a hole for them
 ([cables](../docs/cables.md)). For shipping the bracket goes into the chip drawer and the screen lies face up on foam on the roof. The buyer fits ten screws and three plugs. Not detailed: how the glass is sealed.
 
 ## Spindle drive
@@ -292,12 +292,12 @@ Still open: preload value and how to measure it, fits (chosen, tables unverified
 | Spindle motor | 140 W | 29 m³/h | 15 K when it leaves, half of that around the motor | 32 °C |
 
 - **Before**, the bays were closed and the drives were drawn smaller than they are. Closed, the spindle drive would have heated its bay by more than 100 K; its maker allows 55 °C and takes 10 % off for every 5 K above 45 °C.
-- **Now** the drives stand upright with their real sizes, and a fan of 60 mm in each door draws the air out. Two bays take it in through a filter mat low in the door. The bay beside the headstock has the small
+- **Now** the drives stand upright with their real sizes, and a fan of 60 mm for each bay, held by a sheet on the back wall, blows the air out through the rear cover. Two bays take it in through a filter mat low in the cover. The bay beside the headstock has the small
   electronics; its fan draws air through the slots of the left cover, along the spindle motor and through a duct in the cross plate. All of it is room air, none comes from the wet side.
 - **Price:** three bays instead of two and the hole for the duct make the lathe softer: 0.9 % in X, 1.4 % in Y, 2.4 % in Z (7.0, 6.2 and 7.05 N/µm after that) and 3 % less chatter-free depth. 52 kg of sand fit instead of 61.
   The parts of the machine cost EUR 15 more, with the fans.
-- **Open:** the maker asks for 50 mm of free air above and below each drive. The spindle drive has 46 below and 66 above, the axis drives only 21 below and a sloping ceiling above; the plugs in front of the drives have 21 to 27 mm. The first
-  machine needs a thermometer in each bay. The heat of the small electronics (35 W) is assumed, and the loss of the drives comes from another maker's table. The mats need changing; at twice their resistance the limits above still hold.
+- **Open:** the maker asks for 50 mm of free air above and below each drive. The spindle drive has 66 above, but the mains board (before: the contactors) right below it, the axis drives only 21 below and a sloping ceiling above; the plugs in front of the drives have 21 to 27 mm. The first
+  machine needs a thermometer in each bay. The heat of the small electronics (35 W) is assumed, and the loss of the drives comes from another maker's table. Since the bays share one open channel, their fans may draw warm air from each other; the numbers count each bay alone. The mats need changing; at twice their resistance the limits above still hold.
 
 ## Coolant and chips
 
@@ -436,10 +436,11 @@ from makers' tables, unverified. A cover that comes off for service has screws; 
 | Strips over the X blocks | 2 M3 each, countersunk, into the ears of the turret foot |
 | Cover of the X belt | 2 M5 into spacers of 30 mm that are the nuts of two motor screws |
 | Cover of the Z drive | foot with 2 M4 into the bed, sealant on its other edges |
-| Doors of the bays | 4 M4 with spacers of 10 mm into the back wall |
+| Rear cover | 8 M4 with spacers of 25 mm into the back wall, the upper four through the back sheet |
+| Carrier of the electronics, holders of the fans | 4 and 2 x 2 M4 into the back wall |
 | Left cover, right plate | 6 M3 with spacers of 28 mm, 7 M3, all countersunk; closed rivet nuts in the side walls |
 | Latch of the lid, its magnet sensor | plate with 4 M3, foot with 2 M3, countersunk from outside through the right wall, hidden by the right plate |
-| Holes for cables in bare sheet (screen, spindle encoder, Z motor) | rubber strip pushed onto the edge, open so that it goes on after the cables |
+| Holes for cables in bare sheet (spindle encoder, Z motor) | rubber strip pushed onto the edge, open so that it goes on after the cables |
 | Back sheet | 7 M4 into the back wall of the bed, 2 M4 at the corners into tabs folded from the side walls (rivet nuts) |
 | Lid | 3 hinges with 4 blind rivets 3.2 mm on each side; the gas springs on 2 countersunk M3 at each end |
 | Bracket of the screen | 4 M6 into nuts in the right wall, 2 M6 into nuts in the angle that joins wall and bed; 4 M4 into the case |

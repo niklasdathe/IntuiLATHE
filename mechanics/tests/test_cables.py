@@ -173,6 +173,7 @@ def test_boxes_do_not_touch():
     # Reference: geometry of the solids, overlap 0. The inlet looks through its opening in the rear cover (issue 241)
     bodies = {n: solid(p) for n, p, _, g in E.scene("cut") if n in E.BOXES or n.startswith(("bay_", "carrier", "back_cover", "plug_board"))}
     names = list(bodies)
+    assert set(E.BOXES) <= set(names)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             if a in E.BOXES or b in E.BOXES:

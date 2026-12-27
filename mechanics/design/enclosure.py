@@ -365,17 +365,17 @@ def boards():
     """Main board and mains board with their tallest parts, inside the room that BOXES keeps for them, and the plug boards of the drives. Not laid out: places on the boards are ours."""
     from .cables import guides
     (h0, h1), (u0, u1), (z0, z1) = BOXES["main_board"][1:]
-    top, blocks = h0 + 1.6, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)),
-                             (quad((h0 + 1.6, h0 + 7.0), (205.0, 260.0)), (20.0, 60.0)), (quad((h0 + 1.6, h0 + 3.0), (225.0, 235.0)), (76.0, 86.0)), (quad((h0 + 1.6, h0 + 11.0), (180.0, 194.0)), (4.0, 24.0))]          # Linux module, RP2350, coil of the 5 V converter
+    top, blocks = h0 + 1.0, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)),
+                             (quad((h0 + 1.0, h0 + 7.0), (205.0, 260.0)), (20.0, 60.0)), (quad((h0 + 1.0, h0 + 3.0), (225.0, 235.0)), (76.0, 86.0)), (quad((h0 + 1.0, h0 + 11.0), (180.0, 194.0)), (4.0, 24.0))]          # Linux module, RP2350, coil of the 5 V converter; all parts reach 0.6 mm into the board, so that the solids join
     near = lambda p: all(a - 4.0 < q < b + 4.0 for q, (a, b) in zip(p, BOXES["main_board"][1:]))
     ends = [p for runs in guides().values() for _, q in runs for p in (q[0], q[-1]) if near(p)]
     for h, u, z in ends:                                             # a plug at the end of each cable
         a, b = (z - 5.5, z + 5.5), (u - 5.5, u + 5.5)
-        blocks.append((quad((top, h1), (u0, u0 + 13.0)), a) if u < u0 else (quad((top, h1), (u1 - 13.0, u1)), a) if u > u1 else (quad((top, h1), b), (z1 - 13.0, z1)))
+        blocks.append((quad((top, h1), (u0 + 0.4, u0 + 13.0)), a) if u < u0 else (quad((top, h1), (u1 - 13.0, u1 - 0.4)), a) if u > u1 else (quad((top, h1), b), (z1 - 13.0, z1 - 0.4)))      # 0.4 behind the edge of the board
     out = [body("main_board", DRY, blocks, group="drive")]
     (h0, h1), (u0, u1), (z0, z1) = BOXES["mains_board"][1:]
     tall = [(z0 + 8.0, z0 + 42.0, h1 - 2.0), (z0 + 44.0, z0 + 72.0, h1 - 2.0), (z0 + 78.0, z0 + 112.0, 290.0), (z0 + 116.0, z0 + 150.0, 290.0)]          # plugs of the cables, two relays
-    out.append(body("mains_board", DRY, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)), *((quad((h0 + 1.6, h), (u0 + 6.0, u1 - 4.0)), (a, b)) for a, b, h in tall)], group="drive"))
+    out.append(body("mains_board", DRY, [(quad((h0, h0 + 1.6), (u0, u1)), (z0, z1)), *((quad((h0 + 1.0, h), (u0 + 6.0, u1 - 4.0)), (a, b)) for a, b, h in tall)], group="drive"))
     return out + [body(f"plug_board_{n.split('_')[-1] if n.startswith('axis') else 'spindle'}", DRY, [(quad(h, u), z)], group="drive") for n, (h, u, z) in PLUG_BOARDS.items()]
 
 

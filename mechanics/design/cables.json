@@ -231,7 +231,7 @@
   {
    "cable": "screen picture",
    "from": "main board, HDMI of the Linux module",
-   "to": "screen, HDMI, fitted afterwards",
+   "to": "screen, HDMI",
    "wires": "HDMI, 19 wires, slim",
    "d": 6.0,
    "chain": "",
@@ -243,7 +243,7 @@
   {
    "cable": "screen touch",
    "from": "main board, USB of the Linux module",
-   "to": "screen, USB-C, fitted afterwards",
+   "to": "screen, USB-C",
    "wires": "USB 2.0, 2 x 2, shielded",
    "d": 4.5,
    "chain": "",

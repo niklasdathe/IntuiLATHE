@@ -19,7 +19,7 @@ from .scan_head import rounded
 
 P = load("cables")
 M, SP = C.M, E.SP
-FLOOR_PIPE = {"z": 501.5, "od": 16.0, "wall": 1.0, "path": ((46.0, 57.0), (240.4, 192.1))}          # (h, u): for the pump, through the sand from behind the tank into the bay "power"; the moulded plug M8 of the pump's cable passes it
+FLOOR_PIPE = {"z": 501.5, "od": 16.0, "wall": 1.0, "path": ((46.0, 57.0), (240.1, 191.9))}          # (h, u): for the pump, through the sand from behind the tank into the bay "power"; the moulded plug M8 of the pump's cable passes it
 LID_PIPE = {"od": 16.0, "wall": 1.0, "bend": 24.0, "path": ((74.0, 149.6, 541.0), (288.0, 200.0, 541.0), (288.0, 200.0, 516.05))}          # (h, u, z): latch and sensor of the lid, from the slope beside the right wall through the last rib into the right end of the bay "power"; sealed at the slope
 NOTCH = {"wide": 10.0, "u": 52.0}             # open slot with a rubber edge in the rear wall of the tank, over its weir: the lead of the pump lifts out with the pump
 Z_PASS = (226.0, -113.0, 28.0)                # hole in the left wall for both cables of the Z motor, machine x and y, d: the plugs at the drives pass it
@@ -234,7 +234,7 @@ def bodies(z0):
 # Straps of hook and loop tape that hold the bundles and open by hand: name: (across which axis of the bench frame, at which mm, box of the bench frame that holds the bundle)
 STRAPS = {"floor 1": (2, 160.0, ((290, 15), (345, 46))), "floor 2": (2, 235.0, ((290, 15), (345, 46))), "floor 3": (2, 335.0, ((300, 15), (345, 60))), "floor 4": (2, 430.0, ((300, 15), (345, 60))),
           "drives top": (2, 200.0, ((280, 236), (334, 282))), "between bays": (2, 283.0, ((334, 245), (360, 282))),
-          "chain cables 1": (2, 200.0, ((334, 360), (361, 395))), "chain cables 2": (2, 110.0, ((334, 355), (361, 395))),
+          "chain cables 1": (2, 203.5, ((334, 360), (361, 395))), "chain cables 2": (2, 110.0, ((334, 355), (361, 395))),
           "long lane 1": (2, 300.0, ((334, 303), (361, 350))), "long lane 2": (2, 400.0, ((334, 303), (361, 350))), "screen": (2, 500.0, ((334, 322), (361, 350)))}
 STRAP = {"wide": 10.0, "thick": 1.4, "eur": 0.2, "tag": "class of 10 mm hook and loop cable tape, thickness and price assumed"}
 

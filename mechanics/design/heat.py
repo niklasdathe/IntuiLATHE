@@ -128,7 +128,7 @@ def picture(r):
             a.text(sum(z) / 2, 3, f"in, {r[n]['m3_h']:.0f} m³/h", ha="center", va="top", fontsize=10, color=AIRC)
     a.annotate("", (-150, 160), (-235, 235), arrowprops=dict(arrowstyle="-|>", color=AIRC, lw=2)), a.annotate("", (18, 91), (-40, 155), arrowprops=dict(arrowstyle="-|>", color=HOT, lw=2))
     a.text(-240, 238, ha="right", s=f"in through the left cover,\n{r['motor']['m3_h']:.0f} m³/h", fontsize=10, color=AIRC)
-    a.text(45, 163, "small electronics", ha="center", fontsize=10, color=INK)
+    a.text(45, 172, "small electronics", ha="center", fontsize=10, color=INK)
     a.set(xlim=(525, -245), ylim=(-20, 312), aspect="equal"), a.set_title("From the back, cover transparent", loc="left", fontsize=12, color=INK)
     b = ax[1]                                                           # across the spindle, bay of the axis drives
     face = [(46.7, 118.1), (330.9, 402.3)]

@@ -24,8 +24,8 @@ Lengths are calculated and include the part in the chain. Cables of the motor ki
 | supply 24 V | 24 V supply, lugs, screw | main board, plug | 2 x 1.5 mm2 | 6.5 | 0.11 | 0.4 | 20 / 21 |
 | relays | main board, plug | mains board, plug; coils and mirror contacts | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 0.41 | 0.7 | 20 / 29 |
 | screen controls | main board, plug | screen, plug of 24 V; stop button, hand wheel, axis switch | 2 x 0.75 mm2 and 10 x 0.14 mm2 | 6.0 | 0.46 | 0.8 | 24 / 44 |
-| screen picture | main board, HDMI of the Linux module | screen, HDMI, fitted afterwards | HDMI, 19 wires, slim | 6.0 | 0.48 | 0.8 | 30 / 34 |
-| screen touch | main board, USB of the Linux module | screen, USB-C, fitted afterwards | USB 2.0, 2 x 2, shielded | 4.5 | 0.47 | 0.8 | 22 / 24 |
+| screen picture | main board, HDMI of the Linux module | screen, HDMI | HDMI, 19 wires, slim | 6.0 | 0.48 | 0.8 | 30 / 34 |
+| screen touch | main board, USB of the Linux module | screen, USB-C | USB 2.0, 2 x 2, shielded | 4.5 | 0.47 | 0.8 | 22 / 24 |
 | pump | main board, plug | pump, coupling M8 behind the chip drawer | LAPP UNITRONIC LiYY 2 x 0.75 mm2 | 5.1 | 0.92 | 1.2 | 20 / 22 |
 | lid latch | main board, plug | lid latch, plug of the latch; coupling for the sensor beside it | LAPP UNITRONIC LiYY 6 x 0.25 mm2 | 5.1 | 0.90 | 1.2 | 20 / 23 |
 | lid sensor | cable of the lid latch, coupling M8, 4 poles | lid sensor, fixed | LAPP UNITRONIC LiYY 4 x 0.25 mm2 | 4.3 | 0.20 | 0.5 | 17 / 42 |
@@ -54,9 +54,9 @@ Steps: [cables.md](cables.md).
 | mains to the 24 V supply | rear cover, carrier | laid | drives top, between bays |
 | supply 24 V | rear cover, carrier | laid | none |
 | relays | rear cover | laid | floor 1, floor 2, floor 3 |
-| screen controls | back sheet, rear cover | laid; its plugs pass the slot in the right wall | long lane 1, long lane 2, screen |
-| screen picture | back sheet, rear cover | laid; its plugs pass the slot in the right wall | long lane 1, long lane 2, screen |
-| screen touch | back sheet, rear cover | laid; its plugs pass the slot in the right wall | long lane 1, long lane 2, screen |
+| screen controls | rear cover | laid; leaves the rear cover through the notch in its right edge | long lane 1, long lane 2, screen |
+| screen picture | rear cover | laid; leaves the rear cover through the notch in its right edge | long lane 1, long lane 2, screen |
+| screen touch | rear cover | laid; leaves the rear cover through the notch in its right edge | long lane 1, long lane 2, screen |
 | pump | chip drawer, rear cover | plug M8 pushed through the straight pipe of 14 mm | long lane 1, long lane 2 |
 | lid latch | chip drawer, rear cover | plug M8 pushed through the pipe of 14 mm | long lane 1, long lane 2 |
 | lid sensor | lid | unplug it at its coupling | none |

@@ -1,7 +1,7 @@
 {
  "one_off": {
-  "net": 9865,
-  "with_vat": 11739,
+  "net": 9859,
+  "with_vat": 11733,
   "span_with_vat": [
    8400.0,
    16100.0
@@ -9,11 +9,11 @@
   "read_share": 0.16,
   "own_hours": 45,
   "groups": {
-   "sheet metal": 3146,
+   "sheet metal": 3142,
    "turned and milled parts": 2887,
    "bought mechanics, tools": 1244,
    "motors and drives": 536,
-   "electronics, cables, screen": 683,
+   "electronics, cables, screen": 681,
    "scanner, bought parts": 494,
    "assembly and wiring": 0,
    "fixtures, factory, freight": 875
@@ -22,7 +22,7 @@
    [
     "sheet metal",
     "laser-cut and bent sheets",
-    2300.1,
+    2296.7,
     "calculated"
    ],
    [
@@ -183,7 +183,7 @@
    ],
    [
     "bought mechanics, tools",
-    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits",
+    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends",
     30,
     "assumed"
    ],
@@ -207,7 +207,7 @@
    ],
    [
     "bought mechanics, tools",
-    "rubber profiles for walls, tub, hinge and doors, 6 m",
+    "rubber profiles for walls, tub, hinge and rear cover, 6 m",
     25,
     "assumed"
    ],
@@ -526,7 +526,7 @@
    [
     "electronics, cables, screen",
     "short wires",
-    13.7,
+    12.3,
     "assumed"
    ],
    [
@@ -550,7 +550,7 @@
    [
     "electronics, cables, screen",
     "straps",
-    3.6,
+    2.9,
     "assumed"
    ],
    [
@@ -669,7 +669,7 @@
    "turned and milled parts": 232,
    "bought mechanics, tools": 432,
    "motors and drives": 281,
-   "electronics, cables, screen": 202,
+   "electronics, cables, screen": 201,
    "scanner, bought parts": 98,
    "assembly and wiring": 447,
    "fixtures, factory, freight": 224
@@ -678,13 +678,13 @@
    [
     "sheet metal",
     "sheet steel",
-    135.0,
+    136.6,
     "calculated"
    ],
    [
     "sheet metal",
     "laser and bending",
-    58.3,
+    57.3,
     "calculated"
    ],
    [
@@ -803,7 +803,7 @@
    ],
    [
     "bought mechanics, tools",
-    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends; conduits",
+    "two cable chains 15 x 20 mm, bend 38 mm, 0.71 m, with ends",
     8.1,
     "assumed"
    ],
@@ -821,7 +821,7 @@
    ],
    [
     "bought mechanics, tools",
-    "rubber profiles for walls, tub, hinge and doors, 6 m",
+    "rubber profiles for walls, tub, hinge and rear cover, 6 m",
     6.1,
     "assumed"
    ],
@@ -1139,12 +1139,6 @@
    ],
    [
     "electronics, cables, screen",
-    "short wires",
-    5.3,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
     "inlet and filter",
     5.0,
     "assumed"
@@ -1153,6 +1147,12 @@
     "electronics, cables, screen",
     "plugs",
     5.0,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "short wires",
+    4.8,
     "assumed"
    ],
    [
@@ -1188,7 +1188,7 @@
    [
     "electronics, cables, screen",
     "straps",
-    1.4,
+    1.1,
     "assumed"
    ],
    [
@@ -1308,11 +1308,11 @@
   "wiring_min": 172,
   "machines": {
    "laser": {
-    "minutes": 19.4,
+    "minutes": 19.1,
     "machines": 2
    },
    "brake": {
-    "minutes": 59.7,
+    "minutes": 57.6,
     "machines": 4
    },
    "mill": {
@@ -1339,8 +1339,8 @@
  },
  "what_if": {
   "10,000 lathes": 2541,
-  "100,000 lathes": 1997,
-  "labour at EUR 20 an hour": 1798
+  "100,000 lathes": 1995,
+  "labour at EUR 20 an hour": 1799
  },
  "default": [
   "tailstock: honed tube 45 x 35",

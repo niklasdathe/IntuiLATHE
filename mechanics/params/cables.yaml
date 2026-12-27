@@ -47,8 +47,8 @@ cables:           # kind, from: [part, plug], to: [part, plug], what it is (powe
   supply 24 V: {kind: low 2 thick, from: [24 V supply, "lugs, screw"], to: [main board, "plug"], group: power}
   relays: {kind: low 6, from: [main board, "plug"], to: [mains board, "plug; coils and mirror contacts"], group: signal}
   screen controls: {kind: low 12, from: [main board, "plug"], to: [screen, "plug of 24 V; stop button, hand wheel, axis switch"], group: signal}
-  screen picture: {kind: hdmi, from: [main board, "HDMI of the Linux module"], to: [screen, "HDMI, fitted afterwards"], group: signal}
-  screen touch: {kind: usb, from: [main board, "USB of the Linux module"], to: [screen, "USB-C, fitted afterwards"], group: signal}
+  screen picture: {kind: hdmi, from: [main board, "HDMI of the Linux module"], to: [screen, "HDMI"], group: signal}
+  screen touch: {kind: usb, from: [main board, "USB of the Linux module"], to: [screen, "USB-C"], group: signal}
   pump: {kind: low 2, from: [main board, "plug"], to: [pump, "coupling M8 behind the chip drawer"], group: power}
   lid latch: {kind: low 6, from: [main board, "plug"], to: [lid latch, "plug of the latch; coupling for the sensor beside it"], group: signal}
   lid sensor: {kind: low 4, from: [cable of the lid latch, "coupling M8, 4 poles"], to: [lid sensor, "fixed"], group: signal}
@@ -71,9 +71,9 @@ service:          # how a cable is put in and replaced: what has to be opened, a
   mains to the 24 V supply: {open: "rear cover, carrier", end: "laid"}
   supply 24 V: {open: "rear cover, carrier", end: "laid"}
   relays: {open: "rear cover", end: "laid"}
-  screen controls: {open: "back sheet, rear cover", end: "laid; its plugs pass the slot in the right wall"}
-  screen picture: {open: "back sheet, rear cover", end: "laid; its plugs pass the slot in the right wall"}
-  screen touch: {open: "back sheet, rear cover", end: "laid; its plugs pass the slot in the right wall"}
+  screen controls: {open: "rear cover", end: "laid; leaves the rear cover through the notch in its right edge"}
+  screen picture: {open: "rear cover", end: "laid; leaves the rear cover through the notch in its right edge"}
+  screen touch: {open: "rear cover", end: "laid; leaves the rear cover through the notch in its right edge"}
   pump: {open: "chip drawer, rear cover", end: "plug M8 pushed through the straight pipe of 14 mm"}
   lid latch: {open: "chip drawer, rear cover", end: "plug M8 pushed through the pipe of 14 mm"}
   lid sensor: {open: "lid", end: "unplug it at its coupling"}

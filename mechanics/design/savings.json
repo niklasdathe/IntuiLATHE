@@ -1,13 +1,13 @@
 {
  "today": 2141,
  "same_machine_in": {
-  "Poland": 1499,
-  "Poland, 100,000 pieces": 1359
+  "Poland": 1500,
+  "Poland, 100,000 pieces": 1360
  },
  "after": {
-  "same machine": 1711,
-  "less in the box": 1357,
-  "where and how many": 1042
+  "same machine": 1713,
+  "less in the box": 1359,
+  "where and how many": 1041
  },
  "drivers": [
   [
@@ -64,8 +64,8 @@
    "id": "wiring",
    "name": "Electronics as one unit, finished cables with plugs",
    "step": "same machine",
-   "alone": 159,
-   "in_order": 159,
+   "alone": 157,
+   "in_order": 157,
    "tools_eur": 100000,
    "lose": "nothing; two relays on a board instead of contactors need a safety check",
    "tag": "minutes from docs/wiring.md, calculated, not timed; boards and cables assumed"
@@ -224,8 +224,8 @@
    "id": "volume",
    "name": "100,000 lathes instead of 30,000",
    "step": "where and how many",
-   "alone": 145,
-   "in_order": 185,
+   "alone": 146,
+   "in_order": 186,
    "tools_eur": 0,
    "lose": "nothing in the machine; the market must be there",
    "tag": "calculated; parts bought in larger numbers get cheaper too, not counted"
@@ -234,8 +234,8 @@
    "id": "poland",
    "name": "Factory in Poland",
    "step": "where and how many",
-   "alone": 440,
-   "in_order": 131,
+   "alone": 439,
+   "in_order": 132,
    "tools_eur": 0,
    "lose": "nothing in the machine",
    "tag": "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"

@@ -32,7 +32,7 @@ BEHIND = 23.0                                 # last pair of screws, along h beh
 WALL_END = 318.0
 WALL_NUT = (8.75, 11.0, 4.1)                  # self-clinching nut M6 in wall or angle: hole, width, height behind the sheet (PEM S-M6-2, unverified)
 CABLES = {"picture": 6.0, "touch": 4.5, "24 V, stop button, hand wheel, axis switch": 6.0}     # outside diameters, assumed (params/cables.yaml); their plugs are fitted when the screen is mounted
-BUNDLE = ((0.0, -6.9), (0.0, 0.0), (0.0, 6.4))                       # the three, one above the other, in the hole of the case, (x, u)
+BUNDLE = ((0.0, 6.9), (0.0, 0.0), (0.0, -6.4))                       # the three, one above the other, in the hole of the case, (x, u)
 EXIT = {"h": 345.5, "u": (342.0, 334.0, 326.0), "z": 557.0}      # where they leave the rear cover to the right, one above the other: around the rear corner of the machine, so no cable of the screen passes a wall, and their plugs need no hole
 # For shipping the bracket comes off and lies in the chip drawer; the screen lies face up in the middle of the roof (z, h) on four foam pads. Two belts around the machine
 # hold it, one on either side of the handle of the lid: (z0, z1), (h0, h1) of the pads, which stand on the flat of the lid and on the fixed back sheet behind it
@@ -196,7 +196,7 @@ def tails():
     (x, u1), out, x0 = BRACKET["case_hole"], [], 32.0
     for i, ((dx, du), d) in enumerate(zip(BUNDLE, CABLES.values())):
         row = EXIT["u"][i]
-        way = [at(EXIT["z"] + 0.5, EXIT["h"], row), at(SIDE + x0, EXIT["h"], row), at(SIDE + x0, 110.0, 291.0 + 7 * i), at(SIDE + x + dx, 55.0, u1 + du), on_case(x + dx, -6.0, u1 + du)]
+        way = [at(EXIT["z"] + 0.5, EXIT["h"], row), at(SIDE + x0, EXIT["h"], row), at(SIDE + x0, 110.0, 305.0 - 7 * i), at(SIDE + x + dx, 55.0, u1 + du), on_case(x + dx, -6.0, u1 + du)]
         out += K.pieces(f"display_cable{i}", K.rounded([[p, r] for p, r in zip(way, (0.0, 30.0, 40.0, 40.0, 0.0))], 6), d, E.BLACK, "enclosure")
     return out
 
