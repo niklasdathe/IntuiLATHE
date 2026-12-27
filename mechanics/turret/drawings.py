@@ -66,6 +66,7 @@ class Sheet:
         self.ops.append((name, "drawing.dimension.add", p))
 
     decimals = 1
+    marks = True                        # centre lines at every round face; off for toothed wheels
 
     # -- notes in the view from the front -----------------------------------------------------------------
     def call(self, p, at, text, view="base"):
@@ -105,15 +106,16 @@ class Sheet:
         return self
 
     # -- run ---------------------------------------------------------------------------------------------------
-    def build(self, name):
-        HERE.mkdir(exist_ok=True)
+    def build(self, name, folder=HERE, number=None):
+        """Writes <folder>/<name>.pdf, .png and .step; number: of the drawing, IL-T-.. of the turret if not given."""
+        folder.mkdir(exist_ok=True)
         tmp = S.OUT / f"drawing_{name}"
         tmp.mkdir(parents=True, exist_ok=True)
         step = lambda n, cmds, load=None: run_script(cmds, str(tmp / f"{n}.json"), results=True, save=str(tmp / f"{n}.sc"), extra=["--in", str(tmp / f"{load}.sc")] if load else [])
         k = f"{self.k:g}:1" if self.k >= 1 else f"1:{1 / self.k:g}"
         x, y = self.at
         top, foot = self.r + 9 / self.k, self.low + 9 / self.k
-        run_script(emit(self.body, self.body.name), str(tmp / "s.json"), outs=[str(HERE / f"{name}.step")])
+        run_script(emit(self.body, self.body.name), str(tmp / "s.json"), outs=[str(folder / f"{name}.step")])
         r = step("a", emit(self.body, self.body.name, self.move) + [
             cmd("drawing.create", name=name, template="iso-a3-part", projection="first"),
             cmd("drawing.view.base", sheet="Sheet 1", view=self.view, scale=k, position_mm=[x, y])])
@@ -121,9 +123,9 @@ class Sheet:
         opened = cmd("drawing.open", drawing=doc, reply="short")
         line = {"kind": "full", "points": [[0, y] for y in ((top, -foot) if self.cut else (-foot, top))], "arrows": "right"}
         r = step("b", [opened, cmd("drawing.view.section", parent=base, line=line, place={"at": [self.sec_x, y]}),
-                       cmd("drawing.auto_center_mark.set", view=base, enabled=True)], "a")
+                       cmd("drawing.auto_center_mark.set", view=base, enabled=self.marks)], "a")
         sec, bb = r[1]["view"], r[1]["boundary_mm"]
-        r = step("b2", [opened, cmd("drawing.auto_center_mark.set", view=sec, enabled=True)], "b")
+        r = step("b2", [opened, cmd("drawing.auto_center_mark.set", view=sec, enabled=self.marks)], "b")
         ids, views = {}, {"base": base, "sec": sec}
         ops = [cmd(c, **{**p, **({"view": views[p["view"]]} if "view" in p else {}),
                          **({"anchor": {"edge": {**p["anchor"]["edge"], "view": views[p["anchor"]["edge"]["view"]]}}} if "anchor" in p else {})}) for _, c, p in self.ops]
@@ -139,14 +141,14 @@ class Sheet:
                 return ids[v[1]] if v[0] == "#" else list(v[1:]) if v[0] == "mm" else put(v)
             return {a: fill(b) for a, b in v.items()} if isinstance(v, dict) else v
         text = "\n".join([SURFACE, *self.notes])
-        cells = {"title": self.title, "identification_number": f"IL-T-{list(PARTS).index(name) + 1:02d}", "material": self.material, "finish": self.finish, "general_tolerances": GENERAL,
+        cells = {"title": self.title, "identification_number": number or f"IL-T-{list(PARTS).index(name) + 1:02d}", "material": self.material, "finish": self.finish, "general_tolerances": GENERAL,
                  "legal_owner": "IntuiLATHE", "mass": " ", "document_status": "draft, not made yet"}
         out = [opened, *[cmd(c, **{a: (views[b] if a == "view" else fill(b)) for a, b in p.items()}) for c, p in self.later],
                cmd("drawing.note.add", anchor={"sheet": "Sheet 1"}, at=[25, 60], content=text, cap_mm=3.5, wrap_mm=195),
                cmd("drawing.sheet.set", sheet="Sheet 1", title_block_overrides=cells)]
         step("d", out, "c")
-        r = step("e", [opened, cmd("drawing.check"), cmd("drawing.export", sheet="Sheet 1", format="pdf", path=str(HERE / f"{name}.pdf"), stamp=False),
-                       cmd("drawing.export", sheet="Sheet 1", format="png", path=str(HERE / f"{name}.png"), dpi=130)], "d")
+        r = step("e", [opened, cmd("drawing.check"), cmd("drawing.export", sheet="Sheet 1", format="pdf", path=str(folder / f"{name}.pdf"), stamp=False),
+                       cmd("drawing.export", sheet="Sheet 1", format="png", path=str(folder / f"{name}.png"), dpi=130)], "d")
         return [f for f in r[1]["findings"] if f["kind"] not in ("empty_field", "overridden")]
 
     def over(self, z0, z1, r, low=None):
@@ -277,9 +279,11 @@ def housing_worm():
 PARTS = {f.__name__: f for f in (housing, housing_worm, turret_disc, roller_ring, groove_ring, shaft, dog, wheel_hub, bearing_seat, worm_carrier)}
 
 
-def main(names):
+def main(names, parts=PARTS, **where):
+    """where: folder and number (a function of the name) of another set of drawings."""
+    number = where.pop("number", lambda n: None)
     with ThreadPoolExecutor(3) as ex:
-        jobs = {n: ex.submit(lambda n=n: PARTS[n]().build(n)) for n in names}
+        jobs = {n: ex.submit(lambda n=n: parts[n]().build(n, number=number(n), **where)) for n in names}
     for n, j in jobs.items():
         bad = str(j.exception())[-300:] if j.exception() else [f"{f['kind']}: {f['why']}"[:200] for f in j.result()]
         print(n, bad or "ok")

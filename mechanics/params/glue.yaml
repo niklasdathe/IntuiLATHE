@@ -1,0 +1,13 @@
+# Glue for the seams of the bed: our choice, not ordered, not tried. Read = from the maker's sheet; the maker calls them typical values, not a specification.
+version: "0.1.0"
+product: "Araldite 2015-2, two-part epoxy paste (Huntsman)"
+source: "Huntsman, Araldite 2015-2 technical data sheet, https://polyestershoppen.nl/download/tds-araldite-2015-2-en-3346.pdf (read 2026-12-27)"
+why: "paste that does not run on a standing seam, 30 minutes to put it on, does not need an oven, stiffer at 50 degrees than the bed calculation asks for"
+shear_modulus: {-40: 1385, 23: 861, 50: 577, 75: 29, 100: 10}      # read, N/mm2 over degrees C, cured 16 h at 40 C
+softens: 75.0                                                       # read, glass transition, degrees C, same cure
+working_min: [30, 35]                                               # read, 10 g at 23 C
+hold_h: {15: 12.0, 23: 7.0, 40: 2.0}                                # read, hours until 10 N/mm2 of shear strength
+strength_when_released: 10.0                                        # read, N/mm2, that is what `hold_h` waits for
+design_temperature: 50.0                                            # assumed: air in the bays reaches 33 to 35 C at 25 C outside (design/heat.py), rest is margin
+charts_only: "strength on steel, zinc-coated steel and after weeks in water: the sheet shows them as charts, not as numbers. Read them from the chart or measure (ISO 4587)."
+prepare: "wipe with acetone, blast or grind, wipe again (read)"

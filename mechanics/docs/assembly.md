@@ -101,4 +101,4 @@ What the buyer does: [unpacking](../design/README.md#unpacking).
 - Preload of the spindle bearings and how to measure it.
 - The headstock is glued. If the spindle stands wrong after curing, nothing can be turned or shimmed (R17 asks for that).
 - Glue, sealant, grease and rivet nuts are not chosen, so their times and torques are missing.
-- No drawings yet of saddle, spindle shaft, cartridge and the other machined parts.
+- Drawings: the [spindle, the saddle, the foot of the turret and the plates and blocks of screws and motors](../design/drawings/) and the [turret](../turret/drawings/) have them. The tailstock does not. Thread bars, shims and shoulders are plain bars; their sizes are in the STEP file.
