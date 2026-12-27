@@ -82,8 +82,9 @@ def test_lifting_bar_as_a_beam():
     a, b = L["holes_h"]
     q = A.lifting(100.0, ((a + b) / 2, 240.0, 1e-9))["empty"]
     assert q["sling_n"] >= 100 * 9.81 / 4
-    r = json.loads((A.ROOT / "design" / "handling.json").read_text())["lifting"]["with_sand"]
-    assert r["factor"] >= 4.0 and r["kg"] == pytest.approx(187 + L["sand_kg"], abs=2)
+    q = json.loads((A.ROOT / "design" / "handling.json").read_text())
+    r = q["lifting"]["with_sand"]
+    assert r["factor"] >= 4.0 and r["kg"] == pytest.approx(q["kg"] + L["sand_kg"], abs=2)
     W = (L["wide"] - L["notch_r"]) * L["t"] ** 2 / 6
     assert r["MPa"] * W <= r["kg"] * 9.81 * (b - a) / 4                  # never worse than the whole weight in the middle of one bar
 

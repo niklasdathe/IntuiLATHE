@@ -4,7 +4,7 @@ Calculated from the model with `python3 -m design.handling`, inputs in [`safety.
 
 ![Where the lathe tips, and the two bars](../design/handling.png)
 
-It weighs about **187 kg**, with sand 239 kg. Never lift it by hand.
+It weighs about **188 kg**, with sand 240 kg. Never lift it by hand.
 
 ## Lifting
 
@@ -20,7 +20,7 @@ Two flat steel bars (115 x 12 mm, 660 mm long, 7 kg each) come with the lathe an
 
 | | Empty | With sand |
 |---|---|---|
-| Highest pull in one sling | 536 N | 685 N |
+| Highest pull in one sling | 539 N | 688 N |
 | Stress in the bar | 63 N/mm² | 81 N/mm² |
 | Below breaking (S235, 360 N/mm²) | 5.7 times | 4.5 times |
 
@@ -41,8 +41,8 @@ Lift it without sand and coolant if you can. The factor 4 it is held against is 
 
 - **The bench may slope by a few degrees without danger**; the tipping tests for bench devices ask for 10° (IEC 61010-1, from memory, unverified).
 - **A person who sits on the front edge** (750 N) does not lift the rear feet.
-- **The front feet carry about 208 N each.** An angle of 3 mm in each side wall stands on them. It sees 44 N/mm², 114 with that person on it.
-- **It does not walk:** the Z slide pushes with 59 N when it speeds up, the rubber holds 917 N (friction 0.5 assumed).
+- **The front feet carry about 209 N each.** An angle of 3 mm in each side wall stands on them. It sees 44 N/mm², 114 with that person on it.
+- **It does not walk:** the Z slide pushes with 59 N when it speeds up, the rubber holds 922 N (friction 0.5 assumed).
 
 ## Open
 

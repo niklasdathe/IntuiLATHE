@@ -4,20 +4,20 @@
   589.1,
   642.0
  ],
- "machine_kg": 187,
- "packed_kg": 201,
+ "machine_kg": 188,
+ "packed_kg": 202,
  "packed_height_mm": 842,
  "room_per_end_after_hood_mm": 0.8,
  "room_per_side_after_hood_mm": 1.1,
  "cg_above_floor_mm": 454,
  "cg_off_centre_mm": 67,
  "tips_sideways_at_g": 0.51,
- "tips_at_deg": 27.1,
+ "tips_at_deg": 27.2,
  "tips_over_the_end_at_g": 0.85,
  "stands_the_tip_test": true,
  "stands_in_the_truck_without_straps": true,
  "drop_without_foam_mean_g": 20.0,
- "drop_without_foam_mean_N_per_foot": 6131,
+ "drop_without_foam_mean_N_per_foot": 6144,
  "drop": {
   "roof_N_per_mm": 293,
   "drive_mounts_hz": {
@@ -41,7 +41,7 @@
   },
   "foam_x1": {
    "machine_g": 7.1,
-   "way_mm": 25.9,
+   "way_mm": 26.0,
    "drives_g": {
     "axis_drive_x": 7.3,
     "axis_drive_z": 7.4,
@@ -57,17 +57,17 @@
    "screen_foam_pressed_percent": 17,
    "screen_moves_mm": [
     10.1,
-    4.4
+    4.3
    ],
-   "roof_N": 502,
-   "roof_MPa": 117
+   "roof_N": 501,
+   "roof_MPa": 116
   },
   "foam_x1.5": {
    "machine_g": 8.5,
    "way_mm": 19.9,
    "drives_g": {
     "axis_drive_x": 8.9,
-    "axis_drive_z": 9.0,
+    "axis_drive_z": 8.9,
     "spindle_drive": 9.1
    },
    "pull_on_upper_screw_N": {
@@ -82,7 +82,7 @@
     9.3,
     6.5
    ],
-   "roof_N": 642,
+   "roof_N": 639,
    "roof_MPa": 149
   },
   "holds_on_foam": true
