@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("gmsh")
 from design import display as D  # noqa: E402
 from design import packing as P  # noqa: E402
 

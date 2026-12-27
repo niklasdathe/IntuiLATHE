@@ -2,7 +2,6 @@
 import numpy as np
 import pytest
 
-pytest.importorskip("gmsh")
 
 from design import flange as F
 from turret.solidfe import STEEL

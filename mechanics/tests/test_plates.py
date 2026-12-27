@@ -3,7 +3,6 @@ import re
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import bought, concept as C, holes, plates as P  # noqa: E402
 
 

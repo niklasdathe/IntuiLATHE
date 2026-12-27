@@ -1,13 +1,10 @@
 """Stiffness of the screwed flat joints (design/bolted_joints.py)."""
 import json
 import math
-import os
-import shutil
 
 import numpy as np
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import bolted_joints as B  # noqa: E402
 from intuilathe.params import ROOT  # noqa: E402
 
@@ -43,7 +40,6 @@ def test_chuck_flange_by_hand():
     assert B.chuck_tilt() == pytest.approx(math.pi / 64 * (9.6 ** 4 - 7.2 ** 4) / 0.00408 * 100, rel=0.01)
 
 
-@pytest.mark.skipif(not (os.environ.get("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli")), reason="cuts the faces out of the solids with solidcraft-cli")
 def test_table_belongs_to_this_model():
     # No outside reference: regression, the file is written by python3 -m design.bolted_joints
     r = json.loads((ROOT / "design" / "bolted_joints.json").read_text())

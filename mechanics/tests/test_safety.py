@@ -76,7 +76,6 @@ def test_x_slide_needs_a_brake():
 
 def test_lock_and_key_touch_nothing():
     # No outside reference: geometry of our own model, every position of the machine, and the key while the lid opens
-    pytest.importorskip("manifold3d")
     room, skipped = S.room(("cut", "scan_end", "tailstock", "swing"))
     assert all(q[0] >= 2.0 for q in room.values()), room
     assert not [n for n in skipped if n.startswith(("lid_lock", "lid_key", "lid_sensor", "lid_magnet", "lid_line", "wall", "x_", "scan"))]
@@ -91,7 +90,6 @@ def test_lock_and_key_touch_nothing():
 def test_release_tool_reaches_the_latch():
     # Reference: geometry: with the plug out, a straight pin of 5 mm runs from outside through cover, wall and plate to the latch and meets nothing else; outside
     # there is room for a handle of 30 mm along 100 mm, beside the screen
-    pytest.importorskip("manifold3d")
     from design import enclosure as E
     from design.flat import solid
     M, r = E.M, S.P["release"]

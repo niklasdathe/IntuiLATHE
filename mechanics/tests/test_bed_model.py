@@ -9,7 +9,6 @@ from design import concept as C
 from design import enclosure as E
 from intuilathe import shell
 
-pytest.importorskip("manifold3d")
 from design import flat as F  # noqa: E402
 
 PANELS = C.panels_with_boxes()[0]

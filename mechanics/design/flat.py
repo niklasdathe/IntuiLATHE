@@ -38,6 +38,10 @@ def arc(phi, r, t):
     return math.radians(phi) * (r + t / 2 * k_factor(r, t))
 
 
+class NotKnown(ValueError):
+    """The body has a step that solid() can not draw (balls, turned rings, inserts); turret/meshfit.py can."""
+
+
 def solid(part, quality=72):
     """The body as a manifold, from the box, cylinder and extrusion steps of the model."""
     import manifold3d as m3
@@ -73,9 +77,10 @@ def solid(part, quality=72):
         elif name == "solid.extrude":
             x, y, o = frame(sketch)
             q = pts if Polygon(pts).exterior.is_ccw else pts[::-1]
-            s = m3.Manifold.extrude(m3.CrossSection([q]), p["distance"]).transform(np.column_stack([x, y, np.cross(x, y), o]))
+            d = float(p["distance"])                                 # against the plane's normal when negative
+            s = m3.Manifold.extrude(m3.CrossSection([q]), abs(d)).translate((0, 0, min(d, 0.0))).transform(np.column_stack([x, y, np.cross(x, y), o]))
         else:
-            raise ValueError(f"{part.name}: {name} is not known here")
+            raise NotKnown(f"{part.name}: {name} is not known here")
         out = s if p["operation"] == "new" else out + s if p["operation"] == "join" else out - s
     return out
 

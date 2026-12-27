@@ -35,11 +35,8 @@ def shank(q, cut_to):
 
 
 def body(q, l1, l2, plan, h=None, b=None, round_=False):
-    r = {"h": h or q["h"], "b": b or q["b"], "f": q["f"], "l1": l1, "l2": l2,
-         "source": f"IntuiLATHE mechanics/params/tools.yaml {spec()['version']}: {q['tag']}", "plan": plan}
-    if round_:
-        r["round"] = True
-    return r
+    return {"h": h or q["h"], "b": b or q["b"], "f": q["f"], "l1": l1, "l2": l2,
+         "source": f"IntuiLATHE mechanics/params/tools.yaml {spec()['version']}: {q['tag']}", "plan": plan, "round": round_}
 
 
 def kind(q):

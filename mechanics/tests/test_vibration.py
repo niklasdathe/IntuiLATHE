@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("gmsh")
 from design import concept as C  # noqa: E402
 from design import vibration as V  # noqa: E402
 from intuilathe.frame import Model  # noqa: E402

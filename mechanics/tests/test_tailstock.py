@@ -132,7 +132,6 @@ def test_price_line_is_the_sum_of_the_parts():
 
 def test_bearing_is_drawn_true_to_size():
     # Reference: NSK 7001AW (12 x 28 x 8) and SKF 7001 CD/P4A (10 balls 4.762, shoulders 17.1 and 22.9)
-    pytest.importorskip("manifold3d")
     from design.flat import solid
     B = P["bearing"]
     assert (B["d"], B["D"], B["B"], B["balls"], B["ball_d"], B["d1"], B["D1"]) == (12.0, 28.0, 8.0, 10, 4.762, 17.1, 22.9)

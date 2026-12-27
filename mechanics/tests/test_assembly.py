@@ -4,7 +4,6 @@ import re
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import assembly as A  # noqa: E402
 from design import enclosure as E  # noqa: E402
 from intuilathe.params import ROOT  # noqa: E402

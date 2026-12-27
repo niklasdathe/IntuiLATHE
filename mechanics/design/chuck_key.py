@@ -3,7 +3,7 @@ direction in which a key can point. `python3 -m design.chuck_key` writes chuck_k
 import numpy as np
 
 from . import enclosure as E
-from .flat import solid
+from .flat import NotKnown, solid
 from .spindle import P
 
 KEY = {"model": "Hoffmann 317810 100, 8 mm square, spring sleeve pushes it out", "long": 130.0, "r": 5.0,        # read: hoffmann-group.com, 2026-12-27; r assumed
@@ -20,7 +20,7 @@ def triangles(z, groups=FIXED):
             continue
         try:
             m = solid(part, 48).to_mesh()
-        except (ValueError, RuntimeError):
+        except NotKnown:
             continue
         v = np.asarray(m.vert_properties, float)[:, :3]
         t = (v if at is None else v @ np.asarray(at)[:3, :3].T + np.asarray(at)[:3, 3])[np.asarray(m.tri_verts)]

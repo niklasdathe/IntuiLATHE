@@ -3,7 +3,6 @@ import math
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import flat as F  # noqa: E402
 
 
@@ -114,7 +113,7 @@ def test_gutter_leaves_the_sand_plugs_free(guides):
 
 def test_files_in_a_second_program(parts, covers, guides, tmp_path):
     # Reference: ezdxf reads the file on its own; its areas must be those of the pattern
-    ezdxf = pytest.importorskip("ezdxf")
+    import ezdxf
     for p in [*parts.values(), *covers.values(), *guides.values()]:
         f = tmp_path / "a.dxf"
         f.write_text(F.dxf(p))

@@ -4,7 +4,6 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip("gmsh")
 from scipy.sparse.linalg import splu  # noqa: E402
 
 from intuilathe.shell import ALU, STEEL, average, assemble, mesh, rect_panel  # noqa: E402

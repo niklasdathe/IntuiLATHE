@@ -3,7 +3,6 @@ import json
 
 import pytest
 
-pytest.importorskip("gmsh")
 from design import concept as C  # noqa: E402
 from design import milling as F  # noqa: E402
 from intuilathe.params import ROOT  # noqa: E402

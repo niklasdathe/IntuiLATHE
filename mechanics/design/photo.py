@@ -73,18 +73,17 @@ def describe(view, parts):
 
 def export_mesh(view):
     """The same, much faster: every body meshed by itself, most of them with manifold3d, balls, springs and turned rings with SolidCraft."""
-    import manifold3d as m3
     import numpy as np
 
     from design import enclosure as E, fit
-    from design.flat import solid
+    from design.flat import NotKnown, solid
     from intuilathe.scene import OUT, rot_to_world
     OUT.mkdir(exist_ok=True)
     R, n, lines, parts, shapes, odd = np.asarray(rot_to_world(45.0)), 1, [], shown(view), {}, []
     for part in parts:
         try:
             shapes[part[0]] = solid(part[1], 128)
-        except (ValueError, m3.ManifoldError):
+        except NotKnown:
             odd.append(part)
     shapes |= fit.meshes(odd)
     for name, _, A, _ in parts:

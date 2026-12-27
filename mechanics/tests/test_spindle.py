@@ -3,8 +3,6 @@ import math
 
 import pytest
 
-pytest.importorskip("gmsh")
-pytest.importorskip("manifold3d")
 from design import enclosure as E  # noqa: E402
 from design import flat as F  # noqa: E402
 from design import spindle as S  # noqa: E402
@@ -19,7 +17,7 @@ def scene():
     for p in E.scene("cut"):
         try:
             out.append((*p, F.solid(p[1])))
-        except Exception:                                           # spheres, turned shapes, points of the turret; none of them is part of the spindle
+        except F.NotKnown:                                          # spheres, turned shapes, points of the turret; none of them is part of the spindle
             assert p[3] not in MINE
     return out
 

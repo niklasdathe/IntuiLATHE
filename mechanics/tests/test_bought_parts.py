@@ -4,7 +4,6 @@ import math
 
 import pytest
 
-pytest.importorskip("manifold3d")
 from design import bought as K  # noqa: E402
 from design import concept as C  # noqa: E402
 from design import flat as F  # noqa: E402
