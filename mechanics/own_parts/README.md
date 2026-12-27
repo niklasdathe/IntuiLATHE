@@ -55,8 +55,8 @@ Blue: from bar of at most 22 mm through the chuck. Orange: blank changed by hand
 29 of 32 parts come out complete in IntuiCAM. For one lathe they are 59 pieces, 84 minutes of machine time and 115 with handling; 44 of the pieces (16 parts, 48 minutes) can come from the bar without a hand. Machine time calculated, handling assumed.
 <!-- end of table -->
 
-Sawn off means: the 2 mm blade reaches 14 mm deep, so more than 28 mm of solid material does not come off by itself. `centre`: the cone is turned in a second clamping, whose plan IntuiCAM refuses,
-because it takes the 0.2 mm tip of the cone for the thickness of the whole part; the time is taken from that plan.
+Sawn off means: the 2 mm blade reaches 14 mm deep, so more than 28 mm of solid material does not come off by itself. `centre`: the cone is turned in a second clamping. IntuiCAM refuses the plan in two setups,
+because its first setup already turns the cone down to its tip while the part still hangs on it; the time is taken from that plan's second setup.
 
 **The chuck is the weak point.** For 30 of the 32 parts the 14 kN taken for the hand chuck are less than VDI 3106 asks for with its safety factors: about 19 to 53 kN for most, 50 to 117 kN
 for the thin bars, which stand out 3 to 6 diameters. IntuiCAM reports this as a warning, not as a part that moves. Expect lighter cuts, a collet, or a centre for these,
@@ -76,14 +76,14 @@ The reasons are in `not_turned_here` of the parameter file. In short: spindle (9
 
 ## Changes that let the lathe make more (proposed, not in the model)
 
-| Change | Why | What it costs |
+| Change | Why | What it costs or needs |
 |---|---|---|
-| Turret shaft and hub: two-start M24, lead 5, pitch 2.5, in place of Tr24 x 5 | cut with the 60° insert of the set | the thread rubs more: 19.8 in place of 18.0 Nm at the wheel for 8 kN, of 22.6 Nm there are (calculated with `turret/calc.py`) |
+| Turret shaft and hub: two-start M24, lead 5, pitch 2.5, in place of Tr24 x 5 | cut with the 60° insert of the set | the thread rubs more: 19.8 in place of 18.0 Nm at the wheel for 8 kN, of 22.6 Nm there are (calculated with `turret/calc.py`). Only once the friction has been measured; until then the shaft and the hub are planned here with a thread the model does not have |
 | Tailstock screw and nut: M12 x 1.75 in place of Tr12 x 3 | the same insert | 1.7 times the turns of the knob; torque about the same, 2.8 in place of 2.9 Nm (calculated) |
-| Pins of the lid springs with M6 in place of a weld | turned in one go | four tapped holes |
-| Posts of the handles on a small flat, one screw M5 each | square end in place of a saddle | the flat has to be milled on the handle |
+| Pins of the lid springs with M6 in place of a weld | turned in one go | a nut in the sheet, and the seal must stay tight |
+| Posts of the handles on a small flat, one screw M5 each | square end in place of a saddle | the flat has to be milled on the handle, and something must stop the post from turning |
 | End ring of the spindle from bright bar 55 | outside stays as bought | none known |
-| Rear cover of the spindle 98 mm, glued in, in place of 110 mm with four screws | fits the chuck from its bore | the bearing is reached only by breaking the glue |
+| Rear cover of the spindle 98 mm in place of 110 mm with four screws | fits the lathe, held in its bore | sliding fit with an O-ring or one radial screw, because the nut for the bearing preload is behind it |
 
 ## What production needs besides
 
