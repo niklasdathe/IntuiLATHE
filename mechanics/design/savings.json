@@ -1,11 +1,11 @@
 {
  "today": 2141,
  "same_machine_in": {
-  "Poland": 1500,
-  "Poland, 100,000 pieces": 1360
+  "Poland": 1506,
+  "Poland, 100,000 pieces": 1365
  },
  "after": {
-  "same machine": 1713,
+  "same machine": 1714,
   "less in the box": 1359,
   "where and how many": 1041
  },
@@ -131,24 +131,24 @@
    "tag": "read: USD 28 at 10,000, 2 GB (szpretech.en.made-in-china.com, 2026-12-26)"
   },
   {
-   "id": "own_lathes",
-   "name": "Turned parts on Intui lathes instead of bought CNC lathes",
-   "step": "same machine",
-   "alone": 28,
-   "in_order": 7,
-   "tools_eur": 0,
-   "lose": "nothing; it also tests the product every day",
-   "tag": "assumed: 2.5 times slower, EUR 4,500 a machine with loader and bar feed, one person for 12"
-  },
-  {
    "id": "castings",
    "name": "Turret housing die cast, disc and spindle blank cast or forged near size",
    "step": "same machine",
    "alone": 21,
-   "in_order": 7,
+   "in_order": 6,
    "tools_eur": 120000,
    "lose": "nothing; seats and sealing faces are still machined, pores there could leak. The tailstock stays steel: grey iron is half as stiff and it is already soft",
    "tag": "assumed: minutes saved, cast iron EUR 1.90 and die casting 4.50 a kg, forging 1.90"
+  },
+  {
+   "id": "own_lathes",
+   "name": "Nine turned parts on Intui lathes instead of bought CNC lathes",
+   "step": "same machine",
+   "alone": 11,
+   "in_order": 7,
+   "tools_eur": 0,
+   "lose": "nothing; it also tests the product every day. Without a hand only with a power chuck and a bar puller, which the lathe does not have yet",
+   "tag": "minutes calculated by IntuiCAM, handling and sawing off assumed: turret shaft 10.7, bearing seat 5.4, worm carrier 2.0; end ring 2.9, spacer 3.5, pulley 5.5, encoder ring 3.0 and 2 spacers 2.2 of the spindle. EUR 4,500 a machine with loader and one person for four assumed. Spindle, cartridge, covers and turret disc are too big for it"
   },
   {
    "id": "moulded",
@@ -161,31 +161,31 @@
    "tag": "assumed: 2.5 kg of filled plastic at EUR 3.50 a kg with moulding; moulds of USD 30,000 to 100,000 for large ones read (injectionmoldchina.com)"
   },
   {
-   "id": "scanner",
-   "name": "Scanner sold apart",
-   "step": "less in the box",
-   "alone": 162,
-   "in_order": 111,
-   "tools_eur": 0,
-   "lose": "no measuring in the machine, tools are set by hand; the feature that no rival has",
-   "tag": "calculated"
-  },
-  {
    "id": "turret",
    "name": "Plate for one to three tools instead of the turret",
    "step": "less in the box",
    "alone": 149,
-   "in_order": 106,
+   "in_order": 112,
    "tools_eur": 0,
    "lose": "no automatic change of eight tools; the rest by hand, so no parts without a person",
    "tag": "calculated, plate assumed"
+  },
+  {
+   "id": "scanner",
+   "name": "Scanner sold apart",
+   "step": "less in the box",
+   "alone": 162,
+   "in_order": 106,
+   "tools_eur": 0,
+   "lose": "no measuring in the machine, tools are set by hand; the feature that no rival has",
+   "tag": "calculated"
   },
   {
    "id": "tailstock",
    "name": "Tailstock sold apart",
    "step": "less in the box",
    "alone": 88,
-   "in_order": 65,
+   "in_order": 64,
    "tools_eur": 0,
    "lose": "long thin parts need the extra",
    "tag": "calculated"
@@ -225,7 +225,7 @@
    "name": "100,000 lathes instead of 30,000",
    "step": "where and how many",
    "alone": 146,
-   "in_order": 186,
+   "in_order": 189,
    "tools_eur": 0,
    "lose": "nothing in the machine; the market must be there",
    "tag": "calculated; parts bought in larger numbers get cheaper too, not counted"
@@ -235,7 +235,7 @@
    "name": "Factory in Poland",
    "step": "where and how many",
    "alone": 439,
-   "in_order": 132,
+   "in_order": 129,
    "tools_eur": 0,
    "lose": "nothing in the machine",
    "tag": "read: EUR 17.10 an hour in manufacturing, 2025 (Destatis, EU comparison); EUR 38,000 a year for planners assumed"

@@ -4,9 +4,9 @@ Two prices of the same machine, both from the parts lists of the design. **Calcu
 
 | | One machine, ordered part by part | One of 30,000 from an own factory |
 |---|---|---|
-| Price | about **EUR 11,700 with VAT** (9,850 without) | about **EUR 2,140 without VAT** |
-| If all prices are off the same way | 8,400 to 16,100 | 1,430 to 3,060 |
-| Resting on prices read from a page | 16 % | 2 % |
+| Price | about **EUR 12,300 with VAT** (10,350 without) | about **EUR 2,140 without VAT** |
+| If all prices are off the same way | 8,900 to 16,700 | 1,430 to 3,060 |
+| Resting on prices read from a page | 19 % | 2 % |
 | Who puts it together | you, about 45 hours, not paid in the price | 9 paid hours, 3 of them wiring |
 | Not in it | your hours, spare parts, mistakes | profit, development, warranty, freight to the buyer, VAT |
 
@@ -20,7 +20,9 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 ## One machine
 
 - **Setting up is the price, not cutting.** 42 different turned and milled parts at EUR 50 each are 2,100, their machine time is 210. Fewer different parts help more than shorter cutting.
-- **Sheets, 3,150 with paint:** 74 different sheets. Bed, one cross plate and lid have a price read for one piece; the others follow the curve through these three (`p1 = 7.6 x p100^0.75`). Three points are few, small sheets lie outside them.
+- **Sheets, 3,630 with paint:** 74 different sheets, 68 of them with a price read for one piece at an online maker ([`sheet_prices_one.yaml`](../params/sheet_prices_one.yaml)). It takes our drawings only flat, so sheets with bends count 1.8 times:
+  the mean of bed, cross plate and lid, read bent and flat. Three are few, and the lid alone is 2.7. The other six follow the curve from their price at 100.
+- **Even a sheet the size of a hand costs EUR 12 to 20.** Every sheet less saves that much, or twice it with bends ([issue 244](https://github.com/niklasdathe/IntuiLATHE/issues/244)).
 - Machined parts are priced like a cheap maker in China. Held against one read price: a simple aluminium bracket costs USD 66 there without freight ([comparison of 2026-03](https://www.otronatlas.com/price-comparison/is-xometry-expensive/)).
 - Own boards: five are the least order, so one lathe pays for five.
 - Things you already have (tools) are counted in full. The Mesa 7C81 and the Raspberry Pi 5 are for tests only and are not in either price.
