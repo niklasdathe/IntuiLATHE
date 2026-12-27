@@ -47,7 +47,24 @@ class Mesh:
     panel: np.ndarray            # index of the panel each quad belongs to
 
 
+_MESHES = {}                     # panels and size -> their mesh, the last few
+
+
 def mesh(panels, h=16.0) -> Mesh:
+    """Mesh of the panels. gmsh's quad mesher places a few nodes differently at every call, so the same panels get the mesh of
+    the first call back: nodes found in one call then fit a bed built in another. A new process still differs by a few nodes."""
+    key = repr((float(h), [(np.asarray(p.pts, float).tolist(), [np.asarray(q, float).tolist() for q in p.holes]) for p in panels]))
+    if key not in _MESHES:
+        while len(_MESHES) >= 4:
+            del _MESHES[next(iter(_MESHES))]
+        _MESHES[key] = _mesh(panels, h)
+    x, q, own = (a.copy() for a in _MESHES[key])
+    g = lambda f: np.array([f(p) for p in panels])[own]
+    return Mesh(x, q, g(lambda p: p.t), g(lambda p: p.mat["E"]), g(lambda p: p.mat["nu"]), g(lambda p: p.mat["rho"]), own)
+
+
+def _mesh(panels, h):
+    """Nodes, quads and the panel of each quad."""
     import gmsh
     gmsh.initialize(interruptible=False)
     try:
@@ -86,9 +103,7 @@ def mesh(panels, h=16.0) -> Mesh:
         gmsh.finalize()
     q, own = np.array(q), np.array(own)
     used, inv = np.unique(q, return_inverse=True)
-    g = lambda f: np.array([f(p) for p in panels])[own]
-    return Mesh(np.asarray(xyz).reshape(-1, 3)[used], inv.reshape(-1, 4), g(lambda p: p.t), g(lambda p: p.mat["E"]),
-                g(lambda p: p.mat["nu"]), g(lambda p: p.mat["rho"]), own)
+    return np.asarray(xyz).reshape(-1, 3)[used], inv.reshape(-1, 4), own
 
 
 def _shape(r, s):
