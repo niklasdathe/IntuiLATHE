@@ -72,7 +72,8 @@ Prices: [cost-options.md](cost-options.md). Cables: [cables-list.md](cables-list
 | Pieces | Part | Type or material | |
 |---|---|---|---|
 | 1 | disc | steel, drawing turret_disc | ours |
-| 1 | housing with foot | aluminium, drawings housing and housing_worm | ours |
+| 1 | housing | aluminium, drawings housing and housing_worm | ours |
+| 1 | foot on the X carriages | steel plate 20 mm, drawing turret_foot | ours |
 | 2 | rear cover and motor plate | steel sheet | ours |
 | 1 | cover over the turret | sheet or print | ours |
 | 8 | shaft, dog, roller ring, groove ring, bearing seat, wheel spacer, worm shaft, worm carrier | steel, drawings in turret/drawings | ours |
