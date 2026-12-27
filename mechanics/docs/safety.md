@@ -1,6 +1,6 @@
 # Safety of the lathe (2026-12-26)
 
-A design with calculated values. Nothing is built, measured or certified, and it does not replace the risk assessment (ISO 12100) that CE marking asks for.
+A design with calculated values. Nothing is built, measured or certified. A first draft of the risk assessment (ISO 12100) is in [risk-assessment.md](risk-assessment.md).
 From 20 January 2027 the Machinery Regulation (EU) 2023/1230 applies to machines sold in the EU. Inputs: [`safety.yaml`](../params/safety.yaml), numbers: `python3 -m design.safety`.
 
 ![Circuit and stopping times](../design/safety.png)
@@ -67,7 +67,7 @@ The battery lasts about two years (manual), its places are in [cables.md](cables
 | Pane gets brittle from coolant | Change it after 2 years when wet, 5 years when sealed (advice of window makers). Date goes on the pane | instructions |
 | Emergency | Stop button with two opening contacts, one in each channel of the stop circuit | designed |
 | Power fails | Latch stays shut (its hook needs no power); X brake closes; release by hand: pull the rubber plug in the right plate below the screen, push a 5 mm pin through to the latch. Only when the spindle stands still. Where the latch must be pushed is assumed, its maker shows no drawing | designed |
-| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). The rear cover needs a tool and a label | open |
+| Electric shock in the bays | Drives hold voltage for 10 minutes after switching off (manual). The rear cover needs a tool; its label is not made yet | cover designed, label open |
 | Long bar whips out of the left end | Bars must not stick out of the left cover | instructions |
 | Coolant mist, oil fire | Water based coolant only, no magnesium | instructions |
 
@@ -87,7 +87,7 @@ Version 0.1 with the coded lock cost 222, version 0.2 with the relay 48.
 
 ## Open
 
-- Latch and sensor carry no safety certificate, so no performance level (ISO 13849-1) can be claimed. Selling the lathe in the EU needs a risk assessment that accepts them, or the coded lock.
+- Latch and sensor carry no safety certificate, so no performance level (ISO 13849-1) can be claimed. The [draft](risk-assessment.md) accepts them for the builder only.
 - The latch is made for dry lockers. Whether it lives in coolant mist under its drip cover has to be tried, and so does what its contact really reports.
 - That the auxiliary contacts of the contactors are mirror contacts (IEC 60947-4-1, annex F) is not confirmed for the priced type. What current latch and magnet sensor bear is not stated; the small relays keep it near 15 mA.
 - Every opening of the lid costs about 6 s, because the drives start anew.
