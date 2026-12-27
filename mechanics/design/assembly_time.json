@@ -1,0 +1,148 @@
+{
+ "today": {
+  "glue and rivet the body": 40.7,
+  "headstock, align and pour": 17.2,
+  "rails, screws, axis motors": 32.7,
+  "spindle": 13.3,
+  "turret": 16.7,
+  "tailstock": 11.2,
+  "scanner, with setting and calibration": 40.1,
+  "lid, tub, covers, seals": 38.1,
+  "fit bays, boards, drives": 7.0,
+  "screen and controls": 5.4,
+  "test run, first part, measuring": 25.0,
+  "pack": 8.4
+ },
+ "after": {
+  "glue and rivet the body": 20.2,
+  "headstock, align and pour": 4.0,
+  "rails, screws, axis motors": 24.3,
+  "spindle": 11.7,
+  "turret": 12.5,
+  "tailstock": 10.1,
+  "scanner, with setting and calibration": 11.9,
+  "lid, tub, covers, seals": 23.6,
+  "fit bays, boards, drives": 4.4,
+  "screen and controls": 4.1,
+  "test run, first part, measuring": 10.5,
+  "pack": 8.4
+ },
+ "sum": {
+  "today": 255.7,
+  "after": 145.7
+ },
+ "ways": [
+  {
+   "name": "fed screws",
+   "minutes": 33.6,
+   "kind": "line",
+   "eur": 200000,
+   "mill_min": 0.0
+  },
+  {
+   "name": "glue by robot, nuts pressed in flat sheets",
+   "minutes": 20.0,
+   "kind": "line",
+   "eur": 250000,
+   "mill_min": 0.0
+  },
+  {
+   "name": "seat of the spindle bored in the body",
+   "minutes": 12.2,
+   "kind": "part",
+   "eur": 0,
+   "mill_min": 8.0
+  },
+  {
+   "name": "scanner set by a machine",
+   "minutes": 23.0,
+   "kind": "line",
+   "eur": 300000,
+   "mill_min": 0.0
+  },
+  {
+   "name": "test run by program",
+   "minutes": 14.5,
+   "kind": "line",
+   "eur": 200000,
+   "mill_min": 0.0
+  },
+  {
+   "name": "fewer screws and small parts",
+   "minutes": 6.7,
+   "kind": "part",
+   "eur": 20000,
+   "mill_min": 0.0
+  }
+ ],
+ "steps_today": {
+  "screw": [
+   430,
+   70.2
+  ],
+  "minute": [
+   69.5,
+   69.5
+  ],
+  "hold": [
+   158,
+   23.3
+  ],
+  "gauge": [
+   31,
+   20.7
+  ],
+  "rivet": [
+   84,
+   13.7
+  ],
+  "bead": [
+   30,
+   12.5
+  ],
+  "fit": [
+   133,
+   12.2
+  ],
+  "retorque": [
+   82,
+   5.5
+  ],
+  "wipe": [
+   16,
+   5.3
+  ],
+  "rivet_nut": [
+   31,
+   5.1
+  ],
+  "adjust": [
+   9,
+   4.5
+  ],
+  "snap": [
+   48,
+   2.8
+  ],
+  "grease": [
+   9,
+   2.2
+  ],
+  "walk": [
+   43,
+   2.1
+  ],
+  "turn_over": [
+   2,
+   2.0
+  ],
+  "rubber": [
+   6,
+   2.0
+  ],
+  "heavy": [
+   9,
+   2.0
+  ]
+ }
+}

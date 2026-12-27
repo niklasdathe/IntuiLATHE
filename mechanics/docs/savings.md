@@ -5,12 +5,12 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 
 | | EUR |
 |---|---|
-| Today | about 2,000 |
-| Same machine, all ten changes the buyer does not notice | about **1,720** |
-| ... built in Poland | about **1,510** |
-| ... and 100,000 of them | about **1,370** |
-| Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,360 |
-| Everything together | about 1,045 |
+| Today | about 1,975 |
+| Same machine, all ten changes the buyer does not notice | about **1,700** |
+| ... built in Poland | about **1,505** |
+| ... and 100,000 of them | about **1,365** |
+| Scanner, turret, tailstock, tools and collets sold apart, in Germany | about 1,350 |
+| Everything together | about 1,040 |
 
 ![Savings](../design/savings.png)
 
@@ -18,7 +18,7 @@ Ideas and assumptions: [`params/savings.yaml`](../params/savings.yaml), run with
 
 | | EUR |
 |---|---|
-| Hands: assembly 270, wiring 20 | 290 |
+| Hands: assembly 250, wiring 20 | 270 |
 | Three servo motors with drives, turret motor | 280 |
 | Turning and milling with bars | 230 |
 | Sheet metal and paint | 225 |
@@ -39,7 +39,7 @@ Alone = saved on today's lathe. In order = saved on top of the ones above it. Mo
 | Change | Alone | In order | What it costs |
 |---|---|---|---|
 | Machining around the clock, one person for eight machines | 94 | 94 | loaders and tool watch must run without people |
-| Built to snap and drop in place, scanner set and lathe tested by a bench | 81 | 81 | a pilot line must prove the minutes |
+| Assembly from 256 to 146 minutes ([assembly-time.md](assembly-time.md)) | 73 | 74 | a pilot line must prove the minutes |
 | Bare servo motors with one own drive board | 36 | 36 | a year of development; EMC and safety at 230 V |
 | Scanner lenses of moulded glass or plastic | 18 | 18 | measuring error to be checked |
 | Moulded packing | 13 | 13 | nothing |
@@ -64,9 +64,9 @@ Parts made on Intui lathes save little money. Spindle, cartridge and turret disc
 
 | Sold apart | Alone | In order | What is lost |
 |---|---|---|---|
-| Scanner | 162 | 106 | measuring in the machine, setting tools by scan |
-| Turret (a plate for one to three tools instead) | 149 | 112 | eight tools by themselves, so no parts without a person |
-| Tailstock | 88 | 64 | long thin parts |
+| Scanner | 163 | 107 | measuring in the machine, setting tools by scan |
+| Turret (a plate for one to three tools instead) | 141 | 105 | eight tools by themselves, so no parts without a person |
+| Tailstock | 84 | 66 | long thin parts |
 | Starter tools | 48 | 48 | cutting out of the box |
 | Collet chuck | 14 | 14 | bars run truer in collets |
 | Hand wheel, axis switch, dial | 10 | 10 | feel when touching off |

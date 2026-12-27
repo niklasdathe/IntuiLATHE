@@ -4,10 +4,10 @@ Two prices of the same machine, both from the parts lists of the design. **Calcu
 
 | | One machine, ordered part by part | One of 30,000 from an own factory |
 |---|---|---|
-| Price | about **EUR 12,400 with VAT** (10,450 without) | about **EUR 2,000 without VAT** |
-| If all prices are off the same way | 9,000 to 16,900 | 1,340 to 2,850 |
+| Price | about **EUR 12,400 with VAT** (10,450 without) | about **EUR 1,975 without VAT** |
+| If all prices are off the same way | 9,000 to 16,900 | 1,320 to 2,820 |
 | Resting on prices read from a page | 19 % | 2 % |
-| Who puts it together | you, about 45 hours, not paid in the price | 5.8 paid hours, 25 minutes of them wiring |
+| Who puts it together | you, about 45 hours, not paid in the price | 5.4 paid hours, 25 minutes of them wiring |
 | Not in it | your hours, spare parts, mistakes | profit, development, warranty, freight to the buyer, VAT |
 
 ![Both prices](../design/price.png)
@@ -41,17 +41,17 @@ For comparison: 3,604 in parts at 100 pieces from job shops, without assembly ([
 | Drilling and tapping centre | 23 | 2 |
 | Paint line | 4 | 1 |
 
-- **Equipment: EUR 4.1 million**, about 4,800 m² and 45 people in making. Each lathe carries EUR 68 for three of the machines' eight years, with 5 % interest. After the run the equipment still belongs to the owner
+- **Equipment: EUR 4.1 million**, about 4,800 m² and 43 people in making. Each lathe carries EUR 68 for three of the machines' eight years, with 5 % interest. After the run the equipment still belongs to the owner
   and is worth about 2.6 million on paper; writing all of it off on this run adds EUR 86 to each lathe.
-- **Work is now the big part:** assembly 270, wiring 20 (20 minutes of hands, calculated step by step in [wiring.md](wiring.md)). The cables come finished, with plugs at both ends (21 for all, assumed).
+- **Work is now the big part:** assembly 250 (256 minutes, counted step by step in [assembly-time.md](assembly-time.md)), wiring 20 (20 minutes of hands, calculated step by step in [wiring.md](wiring.md)). The cables come finished, with plugs at both ends (21 for all, assumed).
 - Motors and drives stay at 280.
 - **Own controller**, chosen by the owner and **not proven** ([issue 210](https://github.com/niklasdathe/IntuiLATHE/issues/210)): an RP2350B moves the axes (about EUR 3 with its parts), a module with an RK3566 runs Linux (about 35, more than half of it memory), both on one main board (about 10).
 
 | What if | EUR |
 |---|---|
-| 10,000 lathes in all | 2,400 |
-| 100,000 lathes in all | 1,850 |
-| work at EUR 20 an hour | 1,750 |
+| 10,000 lathes in all | 2,380 |
+| 100,000 lathes in all | 1,825 |
+| work at EUR 20 an hour | 1,740 |
 
 How it gets cheaper: [savings.md](savings.md).
 
@@ -75,4 +75,4 @@ How it gets cheaper: [savings.md](savings.md).
 1. Setting up 42 machined parts at EUR 50 each: real quotes may be half or twice that.
 2. Minutes for milling and turning; they come from the cost lists, where they are assumed, times 0.6 at scale (assumed).
 3. Prices of motors, glass and small parts at 10,000 a year: nearly all assumed, only makers can answer.
-4. Assembly minutes: listed one by one in `params/price.yaml`, all assumed.
+4. Assembly minutes: counted step by step, not timed ([assembly-time.md](assembly-time.md)).
