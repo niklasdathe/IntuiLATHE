@@ -19,6 +19,7 @@ VIEWS = {"closed": {}, "packed": {"folded": True}, "transport": {"folded": True,
          "drive": {"hide": ("drive_cover", "name_plate", "plinth0", "reveal0")}}
 # pictures of docs/cables.md, exported with `mesh`: the electronics without the rear cover, and the cables with only the parts they join
 VIEWS |= {"bays": {}, "cables": {}, "panel": {}, "right": {}, "battery": {"hide": ("drive_cover", "cover_filter", "name_plate", "plinth0", "reveal0", "back_sheet", "hinge_fixed", "hinge_lid", "lid", "lid_bar", "lid_balls", "window", "window_frame", "seal_hinge", "gas_springs", "gas_ears", "cover_screws_still", "cover_screws_lid")}}
+VIEWS |= {f"stage{k}": {"open_deg": 78.0} for k in range(1, 9)}      # docs/assembly.md, bodies from design/assembly.py
 PANEL = ("display_case", "display_bezel", "display_glass", "hand_wheel", "wheel_knob", "axis_switch", "stop_button", "dial_")
 OPEN = ("back_cover", "bay_filter", "display_", "stop_button", "hand_wheel", "wheel_knob", "axis_switch", "dial_")
 JOINED = ("cable_", "battery_box", "spindle_drive", "axis_drive", "turret_body", "power_supply", "main_board", "mains_board", "carrier", "mains_inlet", "z_motor", "x_motor", "spindle_motor", "encoder",
@@ -27,10 +28,16 @@ JOINED = ("cable_", "battery_box", "spindle_drive", "axis_drive", "turret_body",
 CAMS = {"battery": ((-1.25, 1.35, 1.05), (0.02, 0.10, 0.33), 75), "right": ((2.35, -1.75, 0.95), (0.42, -0.02, 0.30), 70), "panel": ((0.486, -1.050, 0.773), (0.646, -0.130, 0.553), 70), "transport": ((0.62, -0.95, 0.80), (0.135, -0.02, 0.31), 95), "bays": ((0.08, 1.5, 0.75), (0.225, 0.17, 0.2), 56), "cables": ((-0.6, 1.75, 0.85), (0.17, 0.06, 0.27), 58), "closed": ((-1.05, -2.75, 1.15), (0.16, 0.02, 0.28), 58), "packed": ((-1.3, -2.75, 1.5), (0.17, 0.05, 0.36), 58), "back": ((1.75, 2.35, 1.2), (0.2, 0.05, 0.28), 58), "open": ((-0.62, -2.45, 1.6), (0.19, 0.02, 0.4), 56), "mounts": ((1.05, -1.0, 1.35), (0.27, 0.05, 0.25), 58), "tailstock": ((0.78, -0.95, 0.88), (0.335, -0.02, 0.27), 62), "lock": ((-0.3, -2.0, 0.42), (0.4, 0.0, 0.42), 66), "drive": ((-1.95, -1.9, 1.0), (-0.02, 0.05, 0.22), 62)}
 
 
+CAMS |= {f"stage{k}": ((-0.8, 2.3, 1.45), (0.2, 0.06, 0.28), 58) if k == 7 else CAMS["open"] for k in range(1, 9)}
+
+
 def shown(view):
     """Bodies of a view."""
     from design import enclosure as E, packing
     parts = E.scene({"tailstock": "tailstock", "packed": "packed", "transport": "packed"}.get(view, "cut"), **VIEWS[view])
+    if view.startswith("stage"):
+        from design import assembly
+        parts = [p for p in parts if 0 < assembly.stage(p[0]) <= int(view[5:])]
     if view == "mounts":
         parts = [p for p in parts if p[3] not in ("turret", "scanner", "tailstock")]
     if view == "packed":
