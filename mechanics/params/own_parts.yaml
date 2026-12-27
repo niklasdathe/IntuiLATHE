@@ -1,0 +1,77 @@
+# Round parts of the lathe that an Intui lathe can turn itself (own_parts/). Sizes come from the model (own_parts/parts.py), never from here.
+# n: pieces per lathe. material: IntuiCAM's id, used for speeds and forces; grade: what we would buy, if IntuiCAM has no such material.
+# stock: [outer diameter, bore] of bar or tube; finished: that surface stays as bought. price: line of the cost files that holds the part today.
+# after: work no lathe with two axes can do. change: what the design has to change first (own_parts/README.md). Nothing is built, cut or measured.
+version: "0.1.0"
+date: "2026-12-27"
+# Every way of holding and turning is tried; the plan with the fewest findings wins, then the shortest.
+extra_drills:            # in the ER20 chuck of station 6, beside the drills of params/tools.yaml. Lengths DIN 338, the last one DIN 1897, from memory, unverified
+  - {d: 3.0, total_l: 61, flute_l: 33, for: "bush for 3 mm bars"}
+  - {d: 4.0, total_l: 75, flute_l: 43, for: "bushes for 4 mm bars"}
+  - {d: 4.5, total_l: 80, flute_l: 47, for: "M4 clearance, ISO 273 medium"}
+  - {d: 5.5, total_l: 93, flute_l: 57, for: "M5 clearance, ISO 273 medium"}
+  - {d: 6.0, total_l: 93, flute_l: 57, for: "bush for 6 mm bars"}
+  - {d: 13.0, total_l: 102, flute_l: 51, for: "through hole of the quill; the largest an ER20 collet holds"}
+extra_bar:               # swapped for T7 in station 2, sleeve 20/10. Usual sizes of an A10K bar with CCMT 0602 inserts, from memory, unverified; 40 = 4 x its diameter
+  {d: 10.0, f: 7.0, min_bore: 13.0, out: 40.0, for: "bores from 13 mm that are 32 to 40 mm deep: hub, quill, sleeve 20/16"}
+handling:                # assumed, nothing tried
+  hand_s: 60             # open the chuck with its key, change the blank, close it, lid, start
+  bar_s: 12              # power chuck and bar puller in the free turret place: the lathe goes on by itself
+  setup_min: 20          # tools, zero, first piece, once per batch
+  saw_s: 90              # part too thick for the parting blade: saw it off, clamp it the other way round, face the back
+  through_chuck: 22.0    # largest bar that feeds through the chuck, params/spindle.yaml
+parts:
+  # spindle and its drive
+  tail_spacer: {n: 1, group: spindle, name: "Spacer on the spindle tail", material: c45, stock: [57, 38], price: spindle shaft housing, tol: "ends parallel within 0.01, bore 45 H7"}
+  end_ring: {n: 1, group: spindle, name: "End ring of the spindle", material: c45, stock: [55, 0], finished: true, change: end_ring, price: spindle shaft housing, after: "drill and sink 6 holes for M4"}
+  pulley_spindle: {n: 1, group: spindle, name: "Belt pulley of the spindle", material: en-aw-6082, stock: [75.25, 0], finished: true, price: spindle belt drive, blank: "stock toothed bar 48 x HTD 5M", tol: "bore 45 H7, run-out 0.03"}
+  encoder_ring: {n: 1, group: spindle, name: "Toothed ring for the encoder belt", material: en-aw-6082, stock: [63.15, 0], finished: true, price: spindle encoder, blank: "toothed bar 100 x 2GT, not checked whether it is sold", tol: "bore 45 H7"}
+  encoder_spacer: {n: 2, group: spindle, name: "Spacer of the encoder plate", material: 11smnpb30, stock: [10, 0], finished: true, price: spindle encoder}
+  # turret
+  turret_shaft: {n: 1, group: turret, name: "Shaft of the turret", material: c45, stock: [50, 0], finished: true, threads: ["M24x2.5-6g"], change: thread, price: "turret: shaft", after: "8 flutes, 4 sunk holes, pin hole", tol: "30 f7 in the bronze bush"}
+  wheel_hub: {n: 1, group: turret, name: "Bronze hub of the worm wheel", material: cuzn39pb3, grade: "bronze CuSn8 or CuSn12", stock: [60, 0], threads: ["M24x2.5-6H"], change: thread, price: "turret: wheel_hub", after: "hole for the driving pin", tol: "40 to press the wheel on"}
+  bearing_seat: {n: 1, group: turret, name: "Seat of the rear turret bearing", material: c45, stock: [70, 0], pull_out: 8, price: "turret: bearing_seat", after: "mill it clear of the worm", tol: "bore 52 H7"}
+  groove_ring: {n: 1, group: turret, name: "Grooved ring of the turret seat", material: c45, stock: [90, 0], price: "turret: groove_ring", after: "24 V grooves, 4 screw holes, nitride", tol: "bore 34 H7, ends parallel within 0.01"}
+  worm_carrier: {n: 1, group: turret, name: "Carrier of the worm bearing", material: en-aw-6082, stock: [32, 0], price: "turret: worm_carrier", tol: "bore 22 H7"}
+  cover_spacer: {n: 2, group: turret, name: "Spacer of the turret cover", material: en-aw-6082, stock: [7, 0], finished: true, price: screws}
+  # tailstock
+  quill: {n: 1, group: tailstock, name: "Quill", material: c45, grade: "chromed bar 20MnV6, 35 f7", stock: [35, 0], finished: true, price: "tailstock: quill", after: keyway, tol: "bore 28 H6 for the bearings"}
+  centre: {n: 1, group: tailstock, name: "Live centre", material: 42crmo4, grade: "100Cr6, hardened after turning, then finished in the same lathe", stock: [20, 0], again_s: 52, again: "cone in a second clamping: time of setup 2 in the plan that IntuiCAM refuses (own_parts/README.md)", threads: ["M12x1.5-6g"], price: "tailstock: hardened centre", after: "harden; last pass on the cone and the seat with a CBN insert", tol: "seat 12 k5"}
+  spacer_outer: {n: 1, group: tailstock, name: "Outer spacer of the centre bearings", material: c45, stock: [30, 0], price: "tailstock: springs, plugs, seal", tol: "same width as the inner one within 0.005"}
+  spacer_inner: {n: 1, group: tailstock, name: "Inner spacer of the centre bearings", material: c45, stock: [18, 0], price: "tailstock: springs, plugs, seal", tol: "same width as the outer one within 0.005"}
+  quill_screw: {n: 1, group: tailstock, name: "Screw of the quill", material: 11smnpb30, stock: [12, 0], finished: true, threads: ["M12x1.75-6g"], change: quill_thread, price: "tailstock: screw and nut"}
+  quill_nut: {n: 1, group: tailstock, name: "Nut of the quill", material: cuzn39pb3, stock: [20, 0], threads: ["M12x1.75-6H"], change: quill_thread, price: "tailstock: screw and nut"}
+  knob_cup: {n: 1, group: tailstock, name: "Cup of the knob", material: 11smnpb30, stock: [55, 0], price: "tailstock: knob cup", after: "press the screw in"}
+  knob_grip: {n: 1, group: tailstock, name: "Grip of the knob", material: en-aw-6082, stock: [60, 0], price: "tailstock: screws, knob", after: "10 flutes, or a knurl"}
+  seat_plug: {n: 2, group: tailstock, name: "Brass plug that presses the quill down", material: cuzn39pb3, stock: [14, 0], finished: true, price: "tailstock: springs, plugs, seal", after: "hollow of 35 mm at the end, slot for the key"}
+  seat_screw: {n: 2, group: tailstock, name: "Threaded plug M16 x 1", material: 11smnpb30, stock: [16, 0], finished: true, threads: ["M16x1-6g"], price: "tailstock: springs, plugs, seal", after: "saw a slot instead of the hexagon"}
+  # housing
+  spring_pin: {n: 4, group: housing, name: "Pin of the lid springs", material: 11smnpb30, stock: [8, 0], finished: true, threads: ["M6x1-6g"], change: spring_pin, price: "enclosure: feet and ears of the gas springs"}
+  handle_post: {n: 4, group: housing, name: "Post of the handles", material: 11smnpb30, stock: [12, 0], finished: true, change: handle, price: enclosure}
+  door_spacer: {n: 12, group: housing, name: "Spacer of the bay doors", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
+  cover_long_spacer: {n: 6, group: housing, name: "Spacer of the left cover", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
+  belt_cover_spacer: {n: 2, group: housing, name: "Spacer of the belt cover, X axis", material: 11smnpb30, stock: [8, 0], finished: true, price: enclosure}
+  transport_bar: {n: 1, group: housing, name: "Red transport bar", material: s235, stock: [20, 0], finished: true, price: "packing, not in the machine", after: paint}
+  # tools that ship with the lathe
+  tool_sleeve_8: {n: 3, group: tools, name: "Tool sleeve 20/8", material: c45, stock: [28, 0], price: "tool set", after: "ream 8 H7, saw the slit", tol: "20 h6 to the bore within 0.01"}
+  tool_sleeve_16: {n: 1, group: tools, name: "Tool sleeve 20/16", material: c45, stock: [28, 0], price: "tool set", after: "saw the slit", tol: "bore 16 H7, to 20 h6 within 0.01"}
+  tool_bush_3: {n: 1, group: tools, name: "Tool bush 8/3", material: 11smnpb30, stock: [12, 0], finished: true, price: "tool set", after: "ream, saw the slit"}
+  tool_bush_4: {n: 2, group: tools, name: "Tool bush 8/4", material: 11smnpb30, stock: [12, 0], finished: true, price: "tool set", after: "ream, saw the slit"}
+  tool_bush_6: {n: 1, group: tools, name: "Tool bush 8/6", material: 11smnpb30, stock: [12, 0], finished: true, price: "tool set", after: "ream, saw the slit"}
+# Round parts looked at and left out, with the reason
+not_turned_here:
+  worm_shaft: "ground bar 8 h6, only cut to length; its end 78 mm out of the jaws can not be faced"
+  sleeve: "honed tube, only cut to length and slotted; IntuiCAM can not leave a bore as bought"
+  handle_ball: "a ball needs jaws bored to its shape for the second side; a bought ball knob costs cents"
+  setter_cup: "flat floor beside a 2 mm bottom, which IntuiCAM does not finish yet; tapped M2.5; not part of the machine"
+  spindle_shaft: "D96 x 216: longer than the 200 mm between chuck and centre, and its bearing seats 60 k5 and h5 (IT5) are ground"
+  cartridge: "D110 x 128: thicker than the chuck and the swing of 100"
+  front_cover: "D95: the chuck grips 90 mm at most from outside; a ring blank held in its bore would do, see change rear_cover"
+  rear_cover: "D110: thicker than the chuck; the change makes it 98"
+  turret_disc: "D146"
+  roller_ring: "D88 x 8: only 8 mm to hold, less than the 12 mm the jaws need; laser-cut blank in bored soft jaws, not planned"
+  turret_dog: "a sector, milled or laser-cut"
+  wheel_spacer: "ring of 1.5 mm, bought as a shim"
+  thrust_ring: "flat with three ears, laser-cut"
+  bought_round: "bearings, nuts, snap rings, screws, coupling, stock pulleys, feet, hand wheel: made by the million, dearer when turned one by one"
+  ball_screws: "hardened, up to 584 mm long"

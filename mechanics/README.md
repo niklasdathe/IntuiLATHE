@@ -11,6 +11,7 @@
 | `tools/` | [the standard tool set](tools/README.md): seven tools and their swap parts, models, limits, prices |
 | `turret/` | [the tool turret](turret/README.md): mechanism, calculation, CAD, tool-change and reach checks |
 | `tailstock/` | [the movable tailstock](tailstock/README.md): rail, clamp, quill, calculation, CAD, cost |
+| `own_parts/` | [parts of the lathe made on the lathe](own_parts/README.md): what fits, plans, minutes, changes that let it make more |
 | `electronics/interface_board/` | [board between the Mesa 7C81 and the lathe](docs/interface-board.md): circuit, layout, plugs, cost |
 | `docs/wiring.md` | [plan of wiring and boards](docs/wiring.md): open channels, electronics unit, what goes on which board, minutes |
 | `docs/` | reports and research notes |

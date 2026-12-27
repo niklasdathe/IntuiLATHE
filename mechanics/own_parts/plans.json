@@ -1,0 +1,1979 @@
+{
+ "tail_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø57.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    5.8
+   ],
+   [
+    "Rough turning",
+    "T1",
+    26.5
+   ],
+   [
+    "Finish facing",
+    "T1",
+    3.9
+   ],
+   [
+    "Rough boring",
+    "T7",
+    36.2
+   ],
+   [
+    "Finish boring",
+    "T7",
+    7.1
+   ],
+   [
+    "Finish turning",
+    "T1",
+    8.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    26.1
+   ]
+  ],
+  "cycle_s": 150.0,
+  "stock": "Ø57.0 × 40.5 mm tube (ID 38.0 mm)",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "tail_spacer.off.standard",
+  "standard_set": true
+ },
+ "end_ring": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø55.0 bar is as large as the part's largest diameter Ø55.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 20876 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 4.6 N·m and 2510 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø55.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    9.2
+   ],
+   [
+    "Rough turning",
+    "T1",
+    1.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    6.2
+   ],
+   [
+    "Finish turning",
+    "T1",
+    2.2
+   ],
+   [
+    "Drilling",
+    "T6",
+    4.8
+   ],
+   [
+    "Rough boring",
+    "T7",
+    14.1
+   ],
+   [
+    "Finish boring",
+    "T7",
+    2.4
+   ],
+   [
+    "Parting off",
+    "T3",
+    35.6
+   ]
+  ],
+  "cycle_s": 112.0,
+  "stock": "Ø55.0 × 25.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "end_ring.off.standard",
+  "standard_set": true
+ },
+ "pulley_spindle": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø75.2 bar is as large as the part's largest diameter Ø75.250: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 18834 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 5.3 N·m and 2014 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø75.2 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T65 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    8.6
+   ],
+   [
+    "Rough turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Finish facing",
+    "T1",
+    7.7
+   ],
+   [
+    "Drilling",
+    "T65",
+    5.9
+   ],
+   [
+    "Rough boring",
+    "T7",
+    79.1
+   ],
+   [
+    "Finish boring",
+    "T7",
+    13.1
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.5
+   ],
+   [
+    "Parting off",
+    "T3",
+    18.4
+   ]
+  ],
+  "cycle_s": 177.0,
+  "stock": "Ø75.2 × 41.5 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "pulley_spindle.off.drills",
+  "saw": true,
+  "standard_set": true
+ },
+ "encoder_ring": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø63.2 bar is as large as the part's largest diameter Ø63.154: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 18683 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 5.3 N·m and 2014 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø63.2 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T65 in station 6 in place of T6",
+    "Facing (T1): T7 A08H-SCLCR06 boring bar 8 mm in station 2 passes the chuck jaws at 0.4 mm",
+    "Finish facing (T1): T7 A08H-SCLCR06 boring bar 8 mm in station 2 passes the chuck jaws at 0.2 mm",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    7.1
+   ],
+   [
+    "Rough turning",
+    "T1",
+    1.0
+   ],
+   [
+    "Finish facing",
+    "T1",
+    6.4
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.3
+   ],
+   [
+    "Drilling",
+    "T65",
+    4.1
+   ],
+   [
+    "Rough boring",
+    "T7",
+    47.4
+   ],
+   [
+    "Finish boring",
+    "T7",
+    4.0
+   ],
+   [
+    "Parting off",
+    "T3",
+    12.1
+   ]
+  ],
+  "cycle_s": 119.0,
+  "stock": "Ø63.2 × 33.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "encoder_ring.off.drills",
+  "standard_set": true
+ },
+ "encoder_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø10.0 bar is as large as the part's largest diameter Ø10.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 49517 N of clamping force with its safety factors, the chuck gives 14000 N (691 N cut on Ø10.0, 21.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T63 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.4
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Drilling",
+    "T63",
+    6.5
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.9
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.1
+   ]
+  ],
+  "cycle_s": 51.0,
+  "stock": "Ø10.0 × 33.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "encoder_spacer.off.drills",
+  "standard_set": false
+ },
+ "turret_shaft": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M24x2.5-6g: no thread undercut: the full thread ends 1.42 mm before the end of its cylinder (DIN 76-1 run-out); the insert would touch the part behind the thread, so the run-out ends at z -39.18",
+    "the Ø50.0 bar is as large as the part's largest diameter Ø50.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 48915 N of clamping force with its safety factors, the chuck gives 14000 N (846 N cut on Ø23.9, 101.2 mm in front of the jaws)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø50.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 4 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    7.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    391.2
+   ],
+   [
+    "Finish facing",
+    "T1",
+    5.4
+   ],
+   [
+    "Finish turning",
+    "T1",
+    20.3
+   ],
+   [
+    "Threading",
+    "T4",
+    11.0
+   ],
+   [
+    "Parting off",
+    "T3",
+    29.3
+   ]
+  ],
+  "cycle_s": 490.0,
+  "stock": "Ø50.0 × 117.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "turret_shaft.off.standard",
+  "saw": true,
+  "standard_set": true
+ },
+ "wheel_hub": {
+  "findings": {
+   "critical": [],
+   "incomplete": [
+    "A08H-SCLCR06 boring bar 8 mm: the bar's envelope reaches r 15.000 at z -27.30 (tip at z -27.80), beyond the wall r 10.759 of the Ø31.000 section (z -31.40 … -27.80); not used for boring",
+    "M24x2.5-6H: not cut: its bore is not machined",
+    "bore Ø21.519 z -0.20…-27.60: 155.1 mm² left (not machined: axial reach or tool access)",
+    "bore Ø31.000 z -27.80…-31.40: 37.4 mm² left (not machined: axial reach or tool access)"
+   ],
+   "quality": [
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø60.0 stock",
+    "workholding: VDI 3106 asks for 20006 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 2.5 N·m and 1171 N of thrust)"
+   ],
+   "note": [
+    "material behind a shoulder left for setup 2, which turns this end from the other side: 28.76 mm² of material stands at z -26.99…-31.40, Ø40.00…Ø55.62, up to 4.40 mm deep",
+    "edges: 5 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)",
+    "setup 2 finishes 2 edge(s) of the former back face"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    3.8
+   ],
+   [
+    "Rough turning",
+    "T1",
+    61.6
+   ],
+   [
+    "Finish facing",
+    "T1",
+    6.5
+   ],
+   [
+    "Finish turning",
+    "T1",
+    15.0
+   ],
+   [
+    "Drilling",
+    "T6",
+    11.5
+   ],
+   [
+    "Parting off",
+    "T3",
+    15.6
+   ],
+   [
+    "Facing",
+    "T1",
+    3.5
+   ],
+   [
+    "Rough turning",
+    "T1",
+    23.4
+   ],
+   [
+    "Finish facing",
+    "T1",
+    5.7
+   ],
+   [
+    "Drilling",
+    "T6",
+    6.0
+   ],
+   [
+    "Rough boring",
+    "T7",
+    16.3
+   ],
+   [
+    "Finish boring",
+    "T7",
+    8.4
+   ],
+   [
+    "Finish turning",
+    "T1",
+    10.9
+   ]
+  ],
+  "cycle_s": 246.0,
+  "stock": "Ø60.0 × 52.4 mm bar",
+  "setups": 2,
+  "tools": "standard",
+  "turned": false,
+  "asked": "auto",
+  "tag": "wheel_hub.auto.standard",
+  "standard_set": true
+ },
+ "bearing_seat": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 20878 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 4.6 N·m and 2510 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø70.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    20.7
+   ],
+   [
+    "Rough turning",
+    "T1",
+    19.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    9.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    6.5
+   ],
+   [
+    "Drilling",
+    "T6",
+    7.3
+   ],
+   [
+    "Rough boring",
+    "T7",
+    83.2
+   ],
+   [
+    "Finish boring",
+    "T7",
+    11.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    68.5
+   ]
+  ],
+  "cycle_s": 262.0,
+  "stock": "Ø70.0 × 35.7 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "bearing_seat.off.standard",
+  "standard_set": true
+ },
+ "groove_ring": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 20920 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 4.6 N·m and 2510 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø90.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "Facing (T1): T7 A08H-SCLCR06 boring bar 8 mm in station 2 passes the chuck jaws at 0.8 mm",
+    "Finish facing (T1): T7 A08H-SCLCR06 boring bar 8 mm in station 2 passes the chuck jaws at 0.8 mm",
+    "edges: 4 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    32.2
+   ],
+   [
+    "Rough turning",
+    "T1",
+    53.3
+   ],
+   [
+    "Finish facing",
+    "T1",
+    14.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    15.4
+   ],
+   [
+    "Drilling",
+    "T6",
+    13.4
+   ],
+   [
+    "Rough boring",
+    "T7",
+    53.3
+   ],
+   [
+    "Finish boring",
+    "T7",
+    6.1
+   ],
+   [
+    "Grooving",
+    "T3",
+    48.7
+   ],
+   [
+    "Parting off",
+    "T3",
+    127.4
+   ]
+  ],
+  "cycle_s": 399.0,
+  "stock": "Ø90.0 × 41.4 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": true,
+  "asked": "off",
+  "tag": "groove_ring.off.standard.turned",
+  "saw": true,
+  "standard_set": true
+ },
+ "worm_carrier": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 18684 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 5.3 N·m and 2014 N of thrust)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T65 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    2.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    2.9
+   ],
+   [
+    "Finish facing",
+    "T1",
+    3.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    2.9
+   ],
+   [
+    "Drilling",
+    "T65",
+    3.2
+   ],
+   [
+    "Rough boring",
+    "T7",
+    5.3
+   ],
+   [
+    "Finish boring",
+    "T7",
+    3.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    3.9
+   ]
+  ],
+  "cycle_s": 63.0,
+  "stock": "Ø32.0 × 29.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "worm_carrier.off.drills",
+  "standard_set": true
+ },
+ "cover_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø7.0 bar is as large as the part's largest diameter Ø7.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 65840 N of clamping force with its safety factors, the chuck gives 14000 N (718 N cut on Ø7.0, 19.8 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T13 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    0.8
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.4
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.3
+   ],
+   [
+    "Drilling",
+    "T13",
+    5.0
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.3
+   ],
+   [
+    "Parting off",
+    "T3",
+    1.7
+   ]
+  ],
+  "cycle_s": 49.0,
+  "stock": "Ø7.0 × 31.8 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "cover_spacer.off.drills",
+  "standard_set": true
+ },
+ "quill": {
+  "findings": {
+   "critical": [],
+   "incomplete": [
+    "Drill 10.2 mm DIN 1897, ER20 chuck: drill holder limits hole depth to 46.61 mm (full depth needs 87.38 mm)",
+    "A08H-SCLCR06 boring bar 8 mm: the bar's envelope reaches r 14.500 at z -0.10 (tip at z -31.70), beyond the wall r 9.100 of the Ø13.000 section (z -44.80 … -15.20); not used for boring",
+    "no internal grooving blade fits the 1.30 mm groove at z -80.00",
+    "bore Ø18.000 z -0.20…-15.00: 57.7 mm² left (not machined: axial reach: the bar stops at z -44.23, where the drilled Ø10.2 hole ends at full diameter)",
+    "bore Ø13.000 z -15.20…-44.80: 41.8 mm² left (not machined: axial reach: the bar stops at z -44.23, where the drilled Ø10.2 hole ends at full diameter)",
+    "bore Ø22.000 z -45.00…-53.80: 94.0 mm² left (not machined: axial reach: the bar stops at z -44.23, where the drilled Ø10.2 hole ends at full diameter)",
+    "bore Ø28.000 z -54.00…-79.80: 361.2 mm² left (not machined: axial reach: the bar stops at z -44.23, where the drilled Ø10.2 hole ends at full diameter)",
+    "bore Ø28.000 z -81.50…-84.00: 35.0 mm² left (not machined: axial reach: the bar stops at z -44.23, where the drilled Ø10.2 hole ends at full diameter)"
+   ],
+   "quality": [
+    "the Ø35.0 bar is as large as the part's largest diameter Ø34.980: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 28764 N of clamping force with its safety factors, the chuck gives 14000 N (336 N cut on Ø35.0, 93.0 mm in front of the jaws)",
+    "workholding: jaw grip length 12.0 mm is below recommended 12.2 mm for Ø35.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 7 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    2.4
+   ],
+   [
+    "Rough turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Finish facing",
+    "T1",
+    3.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.6
+   ],
+   [
+    "Drilling",
+    "T6",
+    26.9
+   ],
+   [
+    "Parting off",
+    "T3",
+    11.2
+   ]
+  ],
+  "cycle_s": 72.0,
+  "stock": "Ø35.0 × 105.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": true,
+  "asked": "off",
+  "tag": "quill.off.standard.turned",
+  "saw": true,
+  "standard_set": true
+ },
+ "centre": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M12x1.5-6g: no thread undercut: the full thread ends 1.10 mm before the end of its cylinder (DIN 76-1 run-out); the insert would touch the part behind the thread, so the run-out ends at z -30.20",
+    "workholding: VDI 3106 asks for 52957 N of clamping force with its safety factors, the chuck gives 14000 N (556 N cut on Ø11.9, 69.0 mm in front of the jaws)",
+    "slender part: the bar stands 69 mm out of the chuck, 3.5 times its Ø20.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.5
+   ],
+   [
+    "Rough turning",
+    "T1",
+    25.9
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.2
+   ],
+   [
+    "Finish turning",
+    "T1",
+    11.5
+   ],
+   [
+    "Threading",
+    "T4",
+    6.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    6.3
+   ]
+  ],
+  "cycle_s": 80.0,
+  "stock": "Ø20.0 × 81.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "centre.off.standard",
+  "standard_set": true
+ },
+ "spacer_outer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 21120 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 4.6 N·m and 2510 N of thrust)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    2.1
+   ],
+   [
+    "Rough turning",
+    "T1",
+    4.6
+   ],
+   [
+    "Finish facing",
+    "T1",
+    3.1
+   ],
+   [
+    "Drilling",
+    "T6",
+    7.8
+   ],
+   [
+    "Rough boring",
+    "T7",
+    15.3
+   ],
+   [
+    "Finish boring",
+    "T7",
+    2.9
+   ],
+   [
+    "Finish turning",
+    "T1",
+    3.1
+   ],
+   [
+    "Parting off",
+    "T3",
+    7.1
+   ]
+  ],
+  "cycle_s": 89.0,
+  "stock": "Ø30.0 × 31.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "spacer_outer.off.standard",
+  "standard_set": true
+ },
+ "spacer_inner": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 26801 N of clamping force with its safety factors, the chuck gives 14000 N (568 N cut on Ø17.1, 19.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.3
+   ],
+   [
+    "Rough turning",
+    "T1",
+    3.3
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.0
+   ],
+   [
+    "Finish turning",
+    "T1",
+    2.8
+   ],
+   [
+    "Drilling",
+    "T6",
+    7.7
+   ],
+   [
+    "Rough boring",
+    "T7",
+    4.1
+   ],
+   [
+    "Finish boring",
+    "T7",
+    2.8
+   ],
+   [
+    "Parting off",
+    "T3",
+    3.2
+   ]
+  ],
+  "cycle_s": 64.0,
+  "stock": "Ø18.0 × 31.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "spacer_inner.off.standard",
+  "standard_set": true
+ },
+ "quill_screw": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M12-6g: no thread undercut: the full thread ends 1.18 mm before the end of its cylinder (DIN 76-1 run-out)",
+    "the Ø12.0 bar is as large as the part's largest diameter Ø12.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 75106 N of clamping force with its safety factors, the chuck gives 14000 N (559 N cut on Ø12.0, 56.0 mm in front of the jaws)",
+    "slender part: the bar stands 56 mm out of the chuck, 4.7 times its Ø12.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 1 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    8.2
+   ],
+   [
+    "Threading",
+    "T4",
+    10.9
+   ],
+   [
+    "Parting off",
+    "T3",
+    3.4
+   ]
+  ],
+  "cycle_s": 52.0,
+  "stock": "Ø12.0 × 68.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "quill_screw.off.standard",
+  "standard_set": true
+ },
+ "quill_nut": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M12-6H: no thread undercut: the full thread ends 1.11 mm before the end of its cylinder (DIN 76-1 run-out)",
+    "workholding: VDI 3106 asks for 20382 N of clamping force with its safety factors, the chuck gives 14000 N (345 N cut on Ø20.0, 24.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.4
+   ],
+   [
+    "Rough turning",
+    "T1",
+    4.2
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    4.1
+   ],
+   [
+    "Drilling",
+    "T6",
+    5.8
+   ],
+   [
+    "Threading",
+    "T8",
+    3.8
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.8
+   ]
+  ],
+  "cycle_s": 57.0,
+  "stock": "Ø20.0 × 36.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "quill_nut.off.standard",
+  "standard_set": true
+ },
+ "knob_cup": {
+  "findings": {
+   "critical": [],
+   "incomplete": [
+    "material stays behind a shoulder: 19.95 mm² of material stands at z -4.88…-13.26, Ø44.00…Ø53.60, up to 1.51 mm deep; right-hand tools cannot reach it. A left-hand tool (back turning) or a second setup would reach it"
+   ],
+   "quality": [
+    "workholding: VDI 3106 asks for 19048 N of clamping force with its safety factors, the chuck gives 14000 N (drilling with 4.0 N·m and 2259 N of thrust)",
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø55.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 5 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    7.4
+   ],
+   [
+    "Rough turning",
+    "T1",
+    31.8
+   ],
+   [
+    "Finish facing",
+    "T1",
+    5.4
+   ],
+   [
+    "Drilling",
+    "T6",
+    7.8
+   ],
+   [
+    "Rough boring",
+    "T7",
+    30.0
+   ],
+   [
+    "Finish boring",
+    "T7",
+    9.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    10.3
+   ],
+   [
+    "Parting off",
+    "T3",
+    22.8
+   ]
+  ],
+  "cycle_s": 167.0,
+  "stock": "Ø55.0 × 34.9 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": true,
+  "asked": "off",
+  "tag": "knob_cup.off.standard.turned",
+  "standard_set": true
+ },
+ "knob_grip": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: jaw grip length 12.0 mm is below recommended 15.0 mm for Ø60.0 stock",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 1 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    6.7
+   ],
+   [
+    "Rough turning",
+    "T1",
+    9.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    6.1
+   ],
+   [
+    "Finish turning",
+    "T1",
+    3.8
+   ],
+   [
+    "Parting off",
+    "T3",
+    12.0
+   ]
+  ],
+  "cycle_s": 57.0,
+  "stock": "Ø60.0 × 34.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "knob_grip.off.standard",
+  "saw": true,
+  "standard_set": true
+ },
+ "seat_plug": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø14.0 bar is as large as the part's largest diameter Ø14.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 24993 N of clamping force with its safety factors, the chuck gives 14000 N (473 N cut on Ø14.0, 15.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 1 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.1
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.0
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.3
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.9
+   ]
+  ],
+  "cycle_s": 27.0,
+  "stock": "Ø14.0 × 27.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "seat_plug.off.standard",
+  "standard_set": true
+ },
+ "seat_screw": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M16x1-6g: no thread undercut: the full thread ends 0.92 mm before the end of its cylinder (DIN 76-1 run-out)",
+    "the Ø16.0 bar is as large as the part's largest diameter Ø16.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 20287 N of clamping force with its safety factors, the chuck gives 14000 N (408 N cut on Ø16.0, 16.9 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 1 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.2
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.9
+   ],
+   [
+    "Finish turning",
+    "T1",
+    2.4
+   ],
+   [
+    "Threading",
+    "T4",
+    1.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    3.6
+   ]
+  ],
+  "cycle_s": 37.0,
+  "stock": "Ø16.0 × 28.9 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "seat_screw.off.standard",
+  "standard_set": true
+ },
+ "spring_pin": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "M6-6g: no thread undercut: the full thread ends 0.92 mm before the end of its cylinder (DIN 76-1 run-out)",
+    "the Ø8.0 bar is as large as the part's largest diameter Ø8.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 107290 N of clamping force with its safety factors, the chuck gives 14000 N (853 N cut on Ø8.0, 35.1 mm in front of the jaws)",
+    "slender part: the bar stands 35 mm out of the chuck, 4.4 times its Ø8.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    0.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    2.1
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    2.0
+   ],
+   [
+    "Threading",
+    "T4",
+    1.2
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.7
+   ]
+  ],
+  "cycle_s": 36.0,
+  "stock": "Ø8.0 × 47.1 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "spring_pin.off.standard",
+  "standard_set": true
+ },
+ "handle_post": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø12.0 bar is as large as the part's largest diameter Ø12.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 50322 N of clamping force with its safety factors, the chuck gives 14000 N (559 N cut on Ø12.0, 33.8 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T63 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Drilling",
+    "T63",
+    12.9
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.9
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.5
+   ]
+  ],
+  "cycle_s": 58.0,
+  "stock": "Ø12.0 × 45.8 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "handle_post.off.drills",
+  "standard_set": false
+ },
+ "door_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø8.0 bar is as large as the part's largest diameter Ø8.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 104630 N of clamping force with its safety factors, the chuck gives 14000 N (853 N cut on Ø8.0, 34.1 mm in front of the jaws)",
+    "slender part: the bar stands 34 mm out of the chuck, 4.3 times its Ø8.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T62 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    0.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Drilling",
+    "T62",
+    13.3
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.7
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.1
+   ]
+  ],
+  "cycle_s": 58.0,
+  "stock": "Ø8.0 × 46.1 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "door_spacer.off.drills",
+  "standard_set": false
+ },
+ "cover_long_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø8.0 bar is as large as the part's largest diameter Ø8.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 112047 N of clamping force with its safety factors, the chuck gives 14000 N (853 N cut on Ø8.0, 37.0 mm in front of the jaws)",
+    "slender part: the bar stands 37 mm out of the chuck, 4.6 times its Ø8.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T62 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    0.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Drilling",
+    "T62",
+    14.4
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.7
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.2
+   ]
+  ],
+  "cycle_s": 59.0,
+  "stock": "Ø8.0 × 49.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "cover_long_spacer.off.drills",
+  "standard_set": false
+ },
+ "belt_cover_spacer": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø8.0 bar is as large as the part's largest diameter Ø8.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 117162 N of clamping force with its safety factors, the chuck gives 14000 N (853 N cut on Ø8.0, 39.0 mm in front of the jaws)",
+    "slender part: the bar stands 39 mm out of the chuck, 4.9 times its Ø8.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T63 in station 6 in place of T6",
+    "edges: 2 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    0.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.3
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Drilling",
+    "T63",
+    15.5
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.9
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.1
+   ]
+  ],
+  "cycle_s": 60.0,
+  "stock": "Ø8.0 × 51.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "belt_cover_spacer.off.drills",
+  "standard_set": false
+ },
+ "transport_bar": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø20.0 bar is as large as the part's largest diameter Ø20.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 59901 N of clamping force with its safety factors, the chuck gives 14000 N (330 N cut on Ø20.0, 129.0 mm in front of the jaws)",
+    "slender part: the bar stands 129 mm out of the chuck, 6.5 times its Ø20.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "edges: 1 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.4
+   ],
+   [
+    "Rough turning",
+    "T1",
+    0.7
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.2
+   ],
+   [
+    "Finish turning",
+    "T1",
+    1.1
+   ],
+   [
+    "Parting off",
+    "T3",
+    6.0
+   ]
+  ],
+  "cycle_s": 30.0,
+  "stock": "Ø20.0 × 141.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "transport_bar.off.standard",
+  "standard_set": true
+ },
+ "tool_sleeve_8": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 20535 N of clamping force with its safety factors, the chuck gives 14000 N (336 N cut on Ø27.5, 44.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T45 in station 6 in place of T6",
+    "tools T45 and T10 share station 6: the program stops before operation 6 to change T45 for T10 by hand",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    25.3
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.9
+   ],
+   [
+    "Finish turning",
+    "T1",
+    9.1
+   ],
+   [
+    "Drilling",
+    "T45",
+    22.3
+   ],
+   [
+    "Drilling",
+    "T10",
+    3.1
+   ],
+   [
+    "Parting off",
+    "T3",
+    6.9
+   ]
+  ],
+  "cycle_s": 166.0,
+  "stock": "Ø28.0 × 56.0 mm bar",
+  "setups": 1,
+  "tools": "standard",
+  "turned": false,
+  "asked": "off",
+  "tag": "tool_sleeve_8.off.standard",
+  "standard_set": true
+ },
+ "tool_sleeve_16": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "workholding: VDI 3106 asks for 24203 N of clamping force with its safety factors, the chuck gives 14000 N (414 N cut on Ø19.9, 44.0 mm in front of the jaws)",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "A08H-SCLCR06 boring bar 8 mm: the bar's envelope reaches r 16.000 at z -0.10 (tip at z -31.70), beyond the wall r 8.100 of the Ø16.000 section (z -35.00 … -0.20); not used for boring",
+    "mount tool T71 in station 2 in place of T7",
+    "mount tool T65 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.9
+   ],
+   [
+    "Rough turning",
+    "T1",
+    25.3
+   ],
+   [
+    "Finish facing",
+    "T1",
+    2.9
+   ],
+   [
+    "Drilling",
+    "T65",
+    35.9
+   ],
+   [
+    "Rough boring",
+    "T71",
+    13.1
+   ],
+   [
+    "Finish boring",
+    "T71",
+    6.5
+   ],
+   [
+    "Finish turning",
+    "T1",
+    9.1
+   ],
+   [
+    "Parting off",
+    "T3",
+    6.4
+   ]
+  ],
+  "cycle_s": 144.0,
+  "stock": "Ø28.0 × 56.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "tool_sleeve_16.off.drills",
+  "standard_set": false
+ },
+ "tool_bush_3": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø12.0 bar is as large as the part's largest diameter Ø12.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 57208 N of clamping force with its safety factors, the chuck gives 14000 N (559 N cut on Ø12.0, 40.0 mm in front of the jaws)",
+    "slender part: the bar stands 40 mm out of the chuck, 3.3 times its Ø12.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T60 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    7.9
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    5.8
+   ],
+   [
+    "Drilling",
+    "T60",
+    19.5
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.4
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.9
+   ]
+  ],
+  "cycle_s": 77.0,
+  "stock": "Ø12.0 × 52.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "tool_bush_3.off.drills",
+  "standard_set": false
+ },
+ "tool_bush_4": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø12.0 bar is as large as the part's largest diameter Ø12.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 57208 N of clamping force with its safety factors, the chuck gives 14000 N (559 N cut on Ø12.0, 40.0 mm in front of the jaws)",
+    "slender part: the bar stands 40 mm out of the chuck, 3.3 times its Ø12.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T61 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    7.9
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    5.8
+   ],
+   [
+    "Drilling",
+    "T61",
+    16.1
+   ],
+   [
+    "Drilling",
+    "T10",
+    1.6
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.8
+   ]
+  ],
+  "cycle_s": 73.0,
+  "stock": "Ø12.0 × 52.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "tool_bush_4.off.drills",
+  "standard_set": false
+ },
+ "tool_bush_6": {
+  "findings": {
+   "critical": [],
+   "incomplete": [],
+   "quality": [
+    "the Ø12.0 bar is as large as the part's largest diameter Ø12.000: that diameter keeps the bar's own surface, it is not turned",
+    "workholding: VDI 3106 asks for 57208 N of clamping force with its safety factors, the chuck gives 14000 N (559 N cut on Ø12.0, 40.0 mm in front of the jaws)",
+    "slender part: the bar stands 40 mm out of the chuck, 3.3 times its Ø12.0; beyond 3 times it needs a tailstock centre or a steady rest (US Army TC 9-524, p. 7-30), which this plan does not set up",
+    "1 sharp edge(s) of the back face are left as parted off: break them in a second setup or by hand (ISO 13715 −0.1 / −0.3)"
+   ],
+   "note": [
+    "mount tool T10 in station 4 in place of T5",
+    "mount tool T64 in station 6 in place of T6",
+    "edges: 3 sharp edge(s) broken 0.2 × 45° (ISO 13715 −0.1 / −0.3)"
+   ]
+  },
+  "operations": [
+   [
+    "Facing",
+    "T1",
+    1.0
+   ],
+   [
+    "Rough turning",
+    "T1",
+    7.8
+   ],
+   [
+    "Finish facing",
+    "T1",
+    1.6
+   ],
+   [
+    "Finish turning",
+    "T1",
+    5.8
+   ],
+   [
+    "Drilling",
+    "T64",
+    15.4
+   ],
+   [
+    "Drilling",
+    "T10",
+    2.0
+   ],
+   [
+    "Parting off",
+    "T3",
+    2.5
+   ]
+  ],
+  "cycle_s": 73.0,
+  "stock": "Ø12.0 × 52.0 mm bar",
+  "setups": 1,
+  "tools": "drills",
+  "turned": false,
+  "asked": "off",
+  "tag": "tool_bush_6.off.drills",
+  "standard_set": false
+ }
+}
