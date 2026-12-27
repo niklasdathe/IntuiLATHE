@@ -164,3 +164,18 @@ def test_bed_keeps_its_own_vibration():
     want = [q ** 2 / (2 * math.pi * l ** 2) * math.sqrt(E * t ** 2 / 12 / STEEL["rho"]) for q in (1.8751, 4.6941)]
     assert min(abs(f - want[0])) < 0.03 * want[0] and min(abs(f - want[1])) < 0.03 * want[1]
     assert M.total_mass_kg() == pytest.approx(B.mass_kg, rel=1e-6)
+
+
+def test_same_panels_give_the_same_mesh():
+    # No outside reference: regression test for issue 271, gmsh places a few nodes differently at every call. Two plates that
+    # meet, asked twice: same nodes and quads; what a caller changes in his copy stays with him; a hole or another size is a new mesh.
+    from intuilathe.shell import Panel
+    build = lambda hole=(): [rect_panel((0, 0, 0), (300, 0, 0), (0, 200, 0), 5.0), rect_panel((100, 0, 0), (0, 200, 0), (0, 0, 90), 2.0)] + [
+        Panel([(150, 0, 0), (150, 200, 0), (150, 200, 80), (150, 0, 80)], 2.0, holes=[*hole])]
+    a = mesh(build(), 14.0)
+    x, q = a.x.copy(), a.q.copy()
+    a.x[:], a.t[:] = 0.0, 99.0
+    b = mesh(build(), 14.0)
+    assert np.array_equal(b.x, x) and np.array_equal(b.q, q) and b.t.max() == 5.0
+    assert len(mesh(build(), 20.0).x) != len(x)
+    assert len(mesh(build([[(150, 60, 30), (150, 120, 30), (150, 120, 60), (150, 60, 60)]]), 14.0).x) != len(x)

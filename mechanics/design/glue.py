@@ -46,7 +46,7 @@ def run(g):
         C.GLUE_G = g
     mesh, joints, own = C.glued_mesh()
     q = C.Glued()
-    q.bed = shell.condense(mesh, C.M.patches(), C.Q.feet(), joints=joints, own=own, modes=C.OWN_SHAPES)      # as concept.glued_bed; the mesher numbers nodes anew on each call
+    q.bed = shell.condense(mesh, C.M.patches(), C.Q.feet(), joints=joints, own=own, modes=C.OWN_SHAPES)      # as concept.glued_bed
     m, tool, work, pt = q.build_model()
     F, _ = flexibility(m, tool, work, pt)
     ix, b, worst = m._index(), q.bed, {}
