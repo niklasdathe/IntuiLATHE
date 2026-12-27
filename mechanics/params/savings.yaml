@@ -4,17 +4,12 @@
 version: "0.1.0"
 date: "2026-12-26"
 options:
-  wiring:
-    name: "Electronics as one unit, finished cables with plugs"
+  relays:
+    name: "Two relays on the mains board instead of the contactors"
     step: same
-    lose: "nothing; two relays on a board instead of contactors need a safety check"
-    tag: "minutes from docs/wiring.md, calculated, not timed; boards and cables assumed"
-    tools_eur: 100000
-    set:
-      scale: {wiring: {step: after}, assembly_min: {"fit bays, boards, drives": 5}}
-      prices:
-        cables: {contactor: {scale: 1.0}, second contactor: {scale: 1.0}, cables: {scale: 21.0}, fuses and terminals: {scale: 2.0}}
-    change: {extra: {mains board and drive plug boards: [4, 7.0]}}
+    lose: "nothing if the safety check passes (issue 251)"
+    tag: "assumed: EUR 3 a relay with mirror contact"
+    set: {prices: {cables: {contactor: {scale: 3.0}, second contactor: {scale: 3.0}}}}
   computer:
     name: "Finished computer board with RK3562 instead of an own module with RK3566"
     step: same
@@ -52,7 +47,7 @@ options:
     name: "Built to snap and drop in place: machined seats, clips, automatic setting and test"
     step: same
     lose: "nothing; needs a pilot line to prove the minutes"
-    tag: "assumed: 283 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
+    tag: "assumed: 273 minutes become 161; EUR 1 million for screw robots, scanner bench and test cells"
     tools_eur: 1000000
     set:
       scale:

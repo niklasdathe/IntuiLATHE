@@ -31,7 +31,7 @@ scale:
   rent_eur_m2_month: {v: 5.6, tag: "read: production halls EUR 4.30 to 6.70 (IHK Bodensee-Oberschwaben, 06/2025); middle"}
   equipment: {life_years: 8, interest: 0.05, upkeep_a_year: 0.05, tag: "assumed. The price of a lathe carries the years of wear; what is left still belongs to the owner"}
   indirect: {people: 15, eur_a_year: 80000, tag: "assumed: planning, purchasing, quality, repair, store"}
-  one_time: {eur: 1000000, tag: "assumed: fixtures, test benches, CE file, first series; not the development"}
+  one_time: {eur: 1100000, tag: "assumed: fixtures, test benches, one of them for the electronics unit, CE file, first series; not the development"}
   loss: {own: 0.03, bought: 0.01, tag: "assumed: scrap and faulty parts"}
   store_m2: {v: 3000, tag: assumed}
   steel_eur_kg:
@@ -58,11 +58,11 @@ scale:
     tailstock: 15
     scanner, with setting and calibration: 40
     lid, tub, covers, seals: 32
-    fit bays, boards, drives: 15
+    fit bays, boards, drives: 5
     screen and controls: 8
     test run, first part, measuring: 25
     pack: 10
-  wiring: {step: "before, at the machine", tag: "calculated step by step in design/wiring.py, read from design/wiring.json: the wiring as the model shows it"}
+  wiring: {step: after, tag: "calculated step by step in design/wiring.py, read from design/wiring.json: the wiring as the model shows it"}
   packing: {eur: 38, tag: "assumed: EUR 71 at 100 (params/packing_prices.yaml); foam cut from blocks, hood made to size"}
 
 # parts we make that no other list times: kg of the blank, minutes for a hundred, part numbers
@@ -137,12 +137,12 @@ prices:
     RS485 adapter: {one: 0, scale: 0, tag: "assumed: a chip on the main board"}
     cables between the boards: {one: 0, scale: 0, tag: "assumed: nothing left to join"}
   cables:
-    cables: {one: 75, scale: 16, tag: "assumed: short lengths cost more"}
+    cables: {one: 75, scale: 21, tag: "assumed: short lengths cost more; at scale bought finished with plugs, 36 minutes on the machines of their maker (design/wiring.json)"}
     cables counted with the turret: {one: -10, scale: -2, tag: assumed}
     contactor: {one: 18, scale: 7, tag: assumed}
     second contactor: {one: 18, scale: 7, tag: assumed}
     inlet and filter: {one: 14, scale: 5, tag: assumed}
-    fuses and terminals: {one: 18, scale: 4, tag: assumed}
+    fuses and terminals: {one: 18, scale: 2, tag: "assumed: at scale on the mains board"}
     battery cables: {one: 20, scale: 7, tag: "one read: 2 x USD 8.81"}
     plugs: {one: 25, scale: 5, tag: assumed}
   scanner:                                  # groups of IntuiSCAN docs/bom/v3-cost.md; its metal and machining are in own_parts
@@ -152,6 +152,8 @@ prices:
     cables: {eur: 48, one: 65, scale: 14, tag: assumed}
     screws, rods, gaskets: {eur: 9, one: 20, scale: 4, tag: assumed}
     gauge pin: {eur: 4, one: 4, scale: 1.5, tag: "one read"}
+  boards:                                   # circuit boards of params/wiring.yaml that no other list holds
+    mains board and drive plug boards: {eur: 20, one: 60, scale: 7, tag: "assumed: 160 x 45 mm and three of 50 x 25, two layers; five of each are the least order"}
   spindle:
     nut and washer: {eur: 15, one: 15, scale: 6, tag: "one read: USD 14.76 (acorn-ind.co.uk)"}
     key, screws, seals, grease: {eur: 8, one: 12, scale: 3, tag: assumed}

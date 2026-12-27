@@ -57,7 +57,7 @@ def bought():
     out += [("slides", w, e) for w, e in C.delta_cost_eur() if not w.startswith(tuple(drop["slides"]))]
     out += [("control", w, e) for w, e in B.cost().items()] + [("cables", w, e) for w, e in L.cost().items()]
     out.append(("cables", "second contactor", load("safety")["prices"]["contactor"]["eur"]))
-    return out + [(q, w, v["eur"]) for q in ("scanner", "spindle") for w, v in P["prices"][q].items()]
+    return out + [(q, w, v["eur"]) for q in ("scanner", "spindle", "boards") for w, v in P["prices"][q].items()]
 
 
 def price_of(source, line, eur):
@@ -76,7 +76,7 @@ def group_of(source, line):
         return 5
     if line.startswith(DRIVES) and source in ("components", "turret"):
         return 3
-    return 4 if source in ("control", "cables") or line.startswith(ELECTRIC) or line == "station_board" else 2
+    return 4 if source in ("control", "cables", "boards") or line.startswith(ELECTRIC) or line == "station_board" else 2
 
 
 def work():

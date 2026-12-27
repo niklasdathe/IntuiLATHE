@@ -1,19 +1,19 @@
 {
  "one_off": {
-  "net": 10348,
-  "with_vat": 12314,
+  "net": 10426,
+  "with_vat": 12407,
   "span_with_vat": [
-   8900.0,
-   16700.0
+   9000.0,
+   16900.0
   ],
   "read_share": 0.19,
   "own_hours": 45,
   "groups": {
-   "sheet metal": 3631,
+   "sheet metal": 3649,
    "turned and milled parts": 2887,
    "bought mechanics, tools": 1244,
    "motors and drives": 536,
-   "electronics, cables, screen": 681,
+   "electronics, cables, screen": 741,
    "scanner, bought parts": 494,
    "assembly and wiring": 0,
    "fixtures, factory, freight": 875
@@ -22,7 +22,7 @@
    [
     "sheet metal",
     "laser-cut and bent sheets",
-    2347.0,
+    2365.0,
     "calculated"
    ],
    [
@@ -465,6 +465,12 @@
    ],
    [
     "electronics, cables, screen",
+    "mains board and drive plug boards",
+    60,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
     "hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip",
     55,
     "assumed"
@@ -658,10 +664,10 @@
   ]
  },
  "at_scale": {
-  "net": 2141,
+  "net": 1996,
   "span": [
-   1430.0,
-   3060.0
+   1340.0,
+   2850.0
   ],
   "read_share": 0.02,
   "groups": {
@@ -669,10 +675,10 @@
    "turned and milled parts": 232,
    "bought mechanics, tools": 432,
    "motors and drives": 281,
-   "electronics, cables, screen": 201,
+   "electronics, cables, screen": 211,
    "scanner, bought parts": 98,
-   "assembly and wiring": 447,
-   "fixtures, factory, freight": 224
+   "assembly and wiring": 289,
+   "fixtures, factory, freight": 227
   },
   "lines": [
    [
@@ -1079,14 +1085,14 @@
    ],
    [
     "electronics, cables, screen",
-    "hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip",
-    17.2,
+    "cables",
+    21.2,
     "assumed"
    ],
    [
     "electronics, cables, screen",
-    "cables",
-    16.2,
+    "hand wheel with encoder, axis switch, dial, stop button with two contacts, name plate, bright handles, LED strip",
+    17.2,
     "assumed"
    ],
    [
@@ -1133,6 +1139,12 @@
    ],
    [
     "electronics, cables, screen",
+    "mains board and drive plug boards",
+    7.1,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
     "24 V supply",
     6.6,
     "assumed"
@@ -1157,12 +1169,6 @@
    ],
    [
     "electronics, cables, screen",
-    "fuses and terminals",
-    4.0,
-    "assumed"
-   ],
-   [
-    "electronics, cables, screen",
     "station_board",
     3.5,
     "assumed"
@@ -1183,6 +1189,12 @@
     "electronics, cables, screen",
     "mains cable",
     2.5,
+    "assumed"
+   ],
+   [
+    "electronics, cables, screen",
+    "fuses and terminals",
+    2.0,
     "assumed"
    ],
    [
@@ -1260,13 +1272,13 @@
    [
     "assembly and wiring",
     "assembly and test",
-    279.5,
+    269.8,
     "assumed"
    ],
    [
     "assembly and wiring",
     "wiring",
-    167.0,
+    19.1,
     "assumed"
    ],
    [
@@ -1284,13 +1296,13 @@
    [
     "fixtures, factory, freight",
     "fixtures, test benches, CE",
-    33.3,
+    36.7,
     "assumed"
    ],
    [
     "fixtures, factory, freight",
     "hall",
-    33.1,
+    32.2,
     "calculated"
    ]
   ]
@@ -1302,10 +1314,10 @@
   "equipment_left_eur": 2571875,
   "all_of_it_on_the_run_adds": 85.7,
   "wear_per_lathe": 68.2,
-  "people_in_making": 63,
-  "floor_m2": 4930,
-  "assembly_h": 9.0,
-  "wiring_min": 172,
+  "people_in_making": 45,
+  "floor_m2": 4795,
+  "assembly_h": 5.8,
+  "wiring_min": 20,
   "machines": {
    "laser": {
     "minutes": 19.1,
@@ -1338,9 +1350,9 @@
   }
  },
  "what_if": {
-  "10,000 lathes": 2541,
-  "100,000 lathes": 1995,
-  "labour at EUR 20 an hour": 1798
+  "10,000 lathes": 2402,
+  "100,000 lathes": 1847,
+  "labour at EUR 20 an hour": 1747
  },
  "default": [
   "tailstock: honed tube 45 x 35",
